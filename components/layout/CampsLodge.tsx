@@ -127,9 +127,29 @@ function CampsLodge() {
           </CarouselItem>
         ))}
       </CarouselContent>
-      <div className="mt-8 flex justify-center gap-3">
-        <CarouselPrevious className="static left-auto right-auto top-auto size-11 translate-x-0 translate-y-0 border-primary/30 text-primary hover:bg-primary hover:text-primary-foreground" />
-        <CarouselNext className="static left-auto right-auto top-auto size-11 translate-x-0 translate-y-0 border-primary/30 text-primary hover:bg-primary hover:text-primary-foreground" />
+      <div className="mt-8 flex justify-center gap-3 max-w-xl items-end mx-auto">
+        <CarouselPrevious
+          variant="default"
+          className="static left-auto right-auto top-auto size-11 translate-x-0 translate-y-0 border-[#BA6827] bg-[#BA6827] text-white hover:bg-[#BA6827]/90"
+          style={{
+            backgroundColor: "#BA6827",
+            borderColor: "#BA6827",
+            color: "#fff",
+            width: "50px",
+            height: "40px",
+          }}
+        />
+        <CarouselNext
+          variant="default"
+          className="static left-auto right-auto top-auto size-11 translate-x-0 translate-y-0 border-[#BA6827] bg-[#BA6827] text-white hover:bg-[#BA6827]/90"
+          style={{
+            backgroundColor: "#BA6827",
+            borderColor: "#BA6827",
+            color: "#fff",
+            width: "50px",
+            height: "40px",
+          }}
+        />
       </div>
     </Carousel>
   );

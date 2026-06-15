@@ -40,72 +40,36 @@ import bgImage from "@/public/assets/images/destination/botswana/chobe.jpg";
 import { motion } from "framer-motion";
 import WhySuntrail from "@/components/layout/WhySuntrail";
 import CampsLodge from "@/components/layout/CampsLodge";
-import { BotswanaEntryConditions } from "@/components/layout/BotswanaEntryConditions";
 
 function BotswanaMapCard() {
   return (
-    <div className="overflow-hidden rounded-2xl border border-border bg-card shadow-xl shadow-black/5">
-      <div className="relative aspect-[4/5] min-h-[420px] bg-[radial-gradient(circle_at_40%_25%,rgba(255,255,255,0.7),transparent_28%),linear-gradient(145deg,#f2dfbd_0%,#d7b17e_46%,#8fa979_100%)]">
-        <div className="absolute inset-0 opacity-[0.18] [background-image:linear-gradient(rgba(76,55,32,0.35)_1px,transparent_1px),linear-gradient(90deg,rgba(76,55,32,0.25)_1px,transparent_1px)] [background-size:34px_34px]" />
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_55%_69%,rgba(186,104,39,0.24),transparent_26%),linear-gradient(to_bottom,transparent,rgba(49,38,25,0.18))]" />
-
-        <div className="absolute left-5 top-5 z-20 rounded-lg bg-white/85 px-3 py-2 text-xs font-semibold uppercase tracking-[0.16em] text-stone-700 shadow-sm backdrop-blur">
-          Afrique australe
-        </div>
-
-        <Image
-          src="/assets/images/banner/map-africa.svg"
-          alt="Carte de l'Afrique avec le Botswana indique"
-          fill
-          sizes="(min-width: 1024px) 38vw, 100vw"
-          className="object-contain p-9 opacity-85 drop-shadow-[0_18px_24px_rgba(63,45,25,0.24)] [filter:sepia(0.56)_saturate(0.72)_brightness(0.78)]"
+    <div className="overflow-hidden rounded-2xl border border-border bg-card shadow-xl shadow-black/10">
+      <div className="relative min-h-[450px]">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d7562904.395551145!2d19.39560680463033!3d-22.246739958933645!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1ea44321d1452211%3A0xf1647c2a8715af7b!2sBotswana!5e0!3m2!1sen!2sna!4v1781530771338!5m2!1sen!2sna"
+          width="600"
+          height="450"
+          style={{ border: 0 }}
+          allowFullScreen
+          loading="lazy"
+          referrerPolicy="no-referrer-when-downgrade"
+          title="Carte Google Maps du Botswana"
+          className="h-[450px] w-full"
         />
 
-        <svg
-          viewBox="0 0 400 500"
-          aria-hidden="true"
-          className="absolute inset-0 z-10 h-full w-full"
-        >
-          <path
-            d="M209 323 L238 319 L252 339 L246 370 L214 378 L194 357 Z"
-            fill="rgba(186,104,39,0.42)"
-            stroke="rgba(255,255,255,0.92)"
-            strokeWidth="2.5"
-            strokeLinejoin="round"
-          />
-          <path
-            d="M202 313 C218 307 236 307 253 315"
-            fill="none"
-            stroke="rgba(57,78,50,0.55)"
-            strokeWidth="2"
-            strokeDasharray="5 6"
-          />
-        </svg>
-
-        <div className="absolute left-[55%] top-[68%] z-30 -translate-x-1/2 -translate-y-full">
-          <div className="relative flex flex-col items-center">
-            <span className="absolute top-7 h-10 w-10 rounded-full bg-[#BA6827]/25 animate-ping" />
-            <span className="flex h-11 w-11 items-center justify-center rounded-full bg-[#BA6827] text-white shadow-xl shadow-[#3f2d19]/30 ring-4 ring-white/90">
-              <MapPin className="h-6 w-6 fill-current" />
-            </span>
-            <span className="mt-2 whitespace-nowrap rounded-full bg-stone-950/85 px-3 py-1 text-xs font-semibold text-white shadow-lg">
-              Botswana
-            </span>
-          </div>
-        </div>
-
-        <div className="absolute bottom-0 left-0 right-0 z-20 border-t border-white/35 bg-white/86 p-5 backdrop-blur">
+        <div className="border-t border-border bg-white/95 p-5">
           <div className="flex items-start justify-between gap-4">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#BA6827]">
-                Position
-              </p>
-              <p className="mt-1 font-display text-2xl font-semibold text-stone-950">
+              <p className="text-xs font-semibold tracking-[0.18em] text-[#BA6827]">
+                <span className="uppercase font-semibold text-[#000000]">
+                  Position
+                </span>{" "}
+                <br />
                 Au coeur de l'Afrique australe
               </p>
             </div>
-            <div className="rounded-lg border border-stone-200 bg-white px-3 py-2 text-right text-xs text-stone-600 shadow-sm">
-              <span className="block font-semibold text-stone-950">22 S</span>
+            <div className="rounded-lg border border-stone-200 bg-white px-4 py-2 text-right text-md text-stone-600 shadow-sm">
+              <span className="block text-stone-950">22 S</span>
               <span>24 E</span>
             </div>
           </div>
@@ -132,6 +96,11 @@ export default function BotswanaPage() {
         <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/60 to-black/25" />
         <div className="absolute inset-0 bg-gradient-to-b from-black/35 via-transparent to-black/75" />
         <div className="container-x relative pt-16">
+          <div className="inline-flex gap-8">
+            <Link href="/">Accueil</Link>
+            <Link href="/destination">Destinations</Link>
+            <Link href="#">Botswana</Link>
+          </div>
           <p className="text-sm font-semibold uppercase tracking-[0.18em] text-white/75">
             Destination
           </p>
@@ -357,7 +326,7 @@ export default function BotswanaPage() {
                         width={1280}
                         height={900}
                         loading="lazy"
-                        className="size-full object-cover object-cover transition-transform duration-700 group-hover:scale-105"
+                        className="size-full object-cover transition-transform duration-700 group-hover:scale-105"
                       />
                       <Badge className="bg-[#BA6827]">
                         <p className="absolute left-4 top-4 rounded-full bg-[#BA6827] px-3 py-1 text-sm font-semibold text-white shadow">
@@ -390,9 +359,29 @@ export default function BotswanaPage() {
                 </CarouselItem>
               ))}
             </CarouselContent>
-            <div className="mt-8 flex justify-center gap-3">
-              <CarouselPrevious className="static left-auto right-auto top-auto size-11 translate-x-0 translate-y-0 border-primary/30 text-primary hover:bg-primary hover:text-primary-foreground" />
-              <CarouselNext className="static left-auto right-auto top-auto size-11 translate-x-0 translate-y-0 border-primary/30 text-primary hover:bg-primary hover:text-primary-foreground" />
+            <div className="mt-8 flex justify-center gap-3 max-w-xl items-end mx-auto">
+              <CarouselPrevious
+                variant="default"
+                className="static left-auto right-auto top-auto size-11 translate-x-0 translate-y-0 border-[#BA6827] bg-[#BA6827] text-white hover:bg-[#BA6827]/90"
+                style={{
+                  backgroundColor: "#BA6827",
+                  borderColor: "#BA6827",
+                  color: "#fff",
+                  width: "50px",
+                  height: "40px",
+                }}
+              />
+              <CarouselNext
+                variant="default"
+                className="static left-auto right-auto top-auto size-11 translate-x-0 translate-y-0 border-[#BA6827] bg-[#BA6827] text-white hover:bg-[#BA6827]/90"
+                style={{
+                  backgroundColor: "#BA6827",
+                  borderColor: "#BA6827",
+                  color: "#fff",
+                  width: "50px",
+                  height: "40px",
+                }}
+              />
             </div>
           </Carousel>
         </div>
@@ -597,9 +586,29 @@ export default function BotswanaPage() {
                   </CarouselItem>
                 ))}
               </CarouselContent>
-              <div className="mt-8 flex justify-center gap-3">
-                <CarouselPrevious className="static left-auto right-auto top-auto size-11 translate-x-0 translate-y-0 border-primary/30 text-primary hover:bg-primary hover:text-primary-foreground" />
-                <CarouselNext className="static left-auto right-auto top-auto size-11 translate-x-0 translate-y-0 border-primary/30 text-primary hover:bg-primary hover:text-primary-foreground" />
+              <div className="mt-8 flex justify-center gap-3 max-w-xl items-end mx-auto">
+                <CarouselPrevious
+                  variant="default"
+                  className="static left-auto right-auto top-auto size-11 translate-x-0 translate-y-0 border-[#BA6827] bg-[#BA6827] text-white hover:bg-[#BA6827]/90"
+                  style={{
+                    backgroundColor: "#BA6827",
+                    borderColor: "#BA6827",
+                    color: "#fff",
+                    width: "50px",
+                    height: "40px",
+                  }}
+                />
+                <CarouselNext
+                  variant="default"
+                  className="static left-auto right-auto top-auto size-11 translate-x-0 translate-y-0 border-[#BA6827] bg-[#BA6827] text-white hover:bg-[#BA6827]/90"
+                  style={{
+                    backgroundColor: "#BA6827",
+                    borderColor: "#BA6827",
+                    color: "#fff",
+                    width: "50px",
+                    height: "40px",
+                  }}
+                />
               </div>
             </Carousel>
           </div>
@@ -762,9 +771,9 @@ export default function BotswanaPage() {
               Géographie
             </span>
             <h2>Où se trouve le Botswana ?</h2>
-            <p>
+            {/* <p>
               Lorem ipsum dolor sit amet consectetur adipisicing elit. Impedit.
-            </p>
+            </p> */}
           </div>
 
           <div className="grid gap-12 lg:grid-cols-[1.2fr_0.8fr]">
@@ -773,28 +782,31 @@ export default function BotswanaPage() {
               initial={{ opacity: 0, x: -30 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.6 }}
-              className="space-y-8"
+              transition={{ duration: 0.6, ease: "easeOut" }}
+              className="space-y-10"
             >
               {/* Safety Section */}
-              <div className="p-6 rounded-2xl bg-emerald-50 dark:bg-emerald-950/20 border border-emerald-200 dark:border-emerald-800">
-                <div className="flex items-center gap-3 mb-4">
-                  <div className="w-10 h-10 rounded-xl bg-emerald-600/10 flex items-center justify-center">
-                    <Shield className="w-5 h-5 text-emerald-600" />
+              <div className="relative overflow-hidden rounded-2xl bg-[#BA6827]/10 dark:bg-[#BA6827]/20 border border-[#BA6827]/30 backdrop-blur-sm p-8">
+                <div className="flex items-start gap-4 mb-5">
+                  <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-xl bg-[#BA6827]/10 ring-1 ring-[#BA6827]/20">
+                    <Shield className="h-15 w-15 text-[#BA6827]" />
                   </div>
-                  <h3 className="font-display text-xl font-semibold">
-                    Un pays sûr et stable
-                  </h3>
+                  <div>
+                    <h3 className="font-display text-xl font-semibold tracking-tight text-[#BA6827]">
+                      Un pays sûr et stable
+                    </h3>
+                    <p className="mt-3 text-base leading-relaxed text-[#BA6827]/80">
+                      Le Botswana est considéré comme l'un des pays les plus
+                      sûrs d'Afrique pour les voyageurs. Sa stabilité politique,
+                      son faible taux de criminalité et sa population
+                      accueillante en font une destination de choix pour les
+                      safaris.
+                    </p>
+                  </div>
                 </div>
-                <p className="text-muted-foreground leading-relaxed mb-3">
-                  Le Botswana est considéré comme l'un des pays les plus sûrs
-                  d'Afrique pour les voyageurs. Sa stabilité politique, son
-                  faible taux de criminalité et sa population accueillante en
-                  font une destination de choix pour les safaris.
-                </p>
-                <div className="flex items-center gap-2 text-sm text-emerald-600 dark:text-emerald-400">
-                  <div className="w-2 h-2 rounded-full bg-emerald-600"></div>
-                  <span>
+                <div className="flex items-center gap-2.5 text-md">
+                  <span className="flex h-2 w-2 rounded-full bg-[#BA6827] animate-pulse" />
+                  <span className="font-medium text-[#BA6827]">
                     Taux de criminalité très bas • Destination prisée des
                     voyageurs
                   </span>
@@ -802,17 +814,14 @@ export default function BotswanaPage() {
               </div>
 
               {/* Geography Section */}
-              <div className="space-y-4">
+              <div className="">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center">
-                    <Compass className="w-5 h-5 text-primary" />
-                  </div>
-                  <h3 className="font-display text-2xl font-semibold">
+                  <h3 className="font-display text-2xl font-semibold tracking-tight">
                     Où se trouve le Botswana ?
                   </h3>
                 </div>
 
-                <p className="text-muted-foreground leading-relaxed">
+                <p className="text-base leading-relaxed text-muted-foreground">
                   Situé au cœur de l'Afrique australe, le Botswana est un pays
                   enclavé bordé au nord par la
                   <span className="font-semibold text-foreground">
@@ -833,15 +842,19 @@ export default function BotswanaPage() {
                   <span className="font-semibold text-foreground">
                     Afrique du Sud
                   </span>
-                  , et à l'ouest et au nord-ouest par la{" "}
-                  <span className="font-semibold text-foreground">Namibie</span>
+                  , et à l'ouest et au nord-ouest par la
+                  <span className="font-semibold text-foreground">
+                    {" "}
+                    Namibie
+                  </span>
                   .
                 </p>
 
-                <p className="text-muted-foreground leading-relaxed">
+                <p className="text-base leading-relaxed text-muted-foreground">
                   Sans accès à la mer, le Botswana se distingue par la diversité
-                  de ses paysages intérieurs : le{" "}
+                  de ses paysages intérieurs : le
                   <span className="font-semibold text-foreground">
+                    {" "}
                     delta de l'Okavango
                   </span>{" "}
                   (système fluvial intérieur unique au monde, classé au
@@ -850,84 +863,41 @@ export default function BotswanaPage() {
                     {" "}
                     Kalahari
                   </span>{" "}
-                  (semi-désert qui couvre 70% du territoire), les{" "}
+                  (semi-désert qui couvre 70% du territoire), les
                   <span className="font-semibold text-foreground">
+                    {" "}
                     pans de Makgadikgadi
-                  </span>
+                  </span>{" "}
                   (ancienne mer intérieure) et les rivières de Chobe et du
                   Limpopo.
                 </p>
               </div>
 
-              {/* Key Facts Grid */}
-              <div className="grid grid-cols-2 md:grid-cols-3 gap-4 pt-4">
-                <div className="py-4 rounded-xl bg-card border border-border text-center hover:border-primary/20 transition-all">
-                  <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center mx-auto mb-2">
-                    <MapPin className="w-5 h-5 text-primary" />
+              {/* Key Facts Grid - Compact */}
+              <div className="grid grid-cols-3 md:grid-cols-6 gap-2 pt-6">
+                {[
+                  { icon: MapPin, label: "Capitale", value: "Gaborone" },
+                  { icon: Globe, label: "Superficie", value: "581 730 km²" },
+                  { icon: Clock, label: "Fuseau horaire", value: "GMT+2" },
+                  { icon: Plane, label: "Vol depuis Paris", value: "~14h" },
+                  { icon: Mountain, label: "Statut", value: "Pays enclavé" },
+                  { icon: Sun, label: "Région", value: "Afrique australe" },
+                ].map(({ icon: Icon, label, value }) => (
+                  <div
+                    key={label}
+                    className="group relative overflow-hidden rounded-lg border border-border bg-card p-3 text-center transition-all duration-300 hover:border-primary/30 hover:shadow-md hover:shadow-primary/5 hover:-translate-y-0.5"
+                  >
+                    <div className="flex h-7 w-7 items-center justify-center rounded-md bg-primary/5 mx-auto mb-1.5 transition-colors group-hover:bg-primary/10">
+                      <Icon className="h-3.5 w-3.5 text-primary transition-transform group-hover:scale-110" />
+                    </div>
+                    <span className="text-[10px] font-medium uppercase tracking-wider text-muted-foreground">
+                      {label}
+                    </span>
+                    <p className="mt-0.5 text-xs font-semibold text-foreground leading-tight">
+                      {value}
+                    </p>
                   </div>
-                  <span className="text-sm text-muted-foreground mb-1">
-                    Capitale
-                  </span>
-                  <br />
-                  <span className="font-semibold text-md">Gaborone</span>
-                </div>
-
-                <div className="py-4 span-4 rounded-xl bg-card border border-border text-center hover:border-primary/20 transition-all">
-                  <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center mx-auto mb-2">
-                    <Globe className="w-5 h-5 text-primary" />
-                  </div>
-                  <span className="text-sm text-muted-foreground mb-1">
-                    Superficie
-                  </span>
-                  <br />
-                  <span className="font-semibold text-md">581 730 km²</span>
-                </div>
-
-                <div className="py-4 span-4 rounded-xl bg-card border border-border text-center hover:border-primary/20 transition-all">
-                  <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center mx-auto mb-2">
-                    <Clock className="w-5 h-5 text-primary" />
-                  </div>
-                  <span className="text-sm text-muted-foreground mb-1">
-                    Fuseau horaire
-                  </span>
-                  <br />
-                  <span className="font-semibold text-md">GMT+2</span>
-                </div>
-
-                <div className="py-4 span-4 rounded-xl bg-card border border-border text-center hover:border-primary/20 transition-all">
-                  <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center mx-auto mb-2">
-                    <Plane className="w-5 h-5 text-primary" />
-                  </div>
-                  <span className="text-sm text-muted-foreground mb-1">
-                    Vol depuis Paris
-                  </span>{" "}
-                  <br />
-                  <span className="font-semibold text-md">~14h</span>
-                </div>
-
-                <div className="py-4 span-4 rounded-xl bg-card border border-border text-center hover:border-primary/20 transition-all">
-                  <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center mx-auto mb-2">
-                    <Mountain className="w-5 h-5 text-primary" />
-                  </div>
-                  <span className="text-sm text-muted-foreground mb-1">
-                    Statut
-                  </span>
-                  <br />
-                  <span className="font-semibold text-md">Pays enclavé</span>
-                </div>
-
-                <div className="py-4 span-4 rounded-xl bg-card border border-border text-center hover:border-primary/20 transition-all">
-                  <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center mx-auto mb-2">
-                    <Sun className="w-5 h-5 text-primary" />
-                  </div>
-                  <span className="text-sm text-muted-foreground mb-1">
-                    Région
-                  </span>
-                  <br />
-                  <span className="font-semibold text-md">
-                    Afrique australe
-                  </span>
-                </div>
+                ))}
               </div>
             </motion.div>
 
@@ -936,24 +906,23 @@ export default function BotswanaPage() {
               initial={{ opacity: 0, x: 30 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: 0.2 }}
+              transition={{ duration: 0.6, delay: 0.2, ease: "easeOut" }}
             >
-              <div className="sticky top-24">
-                {/* Africa Map Card */}
+              <div className="sticky top-24 space-y-6">
                 <BotswanaMapCard />
 
-                {/* Additional Info Card */}
-                <div className="mt-6 rounded-xl border border-border bg-card p-5 shadow-sm">
-                  <div className="flex items-start gap-3">
-                    <div className="mt-1 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-primary/10">
-                      <MapPin className="h-4 w-4 text-primary" />
+                <div className="rounded-xl border border-border bg-card py-6 shadow-sm transition-shadow hover:shadow-md">
+                  <div className="flex items-start gap-4 px-10">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary/10 ring-1 ring-primary/20">
+                      <MapPin className="h-5 w-5 text-primary" />
                     </div>
                     <div>
-                      <p className="font-semibold">
-                        Pays enclavé, safaris immenses
-                      </p>
-                      <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
-                        Le Botswana partage ses frontieres avec la Namibie, la
+                      <p className="font-semibold text-foreground">
+                        <span className="font-semibold text-[#000000]">
+                          Pays enclavé, safaris immenses
+                        </span>{" "}
+                        <br />
+                        Le Botswana partage ses frontières avec la Namibie, la
                         Zambie, le Zimbabwe et l'Afrique du Sud.
                       </p>
                     </div>
