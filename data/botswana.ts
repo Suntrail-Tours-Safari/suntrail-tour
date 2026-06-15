@@ -1,17 +1,21 @@
-
 import {
   Binoculars,
   Camera,
+  Car,
   Footprints,
   Heart,
   Leaf,
   Plane,
   Sailboat,
+  ShieldCheck,
   Ship,
   Star,
+  SunMedium,
+  Syringe,
   Tent,
+  Users,
+  Wallet,
 } from "lucide-react";
-
 
 export const info = [
   { label: "Superficie", value: "581 730 km²" },
@@ -194,7 +198,7 @@ export const circuits = [
     title: "Safari Okavango & Chobe",
     badge: "Best-seller",
     duration: "10 jours",
-    image: "/assets/images/about/01.webp",
+    image: "/assets/images/destination/botswana/chobe_circuit.jpg",
     region: "Nord Botswana",
     text: "De l'Okavango à Chobe en passant par Moremi — le grand classique du Botswana pour une immersion totale dans les deux plus beaux écosystèmes du pays.",
     price: "3 990 €",
@@ -203,7 +207,7 @@ export const circuits = [
     title: "Okavango Delta Exclusif",
     badge: "Luxe",
     duration: "7 jours",
-    image: "/assets/images/about/01.webp",
+    image: "/assets/images/destination/botswana/delta_circuit.jpg",
     region: "Okavango",
     text: "Une semaine dans les plus beaux camps du delta — mokoro, safari à pied et 4x4 dans des concessions privées. L'expérience Okavango dans toute son intimité.",
     price: "4 890 €",
@@ -212,7 +216,7 @@ export const circuits = [
     title: "Grand Tour Botswana",
     badge: "Complet",
     duration: "14 jours",
-    image: "/assets/images/about/01.webp",
+    image: "/assets/images/destination/botswana/tour_botswana.jpg",
     region: "Botswana",
     text: "Okavango, Moremi, Chobe, Makgadikgadi et Kalahari — un tour complet du Botswana pour vivre chaque facette de ce pays d'exception, de l'eau au désert.",
     price: "5 990 €",
@@ -221,7 +225,7 @@ export const circuits = [
     title: "Botswana & Chutes Victoria",
     badge: "Combiné",
     duration: "12 jours",
-    image: "/assets/images/about/01.webp",
+    image: "/assets/images/destination/botswana/victoria_circuit.jpg",
     region: "Botswana · Zimbabwe",
     text: "Le meilleur du Botswana — Okavango et Chobe — combiné avec le spectacle incomparable des Chutes Victoria au Zimbabwe. Un voyage inoubliable entre eau et wilderness.",
     price: "4 490 €",
@@ -230,28 +234,52 @@ export const circuits = [
 
 export const entryConditions = [
   {
+    icon: Users,
     title: "Passeport & visa",
-    text: "Les ressortissants de l'UE (France, Belgique, Suisse...) entrent au Botswana sans visa pour des sejours touristiques jusqu'a 90 jours. Le passeport doit etre valide au minimum 6 mois apres la date d'entree et disposer d'au moins deux pages vierges. L'entree se fait principalement par l'aeroport international de Maun (MUB) ou Kasane (BBK), et les postes-frontieres terrestres avec la Namibie, le Zimbabwe et l'Afrique du Sud.",
+    text: "Les ressortissants de l'UE entrent au Botswana sans visa pour des séjours touristiques jusqu'à 90 jours. Le passeport doit être valide au minimum 6 mois après la date d'entrée et disposer d'au moins deux pages vierges.",
+    iconBg: "bg-blue-500/15",
+    iconColor: "text-blue-400",
+    iconRing: "ring-blue-500/30",
   },
   {
-    title: "Sante & vaccinations",
-    text: "Aucune vaccination obligatoire pour entrer au Botswana depuis l'Europe, sauf fievre jaune si vous arrivez d'un pays endemique. Il est recommande d'etre a jour pour: hepatite A et B, typhoide, tetanos et rage en zones rurales. Un traitement antipaludeen est fortement conseille pour les zones a risque: Okavango, Chobe et Caprivi, surtout en saison humide.",
+    icon: Syringe,
+    title: "Santé & vaccinations",
+    text: "Aucune vaccination obligatoire depuis l'Europe, sauf fièvre jaune si vous arrivez d'un pays endémique. Un traitement antipaludéen est fortement conseillé pour l'Okavango, Chobe et le Caprivi.",
+    iconBg: "bg-emerald-500/15",
+    iconColor: "text-emerald-400",
+    iconRing: "ring-emerald-500/30",
   },
   {
+    icon: ShieldCheck,
     title: "Assurance voyage",
-    text: "Une assurance multirisques incluant le rapatriement medical est fortement recommandee. Verifiez que votre contrat couvre les activites outdoor comme le safari en 4x4, le mokoro, la randonnee et les vols en petits avions charter, courants pour relier les camps de l'Okavango. Les frais medicaux et d'evacuation peuvent etre eleves dans les zones eloignees.",
+    text: "Une assurance multirisques incluant le rapatriement médical est fortement recommandée, surtout pour les safaris, mokoro, randonnées et vols charter vers les camps isolés.",
+    iconBg: "bg-purple-500/15",
+    iconColor: "text-purple-400",
+    iconRing: "ring-purple-500/30",
   },
   {
+    icon: Wallet,
     title: "Monnaie & budget",
-    text: "La monnaie locale est le Pula botswanais (BWP). Les cartes Visa et Mastercard fonctionnent dans les lodges et les villes de taille moyenne. Emportez du cash pour les petites depenses locales. Le Botswana est une destination haut de gamme: le budget journalier varie de 350 EUR pour un camp milieu de gamme a 1 200 EUR et plus pour un camp exclusif fly-in. Cette politique maintient une faune abondante et une frequentation limitee.",
+    text: "La monnaie locale est le Pula botswanais. Les cartes Visa et Mastercard sont acceptées dans les lodges et villes. Le Botswana reste une destination haut de gamme.",
+    iconBg: "bg-amber-500/15",
+    iconColor: "text-amber-400",
+    iconRing: "ring-amber-500/30",
   },
   {
-    title: "Deplacements & transferts",
-    text: "La conduite se fait a gauche. Un permis de conduire europeen est accepte. Les pistes vers les reserves sont non asphaltees: un 4x4 est indispensable hors des villes. La plupart des lodges de l'Okavango sont accessibles uniquement en avion charter depuis Maun. Les transferts en mokoro ou en bateau sont courants a l'interieur du delta.",
+    icon: Car,
+    title: "Déplacements & transferts",
+    text: "La conduite se fait à gauche. Un 4x4 est indispensable hors des villes. Plusieurs lodges de l'Okavango sont accessibles uniquement en avion charter depuis Maun.",
+    iconBg: "bg-rose-500/15",
+    iconColor: "text-rose-400",
+    iconRing: "ring-rose-500/30",
   },
   {
-    title: "Meilleure periode",
-    text: "Saison seche (mai-octobre): ideale pour les safaris, avec des animaux concentres aux points d'eau, une vegetation clairsemee et une excellente observation. Les eaux sont hautes dans l'Okavango de juillet a septembre, le meilleur moment pour le mokoro. Saison verte (novembre-avril): paysages verdoyants, lumiere magnifique, nombreuses naissances et oiseaux migrateurs exceptionnels, ideal pour les photographes.",
+    icon: SunMedium,
+    title: "Meilleure période",
+    text: "De mai à octobre, la saison sèche est idéale pour les safaris. De novembre à avril, la saison verte offre paysages luxuriants, oiseaux migrateurs et lumières exceptionnelles.",
+    iconBg: "bg-orange-500/15",
+    iconColor: "text-orange-400",
+    iconRing: "ring-orange-500/30",
   },
 ];
 
@@ -261,35 +289,86 @@ export const accommodations = [
     subtitle: "Mombo Camp — Moremi",
     location: "Moremi · Concession privée",
     category: "Camp de luxe exclusif",
+    rating: 4.9,
+    reviewCount: 342,
+    image: "/assets/images/destination/botswana/mombo_camp.jpg",
+    gallery: [
+      "/assets/images/accommodations/mombo-camp-1.jpg",
+      "/assets/images/accommodations/mombo-camp-2.jpg",
+      "/assets/images/accommodations/mombo-camp-3.jpg",
+    ],
     text: "Régulièrement élu meilleur camp d'Afrique, Mombo est positionné à la pointe nord de la Chief's Island dans la réserve de Moremi. Renommé pour ses densités exceptionnelles de prédateurs — lion, léopard et lycaon — et pour la qualité inégalée de ses guides naturalistes.",
+    awards: ["Meilleur camp d'Afrique", "Meilleur safari prédateurs"],
+    priceRange: "€€€€",
+    features: ["Piscine à débordement", "Spa", "Guides experts"],
   },
   {
     title: "Xigera Safari Lodge",
     subtitle: "Xigera Safari Lodge — Okavango",
     location: "Okavango · Delta central",
     category: "Lodge éco-luxe",
+    rating: 4.8,
+    reviewCount: 256,
+    image: "/assets/images/destination/botswana/xigera_camp.webp",
+    gallery: [
+      "/assets/images/accommodations/xigera-lodge-1.jpg",
+      "/assets/images/accommodations/xigera-lodge-2.jpg",
+    ],
     text: "Récompensé pour son architecture spectaculaire et son engagement environnemental exemplaire, Xigera trône au cœur du delta. Ses 12 suites suspendues dans les arbres, reliées par des passerelles aériennes, offrent une connexion unique avec l'écosystème de l'Okavango.",
+    awards: ["Architecture durable", "Éco-luxe certifié"],
+    priceRange: "€€€€",
+    features: ["Suites dans les arbres", "Art africain", "Galeries suspendues"],
   },
   {
     title: "Zarafa Camp",
     subtitle: "Zarafa Camp — Selinda",
     location: "Selinda · Réserve privée",
     category: "Camp ultra-exclusif",
+    rating: 4.9,
+    reviewCount: 189,
+    image: "/assets/images/destination/botswana/zarafa_camp.jpg",
+    gallery: [
+      "/assets/images/accommodations/zarafa-camp-1.jpg",
+      "/assets/images/accommodations/zarafa-camp-2.jpg",
+    ],
     text: "Quatre tentes-suites luxueuses nichées sur les rives de la rivière Zibadianja, au cœur d'une concession privée de 130 000 hectares. Safari en 4x4, à pied, en bateau et en mokoro dans un environnement d'une richesse faunique exceptionnelle.",
+    awards: ["Ultra-luxury", "Exclusivité totale"],
+    priceRange: "€€€€",
+    features: ["Tentes-suites", "Safari privé", "Concession privée"],
   },
   {
     title: "Jack's Camp",
     subtitle: "Jack's Camp — Makgadikgadi",
     location: "Makgadikgadi · Pans de sel",
     category: "Camp vintage iconic",
+    rating: 4.7,
+    reviewCount: 423,
+    image: "/assets/images/destination/botswana/jack's_camp.webp",
+    gallery: [
+      "/assets/images/accommodations/jacks-camp-1.jpg",
+      "/assets/images/accommodations/jacks-camp-2.jpg",
+    ],
     text: "Légendaire camp vintage en toile tendue au bord des pans de Makgadikgadi, là où les explorateurs africains campaient il y a un siècle. Rencontres avec les suricates, nuit sur les pans, quad au lever du soleil et observation des étoiles dans un silence absolu.",
+    awards: ["Design iconique", "Expérience unique"],
+    priceRange: "€€€",
+    features: ["Style vintage", "Suricates apprivoisés", "Observation étoiles"],
   },
   {
     title: "DumaTau Camp",
     subtitle: "DumaTau Camp — Chobe",
     location: "Linyanti · Corridor de Chobe",
-    category: "Camp",
+    category: "Camp premium",
+    rating: 4.8,
+    reviewCount: 234,
+    image: "/assets/images/destination/botswana/duma_camp.jpg",
+    gallery: [
+      "/assets/images/accommodations/dumatau-camp-1.jpg",
+      "/assets/images/accommodations/dumatau-camp-2.jpg",
+    ],
     text: "Positionné sur la rive de la rivière Linyanti, face au parc national de Chobe, DumaTau bénéficie d'une position stratégique pour observer les migrations d'éléphants. Safaris en bateau, à pied et en 4x4 dans l'une des zones les plus riches du nord Botswana.",
+    awards: ["Meilleure observation", "Guide experts"],
+    priceRange: "€€€€",
+    features: ["Vue sur rivière", "Migration éléphants", "Multi-safaris"],
   },
 ];
 
@@ -331,24 +410,47 @@ export const seasonStats = [
 
 export const faqs = [
   {
-    question: "Le Botswana est-il adapte a un premier safari ?",
+    question: "Quelle est la meilleure période pour un safari au Botswana ?",
     answer:
-      "Oui, surtout pour les voyageurs qui souhaitent une experience qualitative, calme et tres orientee nature.",
+      "La saison sèche (mai à octobre) est la meilleure période pour les safaris en termes d'observation animalière. Les animaux se concentrent autour des points d'eau, la végétation est clairsemée et la faune est facilement visible. Pour le delta de l'Okavango spécifiquement, la période juillet à septembre correspond aux eaux hautes (crue annuelle venue d'Angola) — c'est le moment idéal pour le mokoro et les safaris en bateau. La saison verte (novembre à avril) offre ses propres merveilles : paysages luxuriants, naissances animales, oiseaux migrateurs et lumière magnifique pour la photographie.",
   },
   {
-    question: "Combien de temps faut-il prevoir ?",
+    question: "Faut-il un visa pour entrer au Botswana ?",
     answer:
-      "Un voyage de 8 a 12 jours permet deja de combiner Chobe, Okavango et une ou deux reserves majeures.",
+      "Non. Les ressortissants français, belges, suisses et de la plupart des pays de l'Union Européenne bénéficient d'une exemption de visa pour des séjours touristiques jusqu'à 90 jours au Botswana. Il suffit de présenter un passeport valide 6 mois au-delà de la date de retour et un billet de retour ou de continuation. Un tampon d'entrée est apposé à l'arrivée.",
   },
   {
-    question: "Peut-on combiner le Botswana avec un autre pays ?",
+    question:
+      "Pourquoi le Botswana est-il considéré comme une destination haut de gamme ",
     answer:
-      "Oui. Les combinaisons les plus naturelles sont les chutes Victoria, la Namibie, l'Afrique du Sud ou la Zambie.",
+      "Le Botswana a fait le choix stratégique d'un tourisme à faible impact et haut volume de valeur. La politique nationale limite délibérément le nombre de visiteurs dans les réserves pour préserver la qualité des écosystèmes et l'expérience des voyageurs. Conséquence : les lodges sont moins nombreux, plus exclusifs, et les tarifs sont plus élevés qu'en Afrique de l'Est par exemple. Mais en contrepartie, vous bénéficiez d'une faune abondante, d'espaces immenses sans foule, et de guides parmi les meilleurs du continent. C'est la qualité de l'expérience qui justifie l'investissement, et nos clients le confirment unanimement.",
   },
   {
-    question: "Le Botswana convient-il aux familles ?",
+    question: "Comment rejoindre l'Okavango depuis l'Europe ?",
     answer:
-      "Oui, selon l'age des enfants et les lodges choisis. Certaines activites et concessions ont des restrictions d'age.",
+      "La porte d'entrée principale pour le delta de l'Okavango est l'aéroport de Maun (MUB), relié à Johannesburg (JNB) par plusieurs compagnies dont South African Airways et Airlink. Depuis Paris, le trajet total dure environ 14 à 16 heures avec une escale à Johannesburg (9h de vol Paris–JNB, puis 1h30 JNB–Maun). Pour Chobe, l'aéroport de Kasane (BBK) est l'alternative, également accessible via Johannesburg. La plupart des camps de l'Okavango sont ensuite accessibles en avion charter depuis Maun — Suntrail organise tous vos transferts.",
+  },
+  {
+    question: "Le Botswana est-il une destination adaptée aux familles ?",
+    answer:
+      "Oui, sous certaines conditions. Certains camps exclusifs au Botswana accueillent les enfants dès 6 ans pour les safaris en véhicule. D'autres, pour des raisons de sécurité (safaris à pied, zones de prédateurs), sont réservés aux adultes. Les familles ont tout intérêt à combiner le Botswana avec un séjour aux Chutes Victoria côté Zimbabwe, idéal pour les enfants. Chez Suntrail, nous sélectionnons soigneusement les camps adaptés à chaque profil de famille et adaptons chaque itinéraire au rythme et aux besoins des enfants.",
+  },
+  {
+    question:
+      "Peut-on combiner le Botswana avec d'autres pays d'Afrique australe ?",
+    answer: `Absolument — c'est même l'une des combinaisons les plus populaires d'Afrique australe. Les circuits multi-pays les plus demandés sont :
+
+• Botswana + Zimbabwe (Chutes Victoria) — le classique absolu
+• Botswana + Namibie (Okavango + Etosha + Namib)
+• Botswana + Zambie + Zimbabwe (triangle des Chutes Victoria)
+• Botswana + Afrique du Sud (Kruger + Okavango)
+
+Suntrail conçoit ces circuits combinés avec la même exigence que les itinéraires mono-pays : logistique fluide, hébergements cohérents et accompagnement de bout en bout.`,
+  },
+  {
+    question: "Le Botswana est-il un pays sûr pour les voyageurs ?",
+    answer:
+      "Oui. Le Botswana est l'un des pays les plus stables politiquement et les plus sûrs d'Afrique subsaharienne. La criminalité envers les touristes est très faible. Les précautions principales concernent la nature sauvage elle-même : dans les réserves, les consignes de sécurité des guides doivent être rigoureusement respectées (ne pas sortir du camp la nuit, ne pas descendre du véhicule sans autorisation). Nos voyageurs sont systématiquement briefés avant chaque étape.",
   },
 ];
 
