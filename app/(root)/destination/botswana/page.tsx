@@ -12,6 +12,7 @@ import {
 } from "@/components/ui/carousel";
 import {
   CheckCircle,
+  ChevronRight,
   Clock,
   Compass,
   Globe,
@@ -96,14 +97,26 @@ export default function BotswanaPage() {
         <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/60 to-black/25" />
         <div className="absolute inset-0 bg-gradient-to-b from-black/35 via-transparent to-black/75" />
         <div className="container-x relative pt-16">
-          <div className="inline-flex gap-8">
-            <Link href="/">Accueil</Link>
-            <Link href="/destination">Destinations</Link>
-            <Link href="#">Botswana</Link>
+          <div className="inline-flex gap-8 items-center pt-10">
+            <Link
+              href="/"
+              className="inline-flex items-center gap-1 text-white/75"
+              style={{ color: "rgba(255, 255, 255, 0.75)" }}
+            >
+              Accueil <ChevronRight className="h-6 w-6" />
+            </Link>
+            <Link
+              href="/destination"
+              className="inline-flex items-center gap-1 text-white/75"
+              style={{ color: "rgba(255, 255, 255, 0.75)" }}
+            >
+              Destinations <ChevronRight className="h-6 w-6" />
+            </Link>
+            <span className="text-md text-[#BA6827]">Botswana</span>
           </div>
-          <p className="text-sm font-semibold uppercase tracking-[0.18em] text-white/75">
+          {/* <p className="text-sm font-semibold uppercase tracking-[0.18em] text-white/75">
             Destination
-          </p>
+          </p> */}
           <h1 className="mt-3 max-w-5xl text-4xl font-bold uppercase text-white md:text-6xl">
             Le Botswana, l'elegance sauvage de l'Afrique australe
           </h1>
