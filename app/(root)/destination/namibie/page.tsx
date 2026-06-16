@@ -49,13 +49,22 @@ export default function NamibiePage() {
           {/* <p className="text-sm font-semibold uppercase tracking-[0.18em] text-white/75">
             Destination
           </p> */}
-          <h1 className="mt-3 text-4xl text-white font-bold uppercase md:text-6xl">
-            Namibie
+          <h1 className="mt-3 max-w-5xl text-4xl font-bold uppercase text-white md:text-6xl">
+            La Namibie, déserts, safaris et ciel infini
           </h1>
-          <p className="mt-6 max-w-3xl text-lg leading-8 text-white/85">
-            Une terre de contrastes, entre deserts anciens, canyons, ocean
-            Atlantique et safaris dans des paysages ouverts.
+          <p className="mt-6 max-w-4xl text-lg leading-8 text-white/85">
+            Sossusvlei, Etosha, le Fish River Canyon, la Côte des Squelettes et
+            Damaraland — une Afrique spectaculaire, conçue à votre rythme par
+            notre équipe basée à Windhoek.
           </p>
+          <div className="mt-10 flex flex-wrap gap-4">
+            <Link href="#circuits" className="rts-btn btn-primary">
+              Decouvrir nos circuits
+            </Link>
+            <Link href="/demande-devis" className="rts-btn btn-primary">
+              Demander un devis
+            </Link>
+          </div>
         </div>
       </section>
 
