@@ -41,6 +41,7 @@ import bgImage from "@/public/assets/images/destination/botswana/chobe.jpg";
 import { motion } from "framer-motion";
 import WhySuntrail from "@/components/layout/WhySuntrail";
 import CampsLodge from "@/components/layout/CampsLodge";
+import Footer1 from "@/components/layout/Footer1";
 
 function BotswanaMapCard() {
   return (
@@ -100,14 +101,14 @@ export default function BotswanaPage() {
           <div className="inline-flex gap-8 items-center pt-10">
             <Link
               href="/"
-              className="inline-flex items-center gap-1 text-white/75"
+              className="inline-flex items-center gap-1 text-white/75 hover:text-[#BA6827]"
               style={{ color: "rgba(255, 255, 255, 0.75)" }}
             >
               Accueil <ChevronRight className="h-6 w-6" />
             </Link>
             <Link
               href="/destination"
-              className="inline-flex items-center gap-1 text-white/75"
+              className="inline-flex items-center gap-1 text-white/75 hover:text-[#BA6827]"
               style={{ color: "rgba(255, 255, 255, 0.75)" }}
             >
               Destinations <ChevronRight className="h-6 w-6" />
@@ -828,12 +829,6 @@ export default function BotswanaPage() {
 
               {/* Geography Section */}
               <div className="">
-                <div className="flex items-center gap-3">
-                  <h3 className="font-display text-2xl font-semibold tracking-tight">
-                    Où se trouve le Botswana ?
-                  </h3>
-                </div>
-
                 <p className="text-base leading-relaxed text-muted-foreground">
                   Situé au cœur de l'Afrique australe, le Botswana est un pays
                   enclavé bordé au nord par la
@@ -1041,6 +1036,9 @@ export default function BotswanaPage() {
           </div>
         </div>
       </section>
+
+      {/*Footer */}
+      <Footer1 />
     </main>
   );
 }
