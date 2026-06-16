@@ -1,3 +1,4 @@
+import Footer1 from "@/components/layout/Footer1";
 import { Compass, MapPin } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
@@ -187,23 +188,24 @@ export default function DestinationPage() {
         <div className="container-x relative">
           <div className="pt-20">
             <Link
-            href="/"
-            className="flex items-center gap-2 text-xs uppercase tracking-[0.25em] text-gold transition hover:text-ivory"
-          >
-            <span aria-hidden="true" className="opacity-60">
-              &larr;
-            </span>
-            Accueil
-          </Link>
+              href="/"
+              className="flex items-center gap-2 text-xs uppercase tracking-[0.25em] text-gold transition hover:text-ivory"
+            >
+              <span aria-hidden="true" className="opacity-60">
+                &larr;
+              </span>
+              Accueil
+            </Link>
           </div>
           <p className="eyebrow mt-6 text-gold">Nos destinations</p>
           <h1 className="mt-3 max-w-4xl font-serif text-5xl leading-[0.95] tracking-tight sm:text-7xl lg:text-8xl text-white">
-            L'Afrique <br />en six chapitres.
+            L'Afrique <br />
+            en six chapitres.
           </h1>
           <p className="mt-8 max-w-2xl text-lg leading-relaxed text-white/80">
             De l'infini mineral namibien aux eaux turquoise du Mozambique,
-            chaque destination est un univers a part, compose sur mesure par
-            nos specialistes du continent.
+            chaque destination est un univers a part, compose sur mesure par nos
+            specialistes du continent.
           </p>
           <div className="mt-10 flex flex-wrap gap-6 text-sm text-ivory/70">
             <span className="text-lg flex items-center gap-2">
@@ -217,6 +219,7 @@ export default function DestinationPage() {
       </section>
 
       <div dangerouslySetInnerHTML={{ __html: destinationTemplateHtml }} />
+      <Footer1 />
     </main>
   );
 }
