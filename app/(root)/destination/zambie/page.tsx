@@ -35,14 +35,12 @@ export default function ZambiePage() {
             <Link
               href="/"
               className="inline-flex items-center gap-1 text-white/75 hover:text-[#BA6827]"
-              style={{ color: "rgba(255, 255, 255, 0.75)" }}
             >
               Accueil <ChevronRight className="h-6 w-6" />
             </Link>
             <Link
               href="/destination"
               className="inline-flex items-center gap-1 text-white/75 hover:text-[#BA6827]"
-              style={{ color: "rgba(255, 255, 255, 0.75)" }}
             >
               Destinations <ChevronRight className="h-6 w-6" />
             </Link>

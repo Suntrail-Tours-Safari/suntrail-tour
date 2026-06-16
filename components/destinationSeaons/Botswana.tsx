@@ -1,8 +1,18 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
-  Sun, Cloud, CloudRain, CloudSun, Wind, Droplets, Thermometer,
-  Eye, Star, Camera, Bird, Zap
+  Sun,
+  Cloud,
+  CloudRain,
+  CloudSun,
+  Wind,
+  Droplets,
+  Thermometer,
+  Eye,
+  Star,
+  Camera,
+  Bird,
+  Zap,
 } from "lucide-react";
 
 const months = [
@@ -39,7 +49,12 @@ const seasons = [
     accentColor: "#4ade80",
     tempBar: 85,
     rainLevel: 3,
-    highlights: ["500+ espèces d'oiseaux", "Végétation luxuriante", "Naissances animales", "Prix réduits"],
+    highlights: [
+      "500+ espèces d'oiseaux",
+      "Végétation luxuriante",
+      "Naissances animales",
+      "Prix réduits",
+    ],
     highlightIcons: [Bird, Eye, Star, Zap],
     text: "Paysages verdoyants, naissances dans les troupeaux, lumière photographique magnifique. Moins de visiteurs, tarifs plus attractifs.",
   },
@@ -61,7 +76,12 @@ const seasons = [
     accentColor: "#60a5fa",
     tempBar: 92,
     rainLevel: 5,
-    highlights: ["Migration zèbres", "Flamants roses", "Faune juvénile", "Pans inondés"],
+    highlights: [
+      "Migration zèbres",
+      "Flamants roses",
+      "Faune juvénile",
+      "Pans inondés",
+    ],
     highlightIcons: [Eye, Bird, Star, Droplets],
     text: "Les Makgadikgadi Pans se remplissent d'eau, attirant flamants roses et zèbres. Bébés animaux abondants. Chaleur intense.",
   },
@@ -83,7 +103,12 @@ const seasons = [
     accentColor: "#fbbf24",
     tempBar: 55,
     rainLevel: 1,
-    highlights: ["Okavango en crue", "Premiers mokoros", "Safari 4x4", "Températures douces"],
+    highlights: [
+      "Okavango en crue",
+      "Premiers mokoros",
+      "Safari 4x4",
+      "Températures douces",
+    ],
     highlightIcons: [Droplets, Eye, Star, Thermometer],
     text: "Les eaux de l'Okavango commencent à monter. Excellent pour les safaris 4x4 et les premières activités de mokoro. Températures très agréables.",
   },
@@ -105,7 +130,12 @@ const seasons = [
     accentColor: "#f59e0b",
     tempBar: 68,
     rainLevel: 0,
-    highlights: ["Delta au maximum", "Grands prédateurs", "Lions & guépards", "Lycaons visibles"],
+    highlights: [
+      "Delta au maximum",
+      "Grands prédateurs",
+      "Lions & guépards",
+      "Lycaons visibles",
+    ],
     highlightIcons: [Star, Eye, Camera, Zap],
     text: "La saison la plus prisée. Les animaux se concentrent aux points d'eau, la végétation est clairsemée. Réservez très en avance.",
     featured: true,
@@ -150,21 +180,24 @@ export default function Bostwana() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="grid grid-cols-12 gap-1 mb-6"
+          className="grid grid-cols-6 sm:grid-cols-12 gap-1 mb-6"
         >
           {months.map((m, i) => (
             <button
               key={m.short}
               onClick={() => setActiveSeason(m.season)}
-              style={m.season === activeSeason ? { backgroundColor: "#BA6827" } : undefined}
-              className={`relative py-2.5 text-[10px] font-body font-bold uppercase tracking-wider rounded-sm transition-all duration-300 cursor-pointer ${
+              style={
+                m.season === activeSeason
+                  ? { backgroundColor: "#BA6827" }
+                  : undefined
+              }
+              className={`relative py-2 sm:py-2.5 text-[9px] sm:text-[10px] font-body font-bold uppercase tracking-wider rounded-sm transition-all duration-300 cursor-pointer ${
                 m.season === activeSeason
                   ? "bg-[#BA6827] text-white shadow-md"
                   : "bg-card border border-border/60 text-muted-foreground hover:bg-muted"
               }`}
             >
               {m.short}
-              {/* Active underline */}
               {m.season === activeSeason && (
                 <span className="absolute bottom-0.5 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-[#BA6827]" />
               )}
@@ -182,8 +215,9 @@ export default function Bostwana() {
             transition={{ duration: 0.45 }}
             className="relative overflow-hidden rounded-sm bg-secondary text-secondary-foreground"
           >
-            {/* Subtle bg gradient overlay */}
-            <div className={`absolute inset-0 bg-gradient-to-br ${season.bgGradient} pointer-events-none`} />
+            <div
+              className={`absolute inset-0 bg-gradient-to-br ${season.bgGradient} pointer-events-none`}
+            />
 
             {season.featured && (
               <div className="absolute top-4 right-4 z-10 px-3 py-1.5 text-[9px] font-body font-bold uppercase tracking-[0.2em] bg-[#BA6827] text-white rounded-sm">
@@ -191,17 +225,16 @@ export default function Bostwana() {
               </div>
             )}
 
-            <div className="relative z-10 grid md:grid-cols-[1.2fr_1fr_1fr] gap-0">
-
+            <div className="relative z-10 grid grid-cols-1 md:grid-cols-[1.2fr_1fr_1fr] gap-0">
               {/* LEFT — Main weather display */}
-              <div className="p-8 md:p-10 flex flex-col justify-between border-r border-white">
+              <div className="p-6 md:p-10 flex flex-col justify-between border-b md:border-b-0 md:border-r border-white/20">
                 <div>
                   <p className="text-[10px] font-body font-semibold uppercase tracking-[0.22em] text-white">
                     {season.period}
                   </p>
                   <div className="mt-4 flex items-start gap-4">
                     <WeatherIcon
-                      className="w-14 h-14 md:w-16 md:h-16 mt-1 flex-shrink-0"
+                      className="w-12 h-12 md:w-16 md:h-16 mt-1 flex-shrink-0"
                       style={{ color: season.accentColor }}
                     />
                     <div>
@@ -222,13 +255,16 @@ export default function Bostwana() {
                 </div>
 
                 {/* Rating */}
-                <div className="mt-8 pt-6 border-t border-secondary-foreground/10">
+                <div className="mt-6 md:mt-8 pt-6 border-t border-secondary-foreground/10">
                   <p className="text-[9px] font-body font-semibold uppercase tracking-[0.2em] text-white mb-2">
                     Période safari
                   </p>
                   <div className="flex items-center gap-3">
                     <StarRating rating={season.rating} />
-                    <span className="font-body text-md font-semibold" style={{ color: season.accentColor }}>
+                    <span
+                      className="font-body text-md font-semibold"
+                      style={{ color: season.accentColor }}
+                    >
                       {season.ratingLabel}
                     </span>
                   </div>
@@ -236,7 +272,7 @@ export default function Bostwana() {
               </div>
 
               {/* MIDDLE — Climate metrics */}
-              <div className="p-8 md:p-10 border-r border-secondary-foreground/10">
+              <div className="p-6 md:p-10 border-b md:border-b-0 md:border-r border-secondary-foreground/10">
                 <p className="text-[9px] font-body font-semibold uppercase tracking-[0.22em] text-white mb-6">
                   Conditions
                 </p>
@@ -244,11 +280,13 @@ export default function Bostwana() {
                 {/* Temp bar */}
                 <div className="mb-5">
                   <div className="flex justify-between items-center mb-2">
-                    <span className="flex items-center gap-1.5 text-md font-body text-white">
-                      <Thermometer className="w-5 h-5" />
+                    <span className="flex items-center gap-1.5 text-sm md:text-md font-body text-white">
+                      <Thermometer className="w-4 h-4 md:w-5 md:h-5" />
                       Température
                     </span>
-                    <span className="text-md font-body font-semibold text-white">{season.tempHigh}</span>
+                    <span className="text-sm md:text-md font-body font-semibold text-white">
+                      {season.tempHigh}
+                    </span>
                   </div>
                   <div className="h-1.5 rounded-full bg-white overflow-hidden">
                     <motion.div
@@ -264,11 +302,13 @@ export default function Bostwana() {
                 {/* Rain */}
                 <div className="mb-5">
                   <div className="flex justify-between items-center mb-2">
-                    <span className="flex items-center gap-1.5 text-md font-body text-white">
-                      <CloudRain className="w-5 h-5" />
+                    <span className="flex items-center gap-1.5 text-sm md:text-md font-body text-white">
+                      <CloudRain className="w-4 h-4 md:w-5 md:h-5" />
                       Précipitations
                     </span>
-                    <span className="text-md font-body font-semibold text-white">{season.rain}</span>
+                    <span className="text-sm md:text-md font-body font-semibold text-white">
+                      {season.rain}
+                    </span>
                   </div>
                   <RainDots level={season.rainLevel} />
                 </div>
@@ -276,38 +316,44 @@ export default function Bostwana() {
                 {/* Humidity */}
                 <div className="mb-5">
                   <div className="flex justify-between items-center mb-1">
-                    <span className="flex items-center gap-1.5 text-md font-body text-white">
-                      <Droplets className="w-5 h-5" />
+                    <span className="flex items-center gap-1.5 text-sm md:text-md font-body text-white">
+                      <Droplets className="w-4 h-4 md:w-5 md:h-5" />
                       Humidité
                     </span>
-                    <span className="text-md font-body font-semibold text-white">{season.humidity}</span>
+                    <span className="text-sm md:text-md font-body font-semibold text-white">
+                      {season.humidity}
+                    </span>
                   </div>
                 </div>
 
                 {/* Crowd */}
                 <div className="mb-6">
                   <div className="flex justify-between items-center mb-1">
-                    <span className="flex items-center gap-1.5 text-md font-body text-white">
-                      <Eye className="w-5 h-5" />
+                    <span className="flex items-center gap-1.5 text-sm md:text-md font-body text-white">
+                      <Eye className="w-4 h-4 md:w-5 md:h-5" />
                       Fréquentation
                     </span>
-                    <span className="text-md font-body font-semibold text-white">{season.crowd}</span>
+                    <span className="text-sm md:text-md font-body font-semibold text-white">
+                      {season.crowd}
+                    </span>
                   </div>
                 </div>
 
                 {/* Wind */}
                 <div className="pt-5 border-t border-secondary-foreground/10">
                   <div className="flex items-center gap-1.5">
-                    <Wind className="w-5 h-5 text-white" />
-                    <span className="text-[12px] font-body text-white">
-                      {season.id === 0 || season.id === 1 ? "Vents chauds du nord" : "Vents froids nocturnes"}
+                    <Wind className="w-4 h-4 md:w-5 md:h-5 text-white" />
+                    <span className="text-[11px] md:text-[12px] font-body text-white">
+                      {season.id === 0 || season.id === 1
+                        ? "Vents chauds du nord"
+                        : "Vents froids nocturnes"}
                     </span>
                   </div>
                 </div>
               </div>
 
               {/* RIGHT — Highlights + description */}
-              <div className="p-8 md:p-10 flex flex-col">
+              <div className="p-6 md:p-10 flex flex-col">
                 <p className="text-[9px] font-body font-semibold uppercase tracking-[0.22em] text-white mb-6">
                   À ne pas manquer
                 </p>
@@ -318,10 +364,13 @@ export default function Bostwana() {
                     return (
                       <div key={h} className="flex items-center gap-3">
                         <div
-                          className="w-10 h-10 rounded-sm flex items-center justify-center flex-shrink-0"
+                          className="w-9 h-9 md:w-10 md:h-10 rounded-sm flex items-center justify-center flex-shrink-0"
                           style={{ backgroundColor: `${season.accentColor}20` }}
                         >
-                          <Icon className="w-5 h-5" style={{ color: season.accentColor }} />
+                          <Icon
+                            className="w-4 h-4 md:w-5 md:h-5"
+                            style={{ color: season.accentColor }}
+                          />
                         </div>
                         <p className="text-sm text-white">{h}</p>
                       </div>
@@ -337,7 +386,7 @@ export default function Bostwana() {
           </motion.div>
         </AnimatePresence>
 
-        {/* Season quick-select labels below the widget */}
+        {/* Season quick-select labels */}
         <div className="mt-4 grid grid-cols-2 md:grid-cols-4 gap-2">
           {seasons.map((s, i) => {
             const Icon = s.icon;
@@ -345,21 +394,27 @@ export default function Bostwana() {
               <button
                 key={s.id}
                 onClick={() => setActiveSeason(i)}
-                className={`flex items-center gap-2.5 p-3 rounded-sm border transition-all duration-300 cursor-pointer text-left ${
+                className={`flex items-center gap-2 md:gap-2.5 p-2.5 md:p-3 rounded-sm border transition-all duration-300 cursor-pointer text-left ${
                   activeSeason === i
                     ? "border-primary/40 bg-primary/5"
                     : "border-border/60 bg-card hover:bg-muted"
                 }`}
               >
                 <Icon
-                  className="w-13 h-13 flex-shrink-0"
-                  style={{ color: activeSeason === i ? s.accentColor : undefined }}
+                  className="w-8 h-8 flex-shrink-0"
+                  style={{
+                    color: activeSeason === i ? s.accentColor : undefined,
+                  }}
                 />
                 <div>
-                  <span className={`text-[20px] font-bold uppercase tracking-[0.12em] ${activeSeason === i ? "text-primary" : "text-muted-foreground"}`}>
+                  <span
+                    className={`text-[13px] md:text-[15px] font-bold uppercase tracking-[0.12em] ${activeSeason === i ? "text-primary" : "text-muted-foreground"}`}
+                  >
                     {s.period}
                   </span>
-                  <p className="text-[10px] font-body text-muted-foreground">{s.title}</p>
+                  <p className="text-[10px] font-body text-muted-foreground">
+                    {s.title}
+                  </p>
                 </div>
               </button>
             );
