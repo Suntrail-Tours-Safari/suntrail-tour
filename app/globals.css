@@ -143,4 +143,8 @@ body {
     margin-inline: auto;
     padding-inline: 1.5rem;
   }
+
+  .botswana-hero-quote:hover {
+    color: #BA6827 !important;
+  }
 }

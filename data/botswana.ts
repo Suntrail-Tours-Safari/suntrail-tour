@@ -26,6 +26,7 @@ export const info = [
 
 export const sites = [
   {
+    slug: "delta-okavango",
     title: "Delta de l'Okavango",
     badge: "Incontournable",
     location: "Nord-Ouest Botswana · Site UNESCO",
@@ -35,10 +36,11 @@ export const sites = [
       "Safari en mokoro, safari à pied, croisière au coucher du soleil, observation des oiseaux.",
   },
   {
+    slug: "parc-national-chobe",
     title: "Parc national de Chobe",
     badge: "Safari",
     location: "Nord Botswana · Rivière Chobe",
-    image: "/assets/images/destination/botswana/chobe2.png",
+    image: "/assets/images/destination/botswana/chobe.jpg",
     text: "Situé au nord du pays, Chobe est célèbre pour abriter l'une des plus grandes concentrations d'éléphants d'Afrique — plus de 50 000 individus. Le long de la rivière, les safaris en bateau permettent d'observer une faune abondante dans un cadre spectaculaire.",
     experiences:
       "Safari en bateau, safari 4x4, coucher de soleil sur la rivière, observation des éléphants.",
@@ -48,6 +50,7 @@ export const sites = [
     badge: "Prédateurs",
     location: "Okavango · Concession privée",
     image: "/assets/images/destination/botswana/reserve moremi.png",
+    slug: "reserve-moremi",
     text: "Nichée entre terre ferme et zones inondées, la réserve de Moremi offre une diversité de paysages exceptionnelle et des safaris parmi les plus riches du pays. C'est l'un des meilleurs endroits au monde pour observer lions, léopards et lycaons dans leur habitat naturel.",
     experiences:
       "Safari 4x4, observation des grands prédateurs, photographie animalière.",
@@ -57,6 +60,7 @@ export const sites = [
     badge: "Désert de sel",
     location: "Centre-Est Botswana",
     image: "/assets/images/destination/botswana/makgadikgadi.png",
+    slug: "makgadikgadi-pans",
     text: "Ces immenses étendues salines, vestiges d'un ancien lac préhistorique, offrent des paysages surréalistes et une atmosphère hors du temps. Pendant la saison sèche, l'expérience y est presque lunaire. En saison des pluies, les pans attirent zèbres et flamants roses.",
     experiences:
       "Nuit sous les étoiles, rencontre avec les suricates, quad sur les pans, migration des zèbres.",
@@ -66,6 +70,7 @@ export const sites = [
     badge: "Culturel",
     location: "Centre & Sud Botswana",
     image: "/assets/images/destination/botswana/desert_kalahari.png",
+    slug: "desert-kalahari",
     text: "Le Kalahari dévoile une autre facette du Botswana : plus aride, plus silencieuse, plus spirituelle. C'est une terre de contrastes où vivent les San (Bushmen), gardiens d'un savoir ancestral fascinant, hérité de milliers d'années de vie en harmonie avec la nature.",
     experiences:
       "Découverte culturelle avec les San, safari dans le désert, observation des étoiles.",
@@ -75,6 +80,7 @@ export const sites = [
     badge: "Oiseaux",
     location: "Nord-Ouest · Rivière Okavango",
     image: "/assets/images/destination/botswana/panhandle.png",
+    slug: "okavango-panhandle",
     text: "La zone du Panhandle, où la rivière Okavango coule encore droite avant de se disperser dans le delta, est un paradis pour les pêcheurs et les ornithologues. Les bateaux locaux naviguent sur des eaux paisibles bordées de papyrus, au milieu d'une faune aviaire exceptionnelle.",
     experiences:
       "Pêche au tigre, observation des oiseaux, navigation tranquille, hérons, aigrettes et martins-pêcheurs.",
