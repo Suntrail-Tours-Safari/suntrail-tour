@@ -55,19 +55,26 @@ export default function BotswanaSitesPage() {
       <section className="py-20 lg:py-28">
         <div className="container-x">
           <div className="grid grid-cols-1 gap-5 md:grid-cols-4">
-            {sites.map((site, idx) => (
+            {sites.map((site, idx) => {
+              const isWide = idx === 0 || idx === 4;
+
+              return (
               <Link
                 key={site.slug}
                 href={`/destination/botswana/${site.slug}`}
-                className={`group relative overflow-hidden rounded-2xl border border-white/10 bg-stone-950 shadow-lg transition duration-300 hover:-translate-y-1 hover:shadow-xl ${
-                  idx === 0 || idx === 4 ? "min-h-[320px] md:col-span-2" : "min-h-[320px]"
+                className={`group relative h-[430px] overflow-hidden rounded-2xl border border-white/10 bg-stone-950 shadow-lg transition duration-300 hover:-translate-y-1 hover:shadow-xl md:h-[500px] ${
+                  isWide ? "md:col-span-2" : ""
                 }`}
               >
                 <Image
                   src={site.image}
                   alt={site.title}
                   fill
-                  sizes="(min-width: 768px) 33vw, 100vw"
+                  sizes={
+                    isWide
+                      ? "(min-width: 768px) 50vw, 100vw"
+                      : "(min-width: 768px) 25vw, 100vw"
+                  }
                   className="object-cover transition duration-700 group-hover:scale-105"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-black/10" />
@@ -79,14 +86,15 @@ export default function BotswanaSitesPage() {
                     <h2 className="mt-3 font-display text-2xl font-bold leading-tight text-white">
                       {site.title}
                     </h2>
-                    <p className="mt-2 flex items-center justify-center gap-2 text-sm font-medium text-white/85">
+                    <p className="flex items-center justify-center gap-2 text-sm font-medium text-white/85">
                       <MapPin className="h-4 w-4 shrink-0" />
                       {site.location}
                     </p>
                   </div>
                 </div>
               </Link>
-            ))}
+              );
+            })}
           </div>
         </div>
       </section>

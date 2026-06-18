@@ -1,157 +1,140 @@
-import React from "react";
-import { useState } from "react";
-import { Card, CardContent, CardFooter } from "@/components/ui/card";
-import {
-  Carousel,
-  CarouselContent,
-  CarouselItem,
-  CarouselNext,
-  CarouselPrevious,
-} from "@/components/ui/carousel";
-import {
-  MapPin,
-  Star,
-  Award,
-  Tent,
-  Sparkles,
-  ChevronRight,
-  Eye,
-  CheckCircle,
-} from "lucide-react";
-import { accommodations } from "@/data/botswana";
-import { Badge } from "../ui/badge";
+"use client";
+
 import Image from "next/image";
-import Autoplay from "embla-carousel-autoplay";
+import Link from "next/link";
+import { CheckCircle, MapPin, Star } from "lucide-react";
+
+import { accommodations } from "@/data/botswana";
+import { Card, CardContent } from "@/components/ui/card";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+
+const lodgeTabs = [
+  { value: "all", label: "Tous" },
+  ...Array.from(
+    new Set(
+      accommodations.map((camp) => camp.location.split(" ")[0].trim())
+    )
+  ).map((region) => ({ value: region.toLowerCase(), label: region })),
+];
+
+function getCampRegion(camp: (typeof accommodations)[number]) {
+  return camp.location.split(" ")[0].trim().toLowerCase();
+}
+
+function CampGrid({ camps }: { camps: typeof accommodations }) {
+  return (
+    <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+      {camps.map((camp) => (
+        <Card
+          key={camp.title}
+          className="group overflow-hidden rounded-3xl border border-stone-200 bg-white p-0 shadow-lg shadow-black/5 transition duration-300 hover:-translate-y-1 hover:shadow-2xl hover:shadow-black/10"
+        >
+          <div className="relative h-[320px] overflow-hidden bg-stone-950">
+            <Image
+              src={camp.image}
+              alt={camp.title}
+              fill
+              sizes="(min-width: 1280px) 33vw, (min-width: 768px) 50vw, 100vw"
+              loading="lazy"
+              className="object-cover transition duration-700 group-hover:scale-105"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-black/10" />
+            <span className="absolute left-5 top-5 rounded-full bg-[#BA6827] px-4 py-1.5 text-sm font-semibold uppercase tracking-[0.12em] text-white shadow">
+              {camp.category}
+            </span>
+            <div className="absolute inset-x-0 bottom-0 p-6 text-white">
+              <h3 className="font-display text-2xl font-bold leading-tight text-white">
+                {camp.title}
+              </h3>
+              <p className="mt-1 flex items-center gap-2 text-sm font-medium text-white/85">
+                <MapPin className="h-4 w-4 shrink-0" />
+                {camp.location}
+              </p>
+            </div>
+          </div>
+
+          <CardContent className="flex min-h-[330px] flex-col p-7">
+            <div className="mb-5 flex items-center justify-between gap-4">
+              <div className="flex items-center gap-1 text-[#BA6827]">
+                {Array.from({ length: 5 }).map((_, index) => (
+                  <Star
+                    key={index}
+                    className={`h-4 w-4 ${
+                      index < Math.round(camp.rating)
+                        ? "fill-[#BA6827]"
+                        : "text-stone-300"
+                    }`}
+                  />
+                ))}
+              </div>
+              <span className="rounded-full bg-stone-100 px-3 py-1 text-sm font-semibold text-stone-700">
+                {camp.rating} / 5
+              </span>
+            </div>
+
+            <p className="flex-1 text-sm leading-7 text-stone-600">
+              {camp.text}
+            </p>
+
+            <div className="mt-6 flex flex-wrap gap-2 border-t border-stone-200 pt-5">
+              {camp.awards.map((award) => (
+                <span
+                  key={award}
+                  className="inline-flex items-center gap-2 rounded-full bg-[#BA6827]/10 px-3 py-1.5 text-sm font-semibold text-[#BA6827]"
+                >
+                  <CheckCircle className="h-4 w-4 shrink-0" />
+                  {award}
+                </span>
+              ))}
+            </div>
+          </CardContent>
+        </Card>
+      ))}
+    </div>
+  );
+}
 
 function CampsLodge() {
-  // Rating Stars Component
-  interface RatingStarsProps {
-    rating: number;
-  }
-
-  const RatingStars = ({ rating }: RatingStarsProps) => {
-    const fullStars = Math.floor(rating);
-    const hasHalfStar = rating % 1 >= 0.5;
-
-    return (
-      <div className="flex items-center gap-1">
-        <div className="flex">
-          {[...Array(5)].map((_, i) => (
-            <Star
-              key={i}
-              className={`w-5 h-5 ${
-                i < fullStars
-                  ? "fill-yellow-500 text-yellow-500"
-                  : i === fullStars && hasHalfStar
-                    ? "fill-yellow-500 text-yellow-500 half-star"
-                    : "text-gray-300 dark:text-gray-600"
-              }`}
-            />
-          ))}
-        </div>
-        <span className="text-xl font-semibold ml-2">{rating}</span>
-        <span className="text-md text-muted-foreground">(342 avis)</span>
-      </div>
-    );
-  };
-
   return (
-    <Carousel
-      opts={{
-        align: "start",
-        loop: true,
-      }}
-      plugins={[
-        Autoplay({
-          delay: 3500,
-          stopOnInteraction: false,
-          stopOnMouseEnter: true,
-        }),
-      ]}
-      className="relative w-full"
-    >
-      <CarouselContent>
-        {accommodations.map((site, idx) => (
-          <CarouselItem key={idx} className="pl-4 sm:basis-1/2 lg:basis-1/3">
-            <Card className="p-0 flex h-full flex-col overflow-hidden rounded-4xl border border-border bg-card shadow-3xl transition-all duration-300 hover:-translate-y-1 hover:shadow-[var(--shadow-card)]">
-              <div className="relative aspect-[4/3] overflow-hidden">
-                <Image
-                  src={site.image}
-                  alt={site.title}
-                  width={1280}
-                  height={900}
-                  loading="lazy"
-                  className="size-full object-cover object-cover transition-transform duration-700 group-hover:scale-105"
-                />
-                <Badge className="bg-[#BA6827]">
-                  <p className="absolute left-4 top-4 rounded-full bg-[#BA6827] px-3 py-1 text-sm font-semibold text-white shadow">
-                    {site.category}
-                  </p>
-                </Badge>
-                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[oklch(0.18_0.02_60/0.85)] to-transparent p-5">
-                  <h3 className="font-display text-2xl text-white mb-0 pb-0">
-                    {site.title}
-                  </h3>
-                  <p className="mt-0 flex items-center gap-1.5 text-xs text-white">
-                    <MapPin className="size-5" /> {site.location}
-                  </p>
-                </div>
-              </div>
-              <CardContent>
-                <div className="flex flex-1 flex-col p-6">
-                  {/* Rating */}
-                  <div className="mb-3">
-                    <RatingStars rating={site.rating} />
-                  </div>
-                  <p className="text-sm leading-relaxed text-muted-foreground">
-                    {site.text}
-                  </p>
-                  {/* Tags */}
-                  <div className="flex flex-wrap gap-2 pt-1">
-                    {site.awards.map((award, awardIdx) => (
-                      <span
-                        key={awardIdx}
-                        className={`inline-flex items-center gap-1.5 text-lg px-3 py-1.5 rounded-full font-medium transition-all duration-200 cursor-default leading-none`}
-                      >
-                        <CheckCircle
-                          size={10}
-                          className="h-5 w-5 shrink-0 -translate-y-px"
-                        />
-                        <span>{award}</span>
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-          </CarouselItem>
-        ))}
-      </CarouselContent>
-      <div className="mt-8 flex justify-center gap-3 max-w-xl items-end mx-auto">
-        <CarouselPrevious
-          variant="default"
-          className="static left-auto right-auto top-auto size-11 translate-x-0 translate-y-0 border-[#BA6827] bg-[#BA6827] text-white hover:bg-[#BA6827]/90"
-          style={{
-            backgroundColor: "#BA6827",
-            borderColor: "#BA6827",
-            color: "#fff",
-            width: "50px",
-            height: "40px",
-          }}
-        />
-        <CarouselNext
-          variant="default"
-          className="static left-auto right-auto top-auto size-11 translate-x-0 translate-y-0 border-[#BA6827] bg-[#BA6827] text-white hover:bg-[#BA6827]/90"
-          style={{
-            backgroundColor: "#BA6827",
-            borderColor: "#BA6827",
-            color: "#fff",
-            width: "50px",
-            height: "40px",
-          }}
-        />
+    <div className="space-y-10">
+      <Tabs defaultValue="all" className="gap-8">
+        <div className="overflow-x-auto pb-2">
+          <TabsList className="mx-auto flex-nowrap justify-start bg-white p-1.5 shadow-sm ring-1 ring-stone-200">
+            {lodgeTabs.map((tab) => (
+              <TabsTrigger
+                key={tab.value}
+                value={tab.value}
+                className="data-[state=active]:bg-[#BA6827] data-[state=active]:text-white"
+              >
+                {tab.label}
+              </TabsTrigger>
+            ))}
+          </TabsList>
+        </div>
+
+        <TabsContent value="all">
+          <CampGrid camps={accommodations} />
+        </TabsContent>
+
+        {lodgeTabs
+          .filter((tab) => tab.value !== "all")
+          .map((tab) => (
+            <TabsContent key={tab.value} value={tab.value}>
+              <CampGrid
+                camps={accommodations.filter(
+                  (camp) => getCampRegion(camp) === tab.value
+                )}
+              />
+            </TabsContent>
+          ))}
+      </Tabs>
+
+      <div className="flex justify-center">
+        <Link href="/demande-devis" className="rts-btn btn-primary">
+          Voir tous les camps et lodges
+        </Link>
       </div>
-    </Carousel>
+    </div>
   );
 }
 

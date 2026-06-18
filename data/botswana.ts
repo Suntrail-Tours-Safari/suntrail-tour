@@ -415,16 +415,16 @@ export const seasonStats = [
 ];
 
 export const faqs = [
-  {
-    question: "Quelle est la meilleure période pour un safari au Botswana ?",
-    answer:
-      "La saison sèche (mai à octobre) est la meilleure période pour les safaris en termes d'observation animalière. Les animaux se concentrent autour des points d'eau, la végétation est clairsemée et la faune est facilement visible. Pour le delta de l'Okavango spécifiquement, la période juillet à septembre correspond aux eaux hautes (crue annuelle venue d'Angola) — c'est le moment idéal pour le mokoro et les safaris en bateau. La saison verte (novembre à avril) offre ses propres merveilles : paysages luxuriants, naissances animales, oiseaux migrateurs et lumière magnifique pour la photographie.",
-  },
-  {
-    question: "Faut-il un visa pour entrer au Botswana ?",
-    answer:
-      "Non. Les ressortissants français, belges, suisses et de la plupart des pays de l'Union Européenne bénéficient d'une exemption de visa pour des séjours touristiques jusqu'à 90 jours au Botswana. Il suffit de présenter un passeport valide 6 mois au-delà de la date de retour et un billet de retour ou de continuation. Un tampon d'entrée est apposé à l'arrivée.",
-  },
+  // {
+  //   question: "Quelle est la meilleure période pour un safari au Botswana ?",
+  //   answer:
+  //     "La saison sèche (mai à octobre) est la meilleure période pour les safaris en termes d'observation animalière. Les animaux se concentrent autour des points d'eau, la végétation est clairsemée et la faune est facilement visible. Pour le delta de l'Okavango spécifiquement, la période juillet à septembre correspond aux eaux hautes (crue annuelle venue d'Angola) — c'est le moment idéal pour le mokoro et les safaris en bateau. La saison verte (novembre à avril) offre ses propres merveilles : paysages luxuriants, naissances animales, oiseaux migrateurs et lumière magnifique pour la photographie.",
+  // },
+  // {
+  //   question: "Faut-il un visa pour entrer au Botswana ?",
+  //   answer:
+  //     "Non. Les ressortissants français, belges, suisses et de la plupart des pays de l'Union Européenne bénéficient d'une exemption de visa pour des séjours touristiques jusqu'à 90 jours au Botswana. Il suffit de présenter un passeport valide 6 mois au-delà de la date de retour et un billet de retour ou de continuation. Un tampon d'entrée est apposé à l'arrivée.",
+  // },
   {
     question:
       "Pourquoi le Botswana est-il considéré comme une destination haut de gamme ",

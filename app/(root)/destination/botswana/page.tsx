@@ -4,14 +4,6 @@ import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
-  Carousel,
-  CarouselContent,
-  CarouselItem,
-  CarouselNext,
-  CarouselPrevious,
-} from "@/components/ui/carousel";
-import {
-  ArrowRight,
   CheckCircle,
   ChevronRight,
   Clock,
@@ -34,7 +26,6 @@ import {
 } from "@/data/botswana";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 //import { Button } from "@/components/ui/button";
-import Autoplay from "embla-carousel-autoplay";
 import Bostwana from "@/components/botswana/Botswana";
 import bgImage from "@/public/assets/images/destination/botswana/chobe.jpg";
 import { motion } from "framer-motion";
@@ -81,21 +72,10 @@ function BotswanaMapCard() {
   );
 }
 
-const siteBentoClasses = [
-  "md:col-span-2 md:row-span-2 min-h-[420px]",
-  "min-h-[260px]",
-  "min-h-[260px]",
-  "md:col-span-2 min-h-[300px]",
-  "min-h-[260px]",
-  "min-h-[260px]",
-];
-
 export default function BotswanaPage() {
-  
-
   return (
     <main>
-      <section className="relative min-h-[90vh] overflow-hidden px-6 py-28 text-white md:py-44">
+      <section className="relative min-h-[90vh] overflow-hidden bg-[#1B2420] px-6 py-28 text-white md:py-44">
         <Image
           src="/assets/images/breadcrumb/01.webp"
           alt=""
@@ -148,7 +128,7 @@ export default function BotswanaPage() {
       </section>
 
       {/* Info */}
-      <section className="bg-[#2F4A3A]">
+      <section className="bg-[#1F4D44]">
         <div className="container-x">
           <div className="relative z-20 -mt-px py-10">
             <div className="mx-auto grid grid-cols-2 divide-x divide-[oklch(1_0_0/0.12)] md:grid-cols-4">
@@ -169,7 +149,7 @@ export default function BotswanaPage() {
       </section>
 
       {/* About Botswana */}
-      <section className="py-20 lg:py-28">
+      <section className="bg-[#FBF9F4] py-20 lg:py-28">
         <div className="container-x">
           <div className="grid grid-cols-1 gap-12 items-center md:grid-cols-12">
             <div className="space-y-4 md:col-span-7">
@@ -226,7 +206,7 @@ export default function BotswanaPage() {
       </section>
 
       {/* Reasons to fall in love */}
-      <section className="py-20 lg:py-28">
+      <section className="bg-[#EFEAE0] py-20 lg:py-28">
         <div className="container-x">
           <div className="max-w-4xl lg:max-w-5xl mx-auto text-center items-center mb-10">
             <span className="inline-flex gap-4 items-center text-md text-[#BA6827]">
@@ -297,7 +277,7 @@ export default function BotswanaPage() {
       </section>
 
       {/* Sites not to miss */}
-      <section className="py-20 lg:py-28">
+      <section className="bg-[#FBF9F4] py-20 lg:py-28">
         <div className="container-x">
           <div className="max-w-4xl lg:max-w-5xl mx-auto text-center items-center mb-10">
             <span className="inline-flex gap-4 items-center text-md text-[#BA6827]">
@@ -316,57 +296,62 @@ export default function BotswanaPage() {
               commun.
             </p>
           </div>
-          <div className="grid auto-rows-[minmax(240px,auto)] grid-cols-1 gap-5 md:grid-cols-4">
-            {sites.slice(0, 4).map((site, idx) => (
-              <Link
-                key={site.slug}
-                href={`/destination/botswana/${site.slug}`}
-                className={`group relative overflow-hidden rounded-2xl border border-white/10 bg-stone-950 shadow-xl shadow-black/10 transition duration-300 hover:-translate-y-1 hover:shadow-2xl ${siteBentoClasses[idx]}`}
-              >
-                <Image
-                  src={site.image}
-                  alt={site.title}
-                  fill
-                  sizes={
-                    idx === 0 || idx === 3
-                      ? "(min-width: 768px) 50vw, 100vw"
-                      : "(min-width: 768px) 25vw, 100vw"
-                  }
-                  loading="lazy"
-                  className="object-cover transition duration-700 group-hover:scale-105"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-black/10" />
-                <div className="absolute inset-0 flex items-end justify-center p-6 text-center text-white md:p-7">
-                  <div className="flex max-w-full flex-col items-center">
-                    <span className="w-fit rounded-md bg-[#BA6827] px-3 py-2.5 text-base uppercase font-semibold uppercase tracking-[0.14em] text-white shadow">
-                      {site.badge}
-                    </span>
-                    <span className="mt-3 font-display text-2xl font-bold leading-tight text-white md:text-3xl">
-                      {site.title}
-                    </span>
-                    <span className="mt-1 flex items-center justify-center gap-2 text-base font-medium text-white/85">
-                      <MapPin className="h-4 w-4 shrink-0" />
-                      {site.location}
-                    </span>
-                    <span className="mt-5 inline-flex translate-y-2 items-center gap-2 text-base font-semibold text-white opacity-0 transition duration-300 group-hover:translate-y-0 group-hover:opacity-100">
-                      Voir les details
-                      <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
-                    </span>
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-4">
+            {sites.map((site, idx) => {
+              const isWide = idx === 0 || idx === 4;
+
+              return (
+                <Link
+                  key={site.slug}
+                  href={`/destination/botswana/${site.slug}`}
+                  className={`group relative h-[430px] overflow-hidden rounded-2xl border border-white/10 bg-stone-950 shadow-lg transition duration-300 hover:-translate-y-1 hover:shadow-xl md:h-[500px] ${
+                    isWide ? "md:col-span-2" : ""
+                  }`}
+                >
+                  <Image
+                    src={site.image}
+                    alt={site.title}
+                    fill
+                    sizes={
+                      isWide
+                        ? "(min-width: 768px) 50vw, 100vw"
+                        : "(min-width: 768px) 25vw, 100vw"
+                    }
+                    loading="lazy"
+                    className="object-cover transition duration-700 group-hover:scale-105"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-black/10" />
+                  <div className="absolute inset-0 flex items-end justify-center p-6 text-center text-white">
+                    <div className="flex max-w-full flex-col items-center">
+                      <span className="w-fit rounded-md bg-[#BA6827] px-3 py-2 text-xs font-semibold uppercase tracking-[0.14em] text-white shadow">
+                        {site.badge}
+                      </span>
+                      <span className="mt-3 font-display text-4xl uppercase font-bold leading-tight text-white">
+                        {site.title}
+                      </span>
+                      <p className="flex items-center justify-center gap-2 text-sm font-medium text-white/85">
+                        <MapPin className="h-4 w-4 shrink-0" />
+                        {site.location}
+                      </p>
+                    </div>
                   </div>
-                </div>
-              </Link>
-            ))}
+                </Link>
+              );
+            })}
           </div>
-          <div className="mt-10 flex justify-center">
-            <Link href="/destination/botswana/sites" className="rts-btn btn-primary">
+          {/* <div className="mt-10 flex justify-center">
+            <Link
+              href="/destination/botswana/sites"
+              className="rts-btn btn-primary"
+            >
               Voir plus de sites
             </Link>
-          </div>
+          </div> */}
         </div>
       </section>
 
       {/* Uniqueness */}
-      <section className="py-20 lg:py-28">
+      <section className="bg-[#E3DAC4] py-20 lg:py-28">
         <div className="container-x">
           <div className="max-w-4xl lg:max-w-5xl mx-auto text-center items-center mb-10">
             <span className="inline-flex gap-4 items-center text-md text-[#BA6827]">
@@ -455,10 +440,10 @@ export default function BotswanaPage() {
       </section>
 
       {/* Circuits Botswana */}
-      <section id="circuits" className="py-20 lg:py-28">
+      <section id="circuits" className="bg-[#FBF9F4] py-20 lg:py-28">
         <div className="container-x">
-          <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 mb-10 pb-6 border-b border-gray-100">
-            <div className="max-w-4xl text-start">
+          <div className="mb-12 grid gap-8 border-b border-stone-200 pb-8 lg:grid-cols-[1fr_auto] lg:items-end">
+            <div className="max-w-5xl">
               <span className="inline-flex gap-4 items-center text-md text-[#BA6827]">
                 <Image
                   width={30}
@@ -468,133 +453,88 @@ export default function BotswanaPage() {
                 />
                 Circuits favoris
               </span>
-              <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-gray-950 mb-4">
+              <h2 className="mt-4 text-3xl font-bold tracking-tight text-gray-950 md:text-4xl lg:text-5xl">
                 Nos circuits phares au Botswana
               </h2>
-              <p className="text-base text-gray-600 leading-relaxed">
+              <p className="mt-4 max-w-4xl text-base leading-relaxed text-gray-600 md:text-lg">
                 Des itinéraires soigneusement construits, alliant safaris
                 d'exception, hébergements de caractère et expériences
                 immersives.
               </p>
             </div>
 
-            <div className="shrink-0">
-              <Link href="#circuits" className="rts-btn btn-primary">
-                Tous nos circuits
-              </Link>
-            </div>
+            <Link href="/demande-devis" className="rts-btn btn-primary">
+              Creer mon itineraire
+            </Link>
           </div>
 
-          <div className="">
-            <Carousel
-              opts={{
-                align: "start",
-                loop: true,
-              }}
-              plugins={[
-                Autoplay({
-                  delay: 3500,
-                  stopOnInteraction: false,
-                  stopOnMouseEnter: true,
-                }),
-              ]}
-              className="relative w-full"
-            >
-              <CarouselContent>
-                {circuits.map((circuit, idx) => (
-                  <CarouselItem
-                    key={idx}
-                    className="pl-4 sm:basis-1/2 lg:basis-1/3"
-                  >
-                    <Card className="p-0 flex h-full flex-col overflow-hidden rounded-3xl border border-border bg-card shadow-[var(--shadow-soft)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[var(--shadow-card)]">
-                      <div className="relative aspect-[4/3] overflow-hidden">
-                        <Image
-                          src={circuit.image}
-                          alt={circuit.title}
-                          width={1280}
-                          height={960}
-                          loading="lazy"
-                          className="size-full object-cover transition-transform duration-700 hover:scale-105"
-                        />
-                        <div className="absolute inset-x-4 top-4 z-10 flex items-start justify-between gap-3 pointer-events-none">
-                          <span className="rounded-full bg-[#BA6827] px-3 py-1 text-2xl font-semibold text-white shadow">
-                            {circuit.duration}
+          <div className="grid gap-4 lg:grid-cols-2">
+            {circuits.map((circuit) => (
+              <Card
+                key={circuit.title}
+                className="group grid overflow-hidden rounded-xl border border-stone-200 bg-white p-0 shadow-lg shadow-black/5 transition duration-300 hover:-translate-y-1 hover:shadow-2xl hover:shadow-black/10 md:min-h-[420px] md:grid-cols-[0.95fr_1.05fr]"
+              >
+                <div className="relative min-h-[280px] overflow-hidden bg-stone-950 md:min-h-full">
+                  <Image
+                    src={circuit.image}
+                    alt={circuit.title}
+                    fill
+                    sizes="(min-width: 1024px) 25vw, 100vw"
+                    loading="lazy"
+                    className="object-cover"
+                  />
+                  <div className="absolute inset-x-4 top-4 z-10 flex items-start justify-between gap-3 pointer-events-none">
+                    <span className="rounded-full bg-[#BA6827] px-3 py-1 text-sm font-semibold uppercase tracking-[0.12em] text-white shadow">
+                      {circuit.duration}
+                    </span>
+                    <span className="rounded-full bg-white/95 px-3 py-1 text-sm font-semibold uppercase tracking-[0.12em] text-stone-950 shadow">
+                      {circuit.badge}
+                    </span>
+                  </div>
+                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[oklch(0.18_0.02_60/0.85)] to-transparent p-5">
+                    <h3 className="mb-0 pb-0 font-display text-2xl text-white">
+                      {circuit.title}
+                    </h3>
+                    <p className="mt-0 pt-0 flex items-center gap-1.5 text-xs text-white">
+                      <MapPin className="size-5" /> {circuit.region}
+                    </p>
+                  </div>
+                </div>
+                <CardContent>
+                  <div className="flex flex-1 flex-col p-6 md:pt-12">
+                    <p className="text-sm leading-relaxed text-muted-foreground">
+                      {circuit.text}
+                    </p>
+                    <div className="mt-6 grid grid-cols-1 gap-4 border-t border-border pt-5">
+                      <div>
+                        <span className="text-xl text-muted-foreground">
+                          À partir de
+                        </span>{" "}
+                        <br />
+                        <span className="text-4xl mt-0 pt-0 font-display text-[#BA6827]">
+                          {circuit.price}
+                          <span className="ml-1 text-lg font-normal text-muted-foreground">
+                            / pers.
                           </span>
-                          <span className="rounded-full bg-[#BA6827] px-3 py-1 text-2xl font-semibold text-white justify-center shadow">
-                            {circuit.badge}
-                          </span>
-                        </div>
-                        <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[oklch(0.18_0.02_60/0.85)] to-transparent p-5">
-                          <h3 className="mb-0 pb-0 font-display text-2xl text-white">
-                            {circuit.title}
-                          </h3>
-                          <p className="mt-0 pt-0 flex items-center gap-1.5 text-xs text-white">
-                            <MapPin className="size-5" /> {circuit.region}
-                          </p>
-                        </div>
+                        </span>
                       </div>
-                      <CardContent>
-                        <div className="flex flex-1 flex-col p-6">
-                          <p className="text-sm leading-relaxed text-muted-foreground">
-                            {circuit.text}
-                          </p>
-                          <div className="mt-6 flex items-end justify-between border-t border-border pt-5">
-                            <div>
-                              <span className="text-xl text-muted-foreground">
-                                À partir de
-                              </span>{" "}
-                              <br />
-                              <span className="text-4xl mt-0 pt-0 font-display text-[#BA6827]">
-                                {circuit.price}
-                                <span className="ml-1 text-lg font-normal text-muted-foreground">
-                                  / pers.
-                                </span>
-                              </span>
-                            </div>
-                            <Link
-                              href="/demande-devis"
-                              className="rts-btn btn-primary text-lg"
-                            >
-                              Demander un devis
-                            </Link>
-                          </div>
-                        </div>
-                      </CardContent>
-                    </Card>
-                  </CarouselItem>
-                ))}
-              </CarouselContent>
-              <div className="mt-8 flex justify-center gap-3 max-w-xl items-end mx-auto">
-                <CarouselPrevious
-                  variant="default"
-                  className="static left-auto right-auto top-auto size-11 translate-x-0 translate-y-0 border-[#BA6827] bg-[#BA6827] text-white hover:bg-[#BA6827]/90"
-                  style={{
-                    backgroundColor: "#BA6827",
-                    borderColor: "#BA6827",
-                    color: "#fff",
-                    width: "50px",
-                    height: "40px",
-                  }}
-                />
-                <CarouselNext
-                  variant="default"
-                  className="static left-auto right-auto top-auto size-11 translate-x-0 translate-y-0 border-[#BA6827] bg-[#BA6827] text-white hover:bg-[#BA6827]/90"
-                  style={{
-                    backgroundColor: "#BA6827",
-                    borderColor: "#BA6827",
-                    color: "#fff",
-                    width: "50px",
-                    height: "40px",
-                  }}
-                />
-              </div>
-            </Carousel>
+                      <Link
+                        href="/demande-devis"
+                        className="rts-btn btn-primary text-lg"
+                      >
+                        Demander un devis
+                      </Link>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            ))}
           </div>
         </div>
       </section>
 
       {/* CTA 1 */}
-      <section className="py-20 lg:py-28 relative overflow-hidden">
+      <section className="relative overflow-hidden bg-[#283228] py-20 lg:py-28">
         <Image
           src={bgImage}
           alt=""
@@ -636,7 +576,7 @@ export default function BotswanaPage() {
       </section>
 
       {/* Conditions to enter Botswana */}
-      <section className="py-20 lg:py-28">
+      <section className=" bg-[#FBF9F4] py-20 text-white lg:py-28">
         <div className="container-x">
           <div className="max-w-4xl lg:max-w-5xl mx-auto text-center items-center mb-10">
             <span className="inline-flex gap-4 items-center text-md text-[#BA6827]">
@@ -687,7 +627,7 @@ export default function BotswanaPage() {
       </section>
 
       {/* Hebergement */}
-      <section className="py-20 lg:py-28">
+      <section className="bg-[#E3DAC4] py-20 lg:py-28">
         <div className="container-x">
           <div className="max-w-4xl lg:max-w-5xl mx-auto text-center items-center mb-10">
             <span className="inline-flex gap-4 items-center text-md text-[#BA6827]">
@@ -712,7 +652,7 @@ export default function BotswanaPage() {
       </section>
 
       {/* Best Peroid to visist */}
-      <section className="py-20 lg:py-28">
+      <section className="bg-[#FBF9F4] py-20 lg:py-28">
         <div className="container-x">
           <div className="max-w-4xl lg:max-w-5xl mx-auto text-center items-center mb-10">
             <span className="inline-flex gap-4 items-center text-md text-[#BA6827]">
@@ -736,7 +676,7 @@ export default function BotswanaPage() {
       </section>
 
       {/* Where is Botswana */}
-      <section className="py-20 lg:py-28">
+      <section className="bg-[#E3DAC4] py-20 lg:py-28">
         <div className="container-x">
           <div className="max-w-4xl lg:max-w-5xl mx-auto text-center items-center mb-10">
             <span className="inline-flex gap-4 items-center text-md text-[#BA6827]">
@@ -907,39 +847,46 @@ export default function BotswanaPage() {
       </section>
 
       {/* Why visit Botswana with Suntrail */}
-      <section className="py-20 lg:py-28">
+      <section className="bg-[#FBF9F4] py-20 lg:py-28">
         <WhySuntrail />
       </section>
 
       {/* FAQ */}
-      <section className="rts-faq-area carcamping rts-section-gapTop py-20 md:py-20">
+      <section className="rts-faq-area carcamping rts-section-gapTop bg-[#EFEAE0] py-20 md:py-28">
         <div className="container">
           <Faqs />
         </div>
       </section>
 
       {/* CTA 2 */}
-      <section className="py-20 lg:py-28 bg-gradient-to-b from-background to-muted/20">
-        <div className="container-x bg-gray-800 shadow-lg py-20 rounded-4xl">
-          <div className="max-w-6xl mx-auto text-center">
-            <span className="text-[#BA6827] font-semibold text-3xl uppercase tracking-wide mb-3">
-              Voyage sur mesure au Botswana
-            </span>
-            <h2 className="text-3xl md:text-4xl lg:text-5xl text-white font-display font-bold mb-6">
-              Prêt à découvrir le Botswana autrement ?
-            </h2>
-            <span className="text-white/80 text-2xl leading-relaxed max-w-6xl mx-auto">
-              Confiez-nous votre projet et créons ensemble un voyage sur mesure
-              au cœur de l'Afrique australe. Ici, dans l'émotion, le confort et
-              l'authenticité — notre équipe vous répond sous 24 heures.
-            </span>
-            <div className="mt-10 flex flex-wrap justify-center gap-4">
-              <Link href="#circuits" className="rts-btn btn-primary">
-                Découvrir nos circuits
-              </Link>
-              <Link href="/demande-devis" className="rts-btn btn-primary">
-                Demander un devis
-              </Link>
+      <section className="bg-[#2F6E62] py-20 md:py-28">
+        <div className="container-x pt-20  py-20">
+          <div className="">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-center">
+              <div>
+                {/* <span className="text-[#BA6827] font-semibold text-3xl uppercase tracking-wide mb-3">
+                  Voyage sur mesure au Botswana
+                </span> */}
+                <h2 className="text-3xl md:text-4xl lg:text-5xl text-white font-display font-bold mb-6">
+                  Prêt à découvrir le Botswana autrement ?
+                </h2>
+                <span className="text-white/80 text-2xl leading-relaxed max-w-6xl mx-auto">
+                  Confiez-nous votre projet et créons ensemble un voyage sur
+                  mesure au cœur de l'Afrique australe. Ici, dans l'émotion, le
+                  confort et l'authenticité — notre équipe vous répond sous 24
+                  heures.
+                </span>
+              </div>
+              <div>
+                <div className="mt-10 flex flex-wrap justify-center gap-4">
+                  <Link href="#circuits" className="rts-btn btn-primary">
+                    Découvrir nos circuits
+                  </Link>
+                  <Link href="/demande-devis" className="rts-btn btn-primary">
+                    Demander un devis
+                  </Link>
+                </div>
+              </div>
             </div>
           </div>
         </div>
