@@ -26,7 +26,7 @@ import {
 } from "@/data/botswana";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 //import { Button } from "@/components/ui/button";
-import Bostwana from "@/components/botswana/Botswana";
+import Bostwana from "@/components/botswana/BotswanaSeasons";
 import bgImage from "@/public/assets/images/destination/botswana/chobe.jpg";
 import { motion } from "framer-motion";
 import WhySuntrail from "@/components/layout/WhySuntrail";
@@ -40,14 +40,14 @@ function BotswanaMapCard() {
       <div className="relative min-h-[450px]">
         <iframe
           src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d7562904.395551145!2d19.39560680463033!3d-22.246739958933645!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1ea44321d1452211%3A0xf1647c2a8715af7b!2sBotswana!5e0!3m2!1sen!2sna!4v1781530771338!5m2!1sen!2sna"
-          width="600"
-          height="450"
+          width="400"
+          height="250"
           style={{ border: 0 }}
           allowFullScreen
           loading="lazy"
           referrerPolicy="no-referrer-when-downgrade"
           title="Carte Google Maps du Botswana"
-          className="h-[450px] w-full"
+          className="h-[350px] w-full"
         />
 
         <div className="border-t border-border bg-white/95 p-5">
@@ -106,13 +106,14 @@ export default function BotswanaPage() {
             Destination
           </p> */}
           <h1 className="mt-3 max-w-5xl text-4xl font-bold uppercase text-white md:text-6xl">
-            Le Botswana, l'elegance sauvage de l'Afrique australe
+            Le Botswana
+            {/* Le Botswana, l'elegance sauvage de l'Afrique australe */}
           </h1>
-          {/* <p className="mt-6 max-w-4xl text-lg leading-8 text-white/85">
+          <p className="mt-6 max-w-4xl text-lg leading-8 text-white">
             Entre les plaines du Kalahari, les marais luxuriants de l'Okavango
             et les rivieres sauvages de Chobe, le Botswana revele une Afrique
             preservee, exclusive et profondement immersive.
-          </p> */}
+          </p>
           <div className="mt-10 flex flex-wrap gap-4">
             <Link href="#circuits" className="rts-btn btn-primary">
               Decouvrir nos circuits
@@ -184,7 +185,7 @@ export default function BotswanaPage() {
 
                 <Link
                   href="tel:+26771234567"
-                  className="!inline-flex items-center justify-center gap-2 whitespace-nowrap rts-btn btn-primary leading-none"
+                  className="!inline-flex items-center justify-center gap-2 whitespace-nowrap rts-btn !border !border-[#BA6827] !bg-transparent !text-[#BA6827] leading-none hover:!bg-[#BA6827] hover:!text-[#BA6827]"
                 >
                   <Phone className="h-6 w-6 shrink-0" />
                   <span className="leading-none">(+267) 71 234 567</span>
@@ -225,7 +226,7 @@ export default function BotswanaPage() {
               grandes aventures africaines.
             </p>
           </div>
-          <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-4 lg:grid-cols-4 gap-6">
             {chooseReasons.map((reason, idx) => (
               <Card
                 key={idx}
@@ -786,7 +787,7 @@ export default function BotswanaPage() {
               </div>
 
               {/* Key Facts Grid - Compact */}
-              <div className="grid grid-cols-3 md:grid-cols-6 gap-2 pt-6">
+              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2 pt-6">
                 {[
                   { icon: MapPin, label: "Capitale", value: "Gaborone" },
                   { icon: Globe, label: "Superficie", value: "581 730 km²" },
@@ -797,17 +798,20 @@ export default function BotswanaPage() {
                 ].map(({ icon: Icon, label, value }) => (
                   <div
                     key={label}
-                    className="group relative overflow-hidden rounded-lg border border-border bg-card p-3 text-center transition-all duration-300 hover:border-primary/30 hover:shadow-md hover:shadow-primary/5 hover:-translate-y-0.5"
+                    className="group relative overflow-hidden rounded-sm border border-[#1B2420] bg-transparent p-3 text-left transition-all duration-300 hover:-translate-y-0.5 hover:border-black hover:shadow-[0_16px_42px_rgba(27,36,32,0.08)]"
                   >
-                    <div className="flex h-7 w-7 items-center justify-center rounded-md bg-primary/5 mx-auto mb-1.5 transition-colors group-hover:bg-primary/10">
-                      <Icon className="h-3.5 w-3.5 text-primary transition-transform group-hover:scale-110" />
-                    </div>
-                    <span className="text-[10px] font-medium uppercase tracking-wider text-muted-foreground">
+                    {/* <div className="flex items-center justify-between gap-2">
+                      <div className="flex h-8 w-8 items-center justify-center rounded-sm border border-[#BA6827]/15 bg-[#BA6827]/10 transition-colors group-hover:border-[#BA6827]/35 group-hover:bg-[#BA6827]">
+                        <Icon className="h-4 w-4 text-[#BA6827] transition-colors group-hover:text-white" />
+                      </div> 
+                      <span className="h-px flex-1 bg-[#1B2420]/10 transition-colors group-hover:bg-[#BA6827]/25" />
+                    </div> */}
+                    <span className="block text-[9px] font-semibold uppercase tracking-[0.18em] text-[#BA6827]">
                       {label}
                     </span>
-                    <p className="mt-0.5 text-xs font-semibold text-foreground leading-tight">
+                    <span className="mt-1 block text-[15px] font-bold leading-snug text-[#1B2420] md:text-[16px]">
                       {value}
-                    </p>
+                    </span>
                   </div>
                 ))}
               </div>
@@ -859,33 +863,34 @@ export default function BotswanaPage() {
       </section>
 
       {/* CTA 2 */}
-      <section className="bg-[#2F6E62] py-20 md:py-28">
-        <div className="container-x pt-20  py-20">
-          <div className="">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-center">
-              <div>
-                {/* <span className="text-[#BA6827] font-semibold text-3xl uppercase tracking-wide mb-3">
+      <section className="bg-[#2F6E62] py-20 md:py-28" items-center>
+        <div className="container-x pt-28 items-center">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-center">
+            <div>
+              {/* <span className="text-[#BA6827] font-semibold text-3xl uppercase tracking-wide mb-3">
                   Voyage sur mesure au Botswana
                 </span> */}
-                <h2 className="text-3xl md:text-4xl lg:text-5xl text-white font-display font-bold mb-6">
-                  Prêt à découvrir le Botswana autrement ?
-                </h2>
-                <span className="text-white/80 text-2xl leading-relaxed max-w-6xl mx-auto">
-                  Confiez-nous votre projet et créons ensemble un voyage sur
-                  mesure au cœur de l'Afrique australe. Ici, dans l'émotion, le
-                  confort et l'authenticité — notre équipe vous répond sous 24
-                  heures.
-                </span>
-              </div>
-              <div>
-                <div className="mt-10 flex flex-wrap justify-center gap-4">
-                  <Link href="#circuits" className="rts-btn btn-primary">
-                    Découvrir nos circuits
-                  </Link>
-                  <Link href="/demande-devis" className="rts-btn btn-primary">
-                    Demander un devis
-                  </Link>
-                </div>
+              <h2 className="text-3xl md:text-4xl lg:text-5xl text-white font-display font-bold mb-6">
+                Prêt à découvrir le Botswana autrement ?
+              </h2>
+              <span className="text-white/80 text-2xl leading-relaxed max-w-6xl mx-auto">
+                Confiez-nous votre projet et créons ensemble un voyage sur
+                mesure au cœur de l'Afrique australe. Ici, dans l'émotion, le
+                confort et l'authenticité — notre équipe vous répond sous 24
+                heures.
+              </span>
+            </div>
+            <div>
+              <div className="mt-10 flex flex-wrap justify-center gap-4">
+                <Link href="#circuits" className="rts-btn btn-primary">
+                  Découvrir nos circuits
+                </Link>
+                <Link
+                  href="/demande-devis"
+                  className="rts-btn botswana-hero-quote border border-white/70 bg-transparent text-white hover:border-[#BA6827] hover:bg-transparent"
+                >
+                  Demander un devis
+                </Link>
               </div>
             </div>
           </div>

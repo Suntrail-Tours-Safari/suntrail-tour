@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   Sun,
@@ -142,6 +142,19 @@ const seasons = [
   },
 ];
 
+const botswanaWeatherLocations = [
+  { name: "Gaborone", latitude: "-24.6282", longitude: "25.9231" },
+  { name: "Maun", latitude: "-19.9833", longitude: "23.4167" },
+  { name: "Kasane", latitude: "-17.8167", longitude: "25.1500" },
+  { name: "Francistown", latitude: "-21.1700", longitude: "27.5079" },
+];
+
+type LiveWeather = {
+  temperature: number;
+  humidity: number;
+  windSpeed: number;
+};
+
 const RainDots = ({ level }: { level: number }) => (
   <div className="flex gap-1">
     {[1, 2, 3, 4, 5].map((i) => (
@@ -166,8 +179,79 @@ const StarRating = ({ rating }: { rating: number }) => (
 
 export default function Bostwana() {
   const [activeSeason, setActiveSeason] = useState(3);
+  const [liveWeather, setLiveWeather] = useState<LiveWeather | null>(null);
+  const [liveWeatherError, setLiveWeatherError] = useState(false);
   const season = seasons[activeSeason];
   const WeatherIcon = season.skyIcon;
+  const liveTemp = liveWeather
+    ? `${liveWeather.temperature}°C`
+    : season.tempHigh;
+  const currentTempLabel = liveWeather ? liveTemp : "Indisponible";
+  const humidity = liveWeather ? `${liveWeather.humidity}%` : season.humidity;
+  const wind = liveWeather
+    ? `${liveWeather.windSpeed} km/h en moyenne`
+    : season.id === 0 || season.id === 1
+      ? "Vents chauds du nord"
+      : "Vents froids nocturnes";
+  const temperatureBar = liveWeather
+    ? Math.min(100, Math.max(0, (liveWeather.temperature / 42) * 100))
+    : season.tempBar;
+
+  useEffect(() => {
+    const controller = new AbortController();
+
+    async function loadWeather() {
+      try {
+        setLiveWeatherError(false);
+
+        const readings = await Promise.all(
+          botswanaWeatherLocations.map(async (location) => {
+            const params = new URLSearchParams({
+              latitude: location.latitude,
+              longitude: location.longitude,
+              current: "temperature_2m,relative_humidity_2m,wind_speed_10m",
+              timezone: "Africa/Gaborone",
+            });
+
+            const response = await fetch(
+              `https://api.open-meteo.com/v1/forecast?${params.toString()}`,
+              { signal: controller.signal },
+            );
+
+            if (!response.ok) {
+              throw new Error("Weather request failed");
+            }
+
+            const data = await response.json();
+            return data.current;
+          }),
+        );
+
+        const average = (values: number[]) =>
+          Math.round(
+            values.reduce((total, value) => total + value, 0) / values.length,
+          );
+
+        setLiveWeather({
+          temperature: average(
+            readings.map((current) => current.temperature_2m),
+          ),
+          humidity: average(
+            readings.map((current) => current.relative_humidity_2m),
+          ),
+          windSpeed: average(readings.map((current) => current.wind_speed_10m)),
+        });
+      } catch (error) {
+        if (!controller.signal.aborted) {
+          setLiveWeatherError(true);
+        }
+      }
+    }
+
+    loadWeather();
+
+    return () => controller.abort();
+  }, []);
 
   return (
     <div>
@@ -238,12 +322,30 @@ export default function Bostwana() {
                       style={{ color: season.accentColor }}
                     />
                     <div>
-                      <p className="font-display text-5xl md:text-6xl font-light text-white leading-none">
-                        {season.tempHigh}
+                      <p className="mb-1 font-body text-[10px] font-semibold uppercase tracking-[0.18em] text-white/75">
+                        Temparature actuelle
                       </p>
-                      <p className="mt-1 font-body text-sm text-white">
-                        min {season.tempLow}
-                      </p>
+                      <span className="font-display text-6xl md:text-6xl font-light text-white leading-none">
+                        {currentTempLabel}
+                      </span>
+                      <div className="mt-3 grid grid-cols-2 gap-2">
+                        <div className="border border-white/20 rounded-3xl bg-white/10 px-3 py-2">
+                          <span className="font-body text-[9px] font-semibold uppercase tracking-[0.16em] text-white/70">
+                            Min
+                          </span>
+                          <span className="font-body text-4xl font-semibold text-white">
+                            {season.tempLow}
+                          </span>
+                        </div>
+                        <div className="border border-white/20 rounded-3xl bg-white/10 px-3 py-2">
+                          <span className="font-body text-[9px] font-semibold uppercase tracking-[0.16em] text-white/70">
+                            Max
+                          </span>
+                          <span className="font-body text-4xl font-semibold text-white">
+                            {season.tempHigh}
+                          </span>
+                        </div>
+                      </div>
                     </div>
                   </div>
                   <p className="mt-5 font-display text-2xl font-light text-white">
@@ -251,6 +353,13 @@ export default function Bostwana() {
                   </p>
                   <p className="mt-1 font-body text-xs text-white">
                     {season.weatherLabel}
+                  </p>
+                  <p className="mt-2 font-body text-[10px] font-semibold uppercase tracking-[0.18em] text-white/75">
+                    {liveWeather
+                      ? "Moyenne actuelle du Botswana"
+                      : liveWeatherError
+                        ? "Moyennes saisonnieres"
+                        : "Chargement meteo..."}
                   </p>
                 </div>
 
@@ -285,17 +394,21 @@ export default function Bostwana() {
                       Température
                     </span>
                     <span className="text-sm md:text-md font-body font-semibold text-white">
-                      {season.tempHigh}
+                      {currentTempLabel}
                     </span>
                   </div>
                   <div className="h-1.5 rounded-full bg-white overflow-hidden">
                     <motion.div
                       initial={{ width: 0 }}
-                      animate={{ width: `${season.tempBar}%` }}
+                      animate={{ width: `${temperatureBar}%` }}
                       transition={{ duration: 0.7, ease: "easeOut" }}
                       className="h-full rounded-full"
                       style={{ backgroundColor: season.accentColor }}
                     />
+                  </div>
+                  <div className="mt-2 flex items-center justify-between font-body text-[11px] font-semibold text-white/80">
+                    <span>Min {season.tempLow}</span>
+                    <span>Max {season.tempHigh}</span>
                   </div>
                 </div>
 
@@ -321,7 +434,7 @@ export default function Bostwana() {
                       Humidité
                     </span>
                     <span className="text-sm md:text-md font-body font-semibold text-white">
-                      {season.humidity}
+                      {humidity}
                     </span>
                   </div>
                 </div>
@@ -344,9 +457,7 @@ export default function Bostwana() {
                   <div className="flex items-center gap-1.5">
                     <Wind className="w-4 h-4 md:w-5 md:h-5 text-white" />
                     <span className="text-[11px] md:text-[12px] font-body text-white">
-                      {season.id === 0 || season.id === 1
-                        ? "Vents chauds du nord"
-                        : "Vents froids nocturnes"}
+                      {wind}
                     </span>
                   </div>
                 </div>
