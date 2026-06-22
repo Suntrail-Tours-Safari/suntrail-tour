@@ -29,8 +29,8 @@ import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import Bostwana from "@/components/botswana/BotswanaSeasons";
 import bgImage from "@/public/assets/images/destination/botswana/chobe.jpg";
 import { motion } from "framer-motion";
-import WhySuntrail from "@/components/layout/WhySuntrail";
-import CampsLodge from "@/components/layout/CampsLodge";
+import WhySuntrail from "@/components/botswana/WhySuntrail";
+import CampsLodge from "@/components/botswana/CampsLodge";
 import Footer1 from "@/components/layout/Footer1";
 import Faqs from "@/components/botswana/Faqs";
 
@@ -535,47 +535,45 @@ export default function BotswanaPage() {
       </section>
 
       {/* CTA 1 */}
-      <section className="relative overflow-hidden bg-[#283228] py-20 lg:py-28">
+      <section className="relative overflow-hidden bg-[#1B2420] py-20 text-white lg:py-28">
         <Image
           src={bgImage}
-          alt=""
+          alt="Safari sur la rivière Chobe au Botswana"
           aria-hidden="true"
+          fill
+          sizes="100vw"
           loading="lazy"
-          className="absolute inset-0 size-full bg-center object-cover"
+          className="object-cover"
         />
-        <div
-          className="absolute inset-0"
-          style={{
-            background:
-              "linear-gradient(180deg, oklch(0.2 0.02 60 / 0.7), oklch(0.18 0.02 60 / 0.88))",
-          }}
-        />
-        <div className="container-x">
-          <div className="relative mx-auto bg-[#BA6827]/15 text-white rounded-3xl">
-            <div className="relative px-8 py-20 md:px-14 md:py-30">
-              <div className="grid gap-8 md:grid-cols-[1fr_auto] md:items-center">
-                <div>
-                  <span className="text-[20px] font-body font-semibold uppercase tracking-[0.25em] text-[#BA6827]">
-                    Voyage sur mesure
-                  </span>
-                  <h2 className="mt-4 text-white font-display">
-                    Votre aventure botswanaise commence ici
-                  </h2>
-                  <p className="mt-4 max-w-7xl font-body text-base leading-[1.8] text-white">
-                    Dites-nous votre période, votre style de voyage et vos
-                    envies : nous composons un itinéraire fluide entre lodges,
-                    réserves et expériences.
-                  </p>
-                </div>
-                <Link href="/demande-devis" className="rts-btn btn-primary">
-                  Demander un devis
-                </Link>
+        <div className="absolute inset-0 bg-gradient-to-r from-[#1B2420]/95 via-[#1B2420]/82 to-[#1B2420]/45" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#1B2420] via-transparent to-transparent" />
+
+        <div className="container-x relative z-10">
+          <div className="rounded-2xl border border-white/10 bg-white/[0.07] p-7 shadow-2xl shadow-black/20 backdrop-blur-md md:p-10 lg:p-12">
+            <div className="grid gap-8 md:grid-cols-[1fr_auto] md:items-center">
+              <div>
+                <span className="mb-10 inline-flex items-center rounded-full border border-[#D49A3A]/40 bg-[#D49A3A]/15 px-4 py-2 text-xs font-bold uppercase tracking-[0.18em] text-[#F0C46C]">
+                  Voyage sur mesure
+                </span>
+                <h2 className="mt-6 max-w-4xl font-display text-4xl font-bold leading-tight text-white md:text-5xl">
+                  Votre aventure botswanaise commence ici
+                </h2>
+                <p className="mt-5 max-w-3xl font-body text-base leading-[1.8] text-white/78 md:text-lg">
+                  Dites-nous votre période, votre style de voyage et vos envies
+                  : nous composons un itinéraire fluide entre lodges, réserves
+                  et expériences.
+                </p>
               </div>
+              <Link
+                href="/demande-devis"
+                className="rts-btn btn-primary w-full justify-center text-center sm:w-auto"
+              >
+                Demander un devis
+              </Link>
             </div>
           </div>
         </div>
       </section>
-
       {/* Conditions to enter Botswana */}
       <section className=" bg-[#FBF9F4] py-20 text-white lg:py-28">
         <div className="container-x">
@@ -705,7 +703,7 @@ export default function BotswanaPage() {
               className="space-y-10"
             >
               {/* Safety Section */}
-              <div className="relative overflow-hidden rounded-2xl bg-[#BA6827]/10 dark:bg-[#BA6827]/20 border border-[#BA6827]/30 backdrop-blur-sm p-8">
+              <div className="relative overflow-hidden rounded-2xl bg-[#BA6827]/10 dark:bg-[#BA6827] backdrop-blur-sm p-8">
                 <div className="flex items-start gap-4 mb-5">
                   <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-xl bg-[#BA6827]/10 ring-1 ring-[#BA6827]/20">
                     <Shield className="h-15 w-15 text-[#BA6827]" />

@@ -316,13 +316,13 @@ export default function Bostwana() {
                   <p className="text-[10px] font-body font-semibold uppercase tracking-[0.22em] text-white">
                     {season.period}
                   </p>
-                  <div className="mt-4 flex items-start gap-4">
+                  <div className="mt-4 mb-10 flex items-start gap-4">
                     <WeatherIcon
                       className="w-12 h-12 md:w-16 md:h-16 mt-1 flex-shrink-0"
                       style={{ color: season.accentColor }}
                     />
                     <div>
-                      <p className="mb-1 font-body text-[10px] font-semibold uppercase tracking-[0.18em] text-white/75">
+                      <p className="mb-1 font-body text-[10px] font-semibold uppercase tracking-[0.18em] text-white">
                         Temparature actuelle
                       </p>
                       <span className="font-display text-6xl md:text-6xl font-light text-white leading-none">
@@ -348,12 +348,13 @@ export default function Bostwana() {
                       </div>
                     </div>
                   </div>
-                  <p className="mt-5 font-display text-2xl font-light text-white">
+                  <span className="mt-10 font-display text-2xl font-light text-white">
                     {season.title}
-                  </p>
-                  <p className="mt-1 font-body text-xs text-white">
+                  </span>{" "}
+                  <br />
+                  <span className="font-body text-xl text-white">
                     {season.weatherLabel}
-                  </p>
+                  </span>
                   <p className="mt-2 font-body text-[10px] font-semibold uppercase tracking-[0.18em] text-white/75">
                     {liveWeather
                       ? "Moyenne actuelle du Botswana"

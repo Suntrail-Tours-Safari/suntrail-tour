@@ -4,31 +4,36 @@ import Image from "next/image";
 import Link from "next/link";
 import { CheckCircle, MapPin, Sparkles, Star } from "lucide-react";
 
-import { accommodations } from "@/data/botswana";
+import { accommodations } from "@/data/namibie";
 import { Card, CardContent } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 const lodgeTabs = [
-  { value: "all", label: "Tous les camps", regions: [] },
+  { value: "all", label: "Tous les lodges", regions: [] },
   {
-    value: "okavango-moremi",
-    label: "Okavango & Moremi",
-    regions: ["okavango", "moremi"],
+    value: "namib-sossusvlei",
+    label: "Namib & Sossusvlei",
+    regions: ["namib", "namibrand"],
   },
   {
-    value: "linyanti-chobe",
-    label: "Linyanti & Chobe",
-    regions: ["linyanti", "chobe"],
+    value: "etosha",
+    label: "Etosha",
+    regions: ["etosha"],
   },
   {
-    value: "makgadikgadi-kalahari",
-    label: "Makgadikgadi & Kalahari",
-    regions: ["makgadikgadi", "kalahari"],
+    value: "damaraland-skeleton",
+    label: "Damaraland & Skeleton",
+    regions: ["damaraland", "côte"],
+  },
+  {
+    value: "conservation",
+    label: "Conservation",
+    regions: ["otjozondjupa"],
   },
 ];
 
 function getCampRegion(camp: (typeof accommodations)[number]) {
-  return camp.location.split(" ")[0].trim().toLowerCase();
+  return camp.location.split("·")[0].trim().toLowerCase();
 }
 
 function CampGrid({ camps }: { camps: typeof accommodations }) {
@@ -175,18 +180,18 @@ function CampsLodge() {
             <TabsContent key={tab.value} value={tab.value}>
               <CampGrid
                 camps={accommodations.filter((camp) =>
-                  tab.regions.includes(getCampRegion(camp)),
+                  tab.regions.some((region) => getCampRegion(camp).includes(region)),
                 )}
               />
             </TabsContent>
           ))}
       </Tabs>
 
-      <div className="flex justify-center">
+      {/* <div className="flex justify-center">
         <Link href="/demande-devis" className="rts-btn btn-primary">
           Voir tous les camps et lodges
         </Link>
-      </div>
+      </div> */}
     </div>
   );
 }
