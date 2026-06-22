@@ -292,7 +292,7 @@ export const accommodations = [
     category: "Lodge de luxe exclusif",
     rating: 4.9,
     reviewCount: 286,
-    image: "/assets/images/destination/namibia/heroImg1.jpg",
+    image: "/assets/images/destination/namibia/andbeyond-sossusvlei-camp.jpg",
     gallery: [
       "/assets/images/destination/namibia/heroImg1.jpg",
       "/assets/images/destination/namibia/heroImg2.jpg",
@@ -309,7 +309,7 @@ export const accommodations = [
     category: "Camp de brousse exclusif",
     rating: 4.7,
     reviewCount: 341,
-    image: "/assets/images/destination/namibia/heroImg2.jpg",
+    image: "/assets/images/destination/namibia/etosha-camp.jpg",
     gallery: [
       "/assets/images/destination/namibia/heroImg2.jpg",
       "/assets/images/destination/namibia/heroImg1.jpg",
@@ -326,7 +326,7 @@ export const accommodations = [
     category: "Camp ultra-exclusif fly-in",
     rating: 4.9,
     reviewCount: 164,
-    image: "/assets/images/destination/namibia/heroImg1.jpg",
+    image: "/assets/images/destination/namibia/skeleton-coast-camp.jpg",
     gallery: [
       "/assets/images/destination/namibia/heroImg1.jpg",
       "/assets/images/destination/namibia/heroImg2.jpg",
@@ -343,7 +343,7 @@ export const accommodations = [
     category: "Camp de conservation",
     rating: 4.8,
     reviewCount: 298,
-    image: "/assets/images/destination/namibia/heroImg2.jpg",
+    image: "/assets/images/destination/namibia/okonjima-bush-camp.jpg",
     gallery: [
       "/assets/images/destination/namibia/heroImg2.jpg",
       "/assets/images/destination/namibia/heroImg1.jpg",
@@ -360,7 +360,7 @@ export const accommodations = [
     category: "Lodge de charme",
     rating: 4.6,
     reviewCount: 214,
-    image: "/assets/images/destination/namibia/heroImg1.jpg",
+    image: "/assets/images/destination/namibia/homestead-camp.jpg",
     gallery: [
       "/assets/images/destination/namibia/heroImg1.jpg",
       "/assets/images/destination/namibia/heroImg2.jpg",
@@ -377,7 +377,7 @@ export const accommodations = [
     category: "Camp éco-communautaire",
     rating: 4.8,
     reviewCount: 187,
-    image: "/assets/images/destination/namibia/heroImg2.jpg",
+    image: "/assets/images/destination/namibia/damaraland-camp.jpg",
     gallery: [
       "/assets/images/destination/namibia/heroImg2.jpg",
       "/assets/images/destination/namibia/heroImg1.jpg",
