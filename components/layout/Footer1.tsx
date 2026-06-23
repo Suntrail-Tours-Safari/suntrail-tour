@@ -5,7 +5,7 @@ import Link from "next/link";
 
 function Footer1() {
   return (
-    <footer className="py-20 md:pt-28 bg-[#212121] text-white">
+    <footer className="py-10 md:pt-18 bg-[#212121] text-white">
       <div className="container-x">
         <div className="grid grid-cols-1 md:grid-cols-3  lg:grid-cols-4">
           <div className="space-y-2">

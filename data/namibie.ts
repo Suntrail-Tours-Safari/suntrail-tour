@@ -91,7 +91,7 @@ export const uniqueness = [
     iconColor: "text-orange-600",
     iconHoverColor: "group-hover:text-white",
     borderColor: "from-orange-600/0 via-orange-600 to-orange-600/0",
-    text: "Gravir Dune 45 avant l'aube pour contempler les premières lueurs de l'aurore embraser les dunes de Sossusvlei est l'une des expériences les plus photographiées d'Afrique. Le silence absolu, les ombres qui s'étendent et les couleurs en constante évolution créent une magie incomparable.",
+    text: "Gravir Dune 45 avant l'aube offre l'un des plus beaux levers de soleil d'Afrique, entre silence du désert, ombres mouvantes et dunes flamboyantes.",
     tags: ["Sossusvlei", "Toute l'année", "Lever du soleil"],
   },
   {
@@ -102,7 +102,7 @@ export const uniqueness = [
     iconColor: "text-indigo-600",
     iconHoverColor: "group-hover:text-white",
     borderColor: "from-indigo-600/0 via-indigo-600 to-indigo-600/0",
-    text: "Les lodges du parc d'Etosha disposent de points d'eau éclairés où l'observation nocturne révèle une faune discrète le jour : lions qui viennent s'abreuver à la lumière des projecteurs, rhinocéros noirs en solitaire, éléphants en famille et zèbres en troupeaux. Un spectacle unique au monde.",
+    text: "Aux points d'eau éclairés d'Etosha, la nuit révèle lions, rhinocéros noirs, éléphants et zèbres dans une ambiance rare et saisissante.",
     tags: ["Etosha", "Toute l'année", "Nuit"],
   },
   {
@@ -113,7 +113,7 @@ export const uniqueness = [
     iconColor: "text-amber-700",
     iconHoverColor: "group-hover:text-white",
     borderColor: "from-amber-700/0 via-amber-700 to-amber-700/0",
-    text: "La Namibie est le paradis de l'autotour. Au volant de votre 4x4, roulez de lodge en lodge à travers des paysages qui changent à chaque virage — désert lunaire, plaines rouges, montagnes bleues, canyon vertigineux. La liberté totale de votre rythme dans un pays à taille humaine.",
+    text: "La Namibie se découvre idéalement en 4x4, de lodge en lodge, entre déserts, plaines rouges, montagnes et canyons, à votre propre rythme.",
     tags: ["Tout le pays", "Mai-Octobre recommandé"],
   },
   {
@@ -124,7 +124,7 @@ export const uniqueness = [
     iconColor: "text-cyan-600",
     iconHoverColor: "group-hover:text-white",
     borderColor: "from-cyan-600/0 via-cyan-600 to-cyan-600/0",
-    text: "Depuis Swakopmund ou Sossusvlei, un survol en avion ou en ULM révèle la géographie extraordinaire du Namib — dunes immenses, épaves de la Côte des Squelettes, pan salin de Sossusvlei vu du ciel. Une perspective aérienne qui transforme la compréhension du paysage namibien.",
+    text: "Un survol depuis Swakopmund ou Sossusvlei révèle les dunes, épaves et pans salins du Namib sous une perspective spectaculaire.",
     tags: ["Namib", "Côte des Squelettes", "Toute l'année"],
   },
   {
@@ -135,7 +135,7 @@ export const uniqueness = [
     iconColor: "text-violet-600",
     iconHoverColor: "group-hover:text-white",
     borderColor: "from-violet-600/0 via-violet-600 to-violet-600/0",
-    text: "Le NamibRand Nature Reserve est classée Réserve de Ciel Étoilé — l'une des rares zones au monde où la Voie Lactée se voit à l'œil nu dans toute sa splendeur. Les lodges proposent des soirées d'astronomie guidées avec télescope. Une expérience mémorable, loin de toute pollution lumineuse.",
+    text: "Dans le NamibRand, la Voie Lactée se dévoile à l'œil nu, avec des soirées d'astronomie guidées loin de toute pollution lumineuse.",
     tags: ["NamibRand", "Damaraland", "Toute l'année"],
   },
   {
@@ -146,7 +146,7 @@ export const uniqueness = [
     iconColor: "text-emerald-600",
     iconHoverColor: "group-hover:text-white",
     borderColor: "from-emerald-600/0 via-emerald-600 to-emerald-600/0",
-    text: "Le Damaraland abrite la plus grande population sauvage libre de rhinocéros noirs. Dans les conservancies communautaires, des pisteurs San ou Himba suivent à pied les pistes de ces mammifères menacés. Une rencontre intime et bouleversante, à quelques mètres d'un animal qui compte parmi les plus rares de la planète.",
+    text: "Au Damaraland, des pisteurs San ou Himba suivent à pied les rhinocéros noirs, pour une rencontre rare au cœur des conservancies communautaires.",
     tags: ["Damaraland", "Palmwag", "Toute l'année"],
   },
 ];
@@ -160,7 +160,7 @@ export const chooseReasons = [
     iconColor: "text-teal-600",
     iconHoverColor: "group-hover:text-white",
     borderColor: "from-teal-600/0 via-teal-600 to-teal-600/0",
-    text: "Des dunes de Sossusvlei parmi les plus hautes du monde au Fish River Canyon, deuxième plus grand canyon de la planète — la Namibie est un théâtre géologique hors du commun où chaque jour révèle un nouveau paysage de rêve.",
+    text: "De Sossusvlei au Fish River Canyon, la Namibie dévoile chaque jour des paysages géologiques spectaculaires et très variés.",
   },
   {
     title: "Liberté de l'autotour",
@@ -170,7 +170,7 @@ export const chooseReasons = [
     iconColor: "text-amber-600",
     iconHoverColor: "group-hover:text-white",
     borderColor: "from-amber-600/0 via-amber-600 to-amber-600/0",
-    text: "La Namibie est l'une des destinations autotour les plus accessibles d'Afrique. Routes bien entretenues, hébergements remarquables, faible densité de population — la liberté de rouler à son rythme et de découvrir l'immensité namibienne est une expérience unique.",
+    text: "Routes bien entretenues, beaux hébergements et faible densité font de la Namibie une destination idéale pour voyager en autotour.",
   },
   {
     title: "Le plus beau ciel étoilé d'Afrique",
@@ -180,7 +180,7 @@ export const chooseReasons = [
     iconColor: "text-rose-600",
     iconHoverColor: "group-hover:text-white",
     borderColor: "from-rose-600/0 via-rose-600 to-rose-600/0",
-    text: "Grâce à l'absence totale de pollution lumineuse dans les déserts namibiens, les nuits révèlent une voûte céleste d'une densité d'étoiles exceptionnelle. Le NamibRand Nature Reserve est classé Réserve de Ciel Étoilé Africain — une expérience contemplative inoubliable.",
+    text: "Sans pollution lumineuse, les déserts namibiens offrent des ciels étoilés exceptionnels, notamment dans la réserve NamibRand.",
   },
   {
     title: "Pionnier de la conservation",
@@ -190,7 +190,7 @@ export const chooseReasons = [
     iconColor: "text-emerald-600",
     iconHoverColor: "group-hover:text-white",
     borderColor: "from-emerald-600/0 via-emerald-600 to-emerald-600/0",
-    text: "Première nation au monde à inscrire la protection de l'environnement dans sa constitution, la Namibie est un modèle de gestion de la faune sauvage. Les communautés locales gèrent directement les conservancies — un modèle qui a permis la multiplication des grands mammifères.",
+    text: "La Namibie est un modèle de conservation, avec des conservancies gérées par les communautés locales et une faune sauvage mieux protégée.",
   },
 ];
 
@@ -237,7 +237,7 @@ export const entryConditions = [
   {
     icon: Users,
     title: "Passeport & visa",
-    text: "Les ressortissants de l'UE (France, Belgique, Suisse…) entrent en Namibie sans visa pour des séjours touristiques jusqu'à 90 jours. Le passeport doit être valide au minimum 6 mois après la date d'entrée et disposer d'au moins deux pages vierges. L'entrée principale se fait par l'aéroport international de Windhoek-Hosea Kutako (WDH), les postes-frontières terrestres avec l'Afrique du Sud et le Botswana étant également très utilisés.",
+    text: "Les ressortissants de l'UE séjournent jusqu'à 90 jours sans visa. Passeport valable 6 mois après l'entrée, avec deux pages vierges ; arrivée principale via Windhoek-Hosea Kutako ou les postes-frontières avec l'Afrique du Sud et le Botswana.",
     iconBg: "bg-blue-500/15",
     iconColor: "text-blue-400",
     iconRing: "ring-blue-500/30",
@@ -245,7 +245,7 @@ export const entryConditions = [
   {
     icon: Syringe,
     title: "Santé & vaccinations",
-    text: "Aucune vaccination obligatoire pour entrer en Namibie depuis l'Europe (sauf fièvre jaune si vous arrivez d'un pays endémique). Il est recommandé d'être à jour pour : hépatite A et B, typhoïde, tétanos et rage (zones rurales). Un traitement antipaludéen est conseillé pour les zones à risque : Caprivi Strip, Kavango, côtes nord et Etosha (surtout en saison humide).",
+    text: "Aucun vaccin obligatoire depuis l'Europe, sauf fièvre jaune après transit en zone endémique. Vaccins usuels conseillés et avis médical recommandé pour le paludisme dans le Caprivi, le Kavango, le nord et Etosha en saison humide.",
     iconBg: "bg-emerald-500/15",
     iconColor: "text-emerald-400",
     iconRing: "ring-emerald-500/30",
@@ -253,7 +253,7 @@ export const entryConditions = [
   {
     icon: ShieldCheck,
     title: "Assurance voyage",
-    text: "Une assurance multirisques incluant le rapatriement médical est fortement recommandée. Vérifiez que votre contrat couvre les activités outdoor (safari en 4x4, randonnée en canyon, sandboarding) et les vols en petits avions charter. Les infrastructures médicales sont limitées hors de Windhoek et Swakopmund — une assurance solide est indispensable en zones reculées.",
+    text: "Une assurance multirisques avec rapatriement médical est vivement recommandée. Vérifiez la couverture des activités outdoor, des safaris en 4x4 et des vols charter, surtout en zones reculées.",
     iconBg: "bg-purple-500/15",
     iconColor: "text-purple-400",
     iconRing: "ring-purple-500/30",
@@ -261,7 +261,7 @@ export const entryConditions = [
   {
     icon: Wallet,
     title: "Monnaie & budget",
-    text: "La monnaie locale est le Dollar namibien (NAD), dont la valeur est indexée sur le Rand sud-africain (ZAR). Les cartes Visa et Mastercard fonctionnent dans la plupart des lodges et des villes. Emportez du cash pour les petites dépenses et les postes-frontières. Le budget journalier varie de 150 € (autotour logement intermédiaire) à 600 €+ (lodge exclusif dans le désert). La Namibie reste plus accessible que le Botswana.",
+    text: "Le Dollar namibien (NAD) est indexé sur le Rand sud-africain. Cartes acceptées dans les villes et lodges, mais prévoyez du cash ; comptez environ 150 € à 600 €+ par jour selon le niveau de confort.",
     iconBg: "bg-amber-500/15",
     iconColor: "text-amber-400",
     iconRing: "ring-amber-500/30",
@@ -269,7 +269,7 @@ export const entryConditions = [
   {
     icon: Car,
     title: "Déplacements & transferts",
-    text: "La conduite se fait à gauche. Un permis de conduire européen est accepté. La plupart des routes principales sont goudronnées et bien entretenues — la Namibie est idéale pour l'autotour. Un 4x4 haut de gamme est vivement conseillé pour accéder aux lodges reculés (pistes graviers). Les transferts en avion charter sont courants vers la Côte des Squelettes et certains camps reculés du Damaraland.",
+    text: "Conduite à gauche et permis européen accepté. Les grands axes sont bons, l'autotour est facile, mais un 4x4 est conseillé pour les pistes et lodges isolés ; les vols charter desservent les zones les plus reculées.",
     iconBg: "bg-rose-500/15",
     iconColor: "text-rose-400",
     iconRing: "ring-rose-500/30",
@@ -277,7 +277,7 @@ export const entryConditions = [
   {
     icon: SunMedium,
     title: "Meilleure période",
-    text: "Saison sèche (mai-octobre) : idéale pour les safaris à Etosha et les dunes de Sossusvlei. Températures douces, ciels clairs, végétation clairsemée. Saison verte (novembre-avril) : chaleur intense dans le désert, lumière photographique magnifique, paysages verdoyants dans le nord, naissances animales. Meilleure période pour les oiseaux et les photographes. La randonnée du Fish River Canyon est uniquement autorisée de mai à septembre.",
+    text: "Mai à octobre offre les meilleures conditions pour Etosha, Sossusvlei et le Fish River Canyon. Novembre à avril apporte chaleur, paysages verts, naissances animales et belles lumières, idéales pour les oiseaux et la photo.",
     iconBg: "bg-orange-500/15",
     iconColor: "text-orange-400",
     iconRing: "ring-orange-500/30",
@@ -297,7 +297,7 @@ export const accommodations = [
       "/assets/images/destination/namibia/heroImg1.jpg",
       "/assets/images/destination/namibia/heroImg2.jpg",
     ],
-    text: "Niché dans la réserve NamibRand, à la lisière du parc Namib-Naukluft, ce lodge d'exception propose 10 suites en verre et acier immergées dans le désert. Safaris en 4x4 aux dunes, excursions au lever du soleil à Sossusvlei et observation des étoiles depuis votre baignoire en plein air.",
+    text: "Dans la réserve NamibRand, ce lodge d'exception offre 10 suites ouvertes sur le désert, avec safaris aux dunes, excursions à Sossusvlei et observation des étoiles.",
     awards: ["Lodge de luxe exclusif", "Ciel étoilé"],
     priceRange: "€€€€",
     features: ["Suites panoramiques", "Astronomie", "Excursions Sossusvlei"],
@@ -314,7 +314,7 @@ export const accommodations = [
       "/assets/images/destination/namibia/heroImg2.jpg",
       "/assets/images/destination/namibia/heroImg1.jpg",
     ],
-    text: "Positionné à la porte est du parc d'Etosha, sur la réserve privée Onguma, ce camp offre des safaris à faible fréquentation dans une zone d'une richesse faunique exceptionnelle. Piscine à débordement face à la plaine, point d'eau privé et observation nocturne unique.",
+    text: "À la porte est d'Etosha, ce camp sur la réserve privée Onguma propose des safaris intimistes, une piscine face à la plaine et un point d'eau privé.",
     awards: ["Etosha Est", "Point d'eau privé"],
     priceRange: "€€€",
     features: ["Piscine", "Safari privé", "Observation nocturne"],
@@ -331,7 +331,7 @@ export const accommodations = [
       "/assets/images/destination/namibia/heroImg1.jpg",
       "/assets/images/destination/namibia/heroImg2.jpg",
     ],
-    text: "L'un des camps les plus reculés de Namibie, accessible uniquement en avion charter, positionné dans une vallée fluviale entre le désert et la Côte des Squelettes. Rhinocéros noirs du désert, lions côtiers, éléphants du désert — une faune adaptée à des conditions extrêmes dans un isolement total.",
+    text: "Accessible en avion charter, ce camp isolé entre désert et Côte des Squelettes permet d'observer rhinocéros noirs, lions côtiers et éléphants du désert.",
     awards: ["Fly-in", "Isolement total"],
     priceRange: "€€€€",
     features: ["Avion charter", "Faune du désert", "Côte des Squelettes"],
@@ -348,7 +348,7 @@ export const accommodations = [
       "/assets/images/destination/namibia/heroImg2.jpg",
       "/assets/images/destination/namibia/heroImg1.jpg",
     ],
-    text: "Le camp emblématique de la Fondation AfriCat, dédiée à la conservation des grands félins namibiens. Safari au cœur de la réserve privée d'Okonjima pour observer guépards et léopards réhabilités. Un programme de conservation exceptionnel et une expérience de safari intime et informative.",
+    text: "Camp emblématique de la Fondation AfriCat, Okonjima propose des safaris privés pour observer guépards et léopards, avec une forte dimension conservation.",
     awards: ["Conservation", "Grands félins"],
     priceRange: "€€€",
     features: ["AfriCat", "Guépards", "Léopards"],
@@ -365,7 +365,7 @@ export const accommodations = [
       "/assets/images/destination/namibia/heroImg1.jpg",
       "/assets/images/destination/namibia/heroImg2.jpg",
     ],
-    text: "Lodge d'une élégance discrète, niché dans les contreforts du Naukluft face au désert du Namib. Idéal pour les randonneurs et les amoureux de chevaux — les trails à cheval dans le désert au lever du soleil sont une expérience sans équivalent. Étape parfaite avant ou après Sossusvlei.",
+    text: "Face au désert du Namib, ce lodge discret est idéal pour les randonneurs et cavaliers, avec des sorties à cheval au lever du soleil près de Sossusvlei.",
     awards: ["Cheval", "Lodge de charme"],
     priceRange: "€€",
     features: ["Trails à cheval", "Randonnée", "Sossusvlei"],
@@ -382,7 +382,7 @@ export const accommodations = [
       "/assets/images/destination/namibia/heroImg2.jpg",
       "/assets/images/destination/namibia/heroImg1.jpg",
     ],
-    text: "Premier camp en Afrique géré en partenariat avec une communauté locale, Damaraland Camp est un pionnier du tourisme responsable. Situé dans la conservancy Torra, il offre l'accès aux rhinocéros noirs et aux éléphants du désert dans un paysage de montagnes et de plaines ocres époustouflant.",
+    text: "Pionnier du tourisme responsable, Damaraland Camp donne accès aux rhinocéros noirs et éléphants du désert dans les paysages ocres de la conservancy Torra.",
     awards: ["Éco-communautaire", "Torra Conservancy"],
     priceRange: "€€€€",
     features: ["Rhinos noirs", "Éléphants du désert", "Communauté locale"],
@@ -459,26 +459,26 @@ Suntrail conçoit ces circuits combinés avec la même exigence que les itinéra
 export const suntrailReasons = [
   {
     title: "Expertise locale de la Namibie",
-    text: "Notre équipe est basée à Windhoek. Nous connaissons chaque lodge, chaque piste, chaque saison de la Namibie. Nos recommandations viennent du terrain et d'un réseau de partenaires locaux de confiance — pas d'un catalogue ou d'un algorithme.",
+    text: "Basée à Windhoek, notre équipe connaît les lodges, les pistes et les saisons. Nos conseils viennent du terrain et d'un réseau local de confiance.",
   },
   {
     title: "Itinéraires 100% sur mesure",
-    text: "Chaque voyage est conçu autour de vos envies, votre rythme et votre budget. Autotour en liberté, safari guidé, aventure en famille ou voyage de noces en lodge étoilé — nous adaptons chaque détail à vos attentes.",
+    text: "Chaque itinéraire est conçu selon vos envies, votre rythme et votre budget, de l'autotour au safari guidé, en famille ou en voyage de noces.",
   },
   {
     title: "Sélection rigoureuse des lodges",
-    text: "Nous visitons et sélectionnons personnellement chaque lodge et camp de notre catalogue selon des critères stricts : qualité des guides, localisation, intégration environnementale, cuisine et authenticité de l'expérience proposée.",
+    text: "Nous sélectionnons chaque lodge selon des critères précis : guides, emplacement, intégration environnementale, cuisine et authenticité de l'expérience.",
   },
   {
     title: "Approche responsable du safari",
-    text: "Nous travaillons exclusivement avec des partenaires engagés dans la conservation et le développement des communautés locales. Voyager en Namibie avec Suntrail, c'est contribuer directement à la protection de la faune sauvage et des conservancies communautaires.",
+    text: "Nous privilégions les partenaires engagés dans la conservation et les communautés locales, pour un voyage qui soutient directement la faune et les conservancies.",
   },
   {
     title: "Accompagnement francophone",
-    text: "De la demande de devis à votre retour, notre équipe vous accompagne en français à chaque étape. Nos partenaires locaux sont également sélectionnés pour leur capacité à accueillir des voyageurs francophones dans les meilleures conditions.",
+    text: "Notre équipe vous accompagne en français, du devis au retour, avec des partenaires locaux habitués à accueillir les voyageurs francophones.",
   },
   {
     title: "Sérénité avant, pendant, après",
-    text: "Assistance disponible pendant tout votre séjour. Crevaison en piste, lodge fermé, vol perturbé — notre équipe est là pour gérer à votre place et vous permettre de vous concentrer sur l'essentiel : profiter de la Namibie.",
+    text: "Pendant le voyage, notre assistance reste disponible pour gérer les imprévus et vous laisser profiter pleinement de la Namibie.",
   },
 ];

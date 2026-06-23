@@ -96,7 +96,7 @@ export const uniqueness = [
     iconColor: "text-teal-600",
     iconHoverColor: "group-hover:text-white",
     borderColor: "from-teal-600/0 via-teal-600 to-teal-600/0",
-    text: "Glissez silencieusement sur les eaux du delta a bord d'une pirogue traditionnelle guidee par un poler local. Une immersion douce et intime au coeur de la nature, au plus pres des hippopotames, des crocodiles et des oiseaux rares.",
+    text: "Glissez en mokoro sur les eaux du delta, guidé par un poler local, au plus près des hippopotames, crocodiles et oiseaux rares.",
     tags: ["Okavango", "Toute l'annee", "Tous niveaux"],
   },
   {
@@ -107,7 +107,7 @@ export const uniqueness = [
     iconColor: "text-cyan-600",
     iconHoverColor: "group-hover:text-white",
     borderColor: "from-cyan-600/0 via-cyan-600 to-cyan-600/0",
-    text: "Une experience emblematique pour observer elephants, hippopotames et crocodiles au plus pres, dans une lumiere magnifique de fin de journee. Les troupeaux d'elephants traversant la riviere au coucher du soleil sont un spectacle inoubliable.",
+    text: "Sur la rivière Chobe, observez éléphants, hippopotames et crocodiles dans la lumière du soir, avec des scènes de traversée inoubliables.",
     tags: ["Chobe", "Saison seche recommandee"],
   },
   {
@@ -118,7 +118,7 @@ export const uniqueness = [
     iconColor: "text-amber-700",
     iconHoverColor: "group-hover:text-white",
     borderColor: "from-amber-700/0 via-amber-700 to-amber-700/0",
-    text: "Explorez la brousse autrement, a un rythme lent et sensoriel. Un guide naturaliste expert vous conduit a travers le bush pour decouvrir les traces, les plantes medicinales et les subtilites d'un ecosysteme que les vehicules ne peuvent pas reveler.",
+    text: "À pied, un guide expert révèle les traces, plantes médicinales et détails du bush invisibles depuis un véhicule.",
     tags: ["Moremi", "Okavango", "Kalahari"],
   },
   {
@@ -129,7 +129,7 @@ export const uniqueness = [
     iconColor: "text-orange-600",
     iconHoverColor: "group-hover:text-white",
     borderColor: "from-orange-600/0 via-orange-600 to-orange-600/0",
-    text: "Dormez dans des lodges raffines ou des camps de charme au coeur de la nature, ou luxe discret et immersion totale se rencontrent parfaitement. Certains camps accueillent moins de 12 personnes pour une exclusivite absolue.",
+    text: "Dormez dans des lodges raffinés ou camps intimistes, où luxe discret, nature et exclusivité se rencontrent.",
     tags: ["Okavango", "Chobe", "Kalahari"],
   },
   {
@@ -140,7 +140,7 @@ export const uniqueness = [
     iconColor: "text-indigo-500",
     iconHoverColor: "group-hover:text-white",
     borderColor: "from-indigo-500/0 via-indigo-500 to-indigo-500/0",
-    text: "Grace a l'absence quasi totale de pollution lumineuse, le Botswana offre certains des plus beaux ciels etoiles d'Afrique. A Makgadikgadi ou en plein coeur du Kalahari, les nuits etoilees sont une experience contemplative rare et bouleversante.",
+    text: "Sans pollution lumineuse, Makgadikgadi et le Kalahari offrent des nuits étoilées parmi les plus spectaculaires d'Afrique.",
     tags: ["Makgadikgadi", "Kalahari", "Toute l'annee"],
   },
   {
@@ -151,7 +151,7 @@ export const uniqueness = [
     iconColor: "text-emerald-600",
     iconHoverColor: "group-hover:text-white",
     borderColor: "from-emerald-600/0 via-emerald-600 to-emerald-600/0",
-    text: "Le Botswana est la destination fly-in par excellence. De petits avions relient les camps recules au-dessus des marais et du delta, offrant des vues aeriennes spectaculaires sur les troupeaux d'elephants et les meandres de l'Okavango.",
+    text: "Les vols charter relient les camps reculés et offrent des vues spectaculaires sur l'Okavango, les marais et les troupeaux d'éléphants.",
     tags: ["Okavango", "Chobe", "Savuti"],
   },
 ];
@@ -165,7 +165,7 @@ export const chooseReasons = [
     iconColor: "text-teal-600",
     iconHoverColor: "group-hover:text-white",
     borderColor: "from-teal-600/0 via-teal-600 to-teal-600/0",
-    text: "Ici, les safaris se vivent dans des concessions privees ou des reserves d'exception, loin des foules. Le Botswana privilegie la qualite sur la quantite: moins de visiteurs, plus d'emotion, davantage de rencontres authentiques avec la faune sauvage.",
+    text: "Dans les concessions privées, les safaris restent exclusifs : moins de visiteurs, plus d'émotion et des rencontres plus authentiques.",
   },
   {
     title: "Photographe ou passionne de nature",
@@ -175,7 +175,7 @@ export const chooseReasons = [
     iconColor: "text-amber-600",
     iconHoverColor: "group-hover:text-white",
     borderColor: "from-amber-600/0 via-amber-600 to-amber-600/0",
-    text: "Delta de l'Okavango au lever du soleil, meute de lycaons dans Moremi, grands troupeaux d'elephants sur la riviere Chobe, zebres en migration a Makgadikgadi: chaque instant est une image inoubliable.",
+    text: "Okavango, Moremi, Chobe et Makgadikgadi offrent des scènes puissantes pour les photographes et amoureux de nature.",
   },
   {
     title: "Un safari romantique d'exception",
@@ -185,7 +185,7 @@ export const chooseReasons = [
     iconColor: "text-rose-600",
     iconHoverColor: "group-hover:text-white",
     borderColor: "from-rose-600/0 via-rose-600 to-rose-600/0",
-    text: "Diner prive sous les etoiles, lodge de charme au coeur du delta, coucher de soleil sur la riviere Chobe: le Botswana est l'une des destinations les plus romantiques d'Afrique pour les couples en quete de raffinement et d'emotion.",
+    text: "Lodges de charme, dîners sous les étoiles et couchers de soleil font du Botswana une destination idéale pour un safari romantique.",
   },
   {
     title: "Conservation exemplaire",
@@ -195,7 +195,7 @@ export const chooseReasons = [
     iconColor: "text-emerald-600",
     iconHoverColor: "group-hover:text-white",
     borderColor: "from-emerald-600/0 via-emerald-600 to-emerald-600/0",
-    text: "Pionnier en matiere de tourisme responsable, le Botswana a mise sur le tourisme a faible impact. Chaque safari contribue directement a la protection de l'un des derniers grands ecosystemes intacts d'Afrique australe.",
+    text: "Le Botswana privilégie un tourisme à faible impact, où chaque safari soutient la protection d'écosystèmes encore très préservés.",
   },
 ];
 
@@ -242,7 +242,7 @@ export const entryConditions = [
   {
     icon: Users,
     title: "Passeport & visa",
-    text: "Les ressortissants de l'UE entrent au Botswana sans visa pour des séjours touristiques jusqu'à 90 jours. Le passeport doit être valide au minimum 6 mois après la date d'entrée et disposer d'au moins deux pages vierges.",
+    text: "Les ressortissants de l'UE séjournent jusqu'à 90 jours sans visa. Passeport valable 6 mois après l'entrée, avec au moins deux pages vierges.",
     iconBg: "bg-blue-500/15",
     iconColor: "text-blue-400",
     iconRing: "ring-blue-500/30",
@@ -250,7 +250,7 @@ export const entryConditions = [
   {
     icon: Syringe,
     title: "Santé & vaccinations",
-    text: "Aucune vaccination obligatoire depuis l'Europe, sauf fièvre jaune si vous arrivez d'un pays endémique. Un traitement antipaludéen est fortement conseillé pour l'Okavango, Chobe et le Caprivi.",
+    text: "Aucun vaccin obligatoire depuis l'Europe, sauf fièvre jaune après transit en zone endémique. Antipaludéen conseillé pour l'Okavango, Chobe et le Caprivi.",
     iconBg: "bg-emerald-500/15",
     iconColor: "text-emerald-400",
     iconRing: "ring-emerald-500/30",
@@ -258,7 +258,7 @@ export const entryConditions = [
   {
     icon: ShieldCheck,
     title: "Assurance voyage",
-    text: "Une assurance multirisques incluant le rapatriement médical est fortement recommandée, surtout pour les safaris, mokoro, randonnées et vols charter vers les camps isolés.",
+    text: "Une assurance multirisques avec rapatriement est vivement recommandée, surtout pour safaris, mokoro, marches et vols charter.",
     iconBg: "bg-purple-500/15",
     iconColor: "text-purple-400",
     iconRing: "ring-purple-500/30",
@@ -266,7 +266,7 @@ export const entryConditions = [
   {
     icon: Wallet,
     title: "Monnaie & budget",
-    text: "La monnaie locale est le Pula botswanais. Les cartes Visa et Mastercard sont acceptées dans les lodges et villes. Le Botswana reste une destination haut de gamme.",
+    text: "La monnaie locale est le Pula. Cartes acceptées dans les villes et lodges ; le Botswana reste une destination haut de gamme.",
     iconBg: "bg-amber-500/15",
     iconColor: "text-amber-400",
     iconRing: "ring-amber-500/30",
@@ -274,7 +274,7 @@ export const entryConditions = [
   {
     icon: Car,
     title: "Déplacements & transferts",
-    text: "La conduite se fait à gauche. Un 4x4 est indispensable hors des villes. Plusieurs lodges de l'Okavango sont accessibles uniquement en avion charter depuis Maun.",
+    text: "Conduite à gauche et 4x4 indispensable hors des villes. Plusieurs lodges de l'Okavango se rejoignent uniquement en avion charter depuis Maun.",
     iconBg: "bg-rose-500/15",
     iconColor: "text-rose-400",
     iconRing: "ring-rose-500/30",
@@ -282,7 +282,7 @@ export const entryConditions = [
   {
     icon: SunMedium,
     title: "Meilleure période",
-    text: "De mai à octobre, la saison sèche est idéale pour les safaris. De novembre à avril, la saison verte offre paysages luxuriants, oiseaux migrateurs et lumières exceptionnelles.",
+    text: "Mai à octobre est idéal pour les safaris. Novembre à avril offre paysages verts, oiseaux migrateurs et superbes lumières.",
     iconBg: "bg-orange-500/15",
     iconColor: "text-orange-400",
     iconRing: "ring-orange-500/30",
@@ -303,7 +303,7 @@ export const accommodations = [
       "/assets/images/accommodations/mombo-camp-2.jpg",
       "/assets/images/accommodations/mombo-camp-3.jpg",
     ],
-    text: "Régulièrement élu meilleur camp d'Afrique, Mombo est positionné à la pointe nord de la Chief's Island dans la réserve de Moremi. Renommé pour ses densités exceptionnelles de prédateurs — lion, léopard et lycaon — et pour la qualité inégalée de ses guides naturalistes.",
+    text: "Sur Chief's Island, Mombo est réputé pour ses fortes densités de prédateurs, ses guides d'exception et ses safaris dans Moremi.",
     awards: ["Meilleur camp d'Afrique", "Meilleur safari prédateurs"],
     priceRange: "€€€€",
     features: ["Piscine à débordement", "Spa", "Guides experts"],
@@ -320,7 +320,7 @@ export const accommodations = [
       "/assets/images/accommodations/xigera-lodge-1.jpg",
       "/assets/images/accommodations/xigera-lodge-2.jpg",
     ],
-    text: "Récompensé pour son architecture spectaculaire et son engagement environnemental exemplaire, Xigera trône au cœur du delta. Ses 12 suites suspendues dans les arbres, reliées par des passerelles aériennes, offrent une connexion unique avec l'écosystème de l'Okavango.",
+    text: "Au cœur du delta, Xigera combine architecture remarquable, engagement environnemental et suites suspendues ouvertes sur l'Okavango.",
     awards: ["Architecture durable", "Éco-luxe certifié"],
     priceRange: "€€€€",
     features: ["Suites dans les arbres", "Art africain", "Galeries suspendues"],
@@ -337,7 +337,7 @@ export const accommodations = [
       "/assets/images/accommodations/zarafa-camp-1.jpg",
       "/assets/images/accommodations/zarafa-camp-2.jpg",
     ],
-    text: "Quatre tentes-suites luxueuses nichées sur les rives de la rivière Zibadianja, au cœur d'une concession privée de 130 000 hectares. Safari en 4x4, à pied, en bateau et en mokoro dans un environnement d'une richesse faunique exceptionnelle.",
+    text: "Sur la rivière Zibadianja, Zarafa propose quatre tentes-suites dans une vaste concession privée, avec safaris en 4x4, à pied, en bateau et en mokoro.",
     awards: ["Ultra-luxury", "Exclusivité totale"],
     priceRange: "€€€€",
     features: ["Tentes-suites", "Safari privé", "Concession privée"],
@@ -354,7 +354,7 @@ export const accommodations = [
       "/assets/images/accommodations/jacks-camp-1.jpg",
       "/assets/images/accommodations/jacks-camp-2.jpg",
     ],
-    text: "Légendaire camp vintage en toile tendue au bord des pans de Makgadikgadi, là où les explorateurs africains campaient il y a un siècle. Rencontres avec les suricates, nuit sur les pans, quad au lever du soleil et observation des étoiles dans un silence absolu.",
+    text: "Au bord des pans de Makgadikgadi, Jack's Camp mêle style vintage, suricates, quad, nuits sur les pans et ciel étoilé.",
     awards: ["Design iconique", "Expérience unique"],
     priceRange: "€€€",
     features: ["Style vintage", "Suricates apprivoisés", "Observation étoiles"],
@@ -371,7 +371,7 @@ export const accommodations = [
       "/assets/images/accommodations/dumatau-camp-1.jpg",
       "/assets/images/accommodations/dumatau-camp-2.jpg",
     ],
-    text: "Positionné sur la rive de la rivière Linyanti, face au parc national de Chobe, DumaTau bénéficie d'une position stratégique pour observer les migrations d'éléphants. Safaris en bateau, à pied et en 4x4 dans l'une des zones les plus riches du nord Botswana.",
+    text: "Face à Chobe, DumaTau domine la rivière Linyanti, idéale pour observer les éléphants et partir en safari en bateau, à pied ou en 4x4.",
     awards: ["Meilleure observation", "Guide experts"],
     priceRange: "€€€€",
     features: ["Vue sur rivière", "Migration éléphants", "Multi-safaris"],
@@ -463,26 +463,26 @@ Suntrail conçoit ces circuits combinés avec la même exigence que les itinéra
 export const suntrailReasons = [
   {
     title: "Expertise locale de l'Afrique australe",
-    text: "Notre equipe connait chaque camp, chaque concession, chaque saison du Botswana. Nos recommandations viennent du terrain et d'un reseau de partenaires locaux de confiance, pas d'un catalogue ou d'un algorithme.",
+    text: "Notre équipe connaît les camps, concessions et saisons du Botswana, avec des conseils issus du terrain et d'un réseau local fiable.",
   },
   {
     title: "Itineraires 100% sur mesure",
-    text: "Chaque voyage est concu autour de vos envies, votre rythme et votre budget. Safari romantique a deux, aventure en famille, photographie animaliere ou immersion culturelle, nous adaptons chaque detail a vos attentes.",
+    text: "Chaque voyage est conçu selon vos envies, votre rythme et votre budget, du safari romantique à l'aventure en famille ou photo.",
   },
   {
     title: "Selection rigoureuse des lodges",
-    text: "Nous visitons et selectionnons personnellement chaque lodge et camp de notre catalogue selon des criteres stricts: qualite des guides, localisation, integration environnementale, cuisine et authenticite de l'experience proposee.",
+    text: "Nous sélectionnons chaque lodge selon des critères précis : guides, emplacement, intégration environnementale, cuisine et authenticité.",
   },
   {
     title: "Approche responsable du safari",
-    text: "Nous travaillons exclusivement avec des partenaires engages dans la conservation et le developpement des communautes locales. Voyager au Botswana avec Suntrail, c'est contribuer directement a la protection de la faune sauvage.",
+    text: "Nous privilégions des partenaires engagés dans la conservation et les communautés locales, pour un safari qui soutient la faune sauvage.",
   },
   {
     title: "Accompagnement francophone",
-    text: "De la demande de devis a votre retour, notre equipe vous accompagne en francais a chaque etape. Nos partenaires locaux sont egalement selectionnes pour leur capacite a accueillir des voyageurs francophones.",
+    text: "Notre équipe vous accompagne en français, du devis au retour, avec des partenaires habitués aux voyageurs francophones.",
   },
   {
     title: "Serenite avant, pendant, apres",
-    text: "Assistance disponible pendant tout votre sejour. Vols perturbes, changements de derniere minute, imprevus climatiques, notre equipe est la pour gerer a votre place et vous permettre de vous concentrer sur l'essentiel: profiter.",
+    text: "Pendant le voyage, notre assistance gère les imprévus pour vous laisser vous concentrer sur l'essentiel : profiter.",
   },
 ];

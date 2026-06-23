@@ -101,7 +101,7 @@ const seasons = [
     ratingLabel: "Excellent",
     weatherLabel: "Doux & ensoleillé",
     skyIcon: CloudSun,
-    bgGradient: "from-amber-900/70 to-orange-800/50",
+    bgGradient: "from-[#25332C] to-[#364A3F]",
     accentColor: "#fbbf24",
     tempBar: 55,
     rainLevel: 1,
@@ -128,7 +128,7 @@ const seasons = [
     ratingLabel: "Exceptionnel",
     weatherLabel: "Ensoleillé & sec",
     skyIcon: Sun,
-    bgGradient: "from-amber-800/80 to-yellow-700/50",
+    bgGradient: "from-[#1F2937] to-[#374151] ",
     accentColor: "#f59e0b",
     tempBar: 78,
     rainLevel: 0,
@@ -498,23 +498,25 @@ export default function NamibiaSeason() {
                 onClick={() => setActiveSeason(i)}
                 className={`flex items-center gap-2 md:gap-2.5 p-2.5 md:p-3 rounded-sm border transition-all duration-300 cursor-pointer text-left ${
                   activeSeason === i
-                    ? "border-primary/40 bg-primary/5"
+                    ? "border-[#1F2937] !bg-[#1F2937] text-white shadow-md"
                     : "border-border/60 bg-card hover:bg-muted"
                 }`}
               >
                 <Icon
                   className="w-8 h-8 flex-shrink-0"
                   style={{
-                    color: activeSeason === i ? s.accentColor : undefined,
+                    color: activeSeason === i ? "#FFFFFF" : undefined,
                   }}
                 />
                 <div>
                   <span
-                    className={`text-[13px] md:text-[15px] font-bold uppercase tracking-[0.12em] ${activeSeason === i ? "text-primary" : "text-muted-foreground"}`}
+                    className={`text-[13px] md:text-[15px] font-bold uppercase tracking-[0.12em] ${activeSeason === i ? "text-[#B47B2A]" : "text-muted-foreground"}`}
                   >
                     {s.period}
                   </span>
-                  <p className="text-[10px] font-body text-muted-foreground">
+                  <p
+                    className={`text-[10px] font-body ${activeSeason === i ? "text-white" : "text-muted-foreground"}`}
+                  >
                     {s.title}
                   </p>
                 </div>
