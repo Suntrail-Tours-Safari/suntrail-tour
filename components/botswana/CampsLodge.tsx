@@ -61,10 +61,10 @@ function CampGrid({ camps }: { camps: typeof accommodations }) {
                 <span className="absolute left-4 top-4 rounded-md bg-[#C28A35] px-3 py-1 text-[11px] font-bold uppercase tracking-[0.14em] text-white shadow">
                   {camp.category}
                 </span>
-                <span className="absolute right-4 top-4 inline-flex items-center gap-1.5 rounded-md bg-white/95 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.14em] text-[#1F4D44] shadow">
+                {/* <span className="absolute right-4 top-4 inline-flex items-center gap-1.5 rounded-md bg-white/95 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.14em] text-[#1F4D44] shadow">
                   <Sparkles className="h-3.5 w-3.5 text-[#C28A35]" />
                   Selection
-                </span>
+                </span> */}
                 <div className="absolute inset-x-0 bottom-0 p-4 text-white">
                   <span className="font-display text-4xl uppercase font-bold leading-tight text-white">
                     {camp.title}
