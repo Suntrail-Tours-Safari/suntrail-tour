@@ -1,6 +1,6 @@
 import React from 'react'
 import { Card, CardContent, CardDescription, CardHeader } from '../ui/card'
-import { DevisForm } from '../forms/DevisForm'
+import DevisForm from '../forms/DevisForm'
 
 function Devis() {
   return (

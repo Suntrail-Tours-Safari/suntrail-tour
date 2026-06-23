@@ -1,222 +1,185 @@
-import React from "react";
+﻿import Link from "next/link";
+import type { Metadata } from "next";
 import {
-  Phone,
+  CheckCircle2,
+  ChevronRight,
   Mail,
   MapPin,
-  Clock,
-  Send,
-  ArrowRight,
-  CheckCircle2,
+  MessageCircle,
+  Phone,
 } from "lucide-react";
+
 import ContactForm from "@/components/forms/ContactForm";
-import Header from "@/components/layout/Header";
 import Footer1 from "@/components/layout/Footer1";
 
-function page() {
-  return (
-    <>
-      {/* Header */}
-      {/* <Header /> */}
-      {/* Contact page Hero */}
-      <section className="pt-32 pb-16 lg:pt-40 lg:pb-24 bg-forest text-ivory relative overflow-hidden">
-        {/* Darker background image with overlay */}
-        <div className="absolute inset-0">
-          <div
-            className="absolute inset-0 bg-cover bg-center"
-            style={{ backgroundImage: "url('/images/contactImg.webp')" }}
-          />
-          {/* Dark overlay for better readability and modern look */}
-          <div className="absolute inset-0 bg-black/60" />
-        </div>
+export const metadata: Metadata = {
+  title: "Contact | Suntrail Tours & Safaris",
+  description:
+    "Contactez Suntrail Tours & Safaris, agence locale basee a Windhoek, pour preparer votre voyage sur mesure en Afrique australe.",
+};
 
-        <div className="container-x relative z-10">
-          <p className="eyebrow text-gold mb-4 tracking-wide">Contact</p>
-          <h1 className="text-5xl lg:text-7xl leading-[1.05] max-w-3xl font-light">
-            Votre voyage sur mesure{" "}
-            <span className="italic text-gold font-medium">commence ici</span>.
+const contactItems = [
+  {
+    icon: MapPin,
+    label: "Adresse",
+    content: (
+      <>
+        64, Schonlein Street
+        <br />
+        Windhoek, Namibie
+      </>
+    ),
+  },
+  {
+    icon: Mail,
+    label: "E-mail",
+    content: <Link href="mailto:info@suntrailts.com">info@suntrailts.com</Link>,
+  },
+  {
+    icon: Phone,
+    label: "Telephone",
+    content: (
+      <>
+        <Link href="tel:+264813266654">+(264) 81 326 6654</Link>
+        <br />
+        <Link href="tel:+264613042280">+(264) 61 304 2280</Link>
+      </>
+    ),
+  },
+  {
+    icon: MessageCircle,
+    label: "WhatsApp",
+    content: (
+      <Link href="https://wa.me/264813266654" target="_blank" rel="noopener">
+        +(264) 81 326 6654
+      </Link>
+    ),
+  },
+];
+
+const trustItems = [
+  ["Agence locale depuis plus de 10 ans", "Basee a Windhoek, Namibie"],
+  ["Reponse garantie sous 24 heures", "7 jours sur 7"],
+  ["Devis 100 % gratuit, sans engagement", "Aucun frais de dossier"],
+  [
+    "Experts de 6 destinations africaines",
+    "Namibie, Botswana, Rwanda, Zimbabwe, Zambie, Mozambique",
+  ],
+  ["Note 5/5 sur l'ensemble de nos avis", "Itineraires sur mesure"],
+];
+
+export default function ContactPage() {
+  return (
+    <main>
+      {/* Hero Section */}
+      <section className="relative overflow-hidden bg-[#1B2420] px-6 py-28 text-white md:py-36">
+        <div
+          className="absolute inset-0 bg-cover bg-center opacity-45"
+          style={{
+            backgroundImage: "url('/assets/images/breadcrumb/08.webp')",
+          }}
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#1B2420]/95 via-[#1B2420]/78 to-[#1B2420]/45" />
+        <div className="container-x relative z-10 pt-20">
+          <div className="mb-6 flex items-center gap-2 text-sm text-white/70">
+            <Link href="/" className="transition hover:text-white">
+              Accueil
+            </Link>
+            <ChevronRight className="h-4 w-4" />
+            <span className="text-[#D49A3A]">Contact</span>
+          </div>
+          <h1 className="max-w-4xl text-4xl font-bold uppercase leading-tight text-white md:text-6xl">
+            Votre voyage sur mesure commence ici
           </h1>
-          <p className="mt-6 text-ivory/90 max-w-xl text-lg leading-relaxed">
-            Chaque itinéraire commence par une conversation. Racontez-nous vos
-            envies, nos experts du continent vous guident.
+          <p className="mt-5 max-w-3xl text-base leading-8 text-white/82 md:text-lg">
+            Chaque itineraire commence par une conversation. Racontez-nous vos
+            envies, nos experts bases a Windhoek vous guident.
           </p>
         </div>
       </section>
 
-      {/* Contact info + Form */}
-      <section className="py-20 lg:py-28 container-x">
-        <div className="grid lg:grid-cols-12 gap-16">
-          {/* Info column */}
-          <div className="lg:col-span-4 space-y-10">
-            <div>
-              <h2 className="text-3xl mb-3">Notre bureau</h2>
-              <p className="text-muted-foreground leading-relaxed">
-                Basés à windhoek west, nous sommes à votre écoute du lundi au
-                samedi pour composer ensemble le voyage de vos rêves.
-              </p>
-            </div>
-
-            <div className="space-y-6">
-              <div className="flex items-start gap-4">
-                <span className="size-11 rounded-full bg-forest/5 grid place-items-center shrink-0">
-                  <MapPin className="size-5 text-terracotta" />
-                </span>
-                <div>
-                  <p className="font-medium text-charcoal">Adresse</p>
-                  <p className="text-muted-foreground text-sm mt-0.5">
-                    12 Schonlein Street
-                    <br />
-                    Windhoek, Namibie
-                  </p>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-4">
-                <span className="size-11 rounded-full bg-forest/5 grid place-items-center shrink-0">
-                  <Phone className="size-5 text-terracotta" />
-                </span>
-                <div>
-                  <p className="font-medium text-charcoal">Téléphone</p>
-                  <a className="text-muted-foreground text-sm mt-0.5 hover:text-terracotta transition-colors">
-                    + (264) 813 266 654 <br /> + (264) 61 304 228
-                  </a>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-4">
-                <span className="size-11 rounded-full bg-forest/5 grid place-items-center shrink-0">
-                  <Mail className="size-5 text-terracotta" />
-                </span>
-                <div>
-                  <p className="font-medium text-charcoal">Email</p>
-                  <a
-                    href="mailto:hello@suntrail.travel"
-                    className="text-muted-foreground text-sm mt-0.5 hover:text-terracotta transition-colors"
-                  >
-                    nfo@suntrailts.com
-                  </a>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-4">
-                <span className="size-11 rounded-full bg-forest/5 grid place-items-center shrink-0">
-                  <Clock className="size-5 text-terracotta" />
-                </span>
-                <div>
-                  <p className="font-medium text-charcoal">Horaires</p>
-                  <p className="text-muted-foreground text-sm mt-0.5">
-                    Lun — Ven : 9h30 — 18h00
-                    <br />
-                    Sam : 09h30 — 15h00
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            <div className="pt-6 border-t border-border">
-              <p className="eyebrow mb-4">Réponse garantie</p>
-              <p className="text-sm text-muted-foreground leading-relaxed">
-                Nous vous répondons sous 24h ouvrées avec une première esquisse
-                d'itinéraire personnalisé, sans engagement.
-              </p>
-            </div>
-          </div>
-
-          {/* Form column */}
-          <div className="lg:col-span-8">
+      {/* Form and Info */}
+      <section className="bg-[#EFEAE0] py-20 lg:py-28">
+        <div className="container-x">
+          <div className="grid gap-8 lg:grid-cols-[minmax(0,1.55fr)_380px] lg:items-start">
             <ContactForm />
+
+            <aside className="space-y-6">
+              <div className="overflow-hidden rounded-xl border border-[#DED8CB] bg-white">
+                <div className="bg-[#BA6827] px-6 py-5 text-white">
+                  <h3 className="mb-1 text-base font-semibold text-white">
+                    Contactez-nous directement
+                  </h3>
+                  <p className="mb-0 text-xs text-white/75">
+                    Disponible 7 jours sur 7
+                  </p>
+                </div>
+                <div>
+                  {contactItems.map((item) => (
+                    <div
+                      key={item.label}
+                      className="flex items-start gap-3 border-b border-[#DED8CB] px-5 py-4 last:border-b-0"
+                    >
+                      <span className="flex h-8 w-8 min-w-8 items-center justify-center rounded-full bg-[#EFEAE0] text-[#BA6827]">
+                        <item.icon className="h-4 w-4" />
+                      </span>
+                      <div className="text-sm leading-6 text-[#5F665E] [&_a]:text-[#BA6827] [&_a]:no-underline hover:[&_a]:underline">
+                        <strong className="mb-0.5 block text-[12px] font-semibold uppercase tracking-[0.04em] text-[#1B2420]">
+                          {item.label}
+                        </strong>
+                        {item.content}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="overflow-hidden rounded-xl border border-[#DED8CB] bg-white">
+                <div className="border-b border-[#DED8CB] bg-[#F7F3EA] px-6 py-5">
+                  <h4 className="mb-0 text-base font-semibold text-[#1B2420]">
+                    Pourquoi nous faire confiance ?
+                  </h4>
+                </div>
+                <div>
+                  {trustItems.map(([title, text]) => (
+                    <div
+                      key={title}
+                      className="flex items-start gap-3 border-b border-[#DED8CB] px-5 py-4 last:border-b-0"
+                    >
+                      <span className="flex h-7 w-7 min-w-7 items-center justify-center rounded-full bg-[#EFEAE0] text-[#BA6827]">
+                        <CheckCircle2 className="h-4 w-4" />
+                      </span>
+                      <div>
+                        <p className="mb-0 text-sm font-semibold leading-5 text-[#1B2420]">
+                          {title}
+                        </p>
+                        <p className="mb-0 text-xs leading-5 text-[#5F665E]">
+                          {text}
+                        </p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </aside>
           </div>
-        </div>
-      </section>
-
-      {/* Trust section */}
-      <section className="py-20 lg:py-28 bg-ivory">
-        <div className="container-x">
-          <div className="max-w-7xl mx-auto bg-card border border-border rounded-2xl p-8 lg:p-12 shadow-sm">
-            <h3 className="text-3xl text-center mb-10">
-              Pourquoi nous faire confiance ?
-            </h3>
-
-            <div className="grid sm:grid-cols-2 gap-6">
-              <div className="flex items-start gap-4">
-                <CheckCircle2 className="size-6 text-terracotta shrink-0 mt-0.5" />
-                <div>
-                  <p className="font-medium text-charcoal">
-                    Agence locale depuis plus de 10 ans
-                  </p>
-                  <p className="text-muted-foreground text-sm">
-                    Basée à Windhoek, Namibie
-                  </p>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-4">
-                <CheckCircle2 className="size-6 text-terracotta shrink-0 mt-0.5" />
-                <div>
-                  <p className="font-medium text-charcoal">
-                    Réponse garantie sous 24 heures
-                  </p>
-                  <p className="text-muted-foreground text-sm">7 jours sur 7</p>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-4">
-                <CheckCircle2 className="size-6 text-terracotta shrink-0 mt-0.5" />
-                <div>
-                  <p className="font-medium text-charcoal">
-                    Devis 100 % gratuit, sans engagement
-                  </p>
-                  <p className="text-muted-foreground text-sm">
-                    Aucun frais de dossier
-                  </p>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-4">
-                <CheckCircle2 className="size-6 text-terracotta shrink-0 mt-0.5" />
-                <div>
-                  <p className="font-medium text-charcoal">
-                    Experts de 6 destinations africaines
-                  </p>
-                  <p className="text-muted-foreground text-sm">
-                    Namibie, Botswana, Rwanda, Zimbabwe, Zambie, Mozambique
-                  </p>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-4 sm:col-span-2 justify-center">
-                <CheckCircle2 className="size-6 text-terracotta shrink-0 mt-0.5" />
-                <div>
-                  <p className="font-medium text-charcoal">
-                    Note 5/5 sur l'ensemble de nos avis
-                  </p>
-                  <p className="text-muted-foreground text-sm">
-                    Itinéraires sur mesure, paiements sécurisés
-                  </p>
-                </div>
-              </div>
+          {/* Map */}
+          <div className="max-5xl mx-auto items-center mt-20 rounded-2xl shadow-md">
+            <div className="overflow-hidden rounded-xl border border-[#DED8CB] bg-white">
+              <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d6196.837546312022!2d17.06485180606609!3d-22.554343967533317!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1c0b1b64785d7599%3A0x4307f0e7e66e1866!2sSuntrail%20Tours%20%26%20Safaris%20%7C%20Agence%20de%20Voyage%20Namibie!5e0!3m2!1sen!2sna!4v1780650198023!5m2!1sen!2sna"
+                title="Suntrail Tours - Windhoek, Namibie"
+                className="block h-[360px] w-full border-0"
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                allowFullScreen
+              />
             </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Map decorative band */}
-      <section className="h-80 lg:h-96 w-full relative overflow-hidden bg-charcoal">
-        <div className="container-x">
-          <div className="rounded-2xl overflow-hidden">
-            <iframe
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d6196.837546312022!2d17.06485180606609!3d-22.554343967533317!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1c0b1b64785d7599%3A0x4307f0e7e66e1866!2sSuntrail%20Tours%20%26%20Safaris%20%7C%20Agence%20de%20Voyage%20Namibie!5e0!3m2!1sen!2sna!4v1780650198023!5m2!1sen!2sna"
-              width="600"
-              height="450"
-              loading="lazy"
-              className="w-full rounded-2xl"
-            ></iframe>
           </div>
         </div>
       </section>
 
       <Footer1 />
-    </>
+    </main>
   );
 }
-
-export default page;

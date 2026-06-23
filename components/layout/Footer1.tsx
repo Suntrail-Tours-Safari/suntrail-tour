@@ -94,6 +94,12 @@ function Footer1() {
                 </svg>
                 <Link href="/destination/mozambique">Mozambique</Link>
               </li>
+              <li className="inline-flex gap-1 text-white">
+                <svg viewBox="0 0 24 24" fill="white" className="h-10 w-10">
+                  <path d="M9 18l6-6-6-6" />
+                </svg>
+                <Link href="/destination/rwanda">Rwanda</Link>
+              </li>
             </ul>
           </div>
           <div>

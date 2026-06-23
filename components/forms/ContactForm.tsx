@@ -1,118 +1,220 @@
-"use client"
+﻿"use client";
 
-import React, { useState } from 'react'
-import { Phone, Mail, MapPin, Clock, Send, ArrowRight } from "lucide-react";
+import { ArrowUpRight, Clock3, Send } from "lucide-react";
+import { useState } from "react";
 
-function ContactForm() {
-     const [submitted, setSubmitted] = useState(false);
+import { Button } from "@/components/ui/button";
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
+const fieldLabelClassName =
+  "mb-2 block text-[12px] font-semibold uppercase leading-none tracking-[0.05em] text-[#1B2420]";
+const fieldControlClassName =
+  "h-auto w-full rounded-lg border-[1.5px] border-[#DED8CB] bg-[#FBF9F4] px-4 py-[11px] text-sm font-normal leading-6 text-[#1B2420] shadow-none outline-none transition placeholder:text-[#5F665E] focus:border-[#BA6827] focus:bg-white focus:ring-3 focus:ring-[#BA6827]/10";
+const selectClassName = `${fieldControlClassName} cursor-pointer appearance-none bg-[url("data:image/svg+xml,%3Csvg_width='12'_height='8'_viewBox='0_0_12_8'_xmlns='http://www.w3.org/2000/svg'%3E%3Cpath_d='M1_1l5_5_5-5'_stroke='%23BA6827'_stroke-width='1.5'_fill='none'_stroke-linecap='round'/%3E%3C/svg%3E")] bg-[length:12px_8px] bg-[right_14px_center] bg-no-repeat pr-10`;
+
+function RequiredMark() {
+  return <span className="ml-0.5 text-[#BA6827]">*</span>;
+}
+
+function FormSection({
+  title,
+  children,
+  isLast = false,
+}: {
+  title: string;
+  children: React.ReactNode;
+  isLast?: boolean;
+}) {
+  return (
+    <section
+      className={
+        isLast
+          ? "mb-0 pb-0"
+          : "mb-9 border-b border-[#DED8CB] pb-[30px]"
+      }
+    >
+      <h4 className="mb-[22px] border-l-[3px] border-[#BA6827] pl-3.5 text-lg font-semibold leading-tight text-[#1B2420]">
+        {title}
+      </h4>
+      {children}
+    </section>
+  );
+}
+
+export default function ContactForm() {
+  const [submitted, setSubmitted] = useState(false);
+
+  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
     setSubmitted(true);
   };
 
+  if (submitted) {
+    return (
+      <div className="rounded-[10px] bg-[#FBF9F4] px-6 py-16 text-center md:px-9">
+        <span className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-[#BA6827]/10 text-[#BA6827]">
+          <Send className="h-7 w-7" />
+        </span>
+        <h3 className="mb-3 text-3xl font-semibold text-[#1B2420]">
+          Message envoye
+        </h3>
+        <p className="mx-auto max-w-md text-sm leading-7 text-[#5F665E]">
+          Merci pour votre message. Un conseiller Suntrail vous contactera dans
+          les plus brefs delais pour affiner votre projet de voyage.
+        </p>
+      </div>
+    );
+  }
+
   return (
-    
-    <div>
-        <div className="bg-card border border-border rounded-2xl p-8 lg:p-12 shadow-sm">
-                {submitted ? (
-                  <div className="text-center py-12">
-                    <span className="size-16 grid place-items-center rounded-full bg-forest/5 mx-auto mb-6">
-                      <Send className="size-7 text-terracotta" />
-                    </span>
-                    <h3 className="text-3xl mb-3">Message envoyé</h3>
-                    <p className="text-muted-foreground max-w-md mx-auto leading-relaxed">
-                      Merci pour votre message. Un conseiller Suntrail vous contactera dans les plus brefs délais pour affiner votre projet de voyage.
-                    </p>
-                    <a href="/" className="btn-primary mt-8 inline-flex">
-                      Retour à l'accueil <ArrowRight className="size-4" />
-                    </a>
-                  </div>
-                ) : (
-                    <form onSubmit={handleSubmit} className="space-y-6">
-                    <div>
-                      <h3 className="text-2xl mb-1">Écrivez-nous</h3>
-                      <p className="text-muted-foreground text-sm">Remplissez le formulaire ci-dessous et nous reprendrons contact avec vous rapidement.</p>
-                    </div>
+    <div className="rounded-[10px] bg-[#FBF9F4] px-6 py-10 md:px-9">
+      <div className="mb-10">
+        <div className="sub-title">Agence locale · Windhoek · Namibie</div>
+        <h3 className="mb-0 text-3xl font-semibold leading-tight text-[#1B2420] md:text-4xl">
+          Ecrivez-nous
+        </h3>
+        <p className="mt-4 max-w-3xl text-sm leading-7 text-[#5F665E]">
+          Remplissez le formulaire ci-dessous et nous reprendrons contact avec
+          vous rapidement. Notre equipe vous repond sous{" "}
+          <span className="text-[#BA6827]">24 heures</span>.
+        </p>
+      </div>
 
-                    <div className="grid sm:grid-cols-2 gap-5">
-                      <div className="space-y-2">
-                        <label htmlFor="name" className="text-sm font-medium">Nom complet</label>
-                        <input
-                          id="name"
-                          type="text"
-                          required
-                          placeholder="Jean Dupont"
-                          className="w-full rounded-xl border border-input bg-background px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-ring transition"
-                        />
-                      </div>
-                      <div className="space-y-2">
-                        <label htmlFor="email" className="text-sm font-medium">Email</label>
-                        <input
-                          id="email"
-                          type="email"
-                          required
-                          placeholder="jean@email.com"
-                          className="w-full rounded-xl border border-input bg-background px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-ring transition"
-                        />
-                      </div>
-                    </div>
+      <form onSubmit={handleSubmit} noValidate>
+        <FormSection title="1. Vos informations">
+          <div className="grid grid-cols-1 gap-x-4 gap-y-5 md:grid-cols-2">
+            <div>
+              <label htmlFor="name" className={fieldLabelClassName}>
+                Nom complet <RequiredMark />
+              </label>
+              <input
+                id="name"
+                name="Nom"
+                type="text"
+                required
+                placeholder="Jean Dupont"
+                className={fieldControlClassName}
+              />
+            </div>
+            <div>
+              <label htmlFor="email" className={fieldLabelClassName}>
+                Adresse e-mail <RequiredMark />
+              </label>
+              <input
+                id="email"
+                name="Email"
+                type="email"
+                required
+                placeholder="jean@email.com"
+                className={fieldControlClassName}
+              />
+            </div>
+            <div>
+              <label htmlFor="phone" className={fieldLabelClassName}>
+                Telephone / WhatsApp
+              </label>
+              <input
+                id="phone"
+                name="Telephone"
+                type="tel"
+                placeholder="+33 6 00 00 00 00"
+                className={fieldControlClassName}
+              />
+            </div>
+            <div>
+              <label htmlFor="country" className={fieldLabelClassName}>
+                Pays d&apos;origine
+              </label>
+              <input
+                id="country"
+                name="Pays"
+                type="text"
+                placeholder="France"
+                className={fieldControlClassName}
+              />
+            </div>
+          </div>
+        </FormSection>
 
-                    <div className="space-y-2">
-                      <label htmlFor="subject" className="text-sm font-medium">Sujet</label>
-                      <select
-                        id="subject"
-                        required
-                        className="w-full rounded-xl border border-input bg-background px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-ring transition appearance-none"
-                      >
-                        <option value="">Choisissez un sujet</option>
-                        <option value="devis">Demande de devis personnalisé</option>
-                        <option value="info">Renseignements sur une destination</option>
-                        <option value="existing">Modifier une réservation existante</option>
-                        <option value="other">Autre</option>
-                      </select>
-                    </div>
+        <FormSection title="2. Votre demande">
+          <div className="grid grid-cols-1 gap-x-4 gap-y-5 md:grid-cols-2">
+            <div>
+              <label htmlFor="subject" className={fieldLabelClassName}>
+                Sujet <RequiredMark />
+              </label>
+              <select id="subject" required className={selectClassName}>
+                <option value="">Choisissez un sujet</option>
+                <option value="devis">Demande de devis personnalise</option>
+                <option value="info">Renseignements sur une destination</option>
+                <option value="existing">Modifier une reservation existante</option>
+                <option value="other">Autre</option>
+              </select>
+            </div>
+            <div>
+              <label htmlFor="destination" className={fieldLabelClassName}>
+                Destination d&apos;interet
+              </label>
+              <select id="destination" className={selectClassName}>
+                <option value="">Selectionnez une destination</option>
+                <option value="namibie">Namibie</option>
+                <option value="botswana">Botswana</option>
+                <option value="mozambique">Mozambique</option>
+                <option value="rwanda">Rwanda</option>
+                <option value="zambie">Zambie</option>
+                <option value="zimbabwe">Zimbabwe</option>
+                <option value="multi">Circuit multi-pays</option>
+              </select>
+            </div>
+            <div className="md:col-span-2">
+              <label htmlFor="message" className={fieldLabelClassName}>
+                Votre message <RequiredMark />
+              </label>
+              <textarea
+                id="message"
+                name="Message"
+                required
+                placeholder="Decrivez vos envies, vos dates envisagees, votre budget approximatif..."
+                className={`${fieldControlClassName} min-h-[150px] resize-y`}
+              />
+            </div>
+          </div>
+        </FormSection>
 
-                    <div className="space-y-2">
-                      <label htmlFor="destination" className="text-sm font-medium">Destination d'intérêt</label>
-                      <select
-                        id="destination"
-                        className="w-full rounded-xl border border-input bg-background px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-ring transition appearance-none"
-                      >
-                        <option value="">Sélectionnez une destination (optionnel)</option>
-                        <option value="namibie">Namibie</option>
-                        <option value="botswana">Botswana</option>
-                        <option value="mozambique">Mozambique</option>
-                        <option value="rwanda">Rwanda</option>
-                        <option value="zambie">Zambie</option>
-                        <option value="zimbabwe">Zimbabwe</option>
-                        <option value="multi">Circuit multi-pays</option>
-                      </select>
-                    </div>
+        <FormSection title="3. Confidentialite" isLast>
+          <label className="flex items-start gap-3 pt-1">
+            <input
+              type="checkbox"
+              required
+              className="mt-0.5 h-[18px] w-[18px] min-w-[18px] rounded border-[1.5px] border-[#BA6827] bg-white accent-[#BA6827]"
+            />
+            <span className="text-[13px] leading-6 text-[#5F665E]">
+              J&apos;accepte que Suntrail Tours &amp; Safaris utilise les
+              informations soumises pour me contacter au sujet de ma demande.
+              Consultez notre{" "}
+              <a
+                href="/confidentialite"
+                className="text-[#BA6827] underline underline-offset-2"
+              >
+                politique de confidentialite
+              </a>
+              .
+            </span>
+          </label>
+        </FormSection>
 
-                    <div className="space-y-2">
-                      <label htmlFor="message" className="text-sm font-medium">Votre message</label>
-                      <textarea
-                        id="message"
-                        required
-                        rows={5}
-                        placeholder="Décrivez vos envies, vos dates envisagées, votre budget approximatif..."
-                        className="w-full rounded-xl border border-input bg-background px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-ring transition resize-none"
-                      />
-                    </div>
-
-                    <button type="submit" className="btn-primary w-full justify-center">
-                      Envoyer mon message <Send className="size-4" />
-                    </button>
-
-                    <p className="text-xs text-muted-foreground text-center">
-                      En envoyant ce formulaire, vous acceptez d'être recontacté par Suntrail dans le cadre de votre demande de voyage.
-                    </p>
-                </form>
-            )}
+        <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-[#DED8CB] pt-6">
+          <p className="mb-0 flex items-center gap-1.5 text-[13px] text-[#5F665E]">
+            <Clock3 className="h-4 w-4 text-[#BA6827]" />
+            Reponse sous 24 h &bull; 7 jours sur 7
+          </p>
+          <Button
+            type="submit"
+            className="rts-btn btn-primary with-arrow h-auto rounded-none px-6 py-4 text-sm font-semibold uppercase tracking-normal"
+          >
+            Envoyer mon message
+            <ArrowUpRight className="ml-2 h-4 w-4" />
+          </Button>
         </div>
+      </form>
     </div>
-  )
+  );
 }
-
-export default ContactForm
