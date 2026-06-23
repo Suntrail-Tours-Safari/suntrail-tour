@@ -102,7 +102,7 @@ const seasons = [
     weatherLabel: "Doux & ensoleillé",
     skyIcon: CloudSun,
     bgGradient: "from-[#25332C] to-[#364A3F]",
-    accentColor: "#fbbf24",
+    accentColor: "#5B7A6B",
     tempBar: 55,
     rainLevel: 1,
     highlights: [
@@ -129,7 +129,7 @@ const seasons = [
     weatherLabel: "Ensoleillé & sec",
     skyIcon: Sun,
     bgGradient: "from-[#1F2937] to-[#374151] ",
-    accentColor: "#f59e0b",
+    accentColor: "#60748A",
     tempBar: 78,
     rainLevel: 0,
     highlights: [
