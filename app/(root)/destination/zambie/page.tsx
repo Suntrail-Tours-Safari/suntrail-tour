@@ -1,7 +1,17 @@
 ﻿import Link from "next/link";
 import Image from "next/image";
 import Footer1 from "@/components/layout/Footer1";
-import { CheckCircle, ChevronRight, MapPin, Phone } from "lucide-react";
+import {
+  Building2,
+  CheckCircle,
+  ChevronRight,
+  Clock,
+  Globe2,
+  Map,
+  MapPin,
+  Phone,
+  Plane,
+} from "lucide-react";
 import {
   chooseReasons,
   circuits,
@@ -34,7 +44,7 @@ export default function NamibiePage() {
       {/* Hero Section */}
       <section className="relative min-h-[90vh] overflow-hidden bg-[#1B2420] px-6 py-28 text-white md:py-44">
         <Image
-          src="/assets/images/breadcrumb/01.webp"
+          src="/assets/images/destination/zambia/zambia.jpg"
           alt=""
           fill
           priority
@@ -151,7 +161,7 @@ export default function NamibiePage() {
             </div>
 
             {/* Image div - centered vertically */}
-            <div className="flex items-center justify-center h-full md:col-span-5 bg-[#F2F6F0] border-l-4 border-[#B47B2A] px-10">
+            <div className="flex items-center justify-center h-full md:col-span-5 bg-[#F2F6F0] border-l-4 border-[#2E6F3E] px-10">
               <span className="text-justify italic text-muted-foreground/80 block pl-4 ">
                 « En Zambie, le safari ne se regarde pas depuis un véhicule : il
                 se vit au pas, l'oreille tendue, dans le sillage d'un guide qui
@@ -328,7 +338,7 @@ export default function NamibiePage() {
               australe.
             </p>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
             {uniqueness.map((item, idx) => (
               <Card
                 key={idx}
@@ -520,8 +530,9 @@ export default function NamibiePage() {
 
                 <p className="mt-5 max-w-3xl text-base leading-8 text-white/78 md:text-lg">
                   Autotour en liberté, safari guidé privé, lodges de charme ou
-                  extension Botswana : notre équipe basée à Windhoek conçoit un
-                  voyage fluide, réaliste et entièrement adapté à votre rythme.
+                  extension vers le Botswana : notre équipe basée à Windhoek
+                  conçoit un voyage en Zambie fluide, réaliste et entièrement
+                  adapté à votre rythme.
                 </p>
               </div>
 
@@ -539,7 +550,7 @@ export default function NamibiePage() {
       </section>
 
       {/*Entry conditions */}
-      <section className=" bg-[#FBF9F4] py-20 text-white lg:py-28">
+      {/* <section className=" bg-[#FBF9F4] py-20 text-white lg:py-28">
         <div className="container-x">
           <div className="max-w-4xl lg:max-w-5xl mx-auto text-center items-center mb-10">
             <span className="inline-flex gap-4 items-center text-md text-[#BA6827]">
@@ -558,7 +569,7 @@ export default function NamibiePage() {
             </p>
           </div>
 
-          {/* Content Grid */}
+          
           <div className="mt-16 grid gap-6 md:grid-cols-3">
             {entryConditions.map((item, index) => (
               <div
@@ -569,14 +580,13 @@ export default function NamibiePage() {
                   {String(index + 1).padStart(2, "0")}
                 </div>
 
-                {/* Icon with unique colors */}
-                {/* <div
-                              className={`mb-6 flex h-20 w-20 items-center justify-center rounded-2xl transition duration-300 group-hover:bg-[#BA6827] group-hover:text-white ${item.iconBg} ${item.iconRing}`}
-                            >
-                              <item.icon
-                                className={`h-15 w-15 transition duration-300 ${item.iconColor} group-hover:text-white`}
-                              />
-                            </div> */}
+                <div
+                  className={`mb-6 flex h-20 w-20 items-center justify-center rounded-2xl transition duration-300 group-hover:bg-[#BA6827] group-hover:text-white ${item.iconBg} ${item.iconRing}`}
+                >
+                  <item.icon
+                    className={`h-15 w-15 transition duration-300 ${item.iconColor} group-hover:text-white`}
+                  />
+                </div>
 
                 <h3 className="text-xl font-semibold">{item.title}</h3>
 
@@ -587,7 +597,7 @@ export default function NamibiePage() {
             ))}
           </div>
         </div>
-      </section>
+      </section> */}
 
       {/* Camps & Lodges */}
       <section className="bg-[#E3DAC4] py-20 lg:py-28">
@@ -638,9 +648,9 @@ export default function NamibiePage() {
       </section>
 
       {/* Where is Zambia */}
-      <section className="bg-[#E3DAC4] py-20 lg:py-28">
+      <section className="bg-[#E3DAC4] py-16 lg:py-20">
         <div className="container-x">
-          <div className="max-w-4xl lg:max-w-5xl mx-auto text-center items-center mb-10">
+          <div className="max-w-4xl lg:max-w-5xl mx-auto text-center items-center mb-8">
             <span className="inline-flex gap-4 items-center text-md text-[#BA6827]">
               <Image
                 width={30}
@@ -652,34 +662,50 @@ export default function NamibiePage() {
             </span>
             <h2>Où se trouve la Zambie ?</h2>
           </div>
-          <div className="grid gap-10 lg:grid-cols-[0.92fr_1.08fr] lg:items-stretch">
-            <div className="flex flex-col justify-between rounded-2xl bg-[#1B2420] p-7 text-white shadow-2xl shadow-black/10 md:p-10">
+          <div className="grid gap-8 lg:grid-cols-[0.92fr_1.08fr] lg:items-stretch">
+            <div className="flex flex-col justify-between rounded-2xl bg-[#1B2420] p-6 text-white shadow-2xl shadow-black/10 md:p-8">
               <div>
-                <div className="mt-7 space-y-5 text-base leading-8 text-white/78">
+                <div className="mt-5 space-y-4 text-sm leading-7 text-white/78">
                   <p>
                     Un carrefour de l'Afrique australe. Pays enclavé en forme de
                     papillon, la Zambie partage ses frontières avec huit pays —
-                    l'un des chiffres les plus élevés du continent : République
-                    démocratique du Congo, Tanzanie, Malawi, Mozambique,
-                    Zimbabwe, Botswana, Namibie et Angola.
+                    l'un des chiffres les plus élevés du continent : la
+                    République démocratique du Congo, la Tanzanie, le Malawi, le
+                    Mozambique, le Zimbabwe, le Botswana, la Namibie et
+                    l'Angola.
                   </p>
                   <p>
                     Le plateau zambien, situé entre 1 000 et 1 600 mètres
                     d'altitude, est traversé par le fleuve Zambèze et son
                     principal affluent, la Luangwa. Cette géographie de plateaux
                     et de vallées explique la richesse de ses parcs nationaux,
-                    qui couvrent environ 30% du territoire.
+                    qui couvrent environ 30 % du territoire.
                   </p>
                 </div>
               </div>
 
-              {/* <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3">
-                {geographyStats.map((stat) => (
+              <div className="mt-6 grid grid-cols-2 gap-2 sm:grid-cols-3">
+                {[
+                  { label: "Capitale", value: "Lusaka", icon: Building2 },
+                  { label: "Superficie", value: "752 618 km²", icon: Map },
+                  { label: "Fuseau", value: "CAT (GMT+2)", icon: Clock },
+                  {
+                    label: "Vol depuis Paris",
+                    value: "12 à 14 h",
+                    icon: Plane,
+                  },
+                  { label: "Statut", value: "Pays enclavé", icon: Globe2 },
+                  {
+                    label: "Frontières",
+                    value: "8 pays voisins",
+                    icon: MapPin,
+                  },
+                ].map((stat) => (
                   <div
                     key={stat.label}
-                    className="rounded-xl border border-white/10 bg-white/[0.06] p-4"
+                    className="rounded-xl border border-white/10 bg-white/[0.06] p-3"
                   >
-                    <stat.icon className="mb-3 h-5 w-5 text-[#D49A3A]" />
+                    <stat.icon className="mb-2 h-4 w-4 text-[#D49A3A]" />
                     <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-white/50">
                       {stat.label}
                     </p>
@@ -688,56 +714,66 @@ export default function NamibiePage() {
                     </p>
                   </div>
                 ))}
-              </div> */}
+              </div>
             </div>
 
-            <div className="relative overflow-hidden rounded-2xl border border-[#1B2420]/10 bg-[#FBF9F4] p-6 shadow-xl shadow-black/5 md:p-8">
-              <div className="grid gap-6 lg:grid-cols-[1fr_0.72fr] lg:items-stretch">
-                <div className="relative min-h-[430px] overflow-hidden rounded-xl border border-[#1B2420]/10 bg-[#D8CBB3] shadow-sm">
+            <div className="relative overflow-hidden rounded-2xl border border-[#1B2420]/10 bg-[#FBF9F4] p-4 shadow-xl shadow-black/5 md:p-4">
+              <div className="grid gap-4 lg:grid-cols-[1fr_0.72fr] lg:items-stretch">
+                <div className="relative min-h-[340px] overflow-hidden rounded-xl border border-[#1B2420]/10 bg-[#D8CBB3] shadow-sm">
                   <iframe
-                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d7528853.644870677!2d13.074479282487411!3d-22.869140507226508!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1bf53c7e6ed37521%3A0xd3b9e5a5a8ecb261!2sNamibia!5e0!3m2!1sen!2sna!4v1782133168670!5m2!1sen!2sna"
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d7959293.213417743!2d22.5596833212525!3d-13.075490220249142!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1940f4a5fcfc0b71%3A0xf19ff9ac7e583e45!2sZambia!5e0!3m2!1sen!2sna!4v1782308562483!5m2!1sen!2sna"
                     width="600"
                     height="450"
                     style={{ border: 0 }}
                     allowFullScreen
                     loading="lazy"
                     referrerPolicy="no-referrer-when-downgrade"
-                    title="Carte Google Maps de la Namibie"
-                    className="h-full min-h-[430px] w-full"
+                    title="Carte Google Maps de la Zambie"
+                    className="h-full min-h-[340px] w-full"
                   />
                 </div>
-                <div className="flex flex-col justify-between gap-5">
-                  <div className="rounded-xl border border-[#1B2420]/10 bg-white p-5">
+                <div className="flex flex-col justify-between gap-4">
+                  <div className="rounded-xl border border-[#1B2420]/10 bg-white p-4">
                     <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#BA6827]">
                       Frontières
                     </p>
-                    <div className="mt-4 space-y-3">
-                      {/* {namibiaBorders.map((border) => (
+                    <div className="mt-3 space-y-2">
+                      {[
+                        { name: "RDC", detail: "frontière nord" },
+                        { name: "Tanzanie", detail: "nord-est" },
+                        { name: "Malawi", detail: "est" },
+                        { name: "Mozambique", detail: "sud-est" },
+                        { name: "Zimbabwe", detail: "sud" },
+                        { name: "Botswana", detail: "sud" },
+                        { name: "Namibie", detail: "sud-ouest" },
+                        { name: "Angola", detail: "ouest" },
+                      ].map((border) => (
                         <div
                           key={border.name}
-                          className="flex items-start justify-between gap-4 border-b border-[#1B2420]/10 pb-3 last:border-0 last:pb-0"
+                          className="flex items-start justify-between gap-4 border-b border-[#1B2420]/10 pb-2 last:border-0 last:pb-0"
                         >
-                          <span className="font-display text-xl font-bold text-[#1B2420]">
+                          <span className="font-display text-lg font-bold text-[#1B2420]">
                             {border.name}
                           </span>
                           <span className="text-right text-xs font-semibold uppercase tracking-[0.12em] text-[#1B2420]/55">
                             {border.detail}
                           </span>
                         </div>
-                      ))} */}
+                      ))}
                     </div>
                   </div>
 
-                  <div className="rounded-xl bg-[#B47B2A] p-5 text-white">
+                  <div className="rounded-xl bg-[#B47B2A] p-4 text-white">
                     <p className="text-xs font-bold uppercase tracking-[0.18em] text-white">
-                      Repère clé
+                      Sécurité
                     </p>
-                    <p className="mt-3 text-2xl font-display font-bold text-white">
-                      Le Namib longe toute la côte atlantique.
+                    <p className="mt-2 text-xl font-display font-bold text-white">
+                      Briefing systématique avant chaque étape.
                     </p>
-                    <p className="mt-3 text-sm leading-6 text-white">
-                      Ce désert vieux d'environ 55 millions d'années façonne
-                      l'identité du pays et ses itinéraires les plus iconiques.
+                    <p className="mt-2 text-sm leading-6 text-white">
+                      Dans les réserves, les consignes des guides doivent être
+                      rigoureusement respectées, en particulier lors des safaris
+                      à pied.
                     </p>
                   </div>
                 </div>

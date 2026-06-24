@@ -564,7 +564,7 @@ export default function NamibiePage() {
           </div>
         </div>
       </section>
-      
+
       {/*Entry conditions */}
       <section className=" bg-[#FBF9F4] py-20 text-white lg:py-28">
         <div className="container-x">
@@ -775,9 +775,9 @@ export default function NamibiePage() {
       </section>
 
       {/*Why Namibia with Suntrail */}
-      <section className="bg-[#FBF9F4]">
+      {/* <section className="bg-[#FBF9F4]">
         <WhySuntrail />
-      </section>
+      </section> */}
 
       {/* Namibia FAQS */}
       <section className="rts-faq-area carcamping rts-section-gapTop bg-[#EFEAE0] py-20 md:py-28">

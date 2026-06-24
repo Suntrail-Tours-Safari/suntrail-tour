@@ -24,64 +24,64 @@ export const info = [
 
 export const sites = [
   {
-    title: "Sossusvlei & DÃ©sert du Namib",
-    slug: "sossusvlei-desert-namib",
-    badge: "Incontournable",
-    location: "Centre-Ouest Namibie Â· Parc Namib-Naukluft",
-    image: "/assets/images/destination/namibia/sossusvlei.jpg",
-    text: "Les dunes orange et rouge de Sossusvlei sont l'emblÃ¨me de la Namibie. Certaines atteignent 300 mÃ¨tres de hauteur et font partie du plus ancien dÃ©sert du monde. Le lever du soleil sur Dune 45 ou Big Daddy est un spectacle gravÃ© Ã  jamais dans la mÃ©moire des voyageurs.",
+    title: "Chutes Victoria (côté zambien)",
+    slug: "chutes-victoria",
+    badge: "Spectacle naturel",
+    location: "Livingstone · Frontière Zimbabwe",
+    image: "/assets/images/destination/zambia/victoria-falls.jpg",
+    text: "Mosi-oa-Tunya, « la fumée qui tonne », est l'un des sites naturels les plus spectaculaires du monde. Le côté zambien, plus calme que son voisin zimbabwéen, offre des points de vue rapprochés sur les chutes et un accès direct au Zambèze pour les activités nautiques.",
     experiences:
-      "Escalade des dunes, Dead Vlei, survol en avion lÃ©ger, photographie aux premiÃ¨res lueurs.",
+      "Visite des chutes, Rafting, Croisière au coucher du soleil, Swing, Balades dans les gorges",
   },
   {
-    title: "Parc national d'Etosha",
-    slug: "parc-national-etosha",
-    badge: "Safari",
-    location: "Nord Namibie",
-    image: "/assets/images/destination/namibia/etosha.jpg",
-    text: "L'un des parcs les plus fascinants d'Afrique australe. Au cÅ“ur de l'immense pan salin d'Etosha, lions, Ã©lÃ©phants, rhinocÃ©ros noirs et lÃ©opards se rassemblent autour des points d'eau permanents. Les safaris y sont d'une efficacitÃ© redoutable, surtout en saison sÃ¨che.",
+    title: "South Luangwa",
+    slug: "south-luangwa",
+    badge: "Berceau du safari à pied",
+    location: "Est de la Zambie · Vallée de la Luangwa",
+    image: "/assets/images/destination/zambia/south-luangwa.jpg",
+    text: "Surnommée « la vallée aux léopards », South Luangwa est le parc national où le safari à pied a été inventé. Une densité exceptionnelle de léopards, de fortes populations d'éléphants et de buffles, ainsi que des guides parmi les plus expérimentés d'Afrique.",
     experiences:
-      "Safari 4x4, observation nocturne aux points d'eau Ã©clairÃ©s, rencontre avec le rhinocÃ©ros noir.",
+      "Safari à pied avec guide armé, Safari de nuit, Observation des léopards, Safaris en mokoro saisonniers",
   },
   {
-    title: "Fish River Canyon",
-    slug: "fish-river-canyon",
-    badge: "Grand Canyon",
-    location: "Sud Namibie Â· 550 km de long",
-    image: "/assets/images/destination/namibia/Fish-River-Canyon.jpg",
-    text: "DeuxiÃ¨me plus grand canyon du monde aprÃ¨s le Grand Canyon amÃ©ricain, le Fish River Canyon est une merveille gÃ©ologique taillÃ©e sur des millions d'annÃ©es. Long de 550 km et profond de 550 m, il offre des panoramas vertigineux et une randonnÃ©e mythique de 5 jours pour les aventuriers.",
+    title: "Bas-Zambèze",
+    slug: "bas-zambeze",
+    badge: "Safari fluvial",
+    location: "Sud-Est · Face au parc de Mana Pools",
+    image: "/assets/images/destination/zambia/lower-zambezi.jpg",
+    text: "Le parc national du Bas-Zambèze borde le fleuve face à Mana Pools, au Zimbabwe. C'est le territoire du safari en canoë, où l'on pagaie silencieusement entre les hippopotames et les troupeaux d'éléphants qui viennent boire au bord de l'eau.",
     experiences:
-      "Panoramas au lever du soleil, randonnÃ©e multi-jours (mai-sept.), thermes d'Ai-Ais.",
+      "Safari en canoë, Pêche au tigre, Safari à pied, Safari en bateau au coucher du soleil",
   },
   {
-    title: "CÃ´te des Squelettes",
-    slug: "cote-des-squelettes",
-    badge: "DÃ©sert cÃ´tier",
-    location: "Nord-Ouest Â· Atlantique",
-    image: "/assets/images/destination/namibia/skeleton-coast.jpg",
-    text: "L'une des cÃ´tes les plus sauvages et mystÃ©rieuses du monde. Ã‰paves de bateaux, squelettes de baleines, lions de mer et oryx dans un paysage de brume, de sable et d'ocÃ©an â€” la CÃ´te des Squelettes est une expÃ©rience Ã  part, accessible uniquement en avion ou en expÃ©dition guidÃ©e.",
+    title: "Parc national de Kafue",
+    slug: "parc-national-de-kafue",
+    badge: "Étendues sauvages",
+    location: "Centre-Ouest de la Zambie",
+    image: "/assets/images/destination/zambia/kafue.jpg",
+    text: "Avec ses 22 400 km², Kafue est l'un des plus grands parcs nationaux d'Afrique — et l'un des moins visités. Les plaines inondées de Busanga comptent parmi les meilleurs sites d'observation des prédateurs du continent.",
     experiences:
-      "Survol en avion charter, lions du dÃ©sert, phoques Ã  fourrure du Cap, Ã©paves historiques.",
+      "Safari en 4x4 sur les plaines de Busanga, Safari en bateau, Observation des lycaons et des lions, Safari à pied",
   },
   {
-    title: "Damaraland",
-    slug: "damaraland",
-    badge: "RhinocÃ©ros noirs",
-    location: "Nord-Ouest Namibie",
-    image: "/assets/images/destination/namibia/Damaraland.jpg",
-    text: "Paysage de montagnes dÃ©chiquetÃ©es, de savane sÃ¨che et de gravures rupestres vieilles de 6 000 ans, le Damaraland abrite la plus grande population libre de rhinocÃ©ros noirs au monde. Ã‰lÃ©phants du dÃ©sert, lions du dÃ©sert et lÃ©opards complÃ¨tent ce tableau d'une beautÃ© austÃ¨re et envoÃ»tante.",
+    title: "Parc national de Kasanka",
+    slug: "kasanka",
+    badge: "Migration spectaculaire",
+    location: "Centre-Nord de la Zambie",
+    image: "/assets/images/destination/zambia/kasanka.jpg",
+    text: "Chaque année entre octobre et décembre, Kasanka accueille la plus grande migration de mammifères au monde : près de dix millions de chauves-souris frugivores envahissent les forêts du parc dans un spectacle unique.",
     experiences:
-      "Suivi Ã  pied des rhinos noirs, gravures de Twyfelfontein (UNESCO), Ã©lÃ©phants du dÃ©sert.",
+      "Observation de la migration des chauves-souris, Safari à pied, Observation des sitatungas, Photographie animalière",
   },
   {
-    title: "Swakopmund",
-    slug: "swakopmund",
-    badge: "Aventure & DÃ©tente",
-    location: "CÃ´te atlantique ",
-    image: "/assets/images/destination/namibia/swakop.jpg",
-    text: "Ville cÃ´tiÃ¨re aux charmes germaniques, Swakopmund est la capitale des sports d'aventure namibiens. Entre sandboarding sur les dunes, quad dans le dÃ©sert, excursions en kayak avec les phoques et dÃ®ner au bord de l'Atlantique, c'est une Ã©tape idÃ©ale pour recharger les Ã©nergies en plein autotour.",
+    title: "Parc national de Liuwa Plain",
+    slug: "liuwa-plain",
+    badge: "Afrique sauvage",
+    location: "Ouest de la Zambie",
+    image: "/assets/images/destination/zambia/liuwa-plains.jpg",
+    text: "Liuwa Plain est l'une des dernières grandes étendues sauvages d'Afrique. Le parc est célèbre pour sa migration annuelle de gnous, ses vastes plaines inondables et ses couchers de soleil spectaculaires.",
     experiences:
-      "Sandboarding, quad dans le Namib, kayak avec phoques, architecture coloniale, gastronomie.",
+      "Observation de la migration des gnous, Safari en 4x4, Observation des hyènes et guépards, Photographie de paysages",
   },
 ];
 
@@ -178,7 +178,7 @@ export const circuits = [
     title: "South Luangwa & Bas-Zambèze",
     badge: "Best-seller",
     duration: "10 jours",
-    image: "/assets/images/destination/namibia/tour-namibie.jpg",
+    image: "/assets/images/destination/zambia/bas-zambeze.jpg",
     region: "Est et Sud-Est de la Zambie",
     text: "Le grand classique zambien : safaris à pied dans la vallée de la Luangwa, puis safaris en canoë et en bateau sur le Zambèze.",
     price: "3 690 €",
@@ -189,7 +189,7 @@ export const circuits = [
     title: "Zambèze Authentique",
     badge: "Fluvial",
     duration: "7 jours",
-    image: "/assets/images/destination/namibia/tour-guide.jpg",
+    image: "/assets/images/destination/zambia/zambeze-authentic.jpg",
     region: "Bas-Zambèze",
     text: "Une semaine entièrement dédiée au fleuve — canoë, pêche au tigre et safaris à pied dans un camp exclusif face à Mana Pools.",
     price: "4 190 €",
@@ -200,7 +200,7 @@ export const circuits = [
     title: "Grand Tour Zambie",
     badge: "Complet",
     duration: "14 jours",
-    image: "/assets/images/destination/namibia/grand-tour.jpg",
+    image: "/assets/images/destination/zambia/grand-tour-zambie.jpg",
     region: "South Luangwa · Kafue · Livingstone",
     text: "South Luangwa, les plaines de Busanga au Kafue et les chutes Victoria — pour vivre chaque facette du pays, de la brousse au fleuve.",
     price: "5 490 €",
@@ -211,7 +211,7 @@ export const circuits = [
     title: "Zambie & Chutes Victoria",
     badge: "Combiné",
     duration: "12 jours",
-    image: "/assets/images/destination/namibia/heroImg1.jpg",
+    image: "/assets/images/destination/zambia/victoria-falls-2.jpg",
     region: "Zambie · Zimbabwe",
     text: "South Luangwa et le Bas-Zambèze côté zambien, combinés avec une étape aux chutes Victoria pour un voyage complet entre brousse et fleuve.",
     price: "4 290 €",
@@ -278,7 +278,7 @@ export const accommodations = [
     category: "Camp emblÃ©matique",
     rating: 4.7,
     reviewCount: 286,
-    image: "/assets/images/destination/namibia/heroImg1.jpg",
+    image: "/assets/images/destination/zambia/mfuwe.jpg",
     gallery: [
       "/assets/images/destination/namibia/heroImg1.jpg",
       "/assets/images/destination/namibia/heroImg2.jpg",
@@ -295,7 +295,7 @@ export const accommodations = [
     category: "Lodge Ã©co-luxe",
     rating: 4.8,
     reviewCount: 198,
-    image: "/assets/images/destination/namibia/heroImg2.jpg",
+    image: "/assets/images/destination/zambia/camp-chinzombo.jpg",
     gallery: [
       "/assets/images/destination/namibia/heroImg2.jpg",
       "/assets/images/destination/namibia/heroImg1.jpg",
@@ -312,7 +312,7 @@ export const accommodations = [
     category: "Camp pionnier",
     rating: 4.9,
     reviewCount: 231,
-    image: "/assets/images/destination/namibia/heroImg1.jpg",
+    image: "/assets/images/destination/zambia/chiawa-camp.jpg",
     gallery: [
       "/assets/images/destination/namibia/heroImg1.jpg",
       "/assets/images/destination/namibia/heroImg2.jpg",
@@ -329,7 +329,7 @@ export const accommodations = [
     category: "Camp de saison",
     rating: 4.8,
     reviewCount: 164,
-    image: "/assets/images/destination/namibia/heroImg2.jpg",
+    image: "/assets/images/destination/zambia/shumba-camp.jpg",
     gallery: [
       "/assets/images/destination/namibia/heroImg2.jpg",
       "/assets/images/destination/namibia/heroImg1.jpg",
@@ -346,7 +346,7 @@ export const accommodations = [
     category: "Lodge de charme",
     rating: 4.7,
     reviewCount: 312,
-    image: "/assets/images/destination/namibia/heroImg1.jpg",
+    image: "/assets/images/destination/zambia/tongabezi-camp.jpg",
     gallery: [
       "/assets/images/destination/namibia/heroImg1.jpg",
       "/assets/images/destination/namibia/heroImg2.jpg",
@@ -359,32 +359,36 @@ export const accommodations = [
 ];
 export const seasons = [
   {
-    period: "Novembre - Janvier",
-    title: "DÃ©but de saison verte",
-    text: "Les premiÃ¨res pluies transforment le nord en paysage verdoyant. LumiÃ¨re photographique somptueuse, naissances animales, moins de touristes. La chaleur est intense dans le dÃ©sert (35-40Â°C) mais les cÃ´tes restent tempÃ©rÃ©es. Excellente pÃ©riode pour les oiseaux migrateurs.",
-    tags: ["Oiseaux", "Photographie", "Prix rÃ©duits"],
+    period: "Novembre — Janvier",
+    title: "Début des pluies",
+    text: "Novembre est souvent le mois le plus chaud de l'année, juste avant l'arrivée des premières pluies. Les orages de fin de journée offrent une lumière spectaculaire. Certains camps de brousse commencent à fermer en décembre.",
+    tags: ["Ciels d'orage", "Avant-saison verte"],
   },
   {
-    period: "FÃ©vrier - Avril",
-    title: "Saison des pluies",
-    text: "Saison humide, chaleur intense dans le dÃ©sert. Les chutes de pluie sont brÃ¨ves et surtout localisÃ©es au nord. Le paysage est verdoyant et les bÃ©bÃ©s animaux abondants. Etosha est accessible mais les dunes sont plus sombres sous les ciels couverts.",
-    tags: ["Faune juvÃ©nile", "Verdure", "Tarifs bas"],
+    period: "Février — Avril",
+    title: "Cœur des pluies",
+    text: "Cœur de la saison des pluies : les rivières sont en crue, la végétation atteint son maximum et de nombreux camps du Bas-Zambèze et de South Luangwa ferment temporairement. Excellente période pour la photographie d'orage et les tarifs les plus bas.",
+    tags: ["Camps fermés", "Tarifs les plus bas"],
   },
   {
-    period: "Mai - Juillet",
-    title: "DÃ©but de saison sÃ¨che",
-    text: "TempÃ©ratures douces et agrÃ©ables, idÃ©ales pour l'autotour et la randonnÃ©e. Les dunes de Sossusvlei sont d'un rouge Ã©clatant sous les ciels bleus. Etosha commence Ã  s'animer aux points d'eau. PÃ©riode idÃ©ale pour le Fish River Canyon (accessible mai-septembre).",
-    tags: ["Autotour", "Canyon", "Dunes rouges"],
+    period: "Mai — Juillet",
+    title: "Saison fraîche et sèche",
+    text: "Réouverture progressive des camps de brousse. Les nuits peuvent descendre sous les 10°C à l'aube — prévoyez des couches chaudes pour les départs en safari. La végétation commence à se retirer, annonçant la meilleure période à venir.",
+    tags: ["Réouverture des camps", "Débuts des safaris à pied"],
   },
   {
-    period: "AoÃ»t - Octobre",
-    title: "Meilleure saison safari",
-    text: "La haute saison namibienne. La vÃ©gÃ©tation est clairsemÃ©e, les animaux concentrÃ©s aux points d'eau â€” spectacle garanti Ã  Etosha. Les dunes de Sossusvlei sont dans leur plus Ã©clatante beautÃ©. Chaleur intense en octobre mais les safaris sont incomparables. RÃ©servez trÃ¨s en avance.",
-    tags: ["Safari", "Etosha", "Dunes au maximum"],
+    period: "Août — Octobre",
+    title: "Top safari",
+    text: "La meilleure période pour les safaris à pied et en canoë : la végétation est clairsemée, la faune se concentre autour des points d'eau et le Zambèze est au plus bas. Octobre, le mois le plus chaud, offre une visibilité exceptionnelle malgré la chaleur. Réservez plusieurs mois à l'avance.",
+    tags: [
+      "Safaris à pied",
+      "Safaris en canoë",
+      "Faune concentrée",
+      "Chaleur croissante",
+    ],
     featured: true,
   },
 ];
-
 export const seasonStats = [
   { value: "35 - 45Â°C", label: "Ã‰tÃ© dÃ©sert (nov.-mars)" },
   { value: "5 - 25Â°C", label: "Hiver (mai-sept.)" },
@@ -395,35 +399,30 @@ export const seasonStats = [
 
 export const faqs = [
   {
-    question: "Autotour ou safari guidÃ© â€” comment choisir ?",
+    question: "Pourquoi certains camps ferment-ils une partie de l'année ?",
     answer:
-      "La Namibie est l'une des rares destinations africaines oÃ¹ les deux formules fonctionnent remarquablement bien. L'autotour convient parfaitement aux voyageurs autonomes qui souhaitent rouler Ã  leur rythme â€” les routes sont bien entretenues et les lodges facilement accessibles. Le safari guidÃ© privÃ© est idÃ©al si vous souhaitez approfondir votre comprÃ©hension de la faune et de la flore, bÃ©nÃ©ficier d'une interprÃ©tation naturaliste experte, ou si vous ne souhaitez pas gÃ©rer la logistique de conduite sur pistes. Chez Suntrail, nous concevons les deux formules et pouvons les combiner dans un mÃªme itinÃ©raire.",
+      "De nombreux camps de brousse en Zambie — notamment dans le Bas-Zambèze et les plaines de Busanga au Kafue — sont conçus pour la saison sèche et ferment pendant les pluies les plus fortes (généralement de décembre à mars), lorsque les pistes deviennent impraticables. C'est une particularité du pays à intégrer dans la planification de votre voyage.",
   },
   {
-    question: "La Namibie est-elle une destination adaptÃ©e aux familles ?",
+    question: "La Zambie est-elle adaptée aux familles ?",
     answer:
-      "Oui â€” la Namibie est l'une des meilleures destinations africaines pour les familles. Le parc d'Etosha se visite en vÃ©hicule (sans limite d'Ã¢ge), les routes sont sÃ»res et les lodges gÃ©nÃ©ralement accueillants pour les enfants. Les activitÃ©s comme le sandboarding Ã  Swakopmund, la baignade avec les phoques en kayak et les excursions aux dunes sont idÃ©ales pour les enfants. La Namibie est Ã©galement une destination plus sÃ©curisÃ©e (moins de risques de paludisme) que certains parcs d'Afrique de l'Est. Chez Suntrail, nous sÃ©lectionnons les Ã©tapes et les lodges adaptÃ©s Ã  chaque profil de famille.",
-  },
-
-  {
-    question:
-      "Peut-on combiner la Namibie avec d'autres pays d'Afrique australe ?",
-    answer: `Absolument â€” la Namibie s'associe parfaitement Ã  plusieurs destinations voisines. Les circuits multi-pays les plus populaires sont : :
-
-â€¢ Namibie + Botswana (Etosha + Okavango + Chobe) â€” le classique de l'Afrique australe
-â€¢ Namibie + Zimbabwe (Namib + Chutes Victoria)
-â€¢ Namibie + Botswana + Zimbabwe (le grand tour d'Afrique australe)
-â€¢ Namibie + Afrique du Sud (Windhoek + Cape Town + Kruger)
-
-Suntrail conÃ§oit ces circuits combinÃ©s avec la mÃªme exigence que les itinÃ©raires mono-pays â€” logistique fluide, hÃ©bergements cohÃ©rents, accompagnement de bout en bout.`,
+      "Sous certaines conditions. Le safari à pied, signature du pays, est généralement réservé aux adolescents et adultes pour des raisons de sécurité. Certains camps acceptent les enfants plus jeunes pour des safaris en véhicule. Suntrail sélectionne les camps adaptés à chaque profil de famille.",
   },
   {
-    question: "La Namibie est-elle un pays sÃ»r pour les voyageurs ?",
+    question: "Peut-on combiner la Zambie avec d'autres pays ?",
+    answer: `Oui, c'est même très répandu :
+
+Zambie + Zimbabwe (Chutes Victoria) — via le visa KAZA Univisa
+Zambie + Botswana (Lower Zambezi + Chobe via Kazungula)
+Zambie + Malawi (Luangwa + Lac Malawi)
+Zambie + Namibie (combiné Afrique australe complet)`,
+  },
+  {
+    question: "La Zambie est-elle un pays sûr pour les voyageurs ?",
     answer:
-      "Oui. La Namibie est l'un des pays les plus stables et les plus sÃ»rs d'Afrique subsaharienne. La criminalitÃ© envers les touristes est trÃ¨s faible, particuliÃ¨rement dans les zones de safari et les lodges. Les prÃ©cautions principales concernent la conduite sur piste (crevaisons, dÃ©serts sans station-service), la chaleur extrÃªme en Ã©tÃ© et la faune sauvage dans les rÃ©serves. Nos voyageurs reÃ§oivent un briefing complet avant chaque Ã©tape. Le Quai d'Orsay classe la Namibie en zone verte pour la plupart des rÃ©gions touristiques.",
+      "Oui, la Zambie est un pays politiquement stable, réputé pour l'accueil de sa population. Comme partout en safari, les consignes des guides doivent être strictement respectées, en particulier lors des safaris à pied et en canoë. Nos voyageurs sont briefés avant chaque étape.",
   },
 ];
-
 export const suntrailReasons = [
   {
     title: "Expertise locale de la Namibie",
@@ -450,8 +449,4 @@ export const suntrailReasons = [
     text: "Pendant le voyage, notre assistance reste disponible pour gÃ©rer les imprÃ©vus et vous laisser profiter pleinement de la Namibie.",
   },
 ];
-
-
-
-
 

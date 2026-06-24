@@ -849,9 +849,9 @@ export default function BotswanaPage() {
       </section>
 
       {/* Why visit Botswana with Suntrail */}
-      <section className="bg-[#FBF9F4] py-20 lg:py-28">
+      {/* <section className="bg-[#FBF9F4] py-20 lg:py-28">
         <WhySuntrail />
-      </section>
+      </section> */}
 
       {/* FAQ */}
       <section className="rts-faq-area carcamping rts-section-gapTop bg-[#EFEAE0] py-20 md:py-28">
