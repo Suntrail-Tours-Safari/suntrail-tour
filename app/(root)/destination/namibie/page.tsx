@@ -564,6 +564,7 @@ export default function NamibiePage() {
           </div>
         </div>
       </section>
+      
       {/*Entry conditions */}
       <section className=" bg-[#FBF9F4] py-20 text-white lg:py-28">
         <div className="container-x">
