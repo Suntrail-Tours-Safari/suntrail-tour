@@ -27,9 +27,9 @@ import ZambiaSeason from "@/components/zambia/ZambiaSeason";
 
 const info = [
   { label: "Superficie", value: "752 618 km²" },
-  { label: "Population", value: "Environ 21 millions" },
+  { label: "Population", value: "≈  21 millions" },
   { label: "Animal emblématique", value: "Aigle pêcheur africain" },
-  { label: "Territoire protégé", value: "Environ 30%" },
+  { label: "Territoire protégé", value: "≈  30%" },
 ];
 
 const reasons = [

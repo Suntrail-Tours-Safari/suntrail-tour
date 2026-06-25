@@ -1,4 +1,4 @@
-﻿import Link from "next/link";
+import Link from "next/link";
 import Image from "next/image";
 import Footer1 from "@/components/layout/Footer1";
 import {
@@ -518,7 +518,7 @@ export default function NamibiePage() {
       <section className="relative overflow-hidden bg-[#1B2420] py-20 text-white lg:py-28">
         <Image
           src={bgImage}
-          alt="Dunes de Sossusvlei en Namibie"
+          alt="Safari et chutes Victoria au Zimbabwe"
           aria-hidden="true"
           fill
           sizes="100vw"
@@ -537,16 +537,15 @@ export default function NamibiePage() {
                 </span>
 
                 <h2 className="mt-6 max-w-3xl font-display text-4xl font-bold leading-tight text-white md:text-5xl">
-                  Votre aventure zambienne
+                  Votre aventure zimbabwéenne
                   <br />
                   commence ici
                 </h2>
 
                 <p className="mt-5 max-w-3xl text-base leading-8 text-white/78 md:text-lg">
-                  Autotour en liberté, safari guidé privé, lodges de charme ou
-                  extension vers le Botswana : notre équipe basée à Windhoek
-                  conçoit un voyage en Zambie fluide, réaliste et entièrement
-                  adapté à votre rythme.
+                  Hwange, Mana Pools, Matobo ou chutes Victoria : nous créons un
+                  itinéraire sur mesure entre safaris, marches guidées, lodges de
+                  charme et extensions vers le Botswana ou la Zambie.
                 </p>
               </div>
 

@@ -1,19 +1,29 @@
-import Link from "next/link";
+﻿import Link from "next/link";
 import Image from "next/image";
 import Footer1 from "@/components/layout/Footer1";
-import { Building2, CheckCircle, ChevronRight, Clock, Globe2, MapPin, Phone, Plane, Ruler } from "lucide-react";
-import { chooseReasons, circuits, entryConditions, sites, uniqueness } from "@/data/rwanda";
-import { Card, CardContent, CardHeader } from "@/components/ui/card";
-import CampsLodge from "@/components/rwanda/CampsLodge";
+import {
+  Building2,
+  CheckCircle,
+  ChevronRight,
+  Clock,
+  Globe2,
+  MapPin,
+  Phone,
+  Plane,
+  Ruler,
+} from "lucide-react";
 import Faqs from "@/components/rwanda/Faqs";
 import RwandaSeason from "@/components/rwanda/RwandaSeason";
-import bgImage from "@/public/assets/images/breadcrumb/01.webp";
+import CampsLodge from "@/components/rwanda/CampsLodge";
+import { Card, CardContent, CardHeader } from "@/components/ui/card";
+import { chooseReasons, circuits, sites, uniqueness } from "@/data/rwanda";
+import bgImage from "@/public/assets/images/destination/zimbabwe/zimbabweHero.jpg";
 
 const info = [
   { label: "Superficie", value: "26 338 km²" },
-  { label: "Population", value: "Environ 14 millions" },
+  { label: "Population", value: "≈ 14 millions" },
   { label: "Animal emblématique", value: "Gorille des montagnes" },
-  { label: "Territoire protégé", value: "Environ 10%" },
+  { label: "Territoire protégé", value: "≈ 10%" },
 ];
 
 const reasons = [
@@ -28,7 +38,7 @@ export default function NamibiePage() {
       {/* Hero Section */}
       <section className="relative min-h-[90vh] overflow-hidden bg-[#1B2420] px-6 py-28 text-white md:py-44">
         <Image
-          src="/assets/images/breadcrumb/01.webp"
+          src="/assets/images/destination/rwanda/rwanda1.jpg"
           alt=""
           fill
           priority
@@ -100,30 +110,32 @@ export default function NamibiePage() {
         </div>
       </section>
 
-      {/* About Zimbabwe */}
+      {/* About Rwanda */}
       <section className="bg-[#FBF9F4] py-20 lg:py-28">
         <div className="container-x">
           <div className="grid grid-cols-1 gap-12 items-center md:grid-cols-12">
             <div className="space-y-4 md:col-span-7">
               <span className="text-3xl text-[#BA6827] font-display">
-                Le Zimbabwe renaissant
+                Le pays des mille collines
               </span>
               <h2 className="text-3xl md:text-4xl lg:text-5xl font-display font-bold">
-                Un safari parmi les plus riches du continent
+                La renaissance d'une nation, au service de la nature
               </h2>
               <p className="text-justify text-muted-foreground leading-relaxed">
-                Le Zimbabwe possède certains des parcs nationaux les plus
-                diversifiés et les moins fréquentés d'Afrique. Hwange abrite la
-                plus grande concentration d'éléphants sauvages au monde. Mana
-                Pools, classé au patrimoine mondial de l'UNESCO, est le seul
-                parc où les visiteurs peuvent marcher librement parmi la faune —
-                une liberté rare, encadrée par des guides d'exception.
+                Le Rwanda est le pays d'Afrique qui a le mieux su transformer la
+                tragédie en renaissance. En trente ans, il est devenu l'une des
+                destinations les plus sûres, les mieux gérées et les plus
+                ambitieuses du continent en matière de conservation. Ses forêts
+                volcaniques abritent environ la moitié des gorilles de montagne
+                restant à l'état sauvage — l'une des expériences animalières les
+                plus intenses que l'Afrique puisse offrir.
               </p>
               <p className="text-justify text-muted-foreground leading-relaxed">
-                Les matobo Hills, paysage de rochers granitiques millénaires,
-                abritent la plus forte densité de léopards et de rhinocéros
-                blancs du pays — et les peintures rupestres des San, parmi les
-                plus riches d'Afrique australe.
+                Au-delà des gorilles, le Rwanda a radicalement transformé
+                l'Akagera — autrefois décimé — en un parc national qui accueille
+                aujourd'hui de nouveau lions et rhinocéros. Et sa capitale,
+                Kigali, est devenue l'une des villes les plus propres, les plus
+                sûres et les plus hospitalières d'Afrique.
               </p>
 
               <div className="mt-10 flex flex-col sm:flex-row items-start sm:items-center gap-4">
@@ -145,19 +157,19 @@ export default function NamibiePage() {
             </div>
 
             {/* Image div - centered vertically */}
-            <div className="flex items-center justify-center h-full md:col-span-5 bg-[#F2F6F0] border-l-4 border-[#7A4A21] px-10">
+            <div className="flex items-center justify-center h-full md:col-span-5 bg-[#F2F6F0] border-l-4 border-[#0F5E8C] px-10">
               <span className="text-justify italic text-muted-foreground/80 block pl-4 ">
-                « Mana Pools est le seul parc d'Afrique où l'on peut marcher
-                librement, sans guide obligatoire, parmi les éléphants et les
-                buffles. C'est une expérience qui change la façon de voir
-                l'Afrique.»
+                « Regarder un gorille de montagne dans les yeux, à quelques
+                mètres, dans la forêt brumeuse du parc des Volcans — c'est une
+                expérience qui remet en question ce que l'on pensait savoir sur
+                notre rapport aux autres primates.»
               </span>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Raisons to visit Zimbabwe */}
+      {/* Raisons to visit Rwanda */}
       <section className="bg-[#EFEAE0] py-20 lg:py-28">
         <div className="container-x">
           <div className="max-w-4xl lg:max-w-5xl mx-auto text-center items-center mb-10">
@@ -168,13 +180,13 @@ export default function NamibiePage() {
                 src="/assets/images/banner/icon/06.svg"
                 alt="icon"
               />
-              Pourquoi choisir la Zambie
+              Pourquoi choisir le Rwanda
             </span>
             <h2>4 raisons de tomber amoureux</h2>
             <p>
-              Moins connu que ses voisins pour des raisons historiques, le
-              Zimbabwe a retrouvé son rang parmi les grandes destinations
-              safari. Voici pourquoi il mérite le voyage.
+              Petit pays mais immense ambition — le Rwanda redéfinit ce que le
+              tourisme de conservation peut accomplir. Voici ce qui le
+              distingue.
             </p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-4 lg:grid-cols-4 gap-6">
@@ -243,8 +255,9 @@ export default function NamibiePage() {
             </span>
             <h2>Les sites à ne pas manquer</h2>
             <p>
-              Quatre destinations qui définissent le Zimbabwe safari, du fleuve
-              aux collines granitiques.
+              Des forêts brumeuses des Virunga aux savanes de l'est rwandais —
+              les quatre destinations qui font l'essence d'un voyage au Rwanda.
+              Cliquez pour en savoir plus.
             </p>
           </div>
           <div className="grid grid-cols-1 gap-5 md:grid-cols-4">
@@ -301,7 +314,7 @@ export default function NamibiePage() {
         </div>
       </section>
 
-      {/* Uniqueness about Zimbabwe */}
+      {/* Uniqueness about Rwanda */}
       <section className="bg-[#E3DAC4] py-20 lg:py-28">
         <div className="container-x">
           <div className="max-w-4xl lg:max-w-5xl mx-auto text-center items-center mb-10">
@@ -314,11 +327,11 @@ export default function NamibiePage() {
               />
               Expériences signature
             </span>
-            <h2>Ce que seul le Zimbabwe peut offrir</h2>
+            <h2>Ce que seul le Rwanda peut offrir</h2>
             <p>
-              Marcher librement parmi les éléphants, traquer le rhinocéros à
-              pied, ou pagayer face aux buffles — des expériences qu'on ne vit
-              nulle part ailleurs.
+              Un regard dans les yeux d'un gorille, une marche suspendue
+              au-dessus de la canopée, un safari Big Five dans un parc
+              ressuscité — des expériences impossibles à reproduire ailleurs.
             </p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
@@ -405,12 +418,12 @@ export default function NamibiePage() {
                 Circuits favoris
               </span>
               <h2 className="mt-4 text-3xl font-bold tracking-tight text-gray-950 md:text-4xl lg:text-5xl">
-                Nos circuits phares au Zimbabwe
+                Nos circuits phares au Rwanda
               </h2>
               <p className="mt-4 max-w-4xl text-base leading-relaxed text-gray-600 md:text-lg">
-                Des itinéraires construits autour de la diversité du pays — de
-                la faune de Hwange à la liberté de Mana Pools, des rochers de
-                Matobo aux chutes Victoria.
+                Des itinéraires construits autour de la diversité du pays —
+                gorilles, chimpanzés, safari Big Five et paysages lacustres —
+                pour une immersion complète en peu de jours.
               </p>
             </div>
 
@@ -488,7 +501,7 @@ export default function NamibiePage() {
       <section className="relative overflow-hidden bg-[#1B2420] py-20 text-white lg:py-28">
         <Image
           src={bgImage}
-          alt="Paysage du Rwanda"
+          alt="Dunes de Sossusvlei en Namibie"
           aria-hidden="true"
           fill
           sizes="100vw"
@@ -606,7 +619,7 @@ export default function NamibiePage() {
         </div>
       </section>
 
-      {/* When to visit Zimbabwe */}
+      {/* When to visit Rwanda */}
       <section className="bg-[#FBF9F4] py-20 lg:py-28">
         <div className="container-x">
           <div className="max-w-4xl lg:max-w-5xl mx-auto text-center items-center mb-10">
@@ -619,18 +632,18 @@ export default function NamibiePage() {
               />
               Climat & Saisons
             </span>
-            <h2>Quand partir au Zimbabwe ?</h2>
+            <h2>Quand partir au Rwanda ?</h2>
             <p>
-              Comme ses voisins d'Afrique australe, le Zimbabwe offre ses
-              meilleurs safaris pendant la saison sèche, lorsque la végétation
-              se retire et que la faune se concentre autour des points d'eau.
+              Le Rwanda a la particularité d'être visitable toute l'année pour
+              le trek gorille — contrairement aux pays de savane. Mais deux
+              saisons sèches offrent des conditions optimales.
             </p>
           </div>
           <RwandaSeason />
         </div>
       </section>
 
-      {/* Where is Zimbabwe */}
+      {/* Where is Rwanda */}
       <section className="bg-[#E3DAC4] py-16 lg:py-20">
         <div className="container-x">
           <div className="max-w-4xl lg:max-w-5xl mx-auto text-center items-center mb-8">
@@ -650,43 +663,39 @@ export default function NamibiePage() {
               <div>
                 <div className="mt-5 space-y-4 text-sm leading-7 text-white/78">
                   <p>
-                    Le pays des mille collines, au cœur de l'Afrique. Le Rwanda
-                    est l'un des plus petits pays d'Afrique — 26 000 km² environ,
-                    soit à peine plus grand que la Bretagne. Enclavé entre la
-                    République démocratique du Congo à l'ouest, l'Ouganda au
-                    nord, la Tanzanie à l'est et le Burundi au sud, il occupe le
-                    cœur du rift Albertin, l'une des zones de biodiversité les
-                    plus riches du monde.
+                    Un pays de plateaux et de savanes. Pays enclavé d'Afrique
+                    australe, le Zimbabwe est entouré par la Zambie au nord, le
+                    Mozambique à l'est, l'Afrique du Sud au sud et le Botswana à
+                    l'ouest. Son relief est dominé par le Highveld, un plateau
+                    central situé entre 1 200 et 1 600 mètres d'altitude, qui
+                    descend progressivement vers les vallées du Zambèze et du
+                    Limpopo.
                   </p>
                   <p>
-                    Son relief est très accidenté — le pays culmine dans le
-                    massif des Virunga à plus de 4 500 m — ce qui explique son
-                    surnom de « pays des mille collines ». Cette géographie
-                    montagnarde a préservé ses forêts et créé les conditions pour
-                    l'une des faunes de primates les plus remarquables du
-                    continent.
+                    Le fleuve Zambèze forme la frontière nord avec la Zambie sur
+                    plus de 700 kilomètres, donnant naissance aux célèbres
+                    chutes Victoria et alimentant le lac Kariba, l'un des plus
+                    grands réservoirs artificiels du monde. À l'est, les Eastern
+                    Highlands culminent à près de 2 600 mètres, offrant des
+                    paysages montagneux verdoyants.
                   </p>
                 </div>
               </div>
 
               <div className="mt-6 grid grid-cols-2 gap-2 sm:grid-cols-3">
                 {[
-                  { label: "Capitale", value: "Kigali", icon: Building2 },
-                  { label: "Superficie", value: "26 338 km²", icon: Ruler },
+                  { label: "Capitale", value: "Harare", icon: Building2 },
+                  { label: "Superficie", value: "390 757 km²", icon: Ruler },
                   { label: "Fuseau", value: "CAT (GMT+2)", icon: Clock },
                   {
                     label: "Vol depuis Paris",
-                    value: "~10-12h",
+                    value: "14 à 16 h",
                     icon: Plane,
                   },
+                  { label: "Statut", value: "Pays enclavé", icon: Globe2 },
                   {
-                    label: "Langues officielles",
-                    value: "Kinyarwanda, Français, Anglais",
-                    icon: Globe2,
-                  },
-                  {
-                    label: "Altitude moy.",
-                    value: "1 600 m",
+                    label: "Frontières",
+                    value: "4 pays voisins",
                     icon: MapPin,
                   },
                 ].map((stat) => {
@@ -713,14 +722,14 @@ export default function NamibiePage() {
               <div className="grid gap-4 lg:grid-cols-[1fr_0.72fr] lg:items-stretch">
                 <div className="relative min-h-[340px] overflow-hidden rounded-xl border border-[#1B2420]/10 bg-[#D8CBB3] shadow-sm">
                   <iframe
-                    src="https://www.google.com/maps?q=Rwanda&output=embed"
+                    src="https://www.google.com/maps?q=Zimbabwe&output=embed"
                     width="600"
                     height="450"
                     style={{ border: 0 }}
                     allowFullScreen
                     loading="lazy"
                     referrerPolicy="no-referrer-when-downgrade"
-                    title="Carte Google Maps du Rwanda"
+                    title="Carte Google Maps du Zimbabwe"
                     className="h-full min-h-[340px] w-full"
                   />
                 </div>
@@ -731,10 +740,10 @@ export default function NamibiePage() {
                     </p>
                     <div className="mt-3 space-y-2">
                       {[
-                        { name: "RDC", detail: "ouest" },
-                        { name: "Ouganda", detail: "nord" },
-                        { name: "Tanzanie", detail: "est" },
-                        { name: "Burundi", detail: "sud" },
+                        { name: "Zambie", detail: "nord" },
+                        { name: "Mozambique", detail: "est" },
+                        { name: "Afrique du Sud", detail: "sud" },
+                        { name: "Botswana", detail: "ouest" },
                       ].map((border) => (
                         <div
                           key={border.name}
@@ -756,14 +765,14 @@ export default function NamibiePage() {
                       Sécurité
                     </p>
                     <p className="mt-2 text-xl font-display font-bold text-white">
-                      Kigali, une capitale africaine de référence.
+                      Voyage sûr et serein.
                     </p>
                     <p className="mt-2 text-sm leading-6 text-white">
-                      Le Rwanda est le pays d'Afrique subsaharienne le mieux géré
-                      en termes de sécurité pour les voyageurs — Kigali est
-                      régulièrement classée parmi les capitales africaines les
-                      plus sûres. Nos voyageurs ne signalent aucune difficulté
-                      particulière.
+                      Le Zimbabwe est un pays politiquement stable pour les
+                      voyageurs, bien que certaines zones rurales isolées
+                      nécessitent une organisation logistique adaptée. Nos
+                      itinéraires tiennent compte de ces spécificités afin de
+                      garantir un voyage sûr et serein.
                     </p>
                   </div>
                 </div>
