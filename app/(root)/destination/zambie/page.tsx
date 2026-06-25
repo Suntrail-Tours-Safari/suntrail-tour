@@ -260,8 +260,7 @@ export default function NamibiePage() {
             <h2>Les sites à ne pas manquer</h2>
             <p>
               De la vallée de la Luangwa aux rives du Zambèze, voici les quatre
-              régions qui définissent un safari en Zambie. Cliquez sur un lieu
-              pour en savoir plus.
+              régions qui définissent un safari en Zambie.
             </p>
           </div>
           <div className="grid grid-cols-1 gap-5 md:grid-cols-4">

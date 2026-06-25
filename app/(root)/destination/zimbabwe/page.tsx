@@ -21,7 +21,7 @@ import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import CampsLodge from "@/components/zimbabwe/CampsLodge";
 import ZimbabweSeason from "@/components/zimbabwe/ZimbabweSeason";
 import Faqs from "@/components/zimbabwe/Faqs";
-import bgImage from "@/public/assets/images/destination/namibia/sossusvlei.jpg";
+import bgImage from "@/public/assets/images/destination/zimbabwe/zimbabweHero.jpg";
 
 const info = [
   { label: "Superficie", value: "390 757 km²" },
@@ -58,7 +58,7 @@ export default function NamibiePage() {
       {/* Hero Section */}
       <section className="relative min-h-[90vh] overflow-hidden bg-[#1B2420] px-6 py-28 text-white md:py-44">
         <Image
-          src="/assets/images/breadcrumb/01.webp"
+          src="/assets/images/destination/zimbabwe/zimbabweHero.jpg"
           alt=""
           fill
           priority
@@ -273,9 +273,8 @@ export default function NamibiePage() {
             </span>
             <h2>Les sites à ne pas manquer</h2>
             <p>
-              De la vallée de la Luangwa aux rives du Zambèze, voici les quatre
-              régions qui définissent un safari en Zambie. Cliquez sur un lieu
-              pour en savoir plus.
+              Quatre destinations qui définissent le Zimbabwe safari, du fleuve
+              aux collines granitiques.
             </p>
           </div>
           <div className="grid grid-cols-1 gap-5 md:grid-cols-4">

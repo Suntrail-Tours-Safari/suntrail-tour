@@ -21,218 +21,193 @@ export const info = [
 
 export const sites = [
   {
-    title: "Sossusvlei & Désert du Namib",
-    slug: "sossusvlei-desert-namib",
-    badge: "Incontournable",
-    location: "Centre-Ouest Namibie · Parc Namib-Naukluft",
-    image: "/assets/images/destination/namibia/sossusvlei.jpg",
-    text: "Les dunes orange et rouge de Sossusvlei sont l'emblème de la Namibie. Certaines atteignent 300 mètres de hauteur et font partie du plus ancien désert du monde. Le lever du soleil sur Dune 45 ou Big Daddy est un spectacle gravé à jamais dans la mémoire des voyageurs.",
+    title: "Archipel de Bazaruto",
+    slug: "archipel-de-bazaruto",
+    badge: "Lagon & récifs",
+    location: "Canal de Mozambique · Parc marin national",
+    image: "/assets/images/destination/mozambique/bazaruto.jpg",
+    text: "L'archipel de Bazaruto est un parc marin national protégé dans le canal de Mozambique. Ses cinq îles sont entourées de récifs coralliens, de bancs de sable immaculés et d'un lagon où vivent les derniers dugongs d'Afrique orientale. Le snorkeling, la plongée et la pêche sportive y sont d'une qualité exceptionnelle.",
     experiences:
-      "Escalade des dunes, Dead Vlei, survol en avion léger, photographie aux premières lueurs.",
+      "Plongée sur les récifs, Snorkeling, Observation des dugongs, Pêche au gros, Croisière en dhow au coucher du soleil.",
   },
   {
-    title: "Parc national d'Etosha",
-    slug: "parc-national-etosha",
-    badge: "Safari",
-    location: "Nord Namibie",
-    image: "/assets/images/destination/namibia/etosha.jpg",
-    text: "L'un des parcs les plus fascinants d'Afrique australe. Au cœur de l'immense pan salin d'Etosha, lions, éléphants, rhinocéros noirs et léopards se rassemblent autour des points d'eau permanents. Les safaris y sont d'une efficacité redoutable, surtout en saison sèche.",
+    title: "Parc national de Gorongosa",
+    slug: "parc-national-de-gorongosa",
+    badge: "Renaissance écologique",
+    location: "Centre · Vallée du Rift",
+    image: "/assets/images/destination/mozambique/gorongosa.jpg",
+    text: "Gorongosa est l'un des projets de restauration écologique les plus documentés au monde. Après les guerres civiles des années 1970 à 1990, le parc a retrouvé ses grandes populations animales grâce à un programme de conservation soutenu par la Fondation Carr. Les lions, buffles, hippopotames et éléphants sont de retour.",
     experiences:
-      "Safari 4x4, observation nocturne aux points d'eau éclairés, rencontre avec le rhinocéros noir.",
+      "Safari en 4x4, Safari à pied, Canoë sur la Pungwe, Visites communautaires, Séjours de recherche.",
   },
   {
-    title: "Fish River Canyon",
-    slug: "fish-river-canyon",
-    badge: "Grand Canyon",
-    location: "Sud Namibie · 550 km de long",
-    image: "/assets/images/destination/namibia/Fish-River-Canyon.jpg",
-    text: "Deuxième plus grand canyon du monde après le Grand Canyon américain, le Fish River Canyon est une merveille géologique taillée sur des millions d'années. Long de 550 km et profond de 550 m, il offre des panoramas vertigineux et une randonnée mythique de 5 jours pour les aventuriers.",
+    title: "Réserve de Niassa",
+    slug: "reserve-de-niassa",
+    badge: "Wilderness du Nord",
+    location: "Nord · Frontière Tanzanie",
+    image: "/assets/images/destination/mozambique/niassa.jpg",
+    text: "La réserve du Niassa couvre plus de 42 000 km², soit presque la superficie de la Suisse. C'est l'une des dernières grandes réserves vierges d'Afrique, encore très peu fréquentée par le tourisme. Ses populations de lions, de lycaons et d'éléphants figurent parmi les plus importantes et les mieux préservées du continent.",
     experiences:
-      "Panoramas au lever du soleil, randonnée multi-jours (mai-sept.), thermes d'Ai-Ais.",
+      "Safari en 4x4, Safari à pied, Observation des lycaons, Observation des lions, Séjour en camp mobile exclusif.",
   },
   {
-    title: "Côte des Squelettes",
-    slug: "cote-des-squelettes",
-    badge: "Désert côtier",
-    location: "Nord-Ouest · Atlantique",
-    image: "/assets/images/destination/namibia/skeleton-coast.jpg",
-    text: "L'une des côtes les plus sauvages et mystérieuses du monde. Épaves de bateaux, squelettes de baleines, lions de mer et oryx dans un paysage de brume, de sable et d'océan — la Côte des Squelettes est une expérience à part, accessible uniquement en avion ou en expédition guidée.",
+    title: "Archipel des Quirimbas",
+    slug: "archipel-des-quirimbas",
+    badge: "Archipel corallien",
+    location: "Nord · Ibo Island · Côte swahilie",
+    image: "/assets/images/destination/mozambique/quirimbas.jpg",
+    text: "L'archipel des Quirimbas est un ensemble d'îles coralliennes situées au nord du Mozambique, imprégnées de culture swahilie. Ibo Island, ancienne ville coloniale portugaise, est l'une des destinations les plus authentiques d'Afrique orientale. L'ensemble est classé réserve de biosphère par l'UNESCO.",
     experiences:
-      "Survol en avion charter, lions du désert, phoques à fourrure du Cap, épaves historiques.",
+      "Plongée, Snorkeling, Visite d'Ibo Island, Kayak de mer, Navigation en dhow traditionnel, Pêche artisanale.",
   },
   {
-    title: "Damaraland",
-    slug: "damaraland",
-    badge: "Rhinocéros noirs",
-    location: "Nord-Ouest Namibie",
-    image: "/assets/images/destination/namibia/Damaraland.jpg",
-    text: "Paysage de montagnes déchiquetées, de savane sèche et de gravures rupestres vieilles de 6 000 ans, le Damaraland abrite la plus grande population libre de rhinocéros noirs au monde. Éléphants du désert, lions du désert et léopards complètent ce tableau d'une beauté austère et envoûtante.",
+    title: "Plage de Tofo",
+    slug: "plage-de-tofo",
+    badge: "Plages & Plongée",
+    location: "Province d'Inhambane · Côte de l'océan Indien",
+    image: "/assets/images/destination/mozambique/tofo-beach.jpg",
+    text: "Réputée comme l'une des meilleures destinations de plongée d'Afrique, Tofo séduit par ses longues plages de sable blanc, ses eaux turquoise et sa vie marine exceptionnelle. Les plongeurs viennent du monde entier pour nager avec les requins-baleines, les raies manta géantes et les dauphins. Le village conserve une ambiance décontractée et authentique.",
     experiences:
-      "Suivi à pied des rhinos noirs, gravures de Twyfelfontein (UNESCO), éléphants du désert.",
+      "Plongée sous-marine, Snorkeling, Observation des requins-baleines, Rencontre avec les raies manta, Balades sur la plage, Surf.",
   },
   {
-    title: "Swakopmund",
-    slug: "swakopmund",
-    badge: "Aventure & Détente",
-    location: "Côte atlantique ",
-    image: "/assets/images/destination/namibia/swakop.jpg",
-    text: "Ville côtière aux charmes germaniques, Swakopmund est la capitale des sports d'aventure namibiens. Entre sandboarding sur les dunes, quad dans le désert, excursions en kayak avec les phoques et dîner au bord de l'Atlantique, c'est une étape idéale pour recharger les énergies en plein autotour.",
+    title: "Parc national de Maputo",
+    slug: "parc-national-de-maputo",
+    badge: "Safari côtier",
+    location: "Sud · Près de Maputo",
+    image: "/assets/images/destination/mozambique/maputo-national-park.jpg",
+    text: "Le parc national de Maputo est une réserve unique où savanes, forêts, lacs, mangroves et plages sauvages se rejoignent. Il protège une importante population d'éléphants, de girafes, d'hippopotames et de nombreuses espèces d'oiseaux. Grâce à son accès relativement facile depuis Maputo, il constitue une excellente introduction à la faune mozambicaine.",
     experiences:
-      "Sandboarding, quad dans le Namib, kayak avec phoques, architecture coloniale, gastronomie.",
+      "Safari en 4x4, Observation des éléphants, Découverte des lacs et lagunes, Observation des oiseaux, Plages sauvages, Photographie de paysages.",
   },
 ];
 
 export const uniqueness = [
   {
-    title: "Lever du soleil sur Dune 45",
+    title: "Snorkeling avec les dugongs",
     icon: SunMedium,
     iconBgColor: "bg-orange-600",
     iconHoverBgColor: "group-hover:bg-orange-600",
     iconColor: "text-orange-600",
     iconHoverColor: "group-hover:text-white",
     borderColor: "from-orange-600/0 via-orange-600 to-orange-600/0",
-    text: "Gravir Dune 45 avant l'aube offre l'un des plus beaux levers de soleil d'Afrique, entre silence du désert, ombres mouvantes et dunes flamboyantes.",
-    tags: ["Sossusvlei", "Toute l'année", "Lever du soleil"],
+    text: "Les eaux peu profondes du lagon de Bazaruto abritent l'une des dernières populations de dugongs d'Afrique orientale, offrant une rencontre rare et inoubliable.",
+    tags: ["Bazaruto", "Toute l'année"],
   },
   {
-    title: "Safari de nuit à Etosha",
-    icon: Star,
+    title: "Safari à Gorongosa, la renaissance",
+    icon: Leaf,
     iconBgColor: "bg-indigo-600",
     iconHoverBgColor: "group-hover:bg-indigo-600",
     iconColor: "text-indigo-600",
     iconHoverColor: "group-hover:text-white",
     borderColor: "from-indigo-600/0 via-indigo-600 to-indigo-600/0",
-    text: "Aux points d'eau éclairés d'Etosha, la nuit révèle lions, rhinocéros noirs, éléphants et zèbres dans une ambiance rare et saisissante.",
-    tags: ["Etosha", "Toute l'année", "Nuit"],
+    text: "Accompagnez les chercheurs sur le terrain, participez à un comptage de la faune ou suivez les déplacements des lions équipés de colliers GPS. Une immersion exceptionnelle dans la conservation.",
+    tags: ["Gorongosa", "Saison sèche"],
   },
   {
-    title: "Autotour en 4x4 dans le Namib",
-    icon: Car,
+    title: "Nuit à Ibo Island",
+    icon: Star,
     iconBgColor: "bg-amber-700",
     iconHoverBgColor: "group-hover:bg-amber-700",
     iconColor: "text-amber-700",
     iconHoverColor: "group-hover:text-white",
     borderColor: "from-amber-700/0 via-amber-700 to-amber-700/0",
-    text: "La Namibie se découvre idéalement en 4x4, de lodge en lodge, entre déserts, plaines rouges, montagnes et canyons, à votre propre rythme.",
-    tags: ["Tout le pays", "Mai-Octobre recommandé"],
+    text: "Dormez dans une villa coloniale restaurée face à l'océan. Entre fortifications historiques, culture swahilie et couchers de soleil sur les dhows, Ibo Island offre une atmosphère unique.",
+    tags: ["Quirimbas", "Toute l'année"],
   },
   {
-    title: "Survol du Namib en avion léger",
-    icon: Plane,
+    title: "Camp mobile dans le Niassa",
+    icon: Footprints,
     iconBgColor: "bg-cyan-600",
     iconHoverBgColor: "group-hover:bg-cyan-600",
     iconColor: "text-cyan-600",
     iconHoverColor: "group-hover:text-white",
     borderColor: "from-cyan-600/0 via-cyan-600 to-cyan-600/0",
-    text: "Un survol depuis Swakopmund ou Sossusvlei révèle les dunes, épaves et pans salins du Namib sous une perspective spectaculaire.",
-    tags: ["Namib", "Côte des Squelettes", "Toute l'année"],
-  },
-  {
-    title: "Nuit d'observation des étoiles",
-    icon: Star,
-    iconBgColor: "bg-violet-600",
-    iconHoverBgColor: "group-hover:bg-violet-600",
-    iconColor: "text-violet-600",
-    iconHoverColor: "group-hover:text-white",
-    borderColor: "from-violet-600/0 via-violet-600 to-violet-600/0",
-    text: "Dans le NamibRand, la Voie Lactée se dévoile à l'œil nu, avec des soirées d'astronomie guidées loin de toute pollution lumineuse.",
-    tags: ["NamibRand", "Damaraland", "Toute l'année"],
-  },
-  {
-    title: "Suivi à pied des rhinocéros noirs",
-    icon: Footprints,
-    iconBgColor: "bg-emerald-600",
-    iconHoverBgColor: "group-hover:bg-emerald-600",
-    iconColor: "text-emerald-600",
-    iconHoverColor: "group-hover:text-white",
-    borderColor: "from-emerald-600/0 via-emerald-600 to-emerald-600/0",
-    text: "Au Damaraland, des pisteurs San ou Himba suivent à pied les rhinocéros noirs, pour une rencontre rare au cœur des conservancies communautaires.",
-    tags: ["Damaraland", "Palmwag", "Toute l'année"],
+    text: "Passez plusieurs nuits sous tente dans l'une des réserves les plus isolées d'Afrique, loin de toute fréquentation touristique.",
+    tags: ["Niassa", "Mai à novembre"],
   },
 ];
-
 export const chooseReasons = [
   {
-    title: "Paysages d'une beauté extrême",
-    icon: Camera,
+    title: "Gorongosa, la renaissance d'un parc",
+    icon: Leaf,
     iconBgColor: "bg-teal-600",
     iconHoverBgClass: "group-hover:bg-teal-600",
     iconColor: "text-teal-600",
     iconHoverColor: "group-hover:text-white",
     borderColor: "from-teal-600/0 via-teal-600 to-teal-600/0",
-    text: "De Sossusvlei au Fish River Canyon, la Namibie dévoile chaque jour des paysages géologiques spectaculaires et très variés.",
+    text: "Gorongosa fut l'un des parcs les plus riches d'Afrique avant les guerres civiles. Son projet de restauration, soutenu par la fondation Carr, est aujourd'hui un modèle mondial — lions, éléphants et buffles y sont revenus.",
   },
   {
-    title: "Liberté de l'autotour",
-    icon: Car,
+    title: "Safari + plage en un seul voyage",
+    icon: Plane,
     iconBgColor: "bg-amber-600",
     iconHoverBgClass: "group-hover:bg-amber-600",
     iconColor: "text-amber-600",
     iconHoverColor: "group-hover:text-white",
     borderColor: "from-amber-600/0 via-amber-600 to-amber-600/0",
-    text: "Routes bien entretenues, beaux hébergements et faible densité font de la Namibie une destination idéale pour voyager en autotour.",
+    text: "Rares sont les destinations où l'on peut combiner safari dans la brousse et farniente sur un récif corallien. Le Mozambique réunit les deux en quelques heures d'avion.",
   },
   {
-    title: "Le plus beau ciel étoilé d'Afrique",
-    icon: Star,
+    title: "L'archipel de Bazaruto, un lagon préservé",
+    icon: SunMedium,
     iconBgColor: "bg-rose-600",
     iconHoverBgClass: "group-hover:bg-rose-600",
     iconColor: "text-rose-600",
     iconHoverColor: "group-hover:text-white",
     borderColor: "from-rose-600/0 via-rose-600 to-rose-600/0",
-    text: "Sans pollution lumineuse, les déserts namibiens offrent des ciels étoilés exceptionnels, notamment dans la réserve NamibRand.",
+    text: "Parc marin national, Bazaruto abrite des dugongs — raretés absolues —, des raies mantas, des dauphins et une faune sous-marine parmi les plus riches du canal de Mozambique.",
   },
   {
-    title: "Pionnier de la conservation",
-    icon: Leaf,
+    title: "Niassa : lions et vastes espaces vierges",
+    icon: Footprints,
     iconBgColor: "bg-emerald-600",
     iconHoverBgClass: "group-hover:bg-emerald-600",
     iconColor: "text-emerald-600",
     iconHoverColor: "group-hover:text-white",
     borderColor: "from-emerald-600/0 via-emerald-600 to-emerald-600/0",
-    text: "La Namibie est un modèle de conservation, avec des conservancies gérées par les communautés locales et une faune sauvage mieux protégée.",
+    text: "La réserve de Niassa, au nord, est l'une des plus grandes réserves naturelles d'Afrique — et l'une des moins connues. Ses lions, ses éléphants et ses lycaons vivent dans un espace où les visiteurs se comptent sur les doigts d'une main.",
   },
 ];
-
 export const circuits = [
   {
-    title: "Autotour Namibie Classique",
+    title: "Gorongosa & Bazaruto",
     badge: "Best-seller",
-    duration: "12 jours",
-    image: "/assets/images/destination/namibia/tour-namibie.jpg",
-    region: "Namibie entière",
-    text: "Windhoek · Sossusvlei · Swakopmund · Damaraland · Etosha — le grand classique de la Namibie en autotour pour une première découverte inoubliable du pays.",
-    price: "2 490 €",
-  },
-  {
-    title: "Safari Guidé Privé",
-    badge: "Exclusif",
     duration: "10 jours",
-    image: "/assets/images/destination/namibia/tour-guide.jpg",
-    region: "Namibie",
-    text: "Un guide naturaliste francophone ou anglophone, un véhicule privé et un programme sur mesure. L'expérience namibienne la plus complète et la plus intime, des dunes d'Etosha à la Côte des Squelettes.",
+    image: "/assets/images/destination/mozambique/gorongosa-bazaruto.jpg",
+    region: "Centre et côte du Mozambique",
+    text: "Le grand classique : safari dans le parc national de Gorongosa, puis détente et plongée dans les eaux cristallines de l'archipel de Bazaruto.",
     price: "3 290 €",
   },
   {
-    title: "Grand Tour Namibie",
-    badge: "Complet",
-    duration: "16 jours",
-    image: "/assets/images/destination/namibia/grand-tour.jpg",
-    region: "Namibie",
-    text: "Sossusvlei · Damaraland · Côte des Squelettes · Etosha · Fish River Canyon — un tour complet de la Namibie pour vivre chaque facette de ce pays d'exception, du désert au canyon.",
-    price: "4 190 €",
+    title: "Îles du Nord — Quirimbas & Pemba",
+    badge: "Côte & Culture",
+    duration: "8 jours",
+    image: "/assets/images/destination/mozambique/quirimbas-pemba.jpg",
+    region: "Nord du Mozambique",
+    text: "Découvrez Pemba, Ibo Island et l'archipel des Quirimbas lors d'un voyage mêlant culture swahilie, récifs coralliens et patrimoine historique.",
+    price: "3 890 €",
   },
   {
-    title: "Namibie & Botswana",
+    title: "Grand Nord — Niassa & Quirimbas",
+    badge: "Expédition",
+    duration: "14 jours",
+    image: "/assets/images/destination/mozambique/niassa-quirimbas.jpg",
+    region: "Réserve de Niassa · Archipel des Quirimbas",
+    text: "Une aventure exceptionnelle combinant safari en camp mobile dans la réserve du Niassa et séjour sur les îles coralliennes des Quirimbas.",
+    price: "5 890 €",
+  },
+  {
+    title: "Mozambique & Zimbabwe",
     badge: "Combiné",
-    duration: "18 jours",
-    image: "/assets/images/destination/namibia/namibie-botswana.jpg",
-    region: "Namibie · Botswana",
-    text: "Le meilleur des deux destinations phares de l'Afrique australe — Etosha et Sossusvlei côté Namibie, Okavango et Chobe côté Botswana. Un voyage d'une richesse incomparable entre désert et zones humides.",
-    price: "5 490 €",
+    duration: "12 jours",
+    image: "/assets/images/destination/mozambique/mozambique-zimbabwe.jpg",
+    region: "Gorongosa · Bazaruto · Hwange",
+    text: "Associez les safaris de Gorongosa et de Hwange à un séjour balnéaire sur les plages paradisiaques de Bazaruto.",
+    price: "4 990 €",
   },
 ];
-
 export const entryConditions = [
   {
     icon: Users,
@@ -392,70 +367,67 @@ export const accommodations = [
 export const seasons = [
   {
     period: "Novembre - Janvier",
-    title: "Début de saison verte",
-    text: "Les premières pluies transforment le nord en paysage verdoyant. Lumière photographique somptueuse, naissances animales, moins de touristes. La chaleur est intense dans le désert (35-40°C) mais les côtes restent tempérées. Excellente période pour les oiseaux migrateurs.",
-    tags: ["Oiseaux", "Photographie", "Prix réduits"],
+    title: "Début de la saison des pluies",
+    text: "Les premières pluies apportent une végétation luxuriante et des paysages éclatants. Les températures sont élevées et les eaux de l'océan Indien sont particulièrement agréables pour la baignade.",
+    tags: ["Paysages verdoyants", "Plages tropicales"],
   },
   {
     period: "Février - Avril",
     title: "Saison des pluies",
-    text: "Saison humide, chaleur intense dans le désert. Les chutes de pluie sont brèves et surtout localisées au nord. Le paysage est verdoyant et les bébés animaux abondants. Etosha est accessible mais les dunes sont plus sombres sous les ciels couverts.",
-    tags: ["Faune juvénile", "Verdure", "Tarifs bas"],
+    text: "Cette période correspond à la basse saison. Certaines routes peuvent être plus difficiles d'accès, mais les plages restent magnifiques et les établissements proposent souvent des tarifs très attractifs.",
+    tags: ["Séjours à prix réduits", "Nature luxuriante"],
   },
   {
     period: "Mai - Juillet",
-    title: "Début de saison sèche",
-    text: "Températures douces et agréables, idéales pour l'autotour et la randonnée. Les dunes de Sossusvlei sont d'un rouge éclatant sous les ciels bleus. Etosha commence à s'animer aux points d'eau. Période idéale pour le Fish River Canyon (accessible mai-septembre).",
-    tags: ["Autotour", "Canyon", "Dunes rouges"],
+    title: "Saison fraîche et sèche",
+    text: "Les températures deviennent plus douces et les conditions sont idéales aussi bien pour les safaris que pour les activités nautiques.",
+    tags: ["Safaris confortables", "Plongée et snorkeling"],
   },
   {
     period: "Août - Octobre",
-    title: "Meilleure saison safari",
-    text: "La haute saison namibienne. La végétation est clairsemée, les animaux concentrés aux points d'eau — spectacle garanti à Etosha. Les dunes de Sossusvlei sont dans leur plus éclatante beauté. Chaleur intense en octobre mais les safaris sont incomparables. Réservez très en avance.",
-    tags: ["Safari", "Etosha", "Dunes au maximum"],
+    title: "Haute saison",
+    text: "La meilleure période pour découvrir le Mozambique. Les conditions sont parfaites pour les safaris à Gorongosa ou au Niassa, ainsi que pour la plongée, le snorkeling et les croisières dans les archipels de Bazaruto et des Quirimbas.",
+    tags: ["Plongée exceptionnelle", "Safaris", "Croisières en dhow"],
     featured: true,
   },
 ];
 
 export const seasonStats = [
-  { value: "35 - 45°C", label: "Été désert (nov.-mars)" },
-  { value: "5 - 25°C", label: "Hiver (mai-sept.)" },
-  { value: "Août-Oct.", label: "Safari optimal Etosha" },
-  { value: "10 - 16 jours", label: "Durée idéale du séjour" },
-  { value: "Toute l'année", label: "Excellente destination" },
+  { value: "32°C", label: "Début des pluies" },
+  { value: "29°C", label: "Saison des pluies" },
+  { value: "27°C", label: "Saison fraîche" },
+  { value: "Août-Oct.", label: "Haute saison" },
+  { value: "Très chaud", label: "Océan indien" },
 ];
 
 export const faqs = [
   {
-    question: "Autotour ou safari guidé — comment choisir ?",
+    question: "Comment se rendre au Mozambique depuis l'Europe ?",
     answer:
-      "La Namibie est l'une des rares destinations africaines où les deux formules fonctionnent remarquablement bien. L'autotour convient parfaitement aux voyageurs autonomes qui souhaitent rouler à leur rythme — les routes sont bien entretenues et les lodges facilement accessibles. Le safari guidé privé est idéal si vous souhaitez approfondir votre compréhension de la faune et de la flore, bénéficier d'une interprétation naturaliste experte, ou si vous ne souhaitez pas gérer la logistique de conduite sur pistes. Chez Suntrail, nous concevons les deux formules et pouvons les combiner dans un même itinéraire.",
+      "Les principaux aéroports internationaux sont Maputo, Vilankulo et Pemba. Les vols comportent généralement une escale à Johannesburg, Addis-Abeba, Nairobi ou Doha avant de rejoindre les différentes régions du pays.",
   },
   {
-    question: "La Namibie est-elle une destination adaptée aux familles ?",
+    question: "Le Mozambique est-il adapté aux familles ?",
     answer:
-      "Oui — la Namibie est l'une des meilleures destinations africaines pour les familles. Le parc d'Etosha se visite en véhicule (sans limite d'âge), les routes sont sûres et les lodges généralement accueillants pour les enfants. Les activités comme le sandboarding à Swakopmund, la baignade avec les phoques en kayak et les excursions aux dunes sont idéales pour les enfants. La Namibie est également une destination plus sécurisée (moins de risques de paludisme) que certains parcs d'Afrique de l'Est. Chez Suntrail, nous sélectionnons les étapes et les lodges adaptés à chaque profil de famille.",
-  },
-
-  {
-    question:
-      "Peut-on combiner la Namibie avec d'autres pays d'Afrique australe ?",
-    answer: `Absolument — la Namibie s'associe parfaitement à plusieurs destinations voisines. Les circuits multi-pays les plus populaires sont : :
-
-• Namibie + Botswana (Etosha + Okavango + Chobe) — le classique de l'Afrique australe
-• Namibie + Zimbabwe (Namib + Chutes Victoria)
-• Namibie + Botswana + Zimbabwe (le grand tour d'Afrique australe)
-• Namibie + Afrique du Sud (Windhoek + Cape Town + Kruger)
-
-Suntrail conçoit ces circuits combinés avec la même exigence que les itinéraires mono-pays — logistique fluide, hébergements cohérents, accompagnement de bout en bout.`,
+      "Oui. Les archipels de Bazaruto et des Quirimbas sont particulièrement adaptés aux familles souhaitant profiter des plages, des activités nautiques et de la découverte de la vie marine. Les safaris à Gorongosa peuvent également être organisés pour les familles avec enfants selon leur âge.",
   },
   {
-    question: "La Namibie est-elle un pays sûr pour les voyageurs ?",
+    question: "Peut-on combiner le Mozambique avec d'autres pays ?",
+    answer: `Absolument. Les circuits combinés les plus populaires sont :
+
+• Mozambique + Zimbabwe (safari et plages)
+• Mozambique + Afrique du Sud (Kruger et océan Indien)
+• Mozambique + Botswana (Okavango, Chobe et côte tropicale)
+• Mozambique + Zambie (Gorongosa et vallée du Zambèze)
+
+Suntrail conçoit ces itinéraires afin d'assurer une logistique fluide, des hébergements harmonieux et une expérience de voyage cohérente.`,
+  },
+  {
+    question: "Le Mozambique est-il un pays sûr pour les voyageurs ?",
     answer:
-      "Oui. La Namibie est l'un des pays les plus stables et les plus sûrs d'Afrique subsaharienne. La criminalité envers les touristes est très faible, particulièrement dans les zones de safari et les lodges. Les précautions principales concernent la conduite sur piste (crevaisons, déserts sans station-service), la chaleur extrême en été et la faune sauvage dans les réserves. Nos voyageurs reçoivent un briefing complet avant chaque étape. Le Quai d'Orsay classe la Namibie en zone verte pour la plupart des régions touristiques.",
+      "Oui, dans les principales régions touristiques. Certaines zones du nord du pays nécessitent toutefois une vigilance particulière. Suntrail sélectionne exclusivement des itinéraires adaptés aux conditions de sécurité du moment et informe systématiquement ses voyageurs avant leur départ.",
   },
 ];
-
 export const suntrailReasons = [
   {
     title: "Expertise locale de la Namibie",

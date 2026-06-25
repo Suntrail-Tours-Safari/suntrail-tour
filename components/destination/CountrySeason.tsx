@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useEffect, useState, type ComponentType, type CSSProperties } from "react";
 import { AnimatePresence, motion } from "framer-motion";
@@ -34,6 +34,11 @@ type SeasonProfile = {
   highlightIcons: Icon[];
 };
 
+type MonthSeason = {
+  short: string;
+  season: number;
+};
+
 type WeatherLocation = {
   name: string;
   latitude: string;
@@ -48,6 +53,7 @@ type CountrySeasonProps = {
   profiles: SeasonProfile[];
   activeDefault?: number;
   temperatureScaleMax?: number;
+  monthSeasonMap?: MonthSeason[];
 };
 
 type LiveWeather = {
@@ -56,7 +62,7 @@ type LiveWeather = {
   windSpeed: number;
 };
 
-const months = [
+const defaultMonths: MonthSeason[] = [
   { short: "Jan", season: 0 },
   { short: "Fév", season: 0 },
   { short: "Mar", season: 1 },
@@ -101,7 +107,9 @@ export default function CountrySeason({
   profiles,
   activeDefault = 3,
   temperatureScaleMax = 42,
+  monthSeasonMap,
 }: CountrySeasonProps) {
+  const months = monthSeasonMap ?? defaultMonths;
   const [activeSeason, setActiveSeason] = useState(activeDefault);
   const [liveWeather, setLiveWeather] = useState<LiveWeather | null>(null);
   const [liveWeatherError, setLiveWeatherError] = useState(false);
