@@ -12,6 +12,33 @@ import {
   Wallet,
 } from "lucide-react";
 
+import React from "react";
+
+// Usage: textWithLink("...before ", { href, label }, " ...after")
+function textWithLink(
+  before: string,
+  link: { href: string; label: string },
+  after: string = "",
+) {
+  return React.createElement(
+    React.Fragment,
+    null,
+    before,
+    React.createElement(
+      "a",
+      {
+        href: link.href,
+        target: "_blank",
+        rel: "noopener noreferrer",
+        className:
+          "font-semibold text-[#BA6827] underline underline-offset-4 transition-colors hover:text-[#8f4d1c]",
+      },
+      link.label,
+    ),
+    after,
+  );
+}
+
 export const info = [
   { label: "Superficie", value: "581 730 km²" },
   { label: "Population", value: "≈ 2,7 millions" },
@@ -128,6 +155,7 @@ export const uniqueness = [
     tags: ["Niassa", "Mai à novembre"],
   },
 ];
+
 export const chooseReasons = [
   {
     title: "Gorongosa, la renaissance d'un parc",
@@ -170,6 +198,7 @@ export const chooseReasons = [
     text: "La réserve de Niassa, au nord, est l'une des plus grandes réserves naturelles d'Afrique — et l'une des moins connues. Ses lions, ses éléphants et ses lycaons vivent dans un espace où les visiteurs se comptent sur les doigts d'une main.",
   },
 ];
+
 export const circuits = [
   {
     title: "Gorongosa & Bazaruto",
@@ -184,7 +213,7 @@ export const circuits = [
     title: "Îles du Nord — Quirimbas & Pemba",
     badge: "Côte & Culture",
     duration: "8 jours",
-    image: "/assets/images/destination/mozambique/quirimbas-pemba.jpg",
+    image: "/assets/images/destination/mozambique/quirmbas-pemba.jpeg",
     region: "Nord du Mozambique",
     text: "Découvrez Pemba, Ibo Island et l'archipel des Quirimbas lors d'un voyage mêlant culture swahilie, récifs coralliens et patrimoine historique.",
     price: "3 890 €",
@@ -208,11 +237,16 @@ export const circuits = [
     price: "4 990 €",
   },
 ];
+
 export const entryConditions = [
   {
     icon: Users,
     title: "Passeport & visa",
-    text: "Les ressortissants de l'UE séjournent jusqu'à 90 jours sans visa. Passeport valable 6 mois après l'entrée, avec deux pages vierges ; arrivée principale via Windhoek-Hosea Kutako ou les postes-frontières avec l'Afrique du Sud et le Botswana.",
+    text: textWithLink(
+      "Visa obligatoire pour les ressortissants UE : à l'arrivée (Maputo, Vilanculos) ou en ligne sur ",
+      { href: "https://evisa.gov.mz", label: "evisa.gov.mz" },
+      ". Passeport valable 6 mois, deux pages vierges. Conditions évolutives — nous vérifions avant chaque voyage.",
+    ),
     iconBg: "bg-blue-500/15",
     iconColor: "text-blue-400",
     iconRing: "ring-blue-500/30",
@@ -220,7 +254,7 @@ export const entryConditions = [
   {
     icon: Syringe,
     title: "Santé & vaccinations",
-    text: "Aucun vaccin obligatoire depuis l'Europe, sauf fièvre jaune après transit en zone endémique. Vaccins usuels conseillés et avis médical recommandé pour le paludisme dans le Caprivi, le Kavango, le nord et Etosha en saison humide.",
+    text: "Fièvre jaune obligatoire depuis un pays endémique. Vaccins conseillés : hépatite A/B, typhoïde, tétanos, rage (zones reculées). Antipaludéens indispensables dans tout le pays, y compris à Bazaruto. Zone à haut risque — avis médical 4 à 6 semaines avant.",
     iconBg: "bg-emerald-500/15",
     iconColor: "text-emerald-400",
     iconRing: "ring-emerald-500/30",
@@ -228,7 +262,7 @@ export const entryConditions = [
   {
     icon: ShieldCheck,
     title: "Assurance voyage",
-    text: "Une assurance multirisques avec rapatriement médical est vivement recommandée. Vérifiez la couverture des activités outdoor, des safaris en 4x4 et des vols charter, surtout en zones reculées.",
+    text: "Assurance multirisques avec rapatriement médical obligatoire. Infrastructures médicales limitées au nord — évacuation aérienne possible depuis Gorongosa ou le Niassa. Couvrez la plongée et le snorkeling à Bazaruto. Consultez les avis Quai d'Orsay pour Cabo Delgado.",
     iconBg: "bg-purple-500/15",
     iconColor: "text-purple-400",
     iconRing: "ring-purple-500/30",
@@ -236,7 +270,7 @@ export const entryConditions = [
   {
     icon: Wallet,
     title: "Monnaie & budget",
-    text: "Le Dollar namibien (NAD) est indexé sur le Rand sud-africain. Cartes acceptées dans les villes et lodges, mais prévoyez du cash ; comptez environ 150 € à 600 €+ par jour selon le niveau de confort.",
+    text: "Metical (MZN) local ; l'USD est accepté dans les lodges de Bazaruto et Quirimbas. Cartes admises dans les établissements haut de gamme ; prévoyez du cash pour les zones isolées. Budget : 250 € à 800 €+ / jour, fourchette haute pour les îles de Bazaruto.",
     iconBg: "bg-amber-500/15",
     iconColor: "text-amber-400",
     iconRing: "ring-amber-500/30",
@@ -244,7 +278,7 @@ export const entryConditions = [
   {
     icon: Car,
     title: "Déplacements & transferts",
-    text: "Conduite à gauche et permis européen accepté. Les grands axes sont bons, l'autotour est facile, mais un 4x4 est conseillé pour les pistes et lodges isolés ; les vols charter desservent les zones les plus reculées.",
+    text: "Conduite à droite, permis international recommandé. 4x4 indispensable pour Gorongosa et le Niassa. Les îles de Bazaruto et Quirimbas sont accessibles uniquement en avion ou bateau depuis Vilanculos ou Pemba. Logistique complexe — planification rigoureuse nécessaire.",
     iconBg: "bg-rose-500/15",
     iconColor: "text-rose-400",
     iconRing: "ring-rose-500/30",
@@ -252,7 +286,7 @@ export const entryConditions = [
   {
     icon: SunMedium,
     title: "Meilleure période",
-    text: "Mai à octobre offre les meilleures conditions pour Etosha, Sossusvlei et le Fish River Canyon. Novembre à avril apporte chaleur, paysages verts, naissances animales et belles lumières, idéales pour les oiseaux et la photo.",
+    text: "Juillet à octobre : idéal pour combiner safari à Gorongosa et plongée à Bazaruto. Évitez l'intérieur de décembre à mars (pluies, pistes impraticables). Côte nord (Quirimbas) : privilégiez mai à novembre. Bazaruto reste accessible de mai à décembre.",
     iconBg: "bg-orange-500/15",
     iconColor: "text-orange-400",
     iconRing: "ring-orange-500/30",
@@ -428,6 +462,7 @@ Suntrail conçoit ces itinéraires afin d'assurer une logistique fluide, des hé
       "Oui, dans les principales régions touristiques. Certaines zones du nord du pays nécessitent toutefois une vigilance particulière. Suntrail sélectionne exclusivement des itinéraires adaptés aux conditions de sécurité du moment et informe systématiquement ses voyageurs avant leur départ.",
   },
 ];
+
 export const suntrailReasons = [
   {
     title: "Expertise locale de la Namibie",

@@ -11,6 +11,32 @@ import {
   Users,
   Wallet,
 } from "lucide-react";
+import React from "react";
+
+// Usage: textWithLink("...before ", { href, label }, " ...after")
+function textWithLink(
+  before: string,
+  link: { href: string; label: string },
+  after: string = "",
+) {
+  return React.createElement(
+    React.Fragment,
+    null,
+    before,
+    React.createElement(
+      "a",
+      {
+        href: link.href,
+        target: "_blank",
+        rel: "noopener noreferrer",
+        className:
+          "font-semibold text-[#BA6827] underline underline-offset-4 transition-colors hover:text-[#8f4d1c]",
+      },
+      link.label,
+    ),
+    after,
+  );
+}
 
 export const info = [
   { label: "Superficie", value: "581 730 km²" },
@@ -128,6 +154,7 @@ export const uniqueness = [
     tags: ["Lac Kivu", "Toute l'année"],
   },
 ];
+
 export const chooseReasons = [
   {
     title: "Gorilles de montagne face à face",
@@ -170,6 +197,7 @@ export const chooseReasons = [
     text: "À l'ouest, le lac Kivu offre un contrepoint lacustre et montagnard au safari — villages de pêcheurs, collines en terrasses, routes panoramiques et lodges avec vue directe sur le volcan Nyiragongo en RDC.",
   },
 ];
+
 export const circuits = [
   {
     title: "Gorilles & Volcans",
@@ -208,11 +236,16 @@ export const circuits = [
     price: "8 490 €",
   },
 ];
+
 export const entryConditions = [
   {
     icon: Users,
     title: "Passeport & visa",
-    text: "Les ressortissants de l'UE séjournent jusqu'à 90 jours sans visa. Passeport valable 6 mois après l'entrée, avec deux pages vierges ; arrivée principale via Windhoek-Hosea Kutako ou les postes-frontières avec l'Afrique du Sud et le Botswana.",
+    text: textWithLink(
+      "Visa à l'arrivée ou en ligne sur ",
+      { href: "https://irembo.gov.rw", label: "irembo.gov.rw" },
+      " (e-visa recommandé) pour les ressortissants UE. Séjour jusqu'à 30 jours, renouvelable. Passeport valable 6 mois, deux pages vierges. Formalités parmi les plus simples d'Afrique.",
+    ),
     iconBg: "bg-blue-500/15",
     iconColor: "text-blue-400",
     iconRing: "ring-blue-500/30",
@@ -220,7 +253,7 @@ export const entryConditions = [
   {
     icon: Syringe,
     title: "Santé & vaccinations",
-    text: "Aucun vaccin obligatoire depuis l'Europe, sauf fièvre jaune après transit en zone endémique. Vaccins usuels conseillés et avis médical recommandé pour le paludisme dans le Caprivi, le Kavango, le nord et Etosha en saison humide.",
+    text: "Fièvre jaune obligatoire depuis un pays endémique. Vaccins conseillés : hépatite A/B, typhoïde, tétanos, méningite. Antipaludéens recommandés pour l'Akagera ; risque faible à Kigali et dans les Volcans (altitude). Trek gorille interdit en cas de symptômes grippaux.",
     iconBg: "bg-emerald-500/15",
     iconColor: "text-emerald-400",
     iconRing: "ring-emerald-500/30",
@@ -228,7 +261,7 @@ export const entryConditions = [
   {
     icon: ShieldCheck,
     title: "Assurance voyage",
-    text: "Une assurance multirisques avec rapatriement médical est vivement recommandée. Vérifiez la couverture des activités outdoor, des safaris en 4x4 et des vols charter, surtout en zones reculées.",
+    text: "Assurance multirisques avec rapatriement médical recommandée. Couvrez le trek gorille (forêt d'altitude, terrain accidenté), le canopy walk à Nyungwe et les safaris à l'Akagera. Kigali dispose d'hôpitaux bien équipés ; les risques sont liés aux activités outdoor, non à la sécurité.",
     iconBg: "bg-purple-500/15",
     iconColor: "text-purple-400",
     iconRing: "ring-purple-500/30",
@@ -236,7 +269,7 @@ export const entryConditions = [
   {
     icon: Wallet,
     title: "Monnaie & budget",
-    text: "Le Dollar namibien (NAD) est indexé sur le Rand sud-africain. Cartes acceptées dans les villes et lodges, mais prévoyez du cash ; comptez environ 150 € à 600 €+ par jour selon le niveau de confort.",
+    text: "Franc rwandais (RWF) ; USD et euro acceptés dans la plupart des lodges. Permis gorille : 1 500 $ / personne, réglé séparément en USD via le RDB. Hors permis, budget : 300 € à 1 000 €+ / jour pour les lodges des Volcans.",
     iconBg: "bg-amber-500/15",
     iconColor: "text-amber-400",
     iconRing: "ring-amber-500/30",
@@ -244,7 +277,7 @@ export const entryConditions = [
   {
     icon: Car,
     title: "Déplacements & transferts",
-    text: "Conduite à gauche et permis européen accepté. Les grands axes sont bons, l'autotour est facile, mais un 4x4 est conseillé pour les pistes et lodges isolés ; les vols charter desservent les zones les plus reculées.",
+    text: "Conduite à droite, permis européen accepté. Routes parmi les mieux entretenues d'Afrique de l'Est : 2h30 Kigali → Volcans, 4-5h → Nyungwe, 2h30 → Akagera. Transferts hélicoptère disponibles pour les lodges haut de gamme. 4x4 recommandé mais non indispensable.",
     iconBg: "bg-rose-500/15",
     iconColor: "text-rose-400",
     iconRing: "ring-rose-500/30",
@@ -252,7 +285,7 @@ export const entryConditions = [
   {
     icon: SunMedium,
     title: "Meilleure période",
-    text: "Mai à octobre offre les meilleures conditions pour Etosha, Sossusvlei et le Fish River Canyon. Novembre à avril apporte chaleur, paysages verts, naissances animales et belles lumières, idéales pour les oiseaux et la photo.",
+    text: "Trek gorille possible toute l'année. Meilleures conditions : juin-septembre (grande saison sèche) et décembre-février (petite saison sèche). Saison des pluies (mars-mai) plus physique mais forêt spectaculaire. Permis gorille à réserver plusieurs mois à l'avance en haute saison.",
     iconBg: "bg-orange-500/15",
     iconColor: "text-orange-400",
     iconRing: "ring-orange-500/30",
@@ -423,6 +456,7 @@ Suntrail organise ces itinéraires combinés avec une logistique parfaitement co
       "Le niveau de difficulté varie selon la localisation de la famille de gorilles. La randonnée peut durer entre 1 et 6 heures sur des sentiers parfois escarpés. Une bonne condition physique est recommandée, mais les guides adaptent le rythme à chaque groupe.",
   },
 ];
+
 export const suntrailReasons = [
   {
     title: "Expertise locale de la Namibie",

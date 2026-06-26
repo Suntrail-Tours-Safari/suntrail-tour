@@ -16,7 +16,13 @@ import Faqs from "@/components/rwanda/Faqs";
 import RwandaSeason from "@/components/rwanda/RwandaSeason";
 import CampsLodge from "@/components/rwanda/CampsLodge";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
-import { chooseReasons, circuits, sites, uniqueness } from "@/data/rwanda";
+import {
+  chooseReasons,
+  circuits,
+  entryConditions,
+  sites,
+  uniqueness,
+} from "@/data/rwanda";
 import bgImage from "@/public/assets/images/destination/zimbabwe/zimbabweHero.jpg";
 
 const info = [
@@ -547,54 +553,53 @@ export default function NamibiePage() {
       </section>
 
       {/*Entry conditions */}
-      {/* <section className=" bg-[#FBF9F4] py-20 text-white lg:py-28">
-              <div className="container-x">
-                <div className="max-w-4xl lg:max-w-5xl mx-auto text-center items-center mb-10">
-                  <span className="inline-flex gap-4 items-center text-md text-[#BA6827]">
-                    <Image
-                      width={30}
-                      height={30}
-                      src="/assets/images/banner/icon/06.svg"
-                      alt="icon"
-                    />
-                    Avant de partir
-                  </span>
-                  <h2>Conditions d'entrée en Namibie</h2>
-                  <p>
-                    Tout ce qu'il faut savoir pour préparer votre voyage en toute
-                    sérénité.
-                  </p>
+      <section className=" bg-[#FBF9F4] py-20 text-white lg:py-28">
+        <div className="container-x">
+          <div className="max-w-4xl lg:max-w-5xl mx-auto text-center items-center mb-10">
+            <span className="inline-flex gap-4 items-center text-md text-[#BA6827]">
+              <Image
+                width={30}
+                height={30}
+                src="/assets/images/banner/icon/06.svg"
+                alt="icon"
+              />
+              Avant de partir
+            </span>
+            <h2>Conditions d'entrée au Rwanda</h2>
+            <p>
+              Tout ce qu'il faut savoir pour préparer votre voyage en toute
+              sérénité.
+            </p>
+          </div>
+
+          <div className="mt-16 grid gap-6 md:grid-cols-3">
+            {entryConditions.map((item, index) => (
+              <div
+                key={item.title}
+                className="group relative overflow-hidden rounded-3xl border border-white/10 bg-white/[0.04] p-7 shadow-2xl backdrop-blur transition duration-300 hover:-translate-y-1 hover:border-[#BA6827]/50 hover:bg-white/[0.07]"
+              >
+                <div className="absolute right-6 top-6 text-6xl font-black text-white/[0.03]">
+                  {String(index + 1).padStart(2, "0")}
                 </div>
-      
-                
-                <div className="mt-16 grid gap-6 md:grid-cols-3">
-                  {entryConditions.map((item, index) => (
-                    <div
-                      key={item.title}
-                      className="group relative overflow-hidden rounded-3xl border border-white/10 bg-white/[0.04] p-7 shadow-2xl backdrop-blur transition duration-300 hover:-translate-y-1 hover:border-[#BA6827]/50 hover:bg-white/[0.07]"
-                    >
-                      <div className="absolute right-6 top-6 text-6xl font-black text-white/[0.03]">
-                        {String(index + 1).padStart(2, "0")}
-                      </div>
-      
-                      <div
-                        className={`mb-6 flex h-20 w-20 items-center justify-center rounded-2xl transition duration-300 group-hover:bg-[#BA6827] group-hover:text-white ${item.iconBg} ${item.iconRing}`}
-                      >
-                        <item.icon
-                          className={`h-15 w-15 transition duration-300 ${item.iconColor} group-hover:text-white`}
-                        />
-                      </div>
-      
-                      <h3 className="text-xl font-semibold">{item.title}</h3>
-      
-                      <p className="mt-4 text-sm leading-7 text-white/65">
-                        {item.text}
-                      </p>
-                    </div>
-                  ))}
-                </div>
+
+                {/* <div
+                  className={`mb-6 flex h-20 w-20 items-center justify-center rounded-2xl transition duration-300 group-hover:bg-[#BA6827] group-hover:text-white ${item.iconBg} ${item.iconRing}`}
+                >
+                  <item.icon
+                    className={`h-15 w-15 transition duration-300 ${item.iconColor} group-hover:text-white`}
+                  />
+                </div> */}
+
+                <h3 className="text-xl font-semibold">{item.title}</h3>
+
+                <p className="mt-4 text-sm leading-7 text-white/65">
+                  {item.text}
+                </p>
               </div>
-            </section> */}
+            ))}
+          </div>
+        </div>
+      </section>
 
       {/* Camps & Lodges */}
       <section className="bg-[#E3DAC4] py-20 lg:py-28">

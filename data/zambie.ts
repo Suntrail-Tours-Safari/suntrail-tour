@@ -131,6 +131,7 @@ export const uniqueness = [
     tags: ["Livingstone", "Toute l'année"],
   },
 ];
+
 export const chooseReasons = [
   {
     title: "Une brousse loin des foules",
@@ -173,6 +174,7 @@ export const chooseReasons = [
     text: "Les chutes Victoria, partagées avec le Zimbabwe, comptent parmi les sites naturels les plus impressionnants du monde — à vivre côté zambien, plus intime et moins fréquenté.",
   },
 ];
+
 export const circuits = [
   {
     title: "South Luangwa & Bas-Zambèze",
@@ -219,19 +221,20 @@ export const circuits = [
     ctaHref: "https://suntrail-tour.vercel.app/demande-devis",
   },
 ];
+
 export const entryConditions = [
   {
     icon: Users,
     title: "Passeport & visa",
-    text: "Les ressortissants de l'UE sÃ©journent jusqu'Ã  90 jours sans visa. Passeport valable 6 mois aprÃ¨s l'entrÃ©e, avec deux pages vierges ; arrivÃ©e principale via Windhoek-Hosea Kutako ou les postes-frontiÃ¨res avec l'Afrique du Sud et le Botswana.",
+    text: "Entrée sans visa jusqu'à 90 jours pour les ressortissants UE. Passeport valable 6 mois, deux pages vierges. KAZA Univisa (50 $) pour un combiné Zimbabwe. Aéroports principaux : Lusaka ou Livingstone.",
     iconBg: "bg-blue-500/15",
     iconColor: "text-blue-400",
     iconRing: "ring-blue-500/30",
   },
   {
     icon: Syringe,
-    title: "SantÃ© & vaccinations",
-    text: "Aucun vaccin obligatoire depuis l'Europe, sauf fiÃ¨vre jaune aprÃ¨s transit en zone endÃ©mique. Vaccins usuels conseillÃ©s et avis mÃ©dical recommandÃ© pour le paludisme dans le Caprivi, le Kavango, le nord et Etosha en saison humide.",
+    title: "Santé & vaccinations",
+    text: "Fièvre jaune exigée depuis un pays endémique. Vaccins conseillés : hépatite A, typhoïde, tétanos. Antipaludéens fortement recommandés pour tout le pays — Luangwa, Bas-Zambèze et Kafue en particulier. Avis médical 4 semaines avant.",
     iconBg: "bg-emerald-500/15",
     iconColor: "text-emerald-400",
     iconRing: "ring-emerald-500/30",
@@ -239,7 +242,7 @@ export const entryConditions = [
   {
     icon: ShieldCheck,
     title: "Assurance voyage",
-    text: "Une assurance multirisques avec rapatriement mÃ©dical est vivement recommandÃ©e. VÃ©rifiez la couverture des activitÃ©s outdoor, des safaris en 4x4 et des vols charter, surtout en zones reculÃ©es.",
+    text: "Assurance multirisques avec rapatriement médical indispensable. Couvrez le safari à pied armé, le canoë sur le Zambèze et les vols charter internes. Évacuation aérienne possible depuis South Luangwa et le Kafue.",
     iconBg: "bg-purple-500/15",
     iconColor: "text-purple-400",
     iconRing: "ring-purple-500/30",
@@ -247,23 +250,23 @@ export const entryConditions = [
   {
     icon: Wallet,
     title: "Monnaie & budget",
-    text: "Le Dollar namibien (NAD) est indexÃ© sur le Rand sud-africain. Cartes acceptÃ©es dans les villes et lodges, mais prÃ©voyez du cash ; comptez environ 150 â‚¬ Ã  600 â‚¬+ par jour selon le niveau de confort.",
+    text: "Kwacha (ZMW) local, mais l'USD est universellement accepté dans les camps et parcs. Cartes admises dans les lodges partenaires ; prévoyez du cash USD en zone reculée. Budget : 350 € à 900 €+ / jour.",
     iconBg: "bg-amber-500/15",
     iconColor: "text-amber-400",
     iconRing: "ring-amber-500/30",
   },
   {
     icon: Car,
-    title: "DÃ©placements & transferts",
-    text: "Conduite Ã  gauche et permis europÃ©en acceptÃ©. Les grands axes sont bons, l'autotour est facile, mais un 4x4 est conseillÃ© pour les pistes et lodges isolÃ©s ; les vols charter desservent les zones les plus reculÃ©es.",
+    title: "Déplacements & transferts",
+    text: "Conduite à gauche, permis européen accepté. 4x4 indispensable pour les camps de brousse. La plupart des lodges reculés sont accessibles uniquement en vols charter depuis Lusaka ou Livingstone. Certains camps ferment en saison des pluies.",
     iconBg: "bg-rose-500/15",
     iconColor: "text-rose-400",
     iconRing: "ring-rose-500/30",
   },
   {
     icon: SunMedium,
-    title: "Meilleure pÃ©riode",
-    text: "Mai Ã  octobre offre les meilleures conditions pour Etosha, Sossusvlei et le Fish River Canyon. Novembre Ã  avril apporte chaleur, paysages verts, naissances animales et belles lumiÃ¨res, idÃ©ales pour les oiseaux et la photo.",
+    title: "Meilleure période",
+    text: "Mai à octobre pour les safaris à pied et en canoë : végétation clairsemée, faune concentrée. Août-octobre offre la meilleure observation animale malgré la chaleur (jusqu'à 38°C en octobre). Nombreux camps fermés de novembre à avril.",
     iconBg: "bg-orange-500/15",
     iconColor: "text-orange-400",
     iconRing: "ring-orange-500/30",
@@ -357,6 +360,7 @@ export const accommodations = [
     features: ["Proche des chutes", "Cadre romantique"],
   },
 ];
+
 export const seasons = [
   {
     period: "Novembre — Janvier",
@@ -389,6 +393,7 @@ export const seasons = [
     featured: true,
   },
 ];
+
 export const seasonStats = [
   { value: "35 - 45Â°C", label: "Ã‰tÃ© dÃ©sert (nov.-mars)" },
   { value: "5 - 25Â°C", label: "Hiver (mai-sept.)" },
@@ -423,6 +428,7 @@ Zambie + Namibie (combiné Afrique australe complet)`,
       "Oui, la Zambie est un pays politiquement stable, réputé pour l'accueil de sa population. Comme partout en safari, les consignes des guides doivent être strictement respectées, en particulier lors des safaris à pied et en canoë. Nos voyageurs sont briefés avant chaque étape.",
   },
 ];
+
 export const suntrailReasons = [
   {
     title: "Expertise locale de la Namibie",
@@ -449,4 +455,3 @@ export const suntrailReasons = [
     text: "Pendant le voyage, notre assistance reste disponible pour gÃ©rer les imprÃ©vus et vous laisser profiter pleinement de la Namibie.",
   },
 ];
-

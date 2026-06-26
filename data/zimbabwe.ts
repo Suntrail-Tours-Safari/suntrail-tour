@@ -128,6 +128,7 @@ export const uniqueness = [
     tags: ["Victoria Falls", "Toute l'année"],
   },
 ];
+
 export const chooseReasons = [
   {
     title: "La plus grande population d'éléphants",
@@ -170,6 +171,7 @@ export const chooseReasons = [
     text: "Le côté zimbabwéen offre les vues panoramiques les plus complètes sur les chutes Victoria, accessibles en quelques minutes à pied depuis Victoria Falls Town, avec toutes les activités associées.",
   },
 ];
+
 export const circuits = [
   {
     title: "Hwange & Mana Pools",
@@ -208,19 +210,20 @@ export const circuits = [
     price: "5 690 €",
   },
 ];
+
 export const entryConditions = [
   {
     icon: Users,
     title: "Passeport & visa",
-    text: "Les ressortissants de l'UE sÃ©journent jusqu'Ã  90 jours sans visa. Passeport valable 6 mois aprÃ¨s l'entrÃ©e, avec deux pages vierges ; arrivÃ©e principale via Windhoek-Hosea Kutako ou les postes-frontiÃ¨res avec l'Afrique du Sud et le Botswana.",
+    text: "Visa on arrival (30 $) à Victoria Falls et Harare pour les ressortissants UE. Passeport valable 6 mois, deux pages vierges. KAZA Univisa (50 $) pour un combiné Zambie — idéal pour les deux faces des chutes Victoria.",
     iconBg: "bg-blue-500/15",
     iconColor: "text-blue-400",
     iconRing: "ring-blue-500/30",
   },
   {
     icon: Syringe,
-    title: "SantÃ© & vaccinations",
-    text: "Aucun vaccin obligatoire depuis l'Europe, sauf fiÃ¨vre jaune aprÃ¨s transit en zone endÃ©mique. Vaccins usuels conseillÃ©s et avis mÃ©dical recommandÃ© pour le paludisme dans le Caprivi, le Kavango, le nord et Etosha en saison humide.",
+    title: "Santé & vaccinations",
+    text: "Fièvre jaune exigée depuis un pays endémique. Vaccins conseillés : hépatite A, typhoïde, tétanos. Antipaludéens recommandés pour Hwange et Mana Pools ; risque moindre dans les Matobo Hills et à Victoria Falls en saison sèche.",
     iconBg: "bg-emerald-500/15",
     iconColor: "text-emerald-400",
     iconRing: "ring-emerald-500/30",
@@ -228,7 +231,7 @@ export const entryConditions = [
   {
     icon: ShieldCheck,
     title: "Assurance voyage",
-    text: "Une assurance multirisques avec rapatriement mÃ©dical est vivement recommandÃ©e. VÃ©rifiez la couverture des activitÃ©s outdoor, des safaris en 4x4 et des vols charter, surtout en zones reculÃ©es.",
+    text: "Assurance multirisques avec rapatriement médical indispensable. Couvrez le bungee à Victoria Falls, le rafting en gorges (classe IV-V), le safari à pied libre à Mana Pools et les vols charter internes. Évacuation aérienne possible depuis Mana Pools.",
     iconBg: "bg-purple-500/15",
     iconColor: "text-purple-400",
     iconRing: "ring-purple-500/30",
@@ -236,23 +239,23 @@ export const entryConditions = [
   {
     icon: Wallet,
     title: "Monnaie & budget",
-    text: "Le Dollar namibien (NAD) est indexÃ© sur le Rand sud-africain. Cartes acceptÃ©es dans les villes et lodges, mais prÃ©voyez du cash ; comptez environ 150 â‚¬ Ã  600 â‚¬+ par jour selon le niveau de confort.",
+    text: "L'USD est la devise de facto depuis 2009. Cartes acceptées dans les lodges ; prévoyez du cash USD pour les parcs et zones reculées. Budget : 300 € à 850 €+ / jour selon les camps.",
     iconBg: "bg-amber-500/15",
     iconColor: "text-amber-400",
     iconRing: "ring-amber-500/30",
   },
   {
     icon: Car,
-    title: "DÃ©placements & transferts",
-    text: "Conduite Ã  gauche et permis europÃ©en acceptÃ©. Les grands axes sont bons, l'autotour est facile, mais un 4x4 est conseillÃ© pour les pistes et lodges isolÃ©s ; les vols charter desservent les zones les plus reculÃ©es.",
+    title: "Déplacements & transferts",
+    text: "Conduite à gauche, permis européen accepté. Victoria Falls dessert Hwange ; Harare dessert Mana Pools. Vols charter internes entre les parcs. 4x4 recommandé pour les concessions privées. Axes Victoria Falls–Bulawayo–Harare bien entretenus.",
     iconBg: "bg-rose-500/15",
     iconColor: "text-rose-400",
     iconRing: "ring-rose-500/30",
   },
   {
     icon: SunMedium,
-    title: "Meilleure pÃ©riode",
-    text: "Mai Ã  octobre offre les meilleures conditions pour Etosha, Sossusvlei et le Fish River Canyon. Novembre Ã  avril apporte chaleur, paysages verts, naissances animales et belles lumiÃ¨res, idÃ©ales pour les oiseaux et la photo.",
+    title: "Meilleure période",
+    text: "Mai à octobre : végétation sèche, faune concentrée, pistes praticables. Juin-août : températures idéales (15-28°C). Mana Pools ferme de novembre à avril. Les chutes Victoria sont les plus impressionnantes de mars à mai, juste après les pluies.",
     iconBg: "bg-orange-500/15",
     iconColor: "text-orange-400",
     iconRing: "ring-orange-500/30",

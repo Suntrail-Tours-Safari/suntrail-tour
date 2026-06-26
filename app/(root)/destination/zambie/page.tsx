@@ -549,7 +549,7 @@ export default function NamibiePage() {
       </section>
 
       {/*Entry conditions */}
-      {/* <section className=" bg-[#FBF9F4] py-20 text-white lg:py-28">
+      <section className=" bg-[#FBF9F4] py-20 text-white lg:py-28">
         <div className="container-x">
           <div className="max-w-4xl lg:max-w-5xl mx-auto text-center items-center mb-10">
             <span className="inline-flex gap-4 items-center text-md text-[#BA6827]">
@@ -561,14 +561,13 @@ export default function NamibiePage() {
               />
               Avant de partir
             </span>
-            <h2>Conditions d'entrée en Namibie</h2>
+            <h2>Conditions d'entrée en Zambie</h2>
             <p>
               Tout ce qu'il faut savoir pour préparer votre voyage en toute
               sérénité.
             </p>
           </div>
 
-          
           <div className="mt-16 grid gap-6 md:grid-cols-3">
             {entryConditions.map((item, index) => (
               <div
@@ -579,13 +578,13 @@ export default function NamibiePage() {
                   {String(index + 1).padStart(2, "0")}
                 </div>
 
-                <div
+                {/* <div
                   className={`mb-6 flex h-20 w-20 items-center justify-center rounded-2xl transition duration-300 group-hover:bg-[#BA6827] group-hover:text-white ${item.iconBg} ${item.iconRing}`}
                 >
                   <item.icon
                     className={`h-15 w-15 transition duration-300 ${item.iconColor} group-hover:text-white`}
                   />
-                </div>
+                </div> */}
 
                 <h3 className="text-xl font-semibold">{item.title}</h3>
 
@@ -596,7 +595,7 @@ export default function NamibiePage() {
             ))}
           </div>
         </div>
-      </section> */}
+      </section>
 
       {/* Camps & Lodges */}
       <section className="bg-[#E3DAC4] py-20 lg:py-28">
