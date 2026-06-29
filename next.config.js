@@ -1,4 +1,4 @@
-/** @type {import('next').NextConfig} */
+﻿/** @type {import('next').NextConfig} */
 const nextConfig = {
   poweredByHeader: false,
   async redirects() {
@@ -13,8 +13,24 @@ const nextConfig = {
         destination: "/demande-devis",
         permanent: true,
       },
+      {
+        source: "/circuit/circuits-guidés",
+        destination: "/circuits/circuits-guidés",
+        permanent: true,
+      },
+      {
+        source: "/circuit/circuits-guides",
+        destination: "/circuits/circuits-guidés",
+        permanent: true,
+      },
+      {
+        source: "/circuits/circuits-guides",
+        destination: "/circuits/circuits-guidés",
+        permanent: true,
+      },
     ];
   },
 };
 
 module.exports = nextConfig;
+

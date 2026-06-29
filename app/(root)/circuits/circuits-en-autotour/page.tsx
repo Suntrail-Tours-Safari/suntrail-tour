@@ -8,7 +8,7 @@ function page() {
       {/* Hero Section */}
       <section className="relative min-h-[90vh] overflow-hidden bg-[#1B2420] px-6 py-28 text-white md:py-44">
         <Image
-          src="/assets/images/breadcrumb/01.webp"
+          src="/assets/images/destination/namibia/tour-namibie.jpg"
           alt=""
           fill
           priority
@@ -18,12 +18,12 @@ function page() {
         <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/60 to-black/25" />
         <div className="absolute inset-0 bg-gradient-to-b from-black/35 via-transparent to-black/75" />
         <div className="container-x relative pt-28 md:pt-96">
-          <span>Tous Nos Circuits</span>
+          <span>Circuits en autotour</span>
           <h1 className="mt-3 max-w-5xl text-4xl font-bold uppercase text-white md:text-6xl">
-            Circuits prives et self-drive en afrique australe.
+            La liberté du self-drive, avec Suntrail à vos côtés
           </h1>
           <p className="mt-6 max-w-4xl text-lg leading-8 text-white">
-            Une collection d'itineraires Suntrail inspires du
+            Prenez le volant d'un 4x4, suivez un itinéraire détaillé et vivez l'Afrique australe à votre rythme, avec lodges réservés, briefing personnalisé et assistance francophone.
           </p>
         </div>
       </section>
@@ -35,3 +35,5 @@ function page() {
 }
 
 export default page;
+
+

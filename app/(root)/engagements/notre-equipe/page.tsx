@@ -8,7 +8,7 @@ function page() {
       {/* Hero Section */}
       <section className="relative min-h-[90vh] overflow-hidden bg-[#1B2420] px-6 py-28 text-white md:py-44">
         <Image
-          src="/assets/images/breadcrumb/01.webp"
+          src="/assets/images/team/01.webp"
           alt=""
           fill
           priority
@@ -18,12 +18,12 @@ function page() {
         <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/60 to-black/25" />
         <div className="absolute inset-0 bg-gradient-to-b from-black/35 via-transparent to-black/75" />
         <div className="container-x relative pt-28 md:pt-96">
-          <span>Tous Nos Circuits</span>
+          <span>Notre équipe</span>
           <h1 className="mt-3 max-w-5xl text-4xl font-bold uppercase text-white md:text-6xl">
-            Circuits prives et self-drive en afrique australe.
+            Des spécialistes passionnés par l'Afrique australe
           </h1>
           <p className="mt-6 max-w-4xl text-lg leading-8 text-white">
-            Une collection d'itineraires Suntrail inspires du
+            Conseillers, guides et partenaires locaux travaillent ensemble pour transformer vos envies en itinéraires précis, humains et adaptés à votre manière de voyager.
           </p>
         </div>
       </section>
@@ -35,3 +35,5 @@ function page() {
 }
 
 export default page;
+
+
