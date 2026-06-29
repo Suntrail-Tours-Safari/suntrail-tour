@@ -507,7 +507,7 @@ export default function NamibiePage() {
       <section className="relative overflow-hidden bg-[#1B2420] py-20 text-white lg:py-28">
         <Image
           src={bgImage}
-          alt="Dunes de Sossusvlei en Namibie"
+          alt="Paysages volcaniques et forets du Rwanda"
           aria-hidden="true"
           fill
           sizes="100vw"
@@ -526,22 +526,22 @@ export default function NamibiePage() {
                 </span>
 
                 <h2 className="mt-6 max-w-3xl font-display text-4xl font-bold leading-tight text-white md:text-5xl">
-                  Votre aventure zambienne
+                  Votre voyage au Rwanda
                   <br />
                   commence ici
                 </h2>
 
                 <p className="mt-5 max-w-3xl text-base leading-8 text-white/78 md:text-lg">
-                  Autotour en liberté, safari guidé privé, lodges de charme ou
-                  extension vers le Botswana : notre équipe basée à Windhoek
-                  conçoit un voyage en Zambie fluide, réaliste et entièrement
+                  Trek gorille dans le parc des Volcans, safari dans l'Akagera,
+                  forêt de Nyungwe ou pause sur le lac Kivu : notre équipe
+                  compose un itinéraire rwandais fluide, réaliste et entièrement
                   adapté à votre rythme.
                 </p>
               </div>
 
               <div className="flex justify-start lg:justify-end">
                 <Link
-                  href="https://suntrail-tour.vercel.app/demande-devis"
+                  href="/demande-devis"
                   className="rts-btn btn-primary w-full justify-center text-center sm:w-auto"
                 >
                   Demander un devis
@@ -649,9 +649,9 @@ export default function NamibiePage() {
       </section>
 
       {/* Where is Rwanda */}
-      <section className="bg-[#E3DAC4] py-16 lg:py-20">
+      <section className="bg-[#E3DAC4] py-10 lg:py-12">
         <div className="container-x">
-          <div className="max-w-4xl lg:max-w-5xl mx-auto text-center items-center mb-8">
+          <div className="max-w-4xl lg:max-w-5xl mx-auto text-center items-center mb-5">
             <span className="inline-flex gap-4 items-center text-md text-[#BA6827]">
               <Image
                 width={30}
@@ -663,44 +663,51 @@ export default function NamibiePage() {
             </span>
             <h2>Où se trouve le Rwanda ?</h2>
           </div>
-          <div className="grid gap-8 lg:grid-cols-[0.92fr_1.08fr] lg:items-stretch">
-            <div className="flex flex-col justify-between rounded-2xl bg-[#1B2420] p-6 text-white shadow-2xl shadow-black/10 md:p-8">
+          <div className="grid gap-5 lg:grid-cols-[0.92fr_1.08fr] lg:items-stretch">
+            <div className="flex flex-col justify-between rounded-2xl bg-[#1B2420] p-5 text-white shadow-2xl shadow-black/10 md:p-6">
               <div>
-                <div className="mt-5 space-y-4 text-sm leading-7 text-white/78">
+                <div className="mt-3 space-y-3 text-sm leading-6 text-white/78">
                   <p>
-                    Un pays de plateaux et de savanes. Pays enclavé d'Afrique
-                    australe, le Zimbabwe est entouré par la Zambie au nord, le
-                    Mozambique à l'est, l'Afrique du Sud au sud et le Botswana à
-                    l'ouest. Son relief est dominé par le Highveld, un plateau
-                    central situé entre 1 200 et 1 600 mètres d'altitude, qui
-                    descend progressivement vers les vallées du Zambèze et du
-                    Limpopo.
+                    Le Rwanda, surnommé le « pays des mille collines », est un
+                    petit État d'Afrique centrale situé au cœur du rift
+                    Albertin, une région d'une biodiversité exceptionnelle. Son
+                    relief montagneux, dominé par le massif des Virunga, abrite
+                    des forêts préservées et une faune de primates parmi les
+                    plus remarquables du continent.
                   </p>
+
                   <p>
-                    Le fleuve Zambèze forme la frontière nord avec la Zambie sur
-                    plus de 700 kilomètres, donnant naissance aux célèbres
-                    chutes Victoria et alimentant le lac Kariba, l'un des plus
-                    grands réservoirs artificiels du monde. À l'est, les Eastern
-                    Highlands culminent à près de 2 600 mètres, offrant des
-                    paysages montagneux verdoyants.
+                    Le Rwanda est le pays d'Afrique subsaharienne le mieux géré
+                    en termes de sécurité pour les voyageurs — Kigali est
+                    régulièrement classée parmi les capitales africaines les
+                    plus sûres. Nos voyageurs ne signalent aucune difficulté
+                    particulière.
                   </p>
                 </div>
               </div>
 
-              <div className="mt-6 grid grid-cols-2 gap-2 sm:grid-cols-3">
+              <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-3">
                 {[
-                  { label: "Capitale", value: "Harare", icon: Building2 },
-                  { label: "Superficie", value: "390 757 km²", icon: Ruler },
-                  { label: "Fuseau", value: "CAT (GMT+2)", icon: Clock },
+                  { label: "Capitale", value: "Kigali", icon: Building2 },
+                  { label: "Superficie", value: "26 338 km²", icon: Ruler },
+                  {
+                    label: "Fuseau horaire",
+                    value: "CAT (GMT+2)",
+                    icon: Clock,
+                  },
                   {
                     label: "Vol depuis Paris",
-                    value: "14 à 16 h",
+                    value: "~10-12h",
                     icon: Plane,
                   },
-                  { label: "Statut", value: "Pays enclavé", icon: Globe2 },
                   {
-                    label: "Frontières",
-                    value: "4 pays voisins",
+                    label: "Langues officielles",
+                    value: "Kinyarwanda, Français, Anglais",
+                    icon: Globe2,
+                  },
+                  {
+                    label: "Altitude moy.",
+                    value: "1 600 m",
                     icon: MapPin,
                   },
                 ].map((stat) => {
@@ -708,13 +715,13 @@ export default function NamibiePage() {
                   return (
                     <div
                       key={stat.label}
-                      className="rounded-xl border border-white/10 bg-white/[0.06] p-3"
+                      className="rounded-xl border border-white/10 bg-white/[0.06] p-2.5"
                     >
-                      <Icon className="mb-2 h-4 w-4 text-[#D49A3A]" />
-                      <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-white/50">
+                      <Icon className="mb-1.5 h-4 w-4 text-[#D49A3A]" />
+                      <span className="text-[10px] font-bold uppercase tracking-[0.16em] text-white/50">
                         {stat.label}
-                      </p>
-                      <p className="mt-1 text-sm font-semibold text-white">
+                      </span>
+                      <p className="mt-0.5 text-sm font-semibold text-white">
                         {stat.value}
                       </p>
                     </div>
@@ -723,38 +730,38 @@ export default function NamibiePage() {
               </div>
             </div>
 
-            <div className="relative overflow-hidden rounded-2xl border border-[#1B2420]/10 bg-[#FBF9F4] p-4 shadow-xl shadow-black/5 md:p-4">
-              <div className="grid gap-4 lg:grid-cols-[1fr_0.72fr] lg:items-stretch">
-                <div className="relative min-h-[340px] overflow-hidden rounded-xl border border-[#1B2420]/10 bg-[#D8CBB3] shadow-sm">
+            <div className="relative overflow-hidden rounded-2xl border border-[#1B2420]/10 bg-[#FBF9F4] p-3 shadow-xl shadow-black/5 md:p-3">
+              <div className="grid gap-3 lg:grid-cols-[1fr_0.72fr] lg:items-stretch">
+                <div className="relative min-h-[280px] overflow-hidden rounded-xl border border-[#1B2420]/10 bg-[#D8CBB3] shadow-sm">
                   <iframe
-                    src="https://www.google.com/maps?q=Zimbabwe&output=embed"
+                    src="https://www.google.com/maps?q=Rwanda&output=embed"
                     width="600"
                     height="450"
                     style={{ border: 0 }}
                     allowFullScreen
                     loading="lazy"
                     referrerPolicy="no-referrer-when-downgrade"
-                    title="Carte Google Maps du Zimbabwe"
-                    className="h-full min-h-[340px] w-full"
+                    title="Carte Google Maps du Rwanda"
+                    className="h-full min-h-[280px] w-full"
                   />
                 </div>
-                <div className="flex flex-col justify-between gap-4">
-                  <div className="rounded-xl border border-[#1B2420]/10 bg-white p-4">
+                <div className="flex flex-col justify-between gap-3">
+                  <div className="rounded-xl border border-[#1B2420]/10 bg-white p-3">
                     <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#BA6827]">
                       Frontières
                     </p>
-                    <div className="mt-3 space-y-2">
+                    <div className="mt-2 space-y-1.5">
                       {[
-                        { name: "Zambie", detail: "nord" },
-                        { name: "Mozambique", detail: "est" },
-                        { name: "Afrique du Sud", detail: "sud" },
-                        { name: "Botswana", detail: "ouest" },
+                        { name: "Ouganda", detail: "nord" },
+                        { name: "Tanzanie", detail: "est" },
+                        { name: "Burundi", detail: "sud" },
+                        { name: "RDC", detail: "ouest" },
                       ].map((border) => (
                         <div
                           key={border.name}
-                          className="flex items-start justify-between gap-4 border-b border-[#1B2420]/10 pb-2 last:border-0 last:pb-0"
+                          className="flex items-start justify-between gap-4 border-b border-[#1B2420]/10 pb-1.5 last:border-0 last:pb-0"
                         >
-                          <span className="font-display text-lg font-bold text-[#1B2420]">
+                          <span className="font-display text-base font-bold text-[#1B2420]">
                             {border.name}
                           </span>
                           <span className="text-right text-xs font-semibold uppercase tracking-[0.12em] text-[#1B2420]/55">
@@ -765,19 +772,18 @@ export default function NamibiePage() {
                     </div>
                   </div>
 
-                  <div className="rounded-xl bg-[#B47B2A] p-4 text-white">
+                  <div className="rounded-xl bg-[#B47B2A] p-3 text-white">
                     <p className="text-xs font-bold uppercase tracking-[0.18em] text-white">
                       Sécurité
                     </p>
-                    <p className="mt-2 text-xl font-display font-bold text-white">
-                      Voyage sûr et serein.
+                    <p className="mt-1.5 text-lg font-display font-bold text-white">
+                      Kigali, capitale sûre et fluide.
                     </p>
-                    <p className="mt-2 text-sm leading-6 text-white">
-                      Le Zimbabwe est un pays politiquement stable pour les
-                      voyageurs, bien que certaines zones rurales isolées
-                      nécessitent une organisation logistique adaptée. Nos
-                      itinéraires tiennent compte de ces spécificités afin de
-                      garantir un voyage sûr et serein.
+                    <p className="mt-1.5 text-sm leading-5 text-white">
+                      Le Rwanda est reconnu pour sa sécurité, sa propreté et son
+                      organisation. Les déplacements y sont simples à planifier,
+                      avec une logistique particulièrement fiable pour les treks
+                      gorilles, Nyungwe et l'Akagera.
                     </p>
                   </div>
                 </div>

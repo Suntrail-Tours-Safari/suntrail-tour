@@ -647,9 +647,9 @@ export default function NamibiePage() {
       </section>
 
       {/* Where is Mozambique */}
-      <section className="bg-[#E3DAC4] py-16 lg:py-20">
+      <section className="bg-[#E3DAC4] py-10 lg:py-12">
         <div className="container-x">
-          <div className="max-w-4xl lg:max-w-5xl mx-auto text-center items-center mb-8">
+          <div className="max-w-4xl lg:max-w-5xl mx-auto text-center items-center mb-5">
             <span className="inline-flex gap-4 items-center text-md text-[#BA6827]">
               <Image
                 width={30}
@@ -661,10 +661,10 @@ export default function NamibiePage() {
             </span>
             <h2>Où se trouve le Mozambique ?</h2>
           </div>
-          <div className="grid gap-8 lg:grid-cols-[0.92fr_1.08fr] lg:items-stretch">
-            <div className="flex flex-col justify-between rounded-2xl bg-[#1B2420] p-6 text-white shadow-2xl shadow-black/10 md:p-8">
+          <div className="grid gap-5 lg:grid-cols-[0.92fr_1.08fr] lg:items-stretch">
+            <div className="flex flex-col justify-between rounded-2xl bg-[#1B2420] p-5 text-white shadow-2xl shadow-black/10 md:p-6">
               <div>
-                <div className="mt-5 space-y-4 text-sm leading-7 text-white/78">
+                <div className="mt-3 space-y-3 text-sm leading-6 text-white/78">
                   <p>
                     Un littoral immense tourné vers l'océan Indien. Le
                     Mozambique s'étend sur plus de 2 500 kilomètres de côtes le
@@ -685,7 +685,7 @@ export default function NamibiePage() {
                 </div>
               </div>
 
-              <div className="mt-6 grid grid-cols-2 gap-2 sm:grid-cols-3">
+              <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-3">
                 {[
                   { label: "Capitale", value: "Maputo", icon: Building2 },
                   { label: "Superficie", value: "801 590 km²", icon: Ruler },
@@ -706,13 +706,13 @@ export default function NamibiePage() {
                   return (
                     <div
                       key={stat.label}
-                      className="rounded-xl border border-white/10 bg-white/[0.06] p-3"
+                      className="rounded-xl border border-white/10 bg-white/[0.06] p-2.5"
                     >
-                      <Icon className="mb-2 h-4 w-4 text-[#D49A3A]" />
-                      <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-white/50">
+                      <Icon className="mb-1.5 h-4 w-4 text-[#D49A3A]" />
+                      <span className="text-[10px] font-bold uppercase tracking-[0.16em] text-white/50">
                         {stat.label}
-                      </p>
-                      <p className="mt-1 text-sm font-semibold text-white">
+                      </span>
+                      <p className="mt-0.5 text-sm font-semibold text-white">
                         {stat.value}
                       </p>
                     </div>
@@ -721,9 +721,9 @@ export default function NamibiePage() {
               </div>
             </div>
 
-            <div className="relative overflow-hidden rounded-2xl border border-[#1B2420]/10 bg-[#FBF9F4] p-4 shadow-xl shadow-black/5 md:p-4">
-              <div className="grid gap-4 lg:grid-cols-[1fr_0.72fr] lg:items-stretch">
-                <div className="relative min-h-[340px] overflow-hidden rounded-xl border border-[#1B2420]/10 bg-[#D8CBB3] shadow-sm">
+            <div className="relative overflow-hidden rounded-2xl border border-[#1B2420]/10 bg-[#FBF9F4] p-3 shadow-xl shadow-black/5 md:p-3">
+              <div className="grid gap-3 lg:grid-cols-[1fr_0.72fr] lg:items-stretch">
+                <div className="relative min-h-[280px] overflow-hidden rounded-xl border border-[#1B2420]/10 bg-[#D8CBB3] shadow-sm">
                   <iframe
                     src="https://www.google.com/maps?q=Mozambique&output=embed"
                     width="600"
@@ -733,15 +733,15 @@ export default function NamibiePage() {
                     loading="lazy"
                     referrerPolicy="no-referrer-when-downgrade"
                     title="Carte Google Maps du Mozambique"
-                    className="h-full min-h-[340px] w-full"
+                    className="h-full min-h-[280px] w-full"
                   />
                 </div>
-                <div className="flex flex-col justify-between gap-4">
-                  <div className="rounded-xl border border-[#1B2420]/10 bg-white p-4">
+                <div className="flex flex-col justify-between gap-3">
+                  <div className="rounded-xl border border-[#1B2420]/10 bg-white p-3">
                     <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#BA6827]">
                       Frontières
                     </p>
-                    <div className="mt-3 space-y-2">
+                    <div className="mt-2 space-y-1.5">
                       {[
                         { name: "Tanzanie", detail: "nord" },
                         { name: "Malawi", detail: "nord-ouest" },
@@ -752,9 +752,9 @@ export default function NamibiePage() {
                       ].map((border) => (
                         <div
                           key={border.name}
-                          className="flex items-start justify-between gap-4 border-b border-[#1B2420]/10 pb-2 last:border-0 last:pb-0"
+                          className="flex items-start justify-between gap-4 border-b border-[#1B2420]/10 pb-1.5 last:border-0 last:pb-0"
                         >
-                          <span className="font-display text-lg font-bold text-[#1B2420]">
+                          <span className="font-display text-base font-bold text-[#1B2420]">
                             {border.name}
                           </span>
                           <span className="text-right text-xs font-semibold uppercase tracking-[0.12em] text-[#1B2420]/55">
@@ -765,21 +765,19 @@ export default function NamibiePage() {
                     </div>
                   </div>
 
-                  <div className="rounded-xl bg-[#B47B2A] p-4 text-white">
+                  <div className="rounded-xl bg-[#B47B2A] p-3 text-white">
                     <p className="text-xs font-bold uppercase tracking-[0.18em] text-white">
                       Sécurité
                     </p>
-                    <p className="mt-2 text-xl font-display font-bold text-white">
+                    <p className="mt-1.5 text-lg font-display font-bold text-white">
                       Safaris et plages, avec une logistique maîtrisée.
                     </p>
-                    <p className="mt-2 text-sm leading-6 text-white">
-                      Le Mozambique offre des expériences exceptionnelles entre
-                      safaris et plages paradisiaques. Certaines régions
-                      nécessitent toutefois une planification rigoureuse en
-                      raison des distances importantes et de la situation
-                      sécuritaire locale. Les itinéraires proposés par Suntrail
-                      privilégient les zones touristiques reconnues et les
-                      liaisons les plus sûres.
+                    <p className="mt-1.5 text-sm leading-5 text-white">
+                      Le Mozambique séduit par ses safaris et ses plages
+                      paradisiaques. En raison des longues distances et des
+                      conditions de sécurité variables selon les régions,
+                      Suntrail privilégie des itinéraires dans les zones
+                      touristiques les plus sûres et les mieux accessibles.
                     </p>
                   </div>
                 </div>

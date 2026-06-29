@@ -3,10 +3,15 @@ import { accommodations } from "@/data/rwanda";
 
 const lodgeTabs = [
   { value: "all", label: "Tous les lodges", regions: [] },
-  { value: "volcanoes", label: "Volcanoes", regions: ["volcanoes", "volcans"] },
-  { value: "nyungwe", label: "Nyungwe", regions: ["nyungwe"] },
-  { value: "akagera-kigali", label: "Akagera & Kigali", regions: ["akagera", "kigali"] },
+  {
+    value: "volcans-nyungwe",
+    label: "Volcans & Nyungwe",
+    regions: ["volcans", "volcanoes", "nyungwe", "kinigi"],
+  },
+  { value: "akagera", label: "Akagera", regions: ["akagera", "ihema"] },
+  { value: "kigali", label: "Kigali", regions: ["kigali"] },
 ];
+
 export default function CampsLodge() {
   return <CountryCampsLodge accommodations={accommodations} tabs={lodgeTabs} />;
 }
