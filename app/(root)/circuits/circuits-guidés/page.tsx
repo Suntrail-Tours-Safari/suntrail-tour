@@ -23,7 +23,9 @@ function page() {
             Voyager avec un guide privé francophone
           </h1>
           <p className="mt-6 max-w-4xl text-lg leading-8 text-white">
-            Confiez la route et l'interprétation du terrain à un guide expert pour profiter pleinement des paysages, de la faune, des rencontres et de la logistique du voyage.
+            Confiez la route et l'interprétation du terrain à un guide expert
+            pour profiter pleinement des paysages, de la faune, des rencontres
+            et de la logistique du voyage.
           </p>
         </div>
       </section>
@@ -35,5 +37,3 @@ function page() {
 }
 
 export default page;
-
-
