@@ -1,4 +1,4 @@
-﻿import Footer1 from "@/components/layout/Footer1";
+import Footer1 from "@/components/layout/Footer1";
 import { inspirations } from "@/lib/constants";
 import Image from "next/image";
 import Link from "next/link";
@@ -74,7 +74,8 @@ function page() {
                     loading="lazy"
                     className="object-cover transition duration-700 group-hover:scale-105"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-black/10" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/25 to-black/10" />
+                  <div className="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-black via-black/70 to-transparent" />
                   <div className="absolute inset-0 flex items-end justify-center p-6 text-center text-white">
                     <div className="flex max-w-full flex-col items-center">
                       <span className="mt-3 font-display text-4xl uppercase font-bold leading-tight text-white">
