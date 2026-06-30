@@ -10,7 +10,7 @@ function page() {
       {/* Hero Section */}
       <section className="relative min-h-[90vh] overflow-hidden bg-[#1B2420] px-6 py-28 text-white md:py-44">
         <Image
-          src="/assets/images/banner/leopard.webp"
+          src="/assets/images/banner/bg-18.webp"
           alt=""
           fill
           priority
@@ -109,35 +109,36 @@ function page() {
       </div>
 
       {/*CTA */}
-      <section className="bg-[#2F6E62] py-20 md:py-28" items-center>
-        <div className="container-x pt-28 items-center">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-center">
-            <div>
-              {/* <span className="text-[#BA6827] font-semibold text-3xl uppercase tracking-wide mb-3">
-                  Voyage sur mesure au Botswana
-                </span> */}
+      <section className="bg-[#2F6E62] py-20 md:py-28">
+        <div className="container-x">
+          <div className="grid grid-cols-1 gap-8 md:grid-cols-[minmax(0,1.15fr)_auto] md:items-center">
+            <div className="max-w-4xl">
+              <span className="mb-4 inline-flex text-sm font-semibold uppercase tracking-[0.22em] text-[#F0C36A]">
+                Voyage sur mesure
+              </span>
               <h2 className="text-3xl md:text-4xl lg:text-5xl text-white font-display font-bold mb-6">
-                Prêt à imaginer votre prochain circuit ?
+                Une inspiration suffit pour commencer.
               </h2>
-              <span className="text-white/80 text-2xl leading-relaxed max-w-6xl mx-auto">
-                Confiez-nous vos envies et créons ensemble un itinéraire sur
-                mesure en Afrique australe, entre grands espaces, rencontres et
-                adresses choisies avec soin.
+              <span className="max-w-3xl text-2xl leading-8 text-white/70 ">
+                Vous hésitez entre safari classique, escapade à deux, voyage en
+                famille ou séjour d'exception ? Racontez-nous ce qui vous attire
+                et notre équipe transforme cette envie en itinéraire clair,
+                réaliste et entièrement personnalisé.
               </span>
             </div>
             <div>
-              <div className="mt-10 flex flex-wrap justify-center gap-4">
+              <div className="flex flex-wrap gap-4 md:justify-end">
                 <Link
-                  href="#circuits"
+                  href="/demande-devis"
                   className="rts-btn btn-primary uppercase"
                 >
-                  Demander un devis
+                  Créer mon voyage
                 </Link>
                 <Link
                   href="/contact"
                   className="rts-btn botswana-hero-quote uppercase border border-white/70 bg-transparent text-white hover:border-[#BA6827] hover:bg-transparent"
                 >
-                  Nous contacter
+                  Parler à un conseiller
                 </Link>
               </div>
             </div>

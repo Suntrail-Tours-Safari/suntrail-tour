@@ -227,8 +227,18 @@ function Page() {
           </div>
           <div className="grid grid-cols-1 md:grid-cols-4">
             {inspiration.tips.items.map((tip, idx) => (
-              <Card key={idx} className=" rounded-none border">
-                <div className="py-20 px-8">
+              <Card
+                key={idx}
+                className="relative rounded-none border overflow-hidden"
+              >
+                <div className="px-8 py-20">
+                  {/* Number indicator */}
+                  <div className="absolute right-4 top-4">
+                    <span className="text-6xl font-display font-black transition-all duration-300 text-[#BA6827]/30">
+                      {String(idx + 1).padStart(2, "0")}
+                    </span>
+                  </div>
+
                   <h5>{tip.title}</h5>
                   <p>{tip.text}</p>
                 </div>
@@ -238,6 +248,7 @@ function Page() {
         </div>
       </section>
 
+      {/* CTA */}
       <section className="bg-[#2F6E62] py-20 md:py-28">
         <div className="container-x">
           <div className="grid grid-cols-1 gap-8 md:grid-cols-[minmax(0,1.2fr)_auto] md:items-center">

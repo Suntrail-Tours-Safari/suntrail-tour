@@ -71,7 +71,7 @@ export const inspirations: Inspiration[] = [
     span: 2,
     eyebrow: "Inspiration voyage",
     title: "Escapade à deux",
-    heroImage: "/assets/images/destination/27.webp",
+    heroImage: "/assets/images/cta/bg-01.webp",
     heroAlt: "Escapade à deux en Afrique australe",
     inpirationText:
       "Un court séjour intense, loin du quotidien — formats de 5 à 8 jours pensés pour se retrouver sans la pression d'un grand circuit.",
@@ -171,7 +171,7 @@ export const inspirations: Inspiration[] = [
     span: 2,
     eyebrow: "Inspiration voyage",
     title: "Safari en famille",
-    heroImage: "/assets/images/destination/27.webp",
+    heroImage: "/assets/images/package/10.webp",
     heroAlt: "Safari en famille en Afrique australe",
     inpirationText:
       "Des itinéraires pensés pour les enfants de tous âges — lodges adaptés, activités pédagogiques et rythme familial.",
@@ -271,7 +271,7 @@ export const inspirations: Inspiration[] = [
     span: 1,
     eyebrow: "Inspiration voyage",
     title: "Voyage de luxe",
-    heroImage: "/assets/images/destination/29.webp",
+    heroImage: "/assets/images/blog/16.webp",
     heroAlt: "Voyage de luxe en Afrique australe",
     inpirationText:
       "Lodges primés, transferts en hélicoptère et service d'exception — l'Afrique australe dans son expression la plus raffinée.",
@@ -371,7 +371,7 @@ export const inspirations: Inspiration[] = [
     span: 2,
     eyebrow: "Inspiration voyage",
     title: "Voyage de noces",
-    heroImage: "/assets/images/destination/29.webp",
+    heroImage: "/assets/images/trip/18.webp",
     heroAlt: "Voyage de noces safari Afrique australe",
     inpirationText:
       "Des camps intimes, des levers de soleil inoubliables et une Afrique partagée à deux — les plus beaux lodges romantiques du continent.",
@@ -471,7 +471,7 @@ export const inspirations: Inspiration[] = [
     span: 1,
     eyebrow: "Inspiration voyage",
     title: "Safari photo/ornitho",
-    heroImage: "/assets/images/destination/28.webp",
+    heroImage: "/assets/images/trip/02.webp",
     heroAlt: "Safari photo et ornithologie en Afrique australe",
     inpirationText:
       "Des safaris conçus pour les photographes et ornithologues : lumières d'or, hides spécialisés, guides naturalistes experts.",
@@ -600,7 +600,7 @@ export const inspirations: Inspiration[] = [
     span: 4,
     eyebrow: "Inspiration voyage",
     title: "Safari",
-    heroImage: "/assets/images/destination/30.webp",
+    heroImage: "/assets/images/why-choose/10.webp",
     heroAlt: "Safari classique en Afrique australe",
     inpirationText:
       "Le grand voyage africain dans sa forme la plus pure — véhicule ouvert, savane à perte de vue et les Big Five dans leur habitat naturel.",

@@ -272,7 +272,7 @@ export default function NamibiePage() {
               return (
                 <Link
                   key={site.slug}
-                  href={`/destination/namibie/${site.slug}`}
+                  href="#"
                   className={`group relative h-[430px] overflow-hidden rounded-2xl border border-white/10 bg-stone-950 shadow-lg transition duration-300 hover:-translate-y-1 hover:shadow-xl md:h-[500px] ${
                     isWide ? "md:col-span-2" : ""
                   }`}
