@@ -14,7 +14,7 @@ function LogoPartners() {
           {[...partners, ...partners].map((partner, index) => (
             <div
               key={`${partner.name}-${index}`}
-              className="group/card flex h-32 w-64 shrink-0 flex-col items-center justify-center rounded-2xl border border-black/10 bg-white/70 px-8 shadow-sm backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#BA6827]/40 hover:bg-white hover:shadow-xl"
+              className="group/card flex h-40 w-64 shrink-0 flex-col items-center justify-center rounded-2xl border border-black/10 bg-white/70 px-8 shadow-sm backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#BA6827]/40 hover:bg-white hover:shadow-xl"
             >
               <Image
                 src={partner.logo}

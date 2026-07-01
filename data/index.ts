@@ -287,31 +287,31 @@ export const partners = [
   {
     id: 1,
     name: "Namibia Tourism Board",
-    logo: "/assets/images/partners/iata.png",
+    logo: "/assets/images/partners/NTB-Logo.avif",
     desc: "Immatriculation officielle",
   },
   {
     id: 2,
     name: "Travelife",
-    logo: "/assets/images/partners/iata.png",
+    logo: "/assets/images/partners/travelife.jpg",
     desc: "Durabilité",
   },
   {
     id: 3,
     name: "Le Petit Futé",
-    logo: "/assets/images/partners/iata.png",
+    logo: "/assets/images/partners/petit-fute.avif",
     desc: "Guide de voyage",
   },
   {
     id: 4,
     name: "TripAdvisor",
-    logo: "/assets/images/partners/iata.png",
+    logo: "/assets/images/partners/tripadvisor.png",
     desc: "Avis voyageurs",
   },
   {
     id: 5,
     name: "Google Reviews",
-    logo: "/assets/images/partners/iata.png",
+    logo: "/assets/images/partners/google-review.png",
     desc: "Avis voyageurs",
   },
 ];
