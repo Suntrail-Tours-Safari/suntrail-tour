@@ -1,4 +1,4 @@
-// Data for the home page and other sections of the website
+﻿// Data for the home page and other sections of the website
 
 import heroSavanna from "@/public/assets/images/destination/15.webp";
 import heroLeopard from "@/public/assets/images/banner/leopard.webp";
@@ -10,7 +10,14 @@ import happyClient from "@/public/assets/images/counter/11.svg";
 import circuit from "@/public/assets/images/counter/12.svg";
 import destinationIcon from "@/public/assets/images/counter/13.svg";
 import annee from "@/public/assets/images/counter/14.svg";
-import { Binoculars, Building2, Car, PhoneCall, Plane } from "lucide-react";
+import {
+  Binoculars,
+  Building2,
+  Car,
+  Map,
+  PhoneCall,
+  Plane,
+} from "lucide-react";
 
 // Home page data
 export const homeSlides = [
@@ -214,7 +221,62 @@ export const confiance = [
 ];
 
 {
-  /* Notre Agence Data */
+  /************ About Data **************/
+}
+{
+  /* Ways to operate Data */
+}
+
+export const operationWays = [
+  {
+    id: 1,
+    title: "Gestion environnementale",
+    text: "Nous opérons un bureau sans papier, utilisons des ampoules LED, encourageons le covoiturage et sélectionnons des véhicules économes en carburant. Chaque décision opérationnelle est évaluée selon son impact environnemental.",
+  },
+  {
+    id: 2,
+    title: "Autonomisation des communautés",
+    text: "Nous privilégions les lodges locaux, faisons appel à des guides communautaires et organisons des visites qui génèrent des revenus directs pour les familles hôtes. Les bénéfices du tourisme restent là où ils doivent être — auprès des populations locales.",
+  },
+  {
+    id: 3,
+    title: "Opérations responsables",
+    text: "Chaque partenaire avec lequel nous travaillons — des lodges aux opérateurs d'activités — est évalué selon nos critères de durabilité. Nous intégrons des clauses éthiques dans tous nos contrats et effectuons des révisions régulières.",
+  },
+];
+
+{
+  /* Ways to operate Data */
+}
+export const feuilleDeRoute = [
+  {
+    id: 1,
+    tag: "Maintenant – T3 2026",
+    title: "Certification Partenaire Travelife",
+    desc: "Finalisation de l’ensemble de la documentation relative au statut de Partenaire Travelife, y compris la signature des guides, les accords avec les partenaires d’hébergement et la publication de cette section sur notre site web",
+  },
+  {
+    id: 2,
+    tag: "T4 2026",
+    title: "Référentiel GES & Système de Suivi",
+    desc: "Début de la mesure formelle des émissions de gaz à effet de serre liées aux activités de bureau et aux déplacements du personnel. Mise en œuvre du cadre de suivi et d'évaluation Travelife après la haute saison.",
+  },
+  {
+    id: 3,
+    tag: "2027",
+    title: "Énergie Solaire & Fondation RSE",
+    desc: "Installation de panneaux solaires pour les besoins énergétiques du bureau. Lancement d'une fondation RSE formelle permettant aux clients et partenaires de contribuer directement aux initiatives de conservation et de développement communautaire.",
+  },
+  {
+    id: 4,
+    tag: "En continu",
+    title: "Engagement des Parties Prenantes & Formation",
+    desc: "Formation environnementale trimestrielle pour tous les employés. Revues annuelles de durabilité pour les partenaires d'hébergement et d'activités. Participation aux forums régionaux de durabilité du tourisme dès le T3 2026",
+  },
+];
+
+{
+  /************ Notre Agence Data **************/
 }
 {
   /* 1. Services */
