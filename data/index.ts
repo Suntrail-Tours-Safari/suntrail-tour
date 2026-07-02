@@ -253,7 +253,7 @@ export const feuilleDeRoute = [
     id: 1,
     tag: "Maintenant – T3 2026",
     title: "Certification Partenaire Travelife",
-    desc: "Finalisation de l’ensemble de la documentation relative au statut de Partenaire Travelife, y compris la signature des guides, les accords avec les partenaires d’hébergement et la publication de cette section sur notre site web",
+    desc: "Finalisation de l’ensemble de la documentation relative au statut de Partenaire Travelife, y compris la signature des guides, les accords avec les partenaires d’hébergement et la publication de cette section sur notre site web.",
   },
   {
     id: 2,
@@ -271,7 +271,7 @@ export const feuilleDeRoute = [
     id: 4,
     tag: "En continu",
     title: "Engagement des Parties Prenantes & Formation",
-    desc: "Formation environnementale trimestrielle pour tous les employés. Revues annuelles de durabilité pour les partenaires d'hébergement et d'activités. Participation aux forums régionaux de durabilité du tourisme dès le T3 2026",
+    desc: "Formation environnementale trimestrielle pour tous les employés. Revues annuelles de durabilité pour les partenaires d'hébergement et d'activités. Participation aux forums régionaux de durabilité du tourisme dès le T3 2026.",
   },
 ];
 
@@ -375,5 +375,68 @@ export const partners = [
     name: "Google Reviews",
     logo: "/assets/images/partners/google-review.png",
     desc: "Avis voyageurs",
+  },
+];
+
+{
+  /************ Notre Equipe Data **************/
+}
+{
+  /* 1. Guides */
+}
+export const guides = [
+  {
+    id: 1,
+    title: "Guides Namibie",
+    text: "Formés en Namibie avec des licences FGASA ou équivalentes, nos guides namibiens maîtrisent la faune d'Etosha, la botanique du désert et la lecture des pistes du Damaraland.",
+    locations: ["Namibie", "Botswana", "Zambie", "Zimbabwe"],
+  },
+  {
+    id: 2,
+    title: "Guides Botswana & Zimbabwe",
+    text: "Experts du delta de l'Okavango et des walking safaris, nos guides de cette région cumulent souvent 10 à 20 ans d'expérience de terrain avec les meilleures agences du pays.",
+    locations: ["Namibie", "Botswana", "Zambie", "Zimbabwe"],
+  },
+  {
+    id: 3,
+    title: "Guides Zambie",
+    text: "Formés dans la tradition du safari à pied de South Luangwa — les meilleurs guides walking safari d'Afrique, capables de vous mener dans la brousse avec une sécurité absolue.",
+    locations: ["Namibie", "Botswana", "Zambie", "Zimbabwe"],
+  },
+  {
+    id: 4,
+    title: "Guides Rwanda",
+    text: "Spécialisés dans le comportement des primates et formés aux protocoles de trek gorille, nos guides rwandais transforment l'heure face aux gorilles en expérience naturaliste complète.",
+    locations: ["Namibie", "Botswana", "Zambie", "Zimbabwe"],
+  },
+];
+
+{
+  /* 1. Valeurs */
+}
+export const valeurs = [
+  {
+    id: 1,
+    icon: "",
+    title: "Connaissance directe",
+    text: "Nous ne décrivons que ce que nous connaissons. Chaque camp, chaque piste, chaque guide que nous recommandons a été évalué personnellement par notre équipe.",
+  },
+  {
+    id: 2,
+    icon: "",
+    title: "Relation humaine",
+    text: "Chaque voyageur a un interlocuteur dédié. Pas de chatbot, pas de formulaire sans suite — une personne qui connaît votre dossier et répond directement.",
+  },
+  {
+    id: 3,
+    icon: "",
+    title: "Responsabilité",
+    text: "Nos choix opérationnels et nos partenariats sont évalués selon un référentiel de durabilité formalisé. Ce que nous défendons, nous le mettons en pratique.",
+  },
+  {
+    id: 4,
+    icon: "",
+    title: "Excellence",
+    text: "Nous travaillons dans l'ombre pour que votre voyage se déroule sans accroc. Les meilleurs voyages sont ceux où le voyageur n'a rien à gérer.",
   },
 ];

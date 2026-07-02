@@ -1,17 +1,20 @@
-﻿import Footer1 from "@/components/layout/Footer1";
+﻿import { FeuileDeRoute } from "@/components/layout/FeuileDeRoute";
+import Footer1 from "@/components/layout/Footer1";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
-import { feuilleDeRoute, operationWays } from "@/data";
+import { operationWays } from "@/data";
 import {
-  ArrowUpRight,
   BadgeCheck,
   CheckCircle2,
   Globe2,
   HeartHandshake,
   Leaf,
   MapPin,
+  MessageCircle,
   ShieldCheck,
+  Sparkles,
 } from "lucide-react";
 import Image from "next/image";
+import Link from "next/link";
 import React from "react";
 
 const heroBadges = ["Durabilite", "Communautes locales", "Faune sauvage"];
@@ -29,6 +32,12 @@ const proofPoints = [
     value: "Partner",
     text: "Referentiel international du tourisme responsable",
   },
+];
+
+const ctaHighlights = [
+  "Itineraires sur mesure",
+  "Conseils depuis Windhoek",
+  "Partenaires selectionnes",
 ];
 
 function page() {
@@ -49,8 +58,7 @@ function page() {
         <div className="container-x relative flex min-h-[70vh] items-end pb-4 pt-32 md:pt-60">
           <div className="max-w-5xl">
             <span className="inline-flex items-center gap-2 border-l-2 border-[#F0C36A] bg-white/10 px-4 py-2 text-sm font-semibold uppercase tracking-[0.28em] text-[#F0C36A] backdrop-blur-sm">
-              <MapPin className="h-4 w-4" />
-              A propos
+              <MapPin className="h-4 w-4" />A propos
             </span>
             <h1 className="mt-6 max-w-4xl text-4xl font-bold uppercase leading-[1.05] text-white md:text-6xl lg:text-7xl">
               Voyager mieux, depuis le terrain
@@ -79,24 +87,8 @@ function page() {
       <section className="bg-[#FBF9F4] py-24 md:py-32">
         <div className="container-x">
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:items-center">
-            <div className="relative overflow-hidden bg-[#10231F] p-8 text-white shadow-2xl shadow-[#10231F]/15 md:p-10">
-              <div className="absolute right-0 top-0 h-28 w-28 border-l border-b border-white/10" />
-              <span className="mb-6 inline-flex text-sm font-semibold uppercase tracking-[0.24em] text-[#F0C36A]">
-                Notre mission
-              </span>
-              <p className="border-l-4 border-[#F0C36A] pl-6 text-2xl font-semibold leading-snug md:text-3xl">
-                Suntrail Tours &amp; Safaris s'engage a offrir des experiences de
-                voyage authentiques qui respectent l'environnement naturel,
-                celebrent les cultures locales et contribuent au bien-etre des
-                communautes d'accueil.
-              </p>
-              <p className="mt-8 text-sm uppercase tracking-[0.18em] text-white/55">
-                Declaration de durabilite Suntrail Tours &amp; Safaris - 2026
-              </p>
-            </div>
-
-            <div className="max-w-3xl lg:pl-8">
-              <span className="mb-4 inline-flex text-sm font-semibold uppercase tracking-[0.24em] text-[#BA6827]">
+            <div className="">
+              <span className="mb-4 inline-flex text-md font-semibold uppercase tracking-[0.24em] text-[#BA6827]">
                 Notre approche
               </span>
               <h2 className="text-3xl font-bold uppercase leading-tight text-[#173A33] md:text-5xl">
@@ -118,17 +110,35 @@ function page() {
                 </p>
               </div>
               <div className="mt-8 flex flex-wrap gap-3">
-                {["Eco-responsable", "Communautes d'abord", "Ethique faune sauvage"].map(
-                  (item) => (
-                    <span
-                      key={item}
-                      className="border border-[#173A33]/15 bg-white px-4 py-3 text-sm font-semibold uppercase tracking-[0.14em] text-[#173A33] shadow-sm"
-                    >
-                      {item}
-                    </span>
-                  )
-                )}
+                {[
+                  "Eco-responsable",
+                  "Communautes d'abord",
+                  "Ethique faune sauvage",
+                ].map((item) => (
+                  <span
+                    key={item}
+                    className="border border-[#173A33]/15 bg-white px-4 py-3 text-sm font-semibold uppercase tracking-[0.14em] text-[#173A33] shadow-sm"
+                  >
+                    {item}
+                  </span>
+                ))}
               </div>
+            </div>
+
+            <div className="relative overflow-hidden bg-[#10231F] p-8 text-white shadow-2xl shadow-[#10231F]/15 md:p-10">
+              <div className="absolute right-0 top-0 h-28 w-28 border-l border-b border-white/10" />
+              <span className="mb-6 inline-flex text-md font-semibold uppercase tracking-[0.24em] text-[#F0C36A]">
+                Notre mission
+              </span>
+              <p className="border-l-4 border-[#F0C36A] pl-6 text-2xl font-semibold leading-snug md:text-3xl">
+                Suntrail Tours &amp; Safaris s'engage a offrir des experiences
+                de voyage authentiques qui respectent l'environnement naturel,
+                celebrent les cultures locales et contribuent au bien-etre des
+                communautes d'accueil.
+              </p>
+              <p className="mt-8 text-sm uppercase tracking-[0.18em] text-white/55">
+                Declaration de durabilite Suntrail Tours &amp; Safaris - 2026
+              </p>
             </div>
           </div>
         </div>
@@ -181,46 +191,30 @@ function page() {
       </section>
 
       {/* Notre feuille de route */}
-      <section className="bg-[#FBF9F4] py-24 md:py-32">
+      <section className="bg-[#F7F3EA] py-20 md:py-28">
         <div className="container-x">
-          <div className="mb-12 grid grid-cols-1 gap-8 lg:grid-cols-[0.85fr_1.15fr] lg:items-end">
+          <div className="mb-6 grid grid-cols-1 gap-8 border-b border-[#173A33]/10 pb-10 lg:grid-cols-[0.78fr_1.22fr] lg:items-end">
             <div>
               <span className="mb-4 inline-flex text-sm font-semibold uppercase tracking-[0.24em] text-[#BA6827]">
                 Notre vision
               </span>
-              <h2 className="text-3xl font-bold uppercase leading-tight text-[#173A33] md:text-5xl">
+              <h2 className="max-w-3xl text-3xl font-bold uppercase leading-tight text-[#173A33] md:text-5xl">
                 Notre feuille de route pour la durabilite
               </h2>
             </div>
             <p className="max-w-3xl text-lg leading-8 text-[#5F6A66] lg:ml-auto">
               Des engagements concrets, dates et publics, parce qu'une
               declaration de durabilite sans calendrier n'est qu'un voeu pieux.
+              Chaque etape rend notre impact plus mesurable, plus local et plus
+              transparent.
             </p>
           </div>
-          <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
-            {feuilleDeRoute.map((route, idx) => (
-              <div
-                key={route.id}
-                className="group border border-black/10 bg-white p-6 shadow-sm transition-all duration-300 hover:border-[#BA6827]/40 hover:shadow-xl hover:shadow-black/10 md:p-8"
-              >
-                <div className="mb-6 flex items-start justify-between gap-4">
-                  <span className="inline-flex bg-[#173A33] px-4 py-2 text-sm font-bold uppercase tracking-[0.16em] text-[#F0C36A]">
-                    {route.tag}
-                  </span>
-                  <ArrowUpRight className="h-6 w-6 text-[#BA6827] transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" />
-                </div>
-                <h4 className="text-xl font-bold uppercase leading-snug text-[#173A33]">
-                  {route.title}
-                </h4>
-                <p className="mt-4 leading-7 text-[#5F6A66]">{route.desc}</p>
-              </div>
-            ))}
-          </div>
+          <FeuileDeRoute />
         </div>
       </section>
 
       {/* Certification Band */}
-      <section className="bg-[#10231F] py-20 text-white md:py-28">
+      <section className="bg-white py-20 md:py-28">
         <div className="container-x">
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
             <div>
@@ -228,33 +222,33 @@ function page() {
                 <BadgeCheck className="h-5 w-5" />
                 Certification
               </span>
-              <h2 className="max-w-3xl text-3xl font-bold uppercase leading-tight text-white md:text-5xl">
+              <h2 className="max-w-3xl text-3xl font-bold uppercase leading-tight  md:text-5xl">
                 Partenaire Travelife certifie
               </h2>
-              <p className="mt-6 max-w-4xl text-lg leading-8 text-white/75 md:text-xl">
+              <p className="mt-6 max-w-4xl text-lg leading-8  md:text-xl">
                 Travelife est le referentiel international de durabilite pour
                 les agences de voyage. Notre certification garantit que nos
                 pratiques operationnelles, nos partenariats et notre politique
-                d'achat repondent a des criteres stricts d'impact environnemental
-                et social.
+                d'achat repondent a des criteres stricts d'impact
+                environnemental et social.
               </p>
             </div>
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-1">
               {proofPoints.map((point) => (
                 <div
                   key={point.label}
-                  className="border border-white/10 bg-white/[0.06] p-6 backdrop-blur-sm"
+                  className="border border-gray-300 p-6 backdrop-blur-sm"
                 >
                   <div className="mb-5 flex items-center justify-between gap-4">
                     <Globe2 className="h-8 w-8 text-[#F0C36A]" />
-                    <span className="text-sm font-semibold uppercase tracking-[0.18em] text-white/45">
+                    <span className="text-sm font-semibold uppercase tracking-[0.18em] ">
                       {point.label}
                     </span>
                   </div>
-                  <h6 className="text-2xl font-bold uppercase text-white">
+                  <h6 className="text-2xl font-bold uppercase">
                     {point.value}
                   </h6>
-                  <p className="mt-2 leading-7 text-white/70">{point.text}</p>
+                  <p className="mt-2 leading-7 ">{point.text}</p>
                 </div>
               ))}
             </div>
@@ -262,6 +256,52 @@ function page() {
         </div>
       </section>
 
+      {/* CTA Section */}
+      <section className="relative overflow-hidden bg-[#2F6E62] py-20 text-white md:py-28">
+        <Image
+          src="/assets/images/cta/sorris-sorris.jpg"
+          alt="Paysage mineral de Namibie au coucher du soleil"
+          fill
+          sizes="100vw"
+          className="object-cover opacity-35"
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#07110F]/95 via-[#10231F]/88 to-[#2F6E62]/70" />
+        <div className="container-x relative">
+          <div className="grid grid-cols-1 gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
+            <div>
+              <span className="mb-5 inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.22em] text-[#F0C36A]">
+                Voyage responsable
+              </span>
+              <h2 className="max-w-4xl text-3xl font-bold uppercase leading-tight text-white md:text-5xl">
+                Construisons un voyage qui a du sens, pas seulement un
+                itineraire
+              </h2>
+              <p className="mt-6 max-w-3xl text-lg leading-8 text-white/82 md:text-xl">
+                Parlez-nous de vos envies, de votre rythme et de vos valeurs.
+                Notre equipe locale vous aide a imaginer une aventure
+                authentique, respectueuse des lieux traverses et vraiment
+                adaptee a votre facon de voyager.
+              </p>
+            </div>
+            <div>
+              <div className="mt-9 flex flex-col gap-4 sm:flex-row">
+                <Link
+                  href="/demande-devis"
+                  className="rts-btn btn-primary uppercase"
+                >
+                  Demander un devis
+                </Link>
+                <Link
+                  href="/contact"
+                  className="rts-btn botswana-hero-quote uppercase border border-white/70 bg-transparent text-white hover:border-[#BA6827] hover:bg-transparent"
+                >
+                  Nous Contacter
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
       {/*Footer*/}
       <Footer1 />
     </>
