@@ -96,7 +96,7 @@ export default function NamibiePage() {
       </section>
 
       {/* InfoSection */}
-      <section className="bg-[#0F5E8C]">
+      <section className="bg-[#2E6F3E]">
         <div className="container-x">
           <div className="relative z-20 -mt-px py-10">
             <div className="mx-auto grid grid-cols-2 divide-x divide-[oklch(1_0_0/0.12)] md:grid-cols-4">
@@ -163,7 +163,7 @@ export default function NamibiePage() {
             </div>
 
             {/* Image div - centered vertically */}
-            <div className="flex items-center justify-center h-full md:col-span-5 bg-[#F2F6F0] border-l-4 border-[#0F5E8C] px-10">
+            <div className="flex items-center justify-center h-full md:col-span-5 bg-[#F2F6F0] border-l-4 border-[#2E6F3E]  px-10">
               <span className="text-justify italic text-muted-foreground/80 block pl-4 ">
                 « Regarder un gorille de montagne dans les yeux, à quelques
                 mètres, dans la forêt brumeuse du parc des Volcans — c'est une
@@ -801,7 +801,7 @@ export default function NamibiePage() {
       </section>
 
       {/* CTA 2 */}
-      <section className="bg-[#0F5E8C] py-20 md:py-28" items-center>
+      <section className="bg-[#2E6F3E] py-20 md:py-28" items-center>
         <div className="container-x pt-28 items-center">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-center">
             <div>

@@ -1,4 +1,4 @@
-/** @type {import('next').NextConfig} */
+﻿/** @type {import('next').NextConfig} */
 const nextConfig = {
   poweredByHeader: false,
   async redirects() {
@@ -15,27 +15,27 @@ const nextConfig = {
       },
       {
         source: "/circuit/circuits-guid\u00e9s",
-        destination: "/circuits/circuits-guid\u00e9s",
+        destination: "/circuits/circuits-guides",
         permanent: true,
       },
       {
         source: "/circuit/circuits-guides",
-        destination: "/circuits/circuits-guid\u00e9s",
+        destination: "/circuits/circuits-guides",
         permanent: true,
       },
       {
-        source: "/circuits/circuits-guides",
-        destination: "/circuits/circuits-guid\u00e9s",
+        source: "/circuits/circuits-guid\u00e9s",
+        destination: "/circuits/circuits-guides",
         permanent: true,
       },
       {
         source: "/circuits/ciruits-guid\u00e9s",
-        destination: "/circuits/circuits-guid\u00e9s",
+        destination: "/circuits/circuits-guides",
         permanent: true,
       },
       {
         source: "/circuits/ciruits-guides",
-        destination: "/circuits/circuits-guid\u00e9s",
+        destination: "/circuits/circuits-guides",
         permanent: true,
       },
     ];

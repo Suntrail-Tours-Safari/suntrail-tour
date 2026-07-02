@@ -1,9 +1,43 @@
-import Footer1 from "@/components/layout/Footer1";
+﻿import Footer1 from "@/components/layout/Footer1";
 import { Compass, MapPin } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
 const destinationTemplateHtml = `
+    <style>
+      .rts-destination-area .row > [class*="col-"] {
+        display: flex;
+      }
+
+      .rts-destination-area .destination-wrapper-4 {
+        width: 100%;
+        min-width: 0;
+      }
+
+      .rts-destination-area .destination-wrapper-4 .image-area,
+      .rts-destination-area .destination-wrapper-4 .image-area a {
+        display: block;
+        width: 100%;
+        height: 100%;
+      }
+
+      .rts-destination-area .destination-wrapper-4 .image-area {
+        min-height: 390px;
+      }
+
+      .rts-destination-area .destination-wrapper-4 .image-area img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      @media (max-width: 767px) {
+        .rts-destination-area .destination-wrapper-4 .image-area {
+          min-height: 320px;
+        }
+      }
+    </style>
     <!-- rts Destinations area start -->
     <section class="rts-destination-area rts-section-gap">
         <div class="container">
@@ -17,7 +51,7 @@ const destinationTemplateHtml = `
                     <div class="col-lg-6 col-md-12">
                         <div class="destination-wrapper-4 radius-10 image-transform wow fadeInRight" data-wow-delay="0.2s">
                             <div class="image-area image-transform">
-                                <a href="/destination/namibie"><img class="hover-image" src="/assets/images/destination/21.webp" alt=""></a>
+                                <a href="/destination/namibie"><img class="hover-image" src="/assets/images/destination/namibia/heroImg1.jpg" alt=""></a>
                             </div>
                             <div class="content-area">
                                 <p>10 Tours</p>
@@ -29,7 +63,7 @@ const destinationTemplateHtml = `
                     <div class="col-lg-3 col-md-6 col-sm-6">
                         <div class="destination-wrapper-4 radius-10 image-transform wow fadeInRight" data-wow-delay="0.4s">
                             <div class="image-area image-transform">
-                                <a href="/destination/zambie"><img class="hover-image" src="/assets/images/destination/22.webp" alt=""></a>
+                                <a href="/destination/zambie"><img class="hover-image" src="/assets/images/destination/zambia/zambia.jpg" alt=""></a>
                             </div>
                             <div class="content-area">
                                 <p>3 Tours</p>
@@ -41,7 +75,7 @@ const destinationTemplateHtml = `
                     <div class="col-lg-3 col-md-6 col-sm-6">
                         <div class="destination-wrapper-4 radius-10 image-transform wow fadeInRight" data-wow-delay="0.6s">
                             <div class="image-area image-transform">
-                                <a href="/destination/mozambique"><img class="hover-image" src="/assets/images/destination/23.webp" alt=""></a>
+                                <a href="/destination/mozambique"><img class="hover-image" src="/assets/images/destination/mozambique/mozambiqueHero.jpg" alt=""></a>
                             </div>
                             <div class="content-area">
                                 <p>2 Tours</p>
@@ -53,7 +87,7 @@ const destinationTemplateHtml = `
                     <div class="col-lg-3 col-md-6 col-sm-6">
                         <div class="destination-wrapper-4 radius-10 image-transform wow fadeInLeft" data-wow-delay="1.2s">
                             <div class="image-area image-transform">
-                                <a href="/destination/zimbabwe"><img class="hover-image" src="/assets/images/destination/24.webp" alt=""></a>
+                                <a href="/destination/zimbabwe"><img class="hover-image" src="/assets/images/destination/zimbabwe/zimbabweHero.jpg" alt=""></a>
                             </div>
                             <div class="content-area">
                                 <p>8 Tours</p>
@@ -65,7 +99,7 @@ const destinationTemplateHtml = `
                     <div class="col-lg-6 col-md-12 order-change">
                         <div class="destination-wrapper-4 radius-10 image-transform wow fadeInLeft" data-wow-delay="1s">
                             <div class="image-area image-transform">
-                                <a href="/destination/botswana"><img class="hover-image" src="/assets/images/destination/25.webp" alt=""></a>
+                                <a href="/destination/botswana"><img class="hover-image" src="/assets/images/breadcrumb/01.webp" alt=""></a>
                             </div>
                             <div class="content-area">
                                 <p>10 Tours</p>
@@ -77,7 +111,7 @@ const destinationTemplateHtml = `
                     <div class="col-lg-3 col-md-6 col-sm-6">
                         <div class="destination-wrapper-4 radius-10 image-transform wow fadeInLeft" data-wow-delay=".8s">
                             <div class="image-area image-transform">
-                                <a href="/destination/rwanda"><img class="hover-image" src="/assets/images/destination/26.webp" alt=""></a>
+                                <a href="/destination/rwanda"><img class="hover-image" src="/assets/images/destination/rwanda/rwanda1.jpg" alt=""></a>
                             </div>
                             <div class="content-area">
                                 <p>5 Tours</p>
