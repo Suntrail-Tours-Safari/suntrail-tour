@@ -12,7 +12,7 @@ export const circuitsData = [
       "Suivi des guépards et léopards avec la fondation AfriCat à Okonjima",
     ],
     duration: "9 days",
-    price: "124,806 N$/person",
+    price: "N$ 124,806",
     image: "/images/honeymoon-luxury.jpg",
     inclus: [
       "Accueil par un guide francophone à l'aéroport",

@@ -77,124 +77,147 @@ function CircuitCard({ circuit, view }: { circuit: Circuit; view: ViewMode }) {
 
   if (view === "list") {
     return (
-      <Card className="circuits-card-list group overflow-hidden border border-stone-200 bg-white p-0 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl">
+      <Card className="circuits-card-list group grid grid-cols-1 overflow-hidden rounded-2xl border border-stone-200/70 bg-white p-0 shadow-[0_2px_12px_rgba(0,0,0,0.04)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_12px_32px_rgba(0,0,0,0.08)] lg:grid-cols-[280px_1fr]">
         <Link
           href={href}
-          className="relative block min-h-[220px] overflow-hidden bg-stone-950 lg:min-h-full"
+          className="relative block aspect-[4/3] overflow-hidden bg-stone-950 lg:aspect-auto lg:h-full"
         >
           <Image
             src={getImage(circuit)}
             alt={circuit.title}
             fill
             sizes="(min-width: 1024px) 280px, 100vw"
-            className="object-cover transition duration-500 group-hover:scale-105"
+            className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06]"
           />
-          <span className="absolute left-5 top-5 rounded-full bg-[#BA6827] px-4 py-2 text-sm font-semibold text-white shadow">
-            {circuit.price}/pers.
+          <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent" />
+          <span className="absolute left-4 top-4 rounded-2xl bg-white/90 px-3 py-1 text-[11px] font-semibold uppercase tracking-wide text-stone-800 backdrop-blur-sm">
+            {circuit.category}
           </span>
         </Link>
 
-        <div className="flex min-w-0 flex-1 flex-col">
-          <CardHeader className="gap-3 p-5 pb-0">
-            <ul className="flex flex-wrap gap-4 text-sm text-stone-600">
-              <li className="flex items-center gap-1.5">
-                <MapPin className="size-4 text-[#BA6827]" /> {circuit.category}
-              </li>
-              <li className="flex items-center gap-1.5">
-                <CalendarDays className="size-4 text-[#BA6827]" />{" "}
-                {circuit.duration}
-              </li>
-              <li className="flex items-center gap-1.5">
-                <Users className="size-4 text-[#BA6827]" /> {circuit.people}{" "}
-                pers.
-              </li>
-            </ul>
-            <CardTitle className="text-2xl font-bold leading-tight text-stone-950">
-              <Link href={href}>{circuit.title}</Link>
-            </CardTitle>
-          </CardHeader>
+        <div className="flex min-w-0 flex-1 flex-col justify-between p-6">
+          <div>
+            <div className="mb-3 flex items-center gap-2 text-[13px] font-medium text-[#BA6827]">
+              <Star className="size-3.5 fill-[#BA6827]" />
+              <span>Circuit {circuit.type}</span>
+            </div>
 
-          <CardContent className="flex-1 p-5 pt-3">
-            <p className="line-clamp-2 text-base leading-relaxed text-stone-600">
+            <h5 className="text-xl font-bold leading-snug tracking-tight text-stone-950">
+              <Link
+                href={href}
+                className="transition-colors group-hover:text-[#BA6827]"
+              >
+                {circuit.title}
+              </Link>
+            </h5>
+
+            <p className="mt-2 line-clamp-2 text-[15px] leading-relaxed text-stone-500">
               {circuit.desc}
             </p>
-            <div className="mt-3 flex items-center gap-2 text-sm text-stone-600">
-              <Star className="size-4 fill-[#BA6827] text-[#BA6827]" />
-              Circuit {circuit.type}
-            </div>
-          </CardContent>
+          </div>
 
-          <CardFooter className="justify-between gap-4 border-t border-stone-200 bg-[#FBF9F4] p-5">
-            <div>
-              <span className="text-sm text-stone-500">A partir de</span>
-              <div className="text-2xl font-bold text-[#BA6827]">
-                {circuit.price}
+          <div className="mt-5 flex flex-wrap items-center justify-between gap-4 border-t border-stone-100 pt-4">
+            <ul className="flex flex-wrap items-center gap-4 text-sm text-stone-600">
+              <li className="flex items-center gap-1.5">
+                <CalendarDays className="size-8 text-stone-400" />
+                {circuit.duration}
+              </li>
+              <li className="flex items-center gap-1.5 border-l border-stone-200 pl-4">
+                <Users className="size-8 text-stone-400" />
+                {circuit.people} pers.
+              </li>
+            </ul>
+
+            <div className="flex items-center gap-4">
+              <div className="text-right leading-tight">
+                <span className="block text-[11px] uppercase tracking-wide text-stone-400">
+                  Ã partir de
+                </span>
+                <span className="text-lg font-bold text-stone-950">
+                  {circuit.price}
+                  <span className="text-sm font-medium text-stone-400">
+                    {" "}
+                    /pers.
+                  </span>
+                </span>
               </div>
+              <Link
+                href={href}
+                className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-2xl border border-stone-200 px-4 py-2 text-sm font-semibold text-stone-900 transition-colors group-hover:border-[#BA6827] group-hover:bg-[#BA6827] group-hover:text-white"
+              >
+                Voir details
+                <ChevronDown className="size-3.5 -rotate-90" />
+              </Link>
             </div>
-            <Link href={href} className="rts-btn btn-primary border">
-              Voir details
-            </Link>
-          </CardFooter>
+          </div>
         </div>
       </Card>
     );
   }
 
   return (
-    <Card className="group h-full overflow-hidden border border-stone-200 bg-white p-0 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl">
+    <Card className="group flex h-full flex-col overflow-hidden rounded-2xl border border-stone-200/70 bg-white p-0 shadow-[0_2px_12px_rgba(0,0,0,0.04)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_16px_36px_rgba(0,0,0,0.09)]">
       <Link
         href={href}
-        className="relative block h-[210px] overflow-hidden bg-stone-950"
+        className="relative block aspect-[4/3] overflow-hidden bg-stone-950"
       >
         <Image
           src={getImage(circuit)}
           alt={circuit.title}
           fill
-          sizes="(min-width: 1024px) 42vw, 100vw"
-          className="object-cover transition duration-500 group-hover:scale-105"
+          sizes="(min-width: 1024px) 33vw, 100vw"
+          className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06]"
         />
-        <span className="absolute left-5 top-5 rounded-full bg-[#BA6827] px-4 py-2 text-sm font-semibold text-white shadow">
-          {circuit.price}/pers.
+        <div className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent" />
+
+        <span className="absolute left-4 top-4 rounded-2xl bg-white/90 px-3 py-1 text-[11px] font-semibold uppercase tracking-wide text-stone-800 backdrop-blur-sm">
+          {circuit.category}
+        </span>
+
+        <span className="absolute right-4 top-4 rounded-2xl bg-stone-950/80 px-3 py-2 text-[11px] font-semibold text-white backdrop-blur-sm">
+          {circuit.price}
+          <span className="font-normal text-white/70"> /pers.</span>
         </span>
       </Link>
 
-      <CardHeader className="gap-3 p-5 pb-0">
-        <ul className="flex flex-wrap gap-3 text-sm text-stone-600">
+      <CardContent className="flex flex-1 flex-col px-6">
+        <div className="mb-2 flex items-center gap-1.5 text-[13px] font-medium text-[#BA6827]">
+          <Star className="size-3.5 fill-[#BA6827]" />
+          <span>Circuit {circuit.type}</span>
+        </div>
+
+        <h5 className="text-lg font-bold leading-snug tracking-tight text-stone-950">
+          <Link
+            href={href}
+            className="transition-colors group-hover:text-[#BA6827]"
+          >
+            {circuit.title}
+          </Link>
+        </h5>
+
+        <span className="line-clamp-2 flex-1 text-[15px] leading-relaxed text-stone-500">
+          {circuit.desc}
+        </span>
+
+        <ul className="flex items-center gap-4 text-sm text-stone-600">
           <li className="flex items-center gap-1.5">
-            <MapPin className="size-4 text-[#BA6827]" /> {circuit.category}
-          </li>
-          <li className="flex items-center gap-1.5">
-            <CalendarDays className="size-4 text-[#BA6827]" />{" "}
+            <CalendarDays className="size-8 text-stone-400" />
             {circuit.duration}
           </li>
-          <li className="flex items-center gap-1.5">
-            <Users className="size-4 text-[#BA6827]" /> {circuit.people} pers.
+          <li className="flex items-center gap-1.5 border-l border-stone-200 pl-4">
+            <Users className="size-8 text-stone-400" />
+            {circuit.people} pers.
           </li>
         </ul>
-        <CardTitle className="text-lg font-bold leading-tight text-stone-950">
-          <Link href={href}>{circuit.title}</Link>
-        </CardTitle>
-      </CardHeader>
-
-      <CardContent className="flex-1 p-5 pt-3">
-        <p className="line-clamp-2 text-base leading-relaxed text-stone-600">
-          {circuit.desc}
-        </p>
-        <div className="mt-3 flex items-center gap-2 text-sm text-stone-600">
-          <Star className="size-4 fill-[#BA6827] text-[#BA6827]" />
-          Circuit {circuit.type}
-        </div>
       </CardContent>
 
-      <CardFooter className="justify-between gap-4 border-t border-stone-200 bg-[#FBF9F4] p-5">
-        <div>
-          <span className="text-sm text-stone-500">A partir de</span>
-          <div className="text-2xl font-bold text-[#BA6827]">
-            {circuit.price}
-          </div>
-        </div>
-        <Link href={href} className="rts-btn btn-primary border">
+      <CardFooter className="border-t border-stone-100 py-4">
+        <Link
+          href={href}
+          className="flex w-full items-center justify-center gap-1.5 rounded-2xl border border-stone-200 py-3 text-md font-semibold text-stone-900 transition-colors group-hover:border-[#BA6827] group-hover:bg-[#BA6827] group-hover:text-white hover:text-white"
+        >
           Voir details
+          <ChevronDown className="size-3.5 -rotate-90" />
         </Link>
       </CardFooter>
     </Card>
