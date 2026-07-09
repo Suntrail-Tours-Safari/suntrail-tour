@@ -417,7 +417,7 @@ function Circuits() {
                   <div className="left-filter">
                     <span>
                       {filteredCircuits.length} circuit
-                      {filteredCircuits.length > 1 ? "s" : ""} trouve
+                      {filteredCircuits.length > 1 ? "s" : ""} trouvé
                       {filteredCircuits.length > 1 ? "s" : ""}
                     </span>
                   </div>
