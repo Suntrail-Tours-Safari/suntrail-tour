@@ -29,7 +29,7 @@ export default function CircuitsPage() {
         <Circuits />
       </main>
 
-      <section className="bg-[#2F6E62] py-20 md:py-28">
+      {/* <section className="bg-[#2F6E62] py-20 md:py-28">
         <div className="container-x items-center pt-10 md:pt-16">
           <div className="grid grid-cols-1 items-center gap-8 md:grid-cols-2">
             <div>
@@ -55,7 +55,7 @@ export default function CircuitsPage() {
             </div>
           </div>
         </div>
-      </section>
+      </section> */}
 
       <Footer1 />
     </>
