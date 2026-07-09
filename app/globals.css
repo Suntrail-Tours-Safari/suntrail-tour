@@ -304,3 +304,9 @@ body {
     }
   }
 }
+
+.circuits-details-link:hover,
+.group:hover .circuits-details-link,
+.circuits-details-link:focus-visible {
+  color: #fff !important;
+}

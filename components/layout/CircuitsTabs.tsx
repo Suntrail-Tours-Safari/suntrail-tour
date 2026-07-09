@@ -1,18 +1,16 @@
-import React from "react";
+﻿import React from "react";
 import { notFound } from "next/navigation";
 import { circuitsData } from "@/data/circuits";
+import { ItineraryTimeline } from "@/components/ui/itinerary-timeline";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import {
   Check,
   Compass,
   ListChecks,
   Map as MapIcon,
-  MapPin,
   Route,
   X,
 } from "lucide-react";
-
-type Circuit = (typeof circuitsData)[number];
 
 type CircuitsTabsProps = {
   id: string;
@@ -73,64 +71,6 @@ function BulletList({
   );
 }
 
-function Itinerary({ circuit }: { circuit: Circuit }) {
-  return (
-    <div className="relative">
-      <div
-        className="absolute left-[19px] top-2 bottom-2 w-px bg-stone-200"
-        aria-hidden
-      />
-
-      <div className="space-y-8">
-        {circuit.itinerary.map((step, index) => (
-          <article
-            className="relative flex gap-5 pl-0 py-6 px-4"
-            key={`${step.day}-${step.location}`}
-          >
-            <div className="relative z-10 flex size-10 shrink-0 items-center justify-center rounded-full border-2 border-[#BA6827] bg-white text-sm font-bold text-[#BA6827]">
-              {index + 1}
-            </div>
-
-            <div className="flex-1 bg-white p-6 ">
-              <div className="flex flex-wrap items-center gap-3">
-                <span className="rounded-full bg-stone-950 px-3 py-1 text-xs font-bold uppercase tracking-wide text-white">
-                  Jour {step.day}
-                </span>
-                <h3 className="text-xl font-bold tracking-tight text-stone-950">
-                  {step.location}
-                </h3>
-                {"distance" in step && step.distance ? (
-                  <span className="ml-auto flex items-center gap-1 text-sm font-medium text-stone-400">
-                    <MapPin className="size-3.5" />
-                    {step.distance}
-                  </span>
-                ) : null}
-              </div>
-
-              <p className="mt-4 text-[15px] leading-7 text-stone-600">
-                {step.desc}
-              </p>
-
-              {step.activities.length > 0 ? (
-                <ul className="mt-4 flex flex-wrap gap-2">
-                  {step.activities.map((activity) => (
-                    <li
-                      key={activity}
-                      className="rounded-full bg-stone-100 px-3 py-1.5 text-[13px] font-medium text-stone-600"
-                    >
-                      {activity}
-                    </li>
-                  ))}
-                </ul>
-              ) : null}
-            </div>
-          </article>
-        ))}
-      </div>
-    </div>
-  );
-}
-
 function CircuitsTabs({ id }: CircuitsTabsProps) {
   const circuit = getCircuitById(id);
 
@@ -183,12 +123,12 @@ function CircuitsTabs({ id }: CircuitsTabsProps) {
         <BulletList items={circuit.highlights} variant="include" />
       </TabsContent>
 
-      <TabsContent value="itinerary" className="mt-6 bg-white">
-        <Itinerary circuit={circuit} />
+      <TabsContent value="itinerary" className="py-10 bg-white">
+        <ItineraryTimeline items={circuit.itinerary} />
       </TabsContent>
 
       <TabsContent value="inclusions" className="rounded-2xl">
-        <div className="grid gap-6 md:grid-cols-2 bg-white rounded-2xl">
+        <div className="grid gap-6 bg-white rounded-2xl md:grid-cols-2">
           <div className="bg-white p-8">
             <SectionEyebrow>Ce qui est prévu</SectionEyebrow>
             <SectionTitle>Inclus</SectionTitle>

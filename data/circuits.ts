@@ -883,4 +883,201 @@ export const circuitsData = [
     referenceCurrency: "N$",
     reference: "260430",
   },
+
+  {
+    id: 5,
+    slug: "nature-conservation-cote-sauvage-guide-prive",
+    title: "Nature et conservation sur la côte sauvage avec guide privé",
+    desc: "Un circuit accompagné de 13 jours en Namibie, avec guide francophone et chauffeur privé, dédié à la conservation de la faune : réserve de Na'ankuse, désert du Namib, Sossusvlei, Swakopmund, Damaraland, Etosha et fondation AfriCat.",
+    highlights: [
+      "Rencontre avec la faune menacée à la réserve de Na'ankuse",
+      "Nuit exclusive dans la réserve privée de NamibRand à Wolwedans",
+      "Les dunes rouges emblématiques de Sossusvlei",
+      "Croisière marine à Walvis Bay avec otaries, dauphins et parfois baleines",
+      "Éléphants du désert et rhinocéros noirs en liberté au Damaraland",
+      "Gravures rupestres de Twyfelfontein, patrimoine mondial de l'UNESCO",
+      "Safaris dans le parc national d'Etosha et réserve privée d'Ongava",
+      "Traque aux léopards et rencontre avec la Fondation AfriCat à Okonjima",
+    ],
+    duration: "13 days",
+    price: "7,040 €",
+    image: "/images/nature-conservation-cote-sauvage.jpg",
+    inclus: [
+      "Guide accompagnateur/chauffeur francophone, de l'arrivée au départ du groupe (sauf extensions)",
+      "Transport en minibus climatisé pour tout le circuit",
+      "Hébergements tels que mentionnés dans le programme, chambre double, hôtel, tentes etc.",
+      "Pension selon programme",
+      "TVA et taxes touristiques",
+      "Entrées dans les parcs",
+    ],
+    exclusions: [
+      "Assistance aéroport le jour du départ",
+      "Assistance de guides locaux pour les visites sur Victoria Falls",
+      "Taxes d'aéroport internationales",
+      "Taxes d'aéroport locales",
+      "Éventuelles hausses de carburant",
+      "Le port des bagages",
+      "Pourboires aux guides/chauffeurs",
+      "Boissons et dépenses personnelles",
+      "Activités en option",
+      "Assurances assistance/rapatriement (obligatoires, à souscrire par vos soins)",
+      "Assurances annulation et bagages (obligatoires, à souscrire par vos soins)",
+    ],
+    itinerary: [
+      {
+        day: "1-2",
+        location: "Windhoek - Réserve de Na'ankuse",
+        desc: "Accueil à l'aéroport international de Windhoek par votre guide/chauffeur, puis transfert vers la réserve de Na'ankuse, organisation dédiée à la protection des espèces en danger en Namibie. Le lendemain, découverte de la réserve et de ses activités de conservation et de réhabilitation de la faune menacée.",
+        activities: [
+          "Découverte des activités de conservation de la fondation Na'ankuse",
+        ],
+        accommodation: "Naankuse Lodge - Pension complète",
+      },
+      {
+        day: "3-4",
+        location: "Route vers le Parc du Naukluft",
+        desc: "Descente de l'escarpement central depuis Windhoek vers le désert du Namib, le plus ancien désert du monde. Lodge niché au cœur de la réserve privée de NamibRand, avec itinéraires panoramiques, promenades guidées, pique-niques en pleine nature et couchers de soleil sur les dunes.",
+        activities: [
+          "Promenades guidées par des résidents dans la réserve de NamibRand",
+          "Pique-niques et couchers de soleil sur les dunes",
+        ],
+        accommodation:
+          "Wolwedans - Petit-déjeuner, déjeuner et dîner (incl. boissons et activités sélectionnées)",
+      },
+      {
+        day: "5",
+        location: "Voyage vers Sossusvlei",
+        desc: "Route vers Sossusvlei, l'un des sites les plus emblématiques de Namibie : dunes rouges majestueuses, canyons spectaculaires, lits de rivière asséchés et vastes étendues désertiques.",
+        activities: [
+          "Ascension des dunes pour admirer les panoramas",
+          "Balades dans le désert à la découverte de la faune et la flore",
+          "Lever et coucher du soleil sur les dunes",
+        ],
+        accommodation:
+          "Kulala Desert Lodge - Petit-déjeuner, déjeuner et dîner",
+      },
+      {
+        day: "6-7",
+        location: "Swakopmund",
+        desc: "Route le long du désert du Namib jusqu'à l'océan Atlantique. Croisière maritime le long de la péninsule de Walvis Bay avec otaries à fourrure du Cap, dauphins, tortues luth et parfois des baleines selon la saison. Swakopmund, ses rues bordées de palmiers et ses promenades en bord de mer.",
+        activities: [
+          "Croisière maritime à Walvis Bay (otaries, dauphins, tortues luth, baleines selon saison)",
+        ],
+        accommodation:
+          "Swakopmund Guesthouse - Petit-déjeuner (déjeuner et dîner libres)",
+      },
+      {
+        day: "8",
+        location: "En route vers le Damaraland",
+        desc: "Traversée du Brandberg, la plus haute montagne de Namibie, vers le Damaraland, l'une des régions les moins peuplées et les plus diversifiées géologiquement d'Afrique. Observation possible d'éléphants du désert, de rhinocéros noirs et de diverses antilopes en liberté. Excursion l'après-midi vers les gravures rupestres de Twyfelfontein, classées au patrimoine mondial de l'UNESCO.",
+        activities: [
+          "Observation d'éléphants du désert, rhinocéros noirs et antilopes",
+          "Excursion aux gravures rupestres de Twyfelfontein (UNESCO)",
+        ],
+        accommodation:
+          "Mowani Mountain Camp - Petit-déjeuner, déjeuner et dîner",
+      },
+      {
+        day: "9-10",
+        location: "Parc national d'Etosha",
+        desc: "Route vers la frontière du parc national d'Etosha. Séjour à Ongava Lodge, niché dans la réserve privée d'Ongava le long de la limite sud du parc, avec vue sur le point d'eau du camp depuis le salon principal.",
+        activities: [
+          "Safaris dans le parc national d'Etosha",
+          "Excursions en 4x4 ou à pied dans la réserve d'Ongava",
+          "Observation de rhinocéros blancs et noirs",
+        ],
+        accommodation: "Ongava Lodge - Tout compris",
+      },
+      {
+        day: "11",
+        location: "Traversée du Parc d'Etosha",
+        desc: "Safari panoramique à travers les vastes étendues du parc national d'Etosha, jusqu'à sa frontière orientale, dans la réserve animalière d'Onguma. Etosha, qui signifie « lieu d'eau sèche », est un bassin plat de calcaire d'environ 5 000 km².",
+        activities: ["Safari panoramique à travers le parc national d'Etosha"],
+        accommodation:
+          "Mushara Bush Camp - Petit-déjeuner et dîner (déjeuner en cours de route)",
+      },
+      {
+        day: "12",
+        location: "Fondation AfriCat (Otjiwarongo)",
+        desc: "Route vers Okonjima, siège de la Fondation AfriCat, organisation à but non lucratif dédiée à la conservation à long terme des grands carnivores en Namibie.",
+        activities: ["Traque aux léopards dans la nature l'après-midi"],
+        accommodation:
+          "Okonjima Plain Camp - Petit-déjeuner, déjeuner et dîner",
+      },
+      {
+        day: "13",
+        location: "Retour vers Windhoek",
+        desc: "Rencontre avec un guide du centre de recherche AfriCat pour un échange sur le rôle de la fondation. Retour à Windhoek avec suffisamment de temps pour le vol retour depuis l'aéroport international.",
+        activities: ["Rencontre avec un guide du centre de recherche AfriCat"],
+        accommodation: "Petit-déjeuner",
+      },
+    ],
+    itineraryDetails: [
+      {
+        day: "1-2",
+        site: "Windhoek / Réserve de Na'ankuse",
+        hotel: "Naankuse Lodge",
+        pension: "Pension complète",
+      },
+      {
+        day: "3-4",
+        site: "Namib-Naukluft Park (NamibRand)",
+        hotel: "Wolwedans",
+        pension: "FI (dont boissons et activités sélectionnées)",
+      },
+      {
+        day: "5",
+        site: "Sossusvlei",
+        hotel: "Kulala Desert Lodge",
+        pension: "FB",
+      },
+      {
+        day: "6-7",
+        site: "Swakopmund",
+        hotel: "Swakopmund Guesthouse",
+        pension: "BB",
+      },
+      {
+        day: "8",
+        site: "Damaraland / Twyfelfontein",
+        hotel: "Mowani Mountain Camp",
+        pension: "FB",
+      },
+      {
+        day: "9-10",
+        site: "Parc national d'Etosha (Ongava Game Reserve)",
+        hotel: "Ongava Lodge",
+        pension: "Tout compris",
+      },
+      {
+        day: "11",
+        site: "Etosha Pan / Onguma",
+        hotel: "Mushara Bush Camp",
+        pension: "BB + dîner",
+      },
+      {
+        day: "12",
+        site: "Otjiwarongo",
+        hotel: "Okonjima Plain Camp",
+        pension: "FB",
+      },
+      {
+        day: "13",
+        site: "Windhoek (retour)",
+        hotel: "-",
+        pension: "BB",
+      },
+    ],
+    map: "",
+    category: "Circuit accompagné",
+    type: "nature-conservation",
+    people: 2,
+    vehicle: "Minibus climatisé avec guide/chauffeur privé",
+    priceDetails: {
+      totalPerPersonEUR: 7040,
+      numberOfPeople: 2,
+      isEstimate: true,
+      note: "Prix personnalisable selon dates de départ, étapes, activités et hébergements souhaités.",
+    },
+  },
 ];

@@ -102,10 +102,10 @@ function CircuitCard({ circuit, view }: { circuit: Circuit; view: ViewMode }) {
               <span>Circuit {circuit.type}</span>
             </div>
 
-            <h5 className="text-xl font-bold leading-snug tracking-tight text-stone-950">
+            <h5 className="line-clamp-2 text-xl font-bold leading-snug tracking-tight text-stone-950">
               <Link
                 href={href}
-                className="transition-colors group-hover:text-[#BA6827]"
+                className="block transition-colors group-hover:text-[#BA6827]"
               >
                 {circuit.title}
               </Link>
@@ -143,7 +143,7 @@ function CircuitCard({ circuit, view }: { circuit: Circuit; view: ViewMode }) {
               </div>
               <Link
                 href={href}
-                className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-2xl border border-stone-200 px-4 py-2 text-sm font-semibold text-stone-900 transition-colors group-hover:border-[#BA6827] group-hover:bg-[#BA6827] group-hover:text-white"
+                className="circuits-details-link inline-flex items-center gap-1.5 whitespace-nowrap rounded-2xl border border-stone-200 px-4 py-2 text-xl font-semibold text-stone-900 transition-colors group-hover:border-[#BA6827] group-hover:bg-[#BA6827] group-hover:!text-white hover:!text-white focus-visible:!text-white"
               >
                 Voir details
                 <ChevronDown className="size-3.5 -rotate-90" />
@@ -186,10 +186,10 @@ function CircuitCard({ circuit, view }: { circuit: Circuit; view: ViewMode }) {
           <span>Circuit {circuit.type}</span>
         </div>
 
-        <h5 className="text-lg font-bold leading-snug tracking-tight text-stone-950">
+        <h5 className="line-clamp-2 text-lg font-bold leading-snug tracking-tight text-stone-950">
           <Link
             href={href}
-            className="transition-colors group-hover:text-[#BA6827]"
+            className="block transition-colors group-hover:text-[#BA6827]"
           >
             {circuit.title}
           </Link>
@@ -214,7 +214,7 @@ function CircuitCard({ circuit, view }: { circuit: Circuit; view: ViewMode }) {
       <CardFooter className="border-t border-stone-100 py-4">
         <Link
           href={href}
-          className="flex w-full items-center justify-center gap-1.5 rounded-2xl border border-stone-200 py-3 text-md font-semibold text-stone-900 transition-colors group-hover:border-[#BA6827] group-hover:bg-[#BA6827] group-hover:text-white hover:text-white"
+          className="circuits-details-link flex w-full items-center justify-center gap-1.5 rounded-2xl border border-stone-200 py-3 text-xl font-semibold text-stone-900 transition-colors group-hover:border-[#BA6827] group-hover:bg-[#BA6827] group-hover:!text-white hover:!text-white focus-visible:!text-white"
         >
           Voir details
           <ChevronDown className="size-3.5 -rotate-90" />
