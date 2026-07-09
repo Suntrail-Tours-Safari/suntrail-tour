@@ -900,7 +900,7 @@ export const circuitsData = [
       "Traque aux léopards et rencontre avec la Fondation AfriCat à Okonjima",
     ],
     duration: "13 days",
-    price: "7,040 €",
+    price: "7,040 €/",
     image: "/images/nature-conservation-cote-sauvage.jpg",
     inclus: [
       "Guide accompagnateur/chauffeur francophone, de l'arrivée au départ du groupe (sauf extensions)",

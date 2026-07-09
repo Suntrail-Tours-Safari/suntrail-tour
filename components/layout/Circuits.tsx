@@ -7,10 +7,17 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import {
+  Pagination,
+  PaginationContent,
+  PaginationItem,
+} from "@/components/ui/pagination";
 import { circuitsData } from "@/data/circuits";
 import {
   CalendarDays,
   ChevronDown,
+  ChevronLeft,
+  ChevronRight,
   Grid2X2,
   List,
   MapPin,
@@ -21,9 +28,10 @@ import {
 } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 const fallbackImage = "/assets/images/destination/namibia/tour-namibie.jpg";
+const circuitsPerPage = 9;
 
 const circuits = Array.from(
   new Map(circuitsData.map((circuit) => [circuit.id, circuit])).values(),
@@ -278,6 +286,7 @@ function Circuits() {
   const [type, setType] = useState("all");
   const [people, setPeople] = useState("all");
   const [view, setView] = useState<ViewMode>("grid");
+  const [currentPage, setCurrentPage] = useState(1);
 
   const categories = useMemo(() => buildOptions("category"), []);
   const types = useMemo(() => buildOptions("type"), []);
@@ -302,11 +311,37 @@ function Circuits() {
     });
   }, [category, people, query, type]);
 
+  const totalPages = Math.max(
+    1,
+    Math.ceil(filteredCircuits.length / circuitsPerPage),
+  );
+
+  const paginatedCircuits = useMemo(() => {
+    const start = (currentPage - 1) * circuitsPerPage;
+
+    return filteredCircuits.slice(start, start + circuitsPerPage);
+  }, [currentPage, filteredCircuits]);
+
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [category, people, query, type]);
+
+  useEffect(() => {
+    if (currentPage > totalPages) {
+      setCurrentPage(totalPages);
+    }
+  }, [currentPage, totalPages]);
+
+  const goToPage = (page: number) => {
+    setCurrentPage(Math.min(Math.max(page, 1), totalPages));
+  };
+
   const resetFilters = () => {
     setQuery("");
     setCategory("all");
     setType("all");
     setPeople("all");
+    setCurrentPage(1);
   };
 
   return (
@@ -458,25 +493,78 @@ function Circuits() {
                 </div>
 
                 {filteredCircuits.length > 0 ? (
-                  view === "grid" ? (
-                    <div className="row g-5">
-                      {filteredCircuits.map((circuit) => (
-                        <div className="col-xl-4 col-md-6" key={circuit.id}>
-                          <CircuitCard circuit={circuit} view="grid" />
-                        </div>
-                      ))}
-                    </div>
-                  ) : (
-                    <div className="tour-list-area d-flex flex-column gap-5">
-                      {filteredCircuits.map((circuit) => (
-                        <CircuitCard
-                          circuit={circuit}
-                          view="list"
-                          key={circuit.id}
-                        />
-                      ))}
-                    </div>
-                  )
+                  <>
+                    {view === "grid" ? (
+                      <div className="row g-5">
+                        {paginatedCircuits.map((circuit) => (
+                          <div className="col-xl-4 col-md-6" key={circuit.id}>
+                            <CircuitCard circuit={circuit} view="grid" />
+                          </div>
+                        ))}
+                      </div>
+                    ) : (
+                      <div className="tour-list-area d-flex flex-column gap-5">
+                        {paginatedCircuits.map((circuit) => (
+                          <CircuitCard
+                            circuit={circuit}
+                            view="list"
+                            key={circuit.id}
+                          />
+                        ))}
+                      </div>
+                    )}
+
+                    {totalPages > 1 ? (
+                      <Pagination className="mt-12 justify-center">
+                        <PaginationContent className="justify-center gap-3">
+                          <PaginationItem>
+                            <button
+                              type="button"
+                              disabled={currentPage === 1}
+                              className="inline-flex h-15 items-center gap-1.5 rounded-lg px-6 text-lg font-medium transition-colors hover:bg-stone-100 disabled:pointer-events-none disabled:opacity-50"
+                              onClick={() => goToPage(currentPage - 1)}
+                            >
+                              <ChevronLeft className="size-5" />
+                              <span>Precedent</span>
+                            </button>
+                          </PaginationItem>
+
+                          {Array.from({ length: totalPages }, (_, index) => {
+                            const page = index + 1;
+
+                            return (
+                              <PaginationItem key={page}>
+                                <button
+                                  type="button"
+                                  aria-current={page === currentPage ? "page" : undefined}
+                                  className={`circuits-page-button inline-flex h-15 min-w-15 items-center justify-center rounded-lg px-5 text-lg font-semibold transition-colors ${
+                                    page === currentPage
+                                      ? "circuits-page-button-active !bg-[#BA6827] !text-white shadow-sm"
+                                      : "text-stone-700 hover:bg-stone-100"
+                                  }`}
+                                  onClick={() => goToPage(page)}
+                                >
+                                  {page}
+                                </button>
+                              </PaginationItem>
+                            );
+                          })}
+
+                          <PaginationItem>
+                            <button
+                              type="button"
+                              disabled={currentPage === totalPages}
+                              className="inline-flex h-15 items-center gap-1.5 rounded-lg px-6 text-lg font-medium transition-colors hover:bg-stone-100 disabled:pointer-events-none disabled:opacity-50"
+                              onClick={() => goToPage(currentPage + 1)}
+                            >
+                              <span>Suivant</span>
+                              <ChevronRight className="size-5" />
+                            </button>
+                          </PaginationItem>
+                        </PaginationContent>
+                      </Pagination>
+                    ) : null}
+                  </>
                 ) : (
                   <div className="circuits-empty radius-10 border text-center">
                     <h3>Aucun circuit ne correspond a ces filtres.</h3>

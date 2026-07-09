@@ -310,3 +310,10 @@ body {
 .circuits-details-link:focus-visible {
   color: #fff !important;
 }
+
+.circuits-page-button-active,
+.circuits-page-button-active:hover,
+.circuits-page-button-active:focus-visible {
+  background-color: #BA6827 !important;
+  color: #fff !important;
+}
