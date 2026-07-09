@@ -95,7 +95,7 @@ export default async function CircuitDetailPage({ params }: CircuitPageProps) {
             <div className="bg-white shadow-sm px-10 py-15 rounded-xl">
               <p>Hello</p>
             </div>
-            <CircuitsTabs />
+            <CircuitsTabs id={id} />
           </div>
           <aside className="h-fit rounded-xl border border-stone-200 bg-white p-6 shadow-sm lg:sticky lg:top-28">
             <div>
