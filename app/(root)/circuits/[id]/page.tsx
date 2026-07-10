@@ -90,14 +90,14 @@ export default async function CircuitDetailPage({ params }: CircuitPageProps) {
       </section>
 
       <section className="bg-[#FBF9F4] py-20 lg:py-28">
-        <div className="container-x grid gap-10 lg:grid-cols-[1fr_360px]">
+        <div className="container-x grid gap-10 lg:grid-cols-[1fr_360px] lg:items-start">
           <div className="space-y-10">
             <div className="bg-white shadow-sm px-10 py-15 rounded-xl">
               <p>Hello</p>
             </div>
             <CircuitsTabs id={id} />
           </div>
-          <aside className="h-fit rounded-xl border border-stone-200 bg-white p-6 shadow-sm lg:sticky lg:top-28">
+          <aside className="h-fit rounded-xl border border-stone-200 bg-white p-6 shadow-sm md:sticky md:top-28 md:self-start">
             <div>
               {" "}
               <h2 className="text-2xl font-bold text-stone-950">

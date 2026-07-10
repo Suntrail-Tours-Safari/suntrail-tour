@@ -182,7 +182,7 @@ function CircuitCard({ circuit, view }: { circuit: Circuit; view: ViewMode }) {
           {circuit.category}
         </span>
 
-        <span className="absolute right-4 top-4 rounded-2xl bg-stone-950/80 px-3 py-2 text-[11px] font-semibold text-white backdrop-blur-sm">
+        <span className="absolute right-4 top-4 rounded-2xl bg-[#BA6827] px-3 py-2 text-[11px] font-semibold text-white backdrop-blur-sm">
           {circuit.price}
           <span className="font-normal text-white/70"> /pers.</span>
         </span>
@@ -536,7 +536,9 @@ function Circuits() {
                               <PaginationItem key={page}>
                                 <button
                                   type="button"
-                                  aria-current={page === currentPage ? "page" : undefined}
+                                  aria-current={
+                                    page === currentPage ? "page" : undefined
+                                  }
                                   className={`circuits-page-button inline-flex h-15 min-w-15 items-center justify-center rounded-lg px-5 text-lg font-semibold transition-colors ${
                                     page === currentPage
                                       ? "circuits-page-button-active !bg-[#BA6827] !text-white shadow-sm"
