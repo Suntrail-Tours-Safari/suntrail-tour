@@ -14,7 +14,7 @@ export const circuitsData = [
       "Suivi des guépards et léopards avec la fondation AfriCat à Okonjima",
     ],
     duration: "9",
-    price: "N$ 124,806",
+    price: "7,040 €",
     image: "/images/honeymoon-luxury.jpg",
     inclus: [
       "Accueil par un guide francophone à l'aéroport",
@@ -445,7 +445,7 @@ export const circuitsData = [
       "Randonnées sur le plateau du Waterberg",
     ],
     duration: "12",
-    price: "N$ 58,597",
+    price: "7,040 €",
     image: "/images/nature-12-jours.jpg",
     inclus: [
       "Accueil par un guide francophone à l'aéroport",
@@ -910,7 +910,7 @@ export const circuitsData = [
       "Traque aux léopards et rencontre avec la Fondation AfriCat à Okonjima",
     ],
     duration: "13",
-    price: "7,040 €/",
+    price: "7,040 €",
     image: "/images/nature-conservation-cote-sauvage.jpg",
     inclus: [
       "Guide accompagnateur/chauffeur francophone, de l'arrivée au départ du groupe (sauf extensions)",

@@ -79,7 +79,7 @@ function CircuitsTabs({ id }: CircuitsTabsProps) {
   }
 
   return (
-    <Tabs defaultValue="apercu" className="w-full">
+    <Tabs key={id} defaultValue="apercu" className="w-full">
       <TabsList className="grid w-full grid-cols-2 gap-2 rounded-2xl border border-stone-200/70 bg-white p-3 shadow-[0_2px_12px_rgba(0,0,0,0.04)] sm:grid-cols-4">
         <TabsTrigger
           value="apercu"
