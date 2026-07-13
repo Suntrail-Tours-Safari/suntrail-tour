@@ -144,6 +144,7 @@ export default async function CircuitDetailPage({ params }: CircuitPageProps) {
                       5 (2 review)
                     </li> */}
                   </ul>
+                  <p>{circuit.excerpt}</p>
                 </div>
                 <div className="min-w-max">
                   <div className="overflow-hidden rounded-md border border-[#BA6827] text-center">

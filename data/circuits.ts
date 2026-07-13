@@ -4,6 +4,8 @@ export const circuitsData = [
     slug: "honeymoon-luxury",
     title: "Honeymoon Luxury",
     desc: "Un voyage en auto-tour en lodges en Namibie, entre désert du Namib, côte atlantique, art rupestre millénaire et faune sauvage d'Etosha — un circuit intimiste pensé pour les jeunes mariés.",
+    excerpt:
+      "Une escapade romantique en auto-tour, entre dunes du Namib, faune sauvage et lodges d'exception.",
     highlights: [
       "Nuit privée au cœur des dunes du Namib à Desert Whisper",
       "Croisière dauphins et excursion Sandwich Harbour à Swakopmund",
@@ -173,6 +175,8 @@ export const circuitsData = [
     slug: "classique-14-jours",
     title: "Classique en 14 jours",
     desc: "Un voyage en auto-tour en lodges en Namibie. Circuit individuel de 13 jours au cœur des grands espaces namibiens : Kalahari, Namib, côte atlantique, Spitzkoppe, Twyfelfontein, Etosha et Waterberg.",
+    excerpt:
+      "Le grand tour classique de la Namibie : Kalahari, Sossusvlei, Spitzkoppe, Etosha et Waterberg en 13 jours.",
     highlights: [
       "Dunes rouges et faune du désert du Kalahari à Intu Afrika",
       "Excursion guidée à Sossusvlei depuis le Hoodia Desert Lodge",
@@ -430,6 +434,8 @@ export const circuitsData = [
     slug: "nature-12-jours",
     title: "Nature",
     desc: "Un voyage en auto-tour en lodges en Namibie. Circuit individuel de 12 jours au cœur des grands espaces namibiens : Kalahari, Sossusvlei, Skeleton Coast, Damaraland et Waterberg Plateau.",
+    excerpt:
+      "Du Kalahari à la Skeleton Coast : un circuit nature de 12 jours entre dunes, otaries et faune du Damaraland.",
     highlights: [
       "Dunes du Kalahari et randonnées à Anib Lodge",
       "Sossusvlei, les plus hautes dunes du monde, vues depuis Sossusvlei Lodge",
@@ -651,6 +657,8 @@ export const circuitsData = [
     slug: "classique-nord-sud-13-jours",
     title: "Classique du nord vers le sud",
     desc: "Un voyage en auto-tour en lodges en Namibie. Circuit individuel de 13 jours au cœur des grands espaces namibiens, du Waterberg à Etosha, en passant par le Damaraland, la côte atlantique, Sossusvlei et le Kalahari, jusqu'à Windhoek.",
+    excerpt:
+      "Un tour complet du nord au sud : Etosha, Damaraland, Sossusvlei et Kalahari en 13 jours d'auto-tour.",
     highlights: [
       "Suivi du léopard en 4x4 à Okonjima Plain Camp (fondation AfriCat)",
       "Trois jours de safari dans le parc national d'Etosha",
@@ -889,6 +897,8 @@ export const circuitsData = [
     slug: "nature-conservation-cote-sauvage-guide-prive",
     title: "Nature et conservation sur la côte sauvage avec guide privé",
     desc: "Un circuit accompagné de 13 jours en Namibie, avec guide francophone et chauffeur privé, dédié à la conservation de la faune : réserve de Na'ankuse, désert du Namib, Sossusvlei, Swakopmund, Damaraland, Etosha et fondation AfriCat.",
+    excerpt:
+      "Un circuit accompagné dédié à la conservation, entre Na'ankuse, Sossusvlei, Damaraland et la fondation AfriCat.",
     highlights: [
       "Rencontre avec la faune menacée à la réserve de Na'ankuse",
       "Nuit exclusive dans la réserve privée de NamibRand à Wolwedans",
