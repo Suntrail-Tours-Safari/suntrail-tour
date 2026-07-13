@@ -5,6 +5,42 @@ import { CalendarDays, Check, MapPin, Users, X } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import {
+  BadgeCheck,
+  Ban,
+  UserCheck,
+  ShieldCheck,
+  Languages,
+  CalendarClock,
+} from "lucide-react";
+
+const badges = [
+  {
+    icon: BadgeCheck,
+    label: "Meilleur Prix Garanti",
+  },
+
+  {
+    icon: Ban,
+    label: "Sans Frais de Réservation",
+  },
+  {
+    icon: UserCheck,
+    label: "Guide Local Professionnel",
+  },
+  {
+    icon: Languages,
+    label: "Équipe 100% Francophone",
+  },
+  {
+    icon: ShieldCheck,
+    label: "Paiement Sécurisé",
+  },
+  {
+    icon: CalendarClock,
+    label: "Réservation Flexible",
+  },
+];
 
 const fallbackImage = "/assets/images/destination/namibia/tour-namibie.jpg";
 
@@ -77,7 +113,7 @@ export default async function CircuitDetailPage({ params }: CircuitPageProps) {
           </p>
           <div className="mt-8 flex flex-wrap gap-3 text-sm font-semibold uppercase tracking-[0.12em]">
             <span className="inline-flex items-center gap-2 rounded-full bg-white/95 px-4 py-2 text-stone-950">
-              <CalendarDays className="size-4" /> {circuit.duration}
+              <CalendarDays className="size-4" /> {circuit.duration} days
             </span>
             <span className="inline-flex items-center gap-2 rounded-full bg-white/95 px-4 py-2 text-stone-950">
               <Users className="size-4" /> {circuit.people} pers.
@@ -93,21 +129,71 @@ export default async function CircuitDetailPage({ params }: CircuitPageProps) {
         <div className="container-x grid gap-10 lg:grid-cols-[1fr_360px] lg:items-start">
           <div className="space-y-10">
             <div className="bg-white shadow-sm px-10 py-15 rounded-xl">
-              <p>Hello</p>
+              <div className="flex items-center justify-between border-b border-b-1 border-b-[#BA6827] pb-3">
+                <div className="flex-1">
+                  <h4 className="text-lg font-semibold text-gray-900 !important mb-0 pt-0">
+                    {circuit.title}
+                  </h4>
+                  <ul className="flex items-center gap-4 mt-0 py-0 text-sm text-gray-600">
+                    <li className="flex items-center gap-1 !text-[#BA6827]">
+                      <i className="fa-regular fa-location-dot !text-[#BA6827]"></i>{" "}
+                      Namibie
+                    </li>
+                    {/* <li className="flex items-center gap-1">
+                      <i className="fa-solid fa-star-sharp text-yellow-400"></i>
+                      5 (2 review)
+                    </li> */}
+                  </ul>
+                </div>
+                <div className="min-w-max">
+                  <div className="overflow-hidden rounded-md border border-[#BA6827] text-center">
+                    <h2 className="mb-0 bg-[#BA6827] px-15 py-[5px] text-5xl font-bold leading-none text-white">
+                      {circuit.duration}
+                    </h2>
+
+                    <p className="py-[17px] text-sm font-medium leading-none text-stone-950">
+                      days
+                    </p>
+                  </div>
+                </div>
+              </div>
+              <div>
+                <ul>
+                  <li>1</li>
+                  <li>1</li>
+                  <li>1</li>
+                  <li>1</li>
+                  <li>1</li>
+                  <li>1</li>
+                </ul>
+              </div>
             </div>
             <CircuitsTabs id={id} />
           </div>
           <aside className="h-fit rounded-xl border border-stone-200 bg-white p-6 shadow-sm md:sticky md:top-28 md:self-start">
-            <div>
+            <div className="p-4">
               {" "}
               <h2 className="text-2xl font-bold text-stone-950">
                 Reserver ce circuit
               </h2>
               <div className="mt-5 border-y border-stone-200 py-5">
-                <span className="text-sm text-stone-500">A partir de</span>
-                <div className="text-4xl font-bold text-[#BA6827]">
+                <span className="text-md text-stone-500">A partir de</span>
+                <div className="text-5xl font-bold text-[#BA6827]">
                   {circuit.price}
                 </div>
+              </div>
+              <div className="grid grid-cols-1 gap-2 p-6">
+                {badges.map(({ icon: Icon, label }) => (
+                  <div key={label} className="flex items-center gap-3">
+                    <Icon
+                      className="h-8 w-8 shrink-0 text-[#BA6827]"
+                      strokeWidth={2}
+                    />
+                    <span className="text-md font-medium text-[var(--ink)]">
+                      {label}
+                    </span>
+                  </div>
+                ))}
               </div>
               <Link
                 href="/demande-devis"

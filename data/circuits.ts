@@ -11,7 +11,7 @@ export const circuitsData = [
       "Safaris au lever et coucher du soleil à Etosha",
       "Suivi des guépards et léopards avec la fondation AfriCat à Okonjima",
     ],
-    duration: "9 days",
+    duration: "9",
     price: "N$ 124,806",
     image: "/images/honeymoon-luxury.jpg",
     inclus: [
@@ -182,7 +182,7 @@ export const circuitsData = [
       "Trois jours de safari dans le parc national d'Etosha",
       "Suivi du rhinocéros blanc à pied à Otjiwa Lodge",
     ],
-    duration: "13 days",
+    duration: "13",
     price: "Sur devis",
     image: "/images/classique-14-jours.jpg",
     inclus: [
@@ -438,7 +438,7 @@ export const circuitsData = [
       "Observation de lions, léopards et guépards à Aloegrove Safari Lodge",
       "Randonnées sur le plateau du Waterberg",
     ],
-    duration: "12 days",
+    duration: "12",
     price: "N$ 58,597",
     image: "/images/nature-12-jours.jpg",
     inclus: [
@@ -660,7 +660,7 @@ export const circuitsData = [
       "Les plus hautes dunes du monde et Dead Vlei à Sossusvlei",
       "Nuit dans le désert du Kalahari, terre ancestrale des Bushmen",
     ],
-    duration: "13 days",
+    duration: "13",
     price: "Sur devis",
     image: "/images/classique-nord-sud-13-jours.jpg",
     inclus: [
@@ -899,7 +899,7 @@ export const circuitsData = [
       "Safaris dans le parc national d'Etosha et réserve privée d'Ongava",
       "Traque aux léopards et rencontre avec la Fondation AfriCat à Okonjima",
     ],
-    duration: "13 days",
+    duration: "13",
     price: "7,040 €/",
     image: "/images/nature-conservation-cote-sauvage.jpg",
     inclus: [

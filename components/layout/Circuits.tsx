@@ -128,7 +128,7 @@ function CircuitCard({ circuit, view }: { circuit: Circuit; view: ViewMode }) {
             <ul className="flex flex-wrap items-center gap-4 text-sm text-stone-600">
               <li className="flex items-center gap-1.5">
                 <CalendarDays className="size-8 text-stone-400" />
-                {circuit.duration}
+                {circuit.duration} days
               </li>
               <li className="flex items-center gap-1.5 border-l border-stone-200 pl-4">
                 <Users className="size-8 text-stone-400" />
@@ -210,7 +210,7 @@ function CircuitCard({ circuit, view }: { circuit: Circuit; view: ViewMode }) {
         <ul className="flex items-center gap-4 text-sm text-stone-600">
           <li className="flex items-center gap-1.5">
             <CalendarDays className="size-8 text-stone-400" />
-            {circuit.duration}
+            {circuit.duration} days
           </li>
           <li className="flex items-center gap-1.5 border-l border-stone-200 pl-4">
             <Users className="size-8 text-stone-400" />
