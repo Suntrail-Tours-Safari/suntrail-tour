@@ -94,7 +94,7 @@ function CircuitsTabs({ id }: CircuitsTabsProps) {
         >
           <Route className="size-4" />
           <span>Itinéraire</span>
-        </TabsTrigger>
+        </TabsTrigger>    
         <TabsTrigger
           value="inclusions"
           className="flex items-center justify-center gap-2 rounded-xl p-4 text-sm font-semibold data-[state=active]:bg-[#BA6827] data-[state=active]:text-white"

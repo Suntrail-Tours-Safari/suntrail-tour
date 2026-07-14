@@ -1,4 +1,5 @@
-﻿import Circuits from "@/components/layout/Circuits";
+﻿import CircuitItinerarySection from "@/components/layout/CircuitItinerary";
+import Circuits from "@/components/layout/Circuits";
 import Footer1 from "@/components/layout/Footer1";
 import Link from "next/link";
 
@@ -56,6 +57,8 @@ export default function CircuitsPage() {
           </div>
         </div>
       </section> */}
+
+      {/* <CircuitItinerarySection />  */}
 
       <Footer1 />
     </>

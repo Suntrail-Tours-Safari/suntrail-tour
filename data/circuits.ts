@@ -15,7 +15,7 @@ export const circuitsData = [
     ],
     duration: "9",
     price: "7,040 €",
-    image: "/images/honeymoon-luxury.jpg",
+    image: "/assets/images/destination/namibia/andbeyond-sossusvlei-camp.jpg",
     inclus: [
       "Accueil par un guide francophone à l'aéroport",
       "Dossier d'itinéraire avec carte routière détaillée",
@@ -188,7 +188,7 @@ export const circuitsData = [
     ],
     duration: "13",
     price: "Sur devis",
-    image: "/images/classique-14-jours.jpg",
+    image: "/assets/images/destination/namibia/tour-namibie.jpg",
     inclus: [
       "Accueil par un guide francophone à l'aéroport",
       "Dossier d'itinéraire avec carte routière détaillée",
@@ -446,7 +446,7 @@ export const circuitsData = [
     ],
     duration: "12",
     price: "7,040 €",
-    image: "/images/nature-12-jours.jpg",
+    image: "/assets/images/destination/namibia/skeleton-coast.jpg",
     inclus: [
       "Accueil par un guide francophone à l'aéroport",
       "Dossier d'itinéraire avec carte routière détaillée",
@@ -670,7 +670,7 @@ export const circuitsData = [
     ],
     duration: "13",
     price: "Sur devis",
-    image: "/images/classique-nord-sud-13-jours.jpg",
+    image: "/assets/images/destination/namibia/grand-tour.jpg",
     inclus: [
       "Accueil par un guide francophone à l'aéroport",
       "Dossier d'itinéraire avec carte routière détaillée",
@@ -911,7 +911,7 @@ export const circuitsData = [
     ],
     duration: "13",
     price: "7,040 €",
-    image: "/images/nature-conservation-cote-sauvage.jpg",
+    image: "/assets/images/destination/namibia/tour-guide.jpg",
     inclus: [
       "Guide accompagnateur/chauffeur francophone, de l'arrivée au départ du groupe (sauf extensions)",
       "Transport en minibus climatisé pour tout le circuit",
