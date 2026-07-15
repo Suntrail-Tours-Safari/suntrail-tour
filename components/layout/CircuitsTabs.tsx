@@ -85,28 +85,28 @@ function CircuitsTabs({ id }: CircuitsTabsProps) {
           value="apercu"
           className="flex items-center justify-center gap-2 rounded-xl p-4 text-sm font-semibold data-[state=active]:bg-[#BA6827] data-[state=active]:text-white"
         >
-          <Compass className="size-4" />
+          <Compass className="size-6" />
           <span>Aperçu</span>
         </TabsTrigger>
         <TabsTrigger
           value="itinerary"
           className="flex items-center justify-center gap-2 rounded-xl p-4 text-sm font-semibold data-[state=active]:bg-[#BA6827] data-[state=active]:text-white"
         >
-          <Route className="size-4" />
+          <Route className="size-6" />
           <span>Itinéraire</span>
-        </TabsTrigger>    
+        </TabsTrigger>
         <TabsTrigger
           value="inclusions"
           className="flex items-center justify-center gap-2 rounded-xl p-4 text-sm font-semibold data-[state=active]:bg-[#BA6827] data-[state=active]:text-white"
         >
-          <ListChecks className="size-4" />
+          <ListChecks className="size-6" />
           <span>Inclus/Exclus</span>
         </TabsTrigger>
         <TabsTrigger
           value="map"
           className="flex items-center justify-center gap-2 rounded-xl p-4 text-sm font-semibold data-[state=active]:bg-[#BA6827] data-[state=active]:text-white"
         >
-          <MapIcon className="size-4" />
+          <MapIcon className="size-6" />
           <span>Carte</span>
         </TabsTrigger>
       </TabsList>

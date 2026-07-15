@@ -48,9 +48,9 @@ export function ItineraryTimeline({
           return (
             <div
               key={`${step.day}-${step.location}`}
-              className="flex justify-start pt-10 md:gap-0 md:pt-16"
+              className="flex justify-start pt-8 sm:pt-10 md:gap-0 md:pt-16"
             >
-              <div className="sticky top-40 z-40 flex max-w-xs flex-col items-center self-start md:w-[170px] md:flex-row lg:w-[200px]">
+              <div className="sticky top-32 z-40 flex w-12 shrink-0 flex-col items-center self-start md:top-40 md:w-[72px] md:flex-row lg:w-[88px]">
                 <div
                   className={`absolute left-3 flex h-10 w-10 items-center justify-center rounded-full shadow-sm md:left-3 ${
                     index === 0 ? "bg-[#173A33]" : "bg-white dark:bg-black"
@@ -64,36 +64,34 @@ export function ItineraryTimeline({
                     }`}
                   />
                 </div>
-                <h6 className="hidden text-xl font-bold uppercase leading-tight text-[#173A33]/35 dark:text-neutral-500 md:block md:pl-20 md:text-4xl">
-                  {title}
-                </h6>
               </div>
 
-              <div className="relative w-full pl-10 pr-4 md:pl-4">
-                <h3 className="mb-4 block text-left text-2xl font-bold uppercase text-[#173A33]/60 dark:text-neutral-500 md:hidden">
-                  {title}
-                </h3>
-                <article className="group border border-black/10 bg-white px-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#BA6827]/40 hover:shadow-2xl hover:shadow-[#173A33]/10 md:p-8">
-                  <div className="flex flex-wrap items-center gap-3">
+              <div className="relative min-w-0 flex-1 pl-2 pr-0 sm:pr-4">
+                <article className="group border border-black/10 bg-white px-4 py-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#BA6827]/40 hover:shadow-2xl hover:shadow-[#173A33]/10 sm:px-6 md:p-8">
+                  <div className="flex flex-wrap items-center gap-2 sm:gap-3">
                     {/* <span className="inline-flex bg-[#173A33] px-4 py-2 text-xs font-bold uppercase tracking-[0.16em] text-[#F0C36A]">
                       Etape {index + 1}
                     </span> */}
+                    <span className="text-xl font-bold leading-snug text-[#173A33]/35 dark:text-neutral-500 sm:text-2xl">
+                      {title}
+                    </span>
                     {step.distance ? (
-                      <span className="ml-auto flex items-center gap-1 text-sm font-medium text-stone-400">
-                        <MapPin className="size-3.5" />
+                      <span className="flex w-full items-center gap-1 text-sm font-medium text-stone-400 sm:ml-auto sm:w-auto sm:text-base">
+                        <MapPin className="size-4 sm:size-5" />
                         {step.distance}
                       </span>
                     ) : null}
                   </div>
-                  <h6 className="mt-5 text-2xl font-bold uppercase leading-snug text-[#173A33]">
+
+                  <span className="mt-2 block text-xl font-bold uppercase leading-snug text-[#173A33] sm:text-2xl">
                     {step.location}
-                  </h6>
+                  </span>
                   <p className="mt-4 max-w-3xl leading-7 text-[#5F6A66]">
                     {step.desc}
                   </p>
 
                   {step.activities.length > 0 ? (
-                    <ul className="mt-5 flex flex-wrap gap-2">
+                    <ul className="mt-5 flex flex-wrap gap-1.5">
                       {step.activities.map((activity) => (
                         <li
                           key={activity}
