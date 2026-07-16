@@ -168,6 +168,16 @@ export const circuitsData = [
     people: 2,
     vehicle: "Toyota Fortuner 4x4 RT/AC (ou similaire)",
     referenceCurrency: "N$",
+    tripFacts: {
+      transport: "Véhicule 4x4 (auto-tour, sans guide)",
+      accommodation: "Lodges 4-5 étoiles",
+      departureFrom: "Windhoek",
+      bestSeason: "Mai à octobre (saison sèche)",
+      tourType: "Autotour, Lune de miel",
+      meals: "Demi-pension à pension complète selon les étapes",
+      language: "Guide francophone à l'arrivée",
+      groupSize: "2 personnes (voyage privatif)",
+    },
   },
 
   {
@@ -427,6 +437,16 @@ export const circuitsData = [
     vehicle: "Toyota Fortuner 4x4 automatique RT/AC (ou similaire)",
     referenceCurrency: "N$",
     reference: "260429",
+    tripFacts: {
+      transport: "Véhicule 4x4 automatique (auto-tour, sans guide)",
+      accommodation: "Lodges 3-4 étoiles",
+      departureFrom: "Windhoek",
+      bestSeason: "Mai à octobre (saison sèche)",
+      tourType: "Autotour, Découverte",
+      meals: "Petit-déjeuner à pension complète selon les étapes",
+      language: "Guide francophone à l'arrivée",
+      groupSize: "2 personnes (voyage privatif)",
+    },
   },
 
   {
@@ -649,6 +669,16 @@ export const circuitsData = [
       returnDate: "2026-09-13",
       validUntil: "2026-05-14",
       numberOfPeople: "2 Adults",
+    },
+    tripFacts: {
+      transport: "Véhicule 4x4 (auto-tour, sans guide)",
+      accommodation: "Lodges 3-4 étoiles",
+      departureFrom: "Windhoek",
+      bestSeason: "Mai à octobre (saison sèche)",
+      tourType: "Autotour, Nature & faune",
+      meals: "Petit-déjeuner à demi-pension selon les étapes",
+      language: "Guide francophone à l'arrivée",
+      groupSize: "2 personnes (voyage privatif)",
     },
   },
 
@@ -890,6 +920,16 @@ export const circuitsData = [
     vehicle: "Toyota Fortuner 4x4 automatique RT/AC (ou similaire)",
     referenceCurrency: "N$",
     reference: "260430",
+    tripFacts: {
+      transport: "Véhicule 4x4 automatique (auto-tour, sans guide)",
+      accommodation: "Lodges 3-4 étoiles",
+      departureFrom: "Windhoek",
+      bestSeason: "Mai à octobre (saison sèche)",
+      tourType: "Autotour, Découverte",
+      meals: "Petit-déjeuner à pension complète selon les étapes",
+      language: "Guide francophone à l'arrivée",
+      groupSize: "2 personnes (voyage privatif)",
+    },
   },
 
   {
@@ -1088,6 +1128,16 @@ export const circuitsData = [
       numberOfPeople: 2,
       isEstimate: true,
       note: "Prix personnalisable selon dates de départ, étapes, activités et hébergements souhaités.",
+    },
+    tripFacts: {
+      transport: "Minibus climatisé avec guide/chauffeur privé",
+      accommodation: "Lodges et camps 4-5 étoiles",
+      departureFrom: "Windhoek",
+      bestSeason: "Mai à octobre (saison sèche)",
+      tourType: "Circuit accompagné, Conservation",
+      meals: "Demi-pension à tout compris selon les étapes",
+      language: "Guide francophone accompagnateur",
+      groupSize: "2 personnes (voyage privatif, groupe possible)",
     },
   },
 ];

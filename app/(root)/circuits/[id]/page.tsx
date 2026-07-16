@@ -13,6 +13,7 @@ import {
   Languages,
   CalendarClock,
 } from "lucide-react";
+import TripFacts from "@/components/layout/Tripfacts";
 
 const badges = [
   {
@@ -162,14 +163,7 @@ export default async function CircuitDetailPage({ params }: CircuitPageProps) {
                 </div>
               </div>
               <div>
-                <ul>
-                  <li>1</li>
-                  <li>1</li>
-                  <li>1</li>
-                  <li>1</li>
-                  <li>1</li>
-                  <li>1</li>
-                </ul>
+                <TripFacts tripFacts={circuit.tripFacts} />
               </div>
             </div>
             <CircuitsTabs id={id} />
