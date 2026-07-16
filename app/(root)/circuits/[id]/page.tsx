@@ -1,7 +1,7 @@
 import CircuitsTabs from "@/components/layout/CircuitsTabs";
 import Footer1 from "@/components/layout/Footer1";
 import { circuitsData } from "@/data/circuits";
-import { CalendarDays, Check, MapPin, Users, X } from "lucide-react";
+import { CalendarDays, ChevronDown, Star, Users } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -81,6 +81,9 @@ export default async function CircuitDetailPage({ params }: CircuitPageProps) {
   const image = circuit.image?.startsWith("/assets/")
     ? circuit.image
     : fallbackImage;
+  const relatedCircuits = circuitsData
+    .filter((item) => item.slug !== circuit.slug)
+    .slice(0, 3);
 
   return (
     <main>
@@ -210,6 +213,76 @@ export default async function CircuitDetailPage({ params }: CircuitPageProps) {
               </Link>
             </div>
           </aside>
+        </div>
+      </section>
+
+      <section className="py-28">
+        <div className="container-x">
+          <div className="mx-auto max-w-3xl text-center">
+            <span className="text-sm font-semibold uppercase tracking-[0.18em] text-[color:var(--gold)]">
+              Découvrez plus
+            </span>
+            <h2 className="mt-3 font-[Archivo] text-3xl font-bold tracking-tight text-[color:var(--ink)] md:text-5xl">
+              D&apos;autres circuits à explorer
+            </h2>
+            <p className="mt-4 font-[Spectral] text-lg italic leading-8 text-stone-600">
+              Poursuivez l&apos;inspiration avec trois itinéraires pensés pour
+              comparer les rythmes et les styles de voyage.
+            </p>
+          </div>
+          <div className="mt-12 grid gap-6 md:grid-cols-3">
+            {relatedCircuits.map((relatedCircuit) => {
+              const relatedImage = relatedCircuit.image?.startsWith("/assets/")
+                ? relatedCircuit.image
+                : fallbackImage;
+
+              return (
+                <Link href={`/circuits/${relatedCircuit.slug}`}>
+                  <article
+                    key={relatedCircuit.id}
+                    className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-stone-200/70 bg-white shadow-[0_2px_12px_rgba(0,0,0,0.04)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_16px_36px_rgba(0,0,0,0.09)]"
+                  >
+                    <div className="relative aspect-[4/3] w-full overflow-hidden bg-[color:var(--ink)]">
+                      <Image
+                        src={relatedImage}
+                        alt={relatedCircuit.title}
+                        fill
+                        sizes="(min-width: 768px) 33vw, 100vw"
+                        className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06]"
+                      />
+
+                      {/* Dark scrim, anchored to bottom */}
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/35 to-transparent" />
+
+                      <span className="absolute right-4 top-4 z-10 rounded-2xl bg-[#BA6827] px-3 py-2 text-[11px] font-semibold text-white backdrop-blur-sm">
+                        {relatedCircuit.price}
+                        <span className="font-normal text-white/70">
+                          {" "}
+                          /pers.
+                        </span>
+                      </span>
+
+                      {/* Text block pinned to the very bottom of the image */}
+                      <div className="absolute inset-x-0 bottom-0 z-10 p-5">
+                        <span className="mb-0 line-clamp-1 text-4xl font-display font-bold leading-snug tracking-tight text-white [text-shadow:0_1px_8px_rgba(0,0,0,0.4)]">
+                          <Link
+                            href={`/circuits/${relatedCircuit.slug}`}
+                            className="static after:absolute after:inset-0 after:content-['']"
+                          >
+                            {relatedCircuit.title}
+                          </Link>
+                        </span>
+                        <p className="flex items-center gap-3  text-sm text-white/95">
+                          <CalendarDays className="size-4" aria-hidden="true" />
+                          {relatedCircuit.duration} jours
+                        </p>
+                      </div>
+                    </div>
+                  </article>
+                </Link>
+              );
+            })}
+          </div>
         </div>
       </section>
 

@@ -1,4 +1,4 @@
-﻿import React from "react";
+import React from "react";
 import { notFound } from "next/navigation";
 import { circuitsData } from "@/data/circuits";
 import { ItineraryTimeline } from "@/components/ui/itinerary-timeline";
@@ -11,6 +11,7 @@ import {
   Route,
   X,
 } from "lucide-react";
+import CircuitItineraryMap from "./CircuitItineraryMap";
 
 type CircuitsTabsProps = {
   id: string;
@@ -77,6 +78,8 @@ function CircuitsTabs({ id }: CircuitsTabsProps) {
   if (!circuit) {
     notFound();
   }
+
+  const hasItineraryMap = circuit.itinerary.length > 0;
 
   return (
     <Tabs key={id} defaultValue="apercu" className="w-full">
@@ -148,13 +151,9 @@ function CircuitsTabs({ id }: CircuitsTabsProps) {
       >
         <SectionEyebrow>Où vous emmène ce voyage</SectionEyebrow>
         <SectionTitle>Carte du circuit</SectionTitle>
-        {circuit.map ? (
+        {hasItineraryMap ? (
           <div className="mt-5 overflow-hidden rounded-2xl border border-stone-200">
-            <img
-              src={circuit.map}
-              alt={`Carte du circuit ${circuit.title}`}
-              className="h-auto w-full"
-            />
+            <CircuitItineraryMap slug={circuit.slug} />
           </div>
         ) : (
           <div className="mt-5 flex flex-col items-center gap-3 rounded-2xl border border-dashed border-stone-300 bg-stone-50 px-8 py-12 text-center">
