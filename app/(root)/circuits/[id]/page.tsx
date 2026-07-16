@@ -218,14 +218,14 @@ export default async function CircuitDetailPage({ params }: CircuitPageProps) {
 
       <section className="py-28">
         <div className="container-x">
-          <div className="mx-auto max-w-3xl text-center">
-            <span className="text-sm font-semibold uppercase tracking-[0.18em] text-[color:var(--gold)]">
+          <div className="">
+            <span className="text-md font-semibold uppercase tracking-[0.18em] text-[color:var(--gold)]">
               Découvrez plus
             </span>
             <h2 className="mt-3 font-[Archivo] text-3xl font-bold tracking-tight text-[color:var(--ink)] md:text-5xl">
               D&apos;autres circuits à explorer
             </h2>
-            <p className="mt-4 font-[Spectral] text-lg italic leading-8 text-stone-600">
+            <p className="mt-4 font-[Spectral] text-lg leading-8 text-stone-600">
               Poursuivez l&apos;inspiration avec trois itinéraires pensés pour
               comparer les rythmes et les styles de voyage.
             </p>
