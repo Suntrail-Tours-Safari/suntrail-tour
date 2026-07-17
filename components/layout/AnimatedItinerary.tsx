@@ -15,8 +15,10 @@ type AnimatedItineraryProps = {
   stops: ItineraryStop[];
   /** Ground transport used between stops once on the road (the flights in/out of Windhoek are automatic). */
   transportMode?: GroundMode;
-  /** Seconds for one full loop of the whole route, flights included. Slower = more readable. */
+  /** Seconds of *travel* for one full loop of the whole route (dwell time at each city is added on top). */
   duration?: number;
+  /** Seconds the marker pauses at each city stop before continuing. */
+  dwellSeconds?: number;
 };
 
 const GROUND_ICON: Record<GroundMode, typeof Car> = {
@@ -86,10 +88,28 @@ const sameSpot = (a: { x: number; y: number }, b: { x: number; y: number }) =>
 
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 
+type TimelineSegment =
+  | {
+      type: "travel";
+      from: number;
+      to: number;
+      start: number;
+      end: number;
+      mode: "plane" | GroundMode;
+    }
+  | {
+      type: "dwell";
+      at: number;
+      start: number;
+      end: number;
+      mode: "plane" | GroundMode;
+    };
+
 export default function AnimatedItinerary({
   stops,
   transportMode = "car",
   duration = 22,
+  dwellSeconds = 0.5,
 }: AnimatedItineraryProps) {
   const GroundIcon = GROUND_ICON[transportMode];
 
@@ -143,18 +163,68 @@ export default function AnimatedItinerary({
     i <= 1 || i === points.length - 1 ? "plane" : transportMode,
   );
 
+  // --- Build a timeline mixing travel segments (distance-weighted) with a
+  // fixed dwell pause at every real city stop (not the two off-map "abroad" points).
   const segLengths = points
     .slice(1)
     .map((p, i) => Math.hypot(p.x - points[i].x, p.y - points[i].y));
-  const totalLen = segLengths.reduce((a, b) => a + b, 0) || 1;
-  const cum = [0];
-  segLengths.reduce((acc, len) => {
-    const t = acc + Math.max(len, 10);
-    cum.push(t);
-    return t;
-  }, 0);
-  const grand = cum[cum.length - 1] || 1;
-  const times = cum.map((t) => t / grand);
+  const weights = segLengths.map((len) => Math.max(len, 10));
+  const totalWeight = weights.reduce((a, b) => a + b, 0) || 1;
+
+  const timeline: TimelineSegment[] = [];
+  let t = 0;
+  for (let i = 0; i < points.length - 1; i++) {
+    const travelDur = (weights[i] / totalWeight) * duration;
+    timeline.push({
+      type: "travel",
+      from: i,
+      to: i + 1,
+      start: t,
+      end: t + travelDur,
+      mode: modeAt[i + 1],
+    });
+    t += travelDur;
+    const isRealStop = i + 1 >= 1 && i + 1 <= points.length - 2;
+    if (isRealStop) {
+      timeline.push({
+        type: "dwell",
+        at: i + 1,
+        start: t,
+        end: t + dwellSeconds,
+        mode: modeAt[i + 1],
+      });
+      t += dwellSeconds;
+    }
+  }
+  const totalLoop = t || 1;
+
+  // --- Keyframes for the reveal line: pathLength must match the *marker's*
+  // cumulative distance travelled, not a naive linear 0→1 over totalLoop.
+  // Otherwise the line (which doesn't know about dwell pauses) drifts out of
+  // sync with the marker (which does pause). Holding the value flat across
+  // each dwell segment, and stepping it by the same distance-weight the
+  // marker uses for each travel segment, keeps the two perfectly in lockstep.
+  const cumDist = [0];
+  for (let i = 0; i < weights.length; i++) {
+    cumDist.push(cumDist[i] + weights[i] / totalWeight);
+  }
+  const revealTimes = [0];
+  const revealValues = [0];
+  timeline.forEach((seg) => {
+    revealValues.push(
+      seg.type === "travel" ? cumDist[seg.to] : cumDist[seg.at],
+    );
+    revealTimes.push(seg.end);
+  });
+  const revealTimesNorm = revealTimes.map((tm) => tm / totalLoop);
+
+  // Cumulative fractions (0-1) of each *stop* point, used only for the label pop-in timing below.
+  const stopArrivalFractions = points.map((_, i) => {
+    const seg = timeline.find((s) =>
+      s.type === "travel" ? s.to === i : s.at === i,
+    );
+    return seg ? seg.start / totalLoop : 0;
+  });
 
   // --- Continuous, looping marker driven by requestAnimationFrame
   const [marker, setMarker] = useState({
@@ -169,25 +239,25 @@ export default function AnimatedItinerary({
   useEffect(() => {
     function frame(now: number) {
       if (startRef.current === null) startRef.current = now;
-      const elapsed = ((now - startRef.current) / 1000) % duration;
-      const frac = elapsed / duration;
+      const elapsed = ((now - startRef.current) / 1000) % totalLoop;
 
-      let segIndex = 0;
-      for (let i = 0; i < times.length - 1; i++) {
-        if (frac >= times[i] && frac <= times[i + 1]) {
-          segIndex = i;
-          break;
-        }
+      const seg =
+        timeline.find((s) => elapsed >= s.start && elapsed <= s.end) ??
+        timeline[0];
+      if (seg.type === "dwell") {
+        const p = points[seg.at];
+        setMarker({ x: p.x, y: p.y, mode: seg.mode });
+      } else {
+        const span = seg.end - seg.start || 1;
+        const localT = (elapsed - seg.start) / span;
+        const a = points[seg.from];
+        const b = points[seg.to];
+        setMarker({
+          x: lerp(a.x, b.x, localT),
+          y: lerp(a.y, b.y, localT),
+          mode: seg.mode,
+        });
       }
-      const segSpan = times[segIndex + 1] - times[segIndex] || 1;
-      const localT = (frac - times[segIndex]) / segSpan;
-      const a = points[segIndex];
-      const b = points[segIndex + 1];
-      setMarker({
-        x: lerp(a.x, b.x, localT),
-        y: lerp(a.y, b.y, localT),
-        mode: modeAt[segIndex + 1],
-      });
       rafRef.current = requestAnimationFrame(frame);
     }
     rafRef.current = requestAnimationFrame(frame);
@@ -195,7 +265,7 @@ export default function AnimatedItinerary({
       if (rafRef.current) cancelAnimationFrame(rafRef.current);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [stops, transportMode, duration, revealKey]);
+  }, [stops, transportMode, duration, dwellSeconds, revealKey]);
 
   const isPlane = marker.mode === "plane";
 
@@ -267,7 +337,7 @@ export default function AnimatedItinerary({
             strokeLinejoin="round"
           />
 
-          {/* Looping reveal sweep, purely decorative, synced to the same duration */}
+          {/* Looping reveal sweep — keyframed to match the marker's actual travel rate and dwell pauses */}
           <motion.polyline
             points={points.map((p) => `${p.x},${p.y}`).join(" ")}
             fill="none"
@@ -276,10 +346,11 @@ export default function AnimatedItinerary({
             strokeLinecap="round"
             strokeLinejoin="round"
             initial={{ pathLength: 0 }}
-            animate={{ pathLength: 1 }}
+            animate={{ pathLength: revealValues }}
             transition={{
-              duration,
+              duration: totalLoop,
               ease: "linear",
+              times: revealTimesNorm,
               repeat: Infinity,
               repeatType: "loop",
             }}
