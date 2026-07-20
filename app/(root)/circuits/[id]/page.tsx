@@ -195,7 +195,7 @@ export default async function CircuitDetailPage({ params }: CircuitPageProps) {
               </div>
               <Link
                 href="/demande-devis"
-                className="mt-6 py-3 inline-flex w-full justify-center text-center border rounded-lg"
+                className="mt-6 py-3 inline-flex w-full justify-center text-center border rounded-lg bg-[#BA6827] text-white"
               >
                 Demander un devis
               </Link>

@@ -44,6 +44,7 @@ export function ItineraryTimeline({
       <div ref={ref} className="relative">
         {items.map((step, index) => {
           const title = `Jour ${step.day}`;
+          const day = `J${step.day}`;
 
           return (
             <div
@@ -51,28 +52,18 @@ export function ItineraryTimeline({
               className="flex justify-start pt-8 sm:pt-10 md:gap-0 md:pt-16"
             >
               <div className="sticky top-32 z-40 flex w-12 shrink-0 flex-col items-center self-start md:top-40 md:w-[72px] md:flex-row lg:w-[88px]">
-                <div
-                  className={`absolute left-3 flex h-10 w-10 items-center justify-center rounded-full shadow-sm md:left-3 ${
-                    index === 0 ? "bg-[#173A33]" : "bg-white dark:bg-black"
-                  }`}
-                >
-                  <div
-                    className={`h-4 w-4 rounded-full border p-2 ${
-                      index === 0
-                        ? "border-[#F0C36A] bg-[#F0C36A]"
-                        : "border-neutral-300 bg-neutral-200 dark:border-neutral-700 dark:bg-neutral-800"
-                    }`}
-                  />
+                <div className="absolute bg-[#BA6827] text-white left-3 flex h-10 w-10 items-center justify-center rounded-full shadow-sm md:left-3 p-4">
+                  {day}
                 </div>
               </div>
 
-              <div className="relative min-w-0 flex-1 pl-2 pr-0 sm:pr-4">
-                <article className="group border border-black/10 bg-white px-4 py-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#BA6827]/40 hover:shadow-2xl hover:shadow-[#173A33]/10 sm:px-6 md:p-8">
+              <div className="relative min-w-0 flex-1 pr-0 sm:pr-4">
+                <article className="group border border-black/10 bg-white px-4 py-3 rounded-3xl transition-all duration-300 hover:-translate-y-1 hover:border-[#BA6827]/40 hover:shadow-xs hover:shadow-[#BA6827]/50 sm:px-6 md:p-8">
                   <div className="flex flex-wrap items-center gap-2 sm:gap-3">
                     {/* <span className="inline-flex bg-[#173A33] px-4 py-2 text-xs font-bold uppercase tracking-[0.16em] text-[#F0C36A]">
                       Etape {index + 1}
                     </span> */}
-                    <span className="text-xl font-bold leading-snug text-[#173A33]/35 dark:text-neutral-500 sm:text-2xl">
+                    <span className="text-xl font-bold leading-snug text-[#BA6827]/35 dark:text-neutral-500 sm:text-2xl">
                       {title}
                     </span>
                     {step.distance ? (
@@ -83,7 +74,7 @@ export function ItineraryTimeline({
                     ) : null}
                   </div>
 
-                  <span className="mt-2 block text-xl font-bold uppercase leading-snug text-[#173A33] sm:text-2xl">
+                  <span className="mt-2 block text-xl font-bold uppercase leading-snug text-[#BA6827] sm:text-2xl">
                     {step.location}
                   </span>
                   <p className="mt-4 max-w-3xl leading-7 text-[#5F6A66]">
@@ -91,7 +82,7 @@ export function ItineraryTimeline({
                   </p>
 
                   {step.activities.length > 0 ? (
-                    <ul className="mt-5 flex flex-wrap gap-1.5">
+                    <ul className="mt-0 flex flex-wrap gap-1.5">
                       {step.activities.map((activity) => (
                         <li
                           key={activity}

@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import * as React from "react";
 
@@ -83,6 +83,7 @@ function TabsTrigger({
       type="button"
       role="tab"
       aria-selected={selected}
+      data-active={selected ? "true" : undefined}
       data-state={selected ? "active" : "inactive"}
       className={cn(
         "inline-flex h-9 items-center justify-center rounded-lg px-3 text-sm font-medium whitespace-nowrap transition-colors outline-none focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 data-[state=active]:bg-background data-[state=active]:text-foreground data-[state=active]:shadow-sm",
@@ -117,3 +118,6 @@ function TabsContent({
 }
 
 export { Tabs, TabsList, TabsTrigger, TabsContent };
+
+
+
