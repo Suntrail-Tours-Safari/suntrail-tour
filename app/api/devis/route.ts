@@ -1,0 +1,251 @@
+// app/api/devis/route.ts
+import { NextRequest, NextResponse } from "next/server";
+import nodemailer from "nodemailer";
+import { devisFormSchema } from "@/lib/validation/devis";
+
+// ---------- Nodemailer transporter ----------
+const transporter = nodemailer.createTransport({
+  host: "mail.spacemail.com",
+  port: 465,
+  secure: true,
+  auth: {
+    user: process.env.SPACEMAIL_USER,
+    pass: process.env.SPACEMAIL_PASSWORD,
+  },
+});
+
+export async function POST(req: NextRequest) {
+  try {
+    const body = await req.json();
+
+    const parsed = devisFormSchema.safeParse(body);
+    if (!parsed.success) {
+      return NextResponse.json(
+        {
+          error: "Données invalides",
+          details: parsed.error.flatten().fieldErrors,
+        },
+        { status: 422 },
+      );
+    }
+
+    const data = parsed.data;
+
+    const destinationsLabel = data.destinations.join(", ");
+    const agesEnfantsLabel =
+      data.agesEnfants
+        ?.map((item, index) =>
+          item.age ? `Enfant ${index + 1}: ${item.age}` : null,
+        )
+        .filter(Boolean)
+        .join(" &bull; ") || "N/A";
+
+    const row = (label: string, value?: string | null) =>
+      value
+        ? `<tr>
+            <td style="padding:12px 16px;font-weight:700;color:#5F665E;background:#FBF9F4;width:150px;border-bottom:1px solid #DED8CB;vertical-align:top;">${label}</td>
+            <td style="padding:12px 16px;color:#1B2420;border-bottom:1px solid #DED8CB;">${value}</td>
+          </tr>`
+        : "";
+
+    // ---------- Internal notification email ----------
+    await transporter.sendMail({
+      from: `"Suntrail Tours & Safaris" <${process.env.SPACEMAIL_USER}>`,
+      to: process.env.SPACEMAIL_USER,
+      replyTo: data.email,
+      subject: `[Devis] ${destinationsLabel} – ${data.prenom} ${data.nom}`,
+      html: `
+<!DOCTYPE html>
+<html lang="fr">
+<head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width,initial-scale=1" /></head>
+<body style="margin:0;padding:0;background:#FBF9F4;font-family:Arial,Helvetica,sans-serif;">
+  <table width="100%" cellpadding="0" cellspacing="0" style="background:#FBF9F4;padding:32px 0;">
+    <tr><td align="center">
+      <table width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%;background:#ffffff;border-radius:8px;overflow:hidden;border:1px solid #DED8CB;">
+
+        <tr>
+          <td style="background:#1B2420;padding:14px 28px;">
+            <p style="margin:0;color:#BA6827;font-size:12px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;">
+              Notification interne &middot; Suntrail Tours &amp; Safaris
+            </p>
+          </td>
+        </tr>
+
+        <tr>
+          <td style="padding:28px 28px 8px;">
+            <p style="margin:0 0 4px;font-size:11px;font-weight:700;color:#BA6827;letter-spacing:0.08em;text-transform:uppercase;">Nouvelle demande</p>
+            <h1 style="margin:0 0 16px;font-size:22px;font-weight:700;color:#1B2420;">Demande de devis</h1>
+            <p style="margin:0 0 24px;font-size:14px;color:#5F665E;line-height:1.6;">
+              Un client a soumis une demande via le formulaire du site.
+            </p>
+          </td>
+        </tr>
+        <tr>
+          <td style="padding:0 28px 28px;">
+            <table width="100%" cellpadding="0" cellspacing="0" style="border:1px solid #DED8CB;border-radius:6px;overflow:hidden;font-size:14px;">
+              ${row("Prenom", data.prenom)}
+              ${row("Nom", data.nom)}
+              ${row("Email", `<a href="mailto:${data.email}" style="color:#BA6827;text-decoration:none;">${data.email}</a>`)}
+              ${row("Telephone", data.telephone)}
+              ${row("Pays d'origine", data.pays)}
+              ${row("Langue preferee", data.langue)}
+              ${row("Destinations", destinationsLabel)}
+              ${row("Type de voyage", data.typeVoyage)}
+              ${row("Date d'arrivee", data.dateArrivee)}
+              ${row("Date de retour", data.dateRetour)}
+              ${row("Nombre d'adultes", data.nbAdultes)}
+              ${row("Nombre d'enfants", data.nbEnfants)}
+              ${row("Ages des enfants", agesEnfantsLabel)}
+              ${row("Budget par personne", data.budget)}
+              ${row("Hebergement", data.hebergement)}
+              ${row("Transport", data.transport)}
+              ${row("Source", data.source)}
+              ${row("Message", data.message?.replace(/\n/g, "<br/>"))}
+            </table>
+          </td>
+        </tr>
+
+        <tr>
+          <td style="padding:0 28px 32px;">
+            <a href="mailto:${data.email}?subject=Re: Votre demande de devis"
+               style="display:inline-block;background:#BA6827;color:#ffffff;font-size:14px;font-weight:600;padding:12px 24px;border-radius:6px;text-decoration:none;">
+              Répondre au client
+            </a>
+          </td>
+        </tr>
+
+        <tr>
+          <td style="background:#FBF9F4;border-top:1px solid #DED8CB;padding:16px 28px;">
+            <p style="margin:0;font-size:12px;color:#94a3b8;">Notification automatique interne &mdash; ne pas transférer.</p>
+          </td>
+        </tr>
+
+      </table>
+    </td></tr>
+  </table>
+</body>
+</html>
+      `,
+    });
+
+    // ---------- Automatic confirmation email to the client ----------
+    await transporter.sendMail({
+      from: `"Suntrail Tours & Safaris" <${process.env.SPACEMAIL_USER}>`,
+      to: data.email,
+      subject:
+        "Votre demande de devis a bien été reçue – Suntrail Tours & Safaris",
+      html: `
+<!DOCTYPE html>
+<html lang="fr">
+<head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width,initial-scale=1" /></head>
+<body style="margin:0;padding:0;background:#FBF9F4;font-family:Arial,Helvetica,sans-serif;">
+  <table width="100%" cellpadding="0" cellspacing="0" style="background:#FBF9F4;padding:32px 0;">
+    <tr><td align="center">
+      <table width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%;background:#ffffff;border-radius:8px;overflow:hidden;border:1px solid #DED8CB;">
+
+        <!-- Hero -->
+        <tr>
+          <td style="background:#1B2420;padding:44px 28px 36px;text-align:center;">
+            <p style="margin:0 0 10px;font-size:11px;font-weight:700;color:#BA6827;letter-spacing:0.1em;text-transform:uppercase;">
+              Suntrail Tours &amp; Safaris
+            </p>
+            <h1 style="margin:0 0 10px;font-size:26px;font-weight:700;color:#ffffff;line-height:1.3;">
+              Demande bien reçue !
+            </h1>
+            <p style="margin:0;font-size:15px;color:rgba(255,255,255,0.75);">
+              Merci pour votre confiance, ${data.prenom}.
+            </p>
+          </td>
+        </tr>
+
+        <!-- Intro -->
+        <tr>
+          <td style="padding:36px 32px 24px;">
+            <p style="margin:0;font-size:15px;color:#1B2420;line-height:1.75;">
+              Nous avons bien enregistré votre demande de devis pour
+              <strong style="color:#BA6827;">${destinationsLabel}</strong>.
+              Notre équipe l'examine et vous recontactera dans
+              <strong>les 24 heures</strong>.
+            </p>
+          </td>
+        </tr>
+
+        <!-- Summary card -->
+        <tr>
+          <td style="padding:0 32px 28px;">
+            <table width="100%" cellpadding="0" cellspacing="0"
+              style="background:#FBF9F4;border:1px solid #DED8CB;border-radius:8px;overflow:hidden;font-size:14px;">
+              <tr>
+                <td colspan="2" style="padding:14px 18px;border-bottom:1px solid #DED8CB;background:#F3EFE3;">
+                  <p style="margin:0;font-size:11px;font-weight:700;color:#BA6827;letter-spacing:0.08em;text-transform:uppercase;">
+                    Récapitulatif de votre demande
+                  </p>
+                </td>
+              </tr>
+              ${row("Destinations", destinationsLabel)}
+              ${row("Type de voyage", data.typeVoyage)}
+              ${row("Dates", `${data.dateArrivee} → ${data.dateRetour}`)}
+              ${row("Voyageurs", `${data.nbAdultes} adulte(s)${data.nbEnfants && data.nbEnfants !== "0" ? `, ${data.nbEnfants} enfant(s)` : ""}`)}
+              ${row("Budget par personne", data.budget)}
+            </table>
+          </td>
+        </tr>
+
+        <!-- Next steps banner -->
+        <tr>
+          <td style="padding:0 32px 36px;">
+            <table width="100%" cellpadding="0" cellspacing="0" style="border-radius:8px;overflow:hidden;">
+              <tr>
+                <td style="background:#FBF3E7;padding:20px 22px;border-left:4px solid #BA6827;border-radius:0 8px 8px 0;">
+                  <p style="margin:0 0 6px;font-size:11px;font-weight:700;color:#BA6827;letter-spacing:0.08em;text-transform:uppercase;">
+                    Prochaines étapes
+                  </p>
+                  <p style="margin:0;font-size:14px;color:#1B2420;line-height:1.7;">
+                    Un membre de notre équipe vous contactera par email ou WhatsApp
+                    sous <strong>24 heures</strong> avec une proposition de voyage
+                    personnalisée adaptée à votre budget et vos envies.
+                  </p>
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+
+        <tr><td style="padding:0 32px;"><hr style="border:none;border-top:1px solid #DED8CB;margin:0;" /></td></tr>
+
+        <!-- Footer -->
+        <tr>
+          <td style="padding:28px 32px;text-align:center;">
+            <p style="margin:0 0 4px;font-size:13px;font-weight:600;color:#1B2420;">Suntrail Tours &amp; Safaris</p>
+            <p style="margin:0;font-size:12px;color:#94a3b8;">Agence locale &middot; Windhoek &middot; Namibie</p>
+          </td>
+        </tr>
+
+      </table>
+    </td></tr>
+  </table>
+</body>
+</html>
+      `,
+    });
+
+    return NextResponse.json(
+      { message: "Demande reçue avec succès." },
+      { status: 200 },
+    );
+  } catch (err) {
+    console.error("[/api/devis] Erreur inattendue :", err);
+    return NextResponse.json(
+      { error: "Erreur interne du serveur." },
+      { status: 500 },
+    );
+  }
+}
+
+// Reject anything that's not POST
+export async function GET() {
+  return NextResponse.json(
+    { error: "Méthode non autorisée." },
+    { status: 405 },
+  );
+}

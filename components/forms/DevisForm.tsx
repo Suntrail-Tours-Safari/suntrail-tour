@@ -1,10 +1,16 @@
 ﻿"use client";
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { Controller, useFieldArray, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { ArrowUpRight, Clock3 } from "lucide-react";
+import {
+  ArrowUpRight,
+  Clock3,
+  Loader2,
+  CheckCircle2,
+  AlertCircle,
+} from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -131,9 +137,7 @@ function FormSection({
   return (
     <section
       className={
-        isLast
-          ? "mb-0 pb-0"
-          : "mb-9 border-b border-[#DED8CB] pb-[30px]"
+        isLast ? "mb-0 pb-0" : "mb-9 border-b border-[#DED8CB] pb-[30px]"
       }
     >
       <h4 className="mb-[22px] border-l-[3px] border-[#BA6827] pl-3.5 text-lg font-semibold leading-tight text-[#1B2420]">
@@ -145,6 +149,7 @@ function FormSection({
 }
 
 export default function DevisForm() {
+  const [status, setStatus] = useState<"idle" | "success" | "error">("idle");
   const form = useForm<FormData>({
     resolver: zodResolver(devisFormSchema),
     defaultValues: {
@@ -226,40 +231,26 @@ export default function DevisForm() {
   };
 
   const onSubmit = async (data: FormData) => {
-    const formData = new FormData();
+    setStatus("idle");
 
-    formData.append("Prenom", data.prenom);
-    formData.append("Nom", data.nom);
-    formData.append("Email", data.email);
-    formData.append("Telephone", data.telephone);
-    formData.append("Pays d'origine", data.pays);
-    if (data.langue) formData.append("Langue preferee", data.langue);
-    data.destinations.forEach((destination) =>
-      formData.append("Destinations", destination),
-    );
-    if (data.typeVoyage) formData.append("Type de voyage", data.typeVoyage);
-    formData.append("Date d'arrivee", data.dateArrivee);
-    formData.append("Date de retour", data.dateRetour);
-    formData.append("Nombre d'adultes", data.nbAdultes);
-    if (data.nbEnfants) formData.append("Nombre d'enfants", data.nbEnfants);
-    data.agesEnfants?.forEach((item, index) => {
-      if (item.age) formData.append(`Age enfant ${index + 1}`, item.age);
-    });
-    formData.append("Budget par personne", data.budget);
-    if (data.hebergement) formData.append("Hebergement", data.hebergement);
-    if (data.transport) formData.append("Transport", data.transport);
-    if (data.source) formData.append("Source", data.source);
-    if (data.message) formData.append("Message", data.message);
-    formData.append("Consentement", data.consent ? "Oui" : "Non");
-    formData.append("_subject", "Nouveau message - Suntrail Tours");
-    formData.append("_captcha", "false");
-    formData.append("_next", "/merci");
-    formData.append("_template", "table");
+    try {
+      const res = await fetch("/api/devis", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data),
+      });
 
-    await fetch("https://formsubmit.co/info@suntrailts.com", {
-      method: "POST",
-      body: formData,
-    });
+      if (!res.ok) {
+        throw new Error("Request failed");
+      }
+
+      setStatus("success");
+      form.reset();
+      agesArray.replace([]);
+    } catch (error) {
+      console.error("Erreur lors de l'envoi du devis :", error);
+      setStatus("error");
+    }
   };
 
   return (
@@ -343,7 +334,11 @@ export default function DevisForm() {
               <FieldLabel htmlFor="pays" className={fieldLabelClassName}>
                 Pays d&apos;origine
               </FieldLabel>
-              <select id="pays" className={selectClassName} {...register("pays")}>
+              <select
+                id="pays"
+                className={selectClassName}
+                {...register("pays")}
+              >
                 <option value="">Selectionnez votre pays</option>
                 {paysOptions.map((pays) => (
                   <option key={pays} value={pays}>
@@ -460,7 +455,10 @@ export default function DevisForm() {
               </Field>
 
               <Field data-invalid={!!errors.dateRetour}>
-                <FieldLabel htmlFor="dateRetour" className={fieldLabelClassName}>
+                <FieldLabel
+                  htmlFor="dateRetour"
+                  className={fieldLabelClassName}
+                >
                   Date de retour <RequiredMark />
                 </FieldLabel>
                 <Input
@@ -682,13 +680,41 @@ export default function DevisForm() {
             <Clock3 className="h-4 w-4 text-[#BA6827]" />
             Reponse sous 24 h &bull; 7 jours sur 7
           </p>
-          <Button
-            type="submit"
-            className="rts-btn btn-primary with-arrow h-auto rounded-none px-6 py-4 text-sm font-semibold uppercase tracking-normal"
-          >
-            Envoyer mon message
-            <ArrowUpRight className="ml-2 h-4 w-4" />
-          </Button>
+
+          <div className="flex flex-col items-end gap-2">
+            <Button
+              type="submit"
+              disabled={form.formState.isSubmitting}
+              className="rts-btn btn-primary with-arrow h-auto rounded-none px-6 py-4 text-sm font-semibold uppercase tracking-normal disabled:cursor-not-allowed disabled:opacity-70"
+            >
+              {form.formState.isSubmitting ? (
+                <>
+                  Envoi en cours...
+                  <Loader2 className="ml-2 h-4 w-4 animate-spin" />
+                </>
+              ) : (
+                <>
+                  Envoyer mon message
+                  <ArrowUpRight className="ml-2 h-4 w-4" />
+                </>
+              )}
+            </Button>
+
+            {status === "success" && (
+              <p className="flex items-center gap-1.5 text-[13px] font-medium text-emerald-700">
+                <CheckCircle2 className="h-4 w-4" />
+                Votre demande a bien ete envoyee. Nous vous repondrons sous 24h.
+              </p>
+            )}
+
+            {status === "error" && (
+              <p className="flex items-center gap-1.5 text-[13px] font-medium text-red-700">
+                <AlertCircle className="h-4 w-4" />
+                Une erreur est survenue. Veuillez reessayer ou nous contacter
+                directement.
+              </p>
+            )}
+          </div>
         </div>
       </form>
     </div>

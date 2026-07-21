@@ -1,6 +1,6 @@
 ﻿"use client";
 
-import { ArrowUpRight, Clock3, Send } from "lucide-react";
+import { ArrowUpRight, Clock3, Send, Loader2, AlertCircle } from "lucide-react";
 import { useState } from "react";
 
 import { Button } from "@/components/ui/button";
@@ -27,9 +27,7 @@ function FormSection({
   return (
     <section
       className={
-        isLast
-          ? "mb-0 pb-0"
-          : "mb-9 border-b border-[#DED8CB] pb-[30px]"
+        isLast ? "mb-0 pb-0" : "mb-9 border-b border-[#DED8CB] pb-[30px]"
       }
     >
       <h4 className="mb-[22px] border-l-[3px] border-[#BA6827] pl-3.5 text-lg font-semibold leading-tight text-[#1B2420]">
@@ -42,10 +40,48 @@ function FormSection({
 
 export default function ContactForm() {
   const [submitted, setSubmitted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
-  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    setSubmitted(true);
+    setError(null);
+
+    const form = event.currentTarget;
+    const formData = new FormData(form);
+
+    const payload = {
+      nom: formData.get("Nom") as string,
+      email: formData.get("Email") as string,
+      telephone: (formData.get("Telephone") as string) || undefined,
+      pays: (formData.get("Pays") as string) || undefined,
+      subject: formData.get("subject") as string,
+      destination: (formData.get("destination") as string) || undefined,
+      message: formData.get("Message") as string,
+      consent: formData.get("consent") === "on",
+    };
+
+    setIsSubmitting(true);
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+
+      if (!res.ok) {
+        throw new Error("Request failed");
+      }
+
+      setSubmitted(true);
+    } catch (err) {
+      console.error("Erreur lors de l'envoi du message :", err);
+      setError(
+        "Une erreur est survenue. Veuillez reessayer ou nous contacter directement.",
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   if (submitted) {
@@ -145,7 +181,9 @@ export default function ContactForm() {
                 <option value="">Choisissez un sujet</option>
                 <option value="devis">Demande de devis personnalise</option>
                 <option value="info">Renseignements sur une destination</option>
-                <option value="existing">Modifier une reservation existante</option>
+                <option value="existing">
+                  Modifier une reservation existante
+                </option>
                 <option value="other">Autre</option>
               </select>
             </div>
@@ -183,6 +221,7 @@ export default function ContactForm() {
           <label className="flex items-start gap-3 pt-1">
             <input
               type="checkbox"
+              name="consent"
               required
               className="mt-0.5 h-[18px] w-[18px] min-w-[18px] rounded border-[1.5px] border-[#BA6827] bg-white accent-[#BA6827]"
             />
@@ -206,13 +245,33 @@ export default function ContactForm() {
             <Clock3 className="h-4 w-4 text-[#BA6827]" />
             Reponse sous 24 h &bull; 7 jours sur 7
           </p>
-          <Button
-            type="submit"
-            className="rts-btn btn-primary with-arrow h-auto rounded-none px-6 py-4 text-sm font-semibold uppercase tracking-normal"
-          >
-            Envoyer mon message
-            <ArrowUpRight className="ml-2 h-4 w-4" />
-          </Button>
+
+          <div className="flex flex-col items-end gap-2">
+            <Button
+              type="submit"
+              disabled={isSubmitting}
+              className="rts-btn btn-primary with-arrow h-auto rounded-none px-6 py-4 text-sm font-semibold uppercase tracking-normal disabled:cursor-not-allowed disabled:opacity-70"
+            >
+              {isSubmitting ? (
+                <>
+                  Envoi en cours...
+                  <Loader2 className="ml-2 h-4 w-4 animate-spin" />
+                </>
+              ) : (
+                <>
+                  Envoyer mon message
+                  <ArrowUpRight className="ml-2 h-4 w-4" />
+                </>
+              )}
+            </Button>
+
+            {error && (
+              <p className="flex items-center gap-1.5 text-[13px] font-medium text-red-700">
+                <AlertCircle className="h-4 w-4" />
+                {error}
+              </p>
+            )}
+          </div>
         </div>
       </form>
     </div>
