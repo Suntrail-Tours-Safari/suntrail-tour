@@ -22,6 +22,7 @@ import {
   List,
   MapPin,
   Search,
+  SearchIcon,
   Star,
   Users,
   X,
@@ -29,6 +30,23 @@ import {
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
+import {
+  InputGroup,
+  InputGroupAddon,
+  InputGroupButton,
+  InputGroupInput,
+  InputGroupText,
+  InputGroupTextarea,
+} from "@/components/ui/input-group";
+import {
+  Select,
+  SelectContent,
+  SelectGroup,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { Button } from "../ui/button";
 
 const fallbackImage = "/assets/images/destination/namibia/tour-namibie.jpg";
 const circuitsPerPage = 9;
@@ -243,36 +261,55 @@ function FilterGroup({
   value: string;
   onChange: (value: string) => void;
 }) {
+  const groupName = title
+    .toLowerCase()
+    .replace(/\s+/g, "-")
+    .replace(/[^a-z0-9-]/g, "");
+
+  const radioId = (radioValue: string) =>
+    `filter-${groupName}-${String(radioValue)
+      .toLowerCase()
+      .replace(/\s+/g, "-")
+      .replace(/[^a-z0-9-]/g, "")}`;
+
   return (
     <div className="side-box">
       <h6>{title}</h6>
-      <ul className="checkbox-list">
-        <li className="checkbox-item">
-          <label className="checkbox-label">
-            <input
-              type="radio"
-              name={title}
-              checked={value === "all"}
-              onChange={() => onChange("all")}
-            />
-            <span>Tous</span>
-          </label>
-        </li>
-        {options.map((option) => (
-          <li className="checkbox-item" key={option.value}>
-            <label className="checkbox-label">
+      <div role="radiogroup" aria-label={title}>
+        <ul className="checkbox-list">
+          <li className="checkbox-item">
+            <label className="!m-0 !flex !flex-row !items-center !gap-3 whitespace-nowrap cursor-pointer">
               <input
                 type="radio"
-                name={title}
-                checked={value === option.value}
-                onChange={() => onChange(option.value)}
+                name={groupName}
+                value="all"
+                id={radioId("all")}
+                checked={value === "all"}
+                onChange={() => onChange("all")}
+                className="!relative !m-0 !block !size-4 !h-4 !w-4 !max-w-none shrink-0 cursor-pointer !appearance-auto !rounded-full !opacity-100 accent-[#BA6827]"
               />
-              <span>{option.label}</span>
+              <span>Tous</span>
             </label>
-            <span>{String(option.count).padStart(2, "0")}</span>
           </li>
-        ))}
-      </ul>
+          {options.map((option) => (
+            <li className="checkbox-item" key={option.value}>
+              <label className="!m-0 !flex !flex-row !items-center !gap-3 whitespace-nowrap cursor-pointer">
+                <input
+                  type="radio"
+                  name={groupName}
+                  value={option.value}
+                  id={radioId(option.value)}
+                  checked={value === option.value}
+                  onChange={() => onChange(option.value)}
+                  className="!relative !m-0 !block !size-4 !h-4 !w-4 !max-w-none shrink-0 cursor-pointer !appearance-auto !rounded-full !opacity-100 accent-[#BA6827]"
+                />
+                <span>{option.label}</span>
+              </label>
+              <span>{String(option.count).padStart(2, "0")}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
       <span className="cross">
         <ChevronDown className="size-4" />
       </span>
@@ -282,9 +319,9 @@ function FilterGroup({
 
 function Circuits() {
   const [query, setQuery] = useState("");
-  const [category, setCategory] = useState("all");
-  const [type, setType] = useState("all");
-  const [people, setPeople] = useState("all");
+  const [category, setCategory] = useState("Toutes categories");
+  const [type, setType] = useState("Tous types");
+  const [people, setPeople] = useState("Tous voyageurs");
   const [view, setView] = useState<ViewMode>("grid");
   const [currentPage, setCurrentPage] = useState(1);
 
@@ -302,10 +339,10 @@ function Circuits() {
           .filter(Boolean)
           .some((value) => normalize(String(value)).includes(search));
       const matchesCategory =
-        category === "all" || circuit.category === category;
-      const matchesType = type === "all" || circuit.type === type;
+        category === "Toutes categories" || circuit.category === category;
+      const matchesType = type === "Tous types" || circuit.type === type;
       const matchesPeople =
-        people === "all" || String(circuit.people) === people;
+        people === "Tous voyageurs" || String(circuit.people) === people;
 
       return matchesSearch && matchesCategory && matchesType && matchesPeople;
     });
@@ -351,67 +388,124 @@ function Circuits() {
           <div className="form-area">
             <label className="custom-select circuits-search-field">
               <p className="tag">Recherche</p>
-              <Search className="dropdown-icon size-4 text-[#BA6827]" />
-              <input
-                value={query}
-                onChange={(event) => setQuery(event.target.value)}
-                placeholder="Nom du circuit"
-                className="custom-select-trigger w-full bg-transparent outline-none"
-              />
+              {/* <Search className="dropdown-icon size-4 text-[#BA6827]" /> */}
+              <InputGroup className="w-full py-4">
+                <InputGroupInput
+                  value={query}
+                  onChange={(event) => setQuery(event.target.value)}
+                  placeholder="Nom du circuit"
+                />
+                <InputGroupAddon align="inline-end">
+                  <SearchIcon />
+                </InputGroupAddon>
+              </InputGroup>
             </label>
             <label className="custom-select circuits-native-select">
               <p className="tag">Categorie</p>
-              <ChevronDown className="dropdown-icon size-4 text-[#BA6827]" />
-              <select
+              {/* <ChevronDown className="dropdown-icon size-8 text-[#BA6827]" /> */}
+              <Select
                 value={category}
-                onChange={(event) => setCategory(event.target.value)}
+                onValueChange={(value) =>
+                  setCategory(value ?? "Toutes categories")
+                }
               >
-                <option value="all">Toutes categories</option>
-                {categories.map((option) => (
-                  <option key={option.value} value={option.value}>
-                    {option.label}
-                  </option>
-                ))}
-              </select>
+                <SelectTrigger className="py-4">
+                  <SelectValue placeholder="Tous types" />
+                </SelectTrigger>
+                <SelectContent side="bottom">
+                  <SelectGroup>
+                    <SelectItem
+                      key="Toutes categories"
+                      value="Toutes categories"
+                      className="text-md font-normal"
+                    >
+                      Toutes categories
+                    </SelectItem>
+                    {categories.map((option) => (
+                      <SelectItem
+                        key={option.value}
+                        value={option.value}
+                        className="text-md font-normal"
+                      >
+                        {option.label}
+                      </SelectItem>
+                    ))}
+                  </SelectGroup>
+                </SelectContent>
+              </Select>
             </label>
             <label className="custom-select circuits-native-select">
               <p className="tag">Type</p>
-              <ChevronDown className="dropdown-icon size-4 text-[#BA6827]" />
-              <select
+              {/* <ChevronDown className="dropdown-icon size-4 text-[#BA6827]" /> */}
+              <Select
                 value={type}
-                onChange={(event) => setType(event.target.value)}
+                onValueChange={(value) => setType(value ?? "Tous types")}
               >
-                <option value="all">Tous types</option>
-                {types.map((option) => (
-                  <option key={option.value} value={option.value}>
-                    {option.label}
-                  </option>
-                ))}
-              </select>
+                <SelectTrigger className="py-4">
+                  <SelectValue placeholder="Tous types" />
+                </SelectTrigger>
+                <SelectContent side="bottom">
+                  <SelectGroup>
+                    <SelectItem
+                      key="Tous types"
+                      value="Tous types"
+                      className="text-md font-normal"
+                    >
+                      Tous types
+                    </SelectItem>
+                    {types.map((option) => (
+                      <SelectItem
+                        key={option.value}
+                        value={option.value}
+                        className="text-md font-normal"
+                      >
+                        {option.label}
+                      </SelectItem>
+                    ))}
+                  </SelectGroup>
+                </SelectContent>
+              </Select>
             </label>
             <label className="custom-select circuits-native-select">
               <p className="tag">Voyageurs</p>
-              <ChevronDown className="dropdown-icon size-4 text-[#BA6827]" />
-              <select
+              {/* <ChevronDown className="dropdown-icon size-4 text-[#BA6827]" /> */}
+              <Select
                 value={people}
-                onChange={(event) => setPeople(event.target.value)}
+                onValueChange={(value) => setPeople(value ?? "Tous voyageurs")}
               >
-                <option value="all">Tous voyageurs</option>
-                {peopleOptions.map((option) => (
-                  <option key={option.value} value={option.value}>
-                    {option.label}
-                  </option>
-                ))}
-              </select>
+                <SelectTrigger className="py-4">
+                  <SelectValue placeholder="Tous types" />
+                </SelectTrigger>
+                <SelectContent side="bottom">
+                  <SelectGroup>
+                    <SelectItem
+                      key="Tous voyageurs"
+                      value="Tous voyageurs"
+                      className="text-md font-normal"
+                    >
+                      Tous voyageurs
+                    </SelectItem>
+                    {peopleOptions.map((option) => (
+                      <SelectItem
+                        key={option.value}
+                        value={option.value}
+                        className="text-md font-normal"
+                      >
+                        {option.label}
+                      </SelectItem>
+                    ))}
+                  </SelectGroup>
+                </SelectContent>
+              </Select>
             </label>
             <div className="button-area">
-              <button
+              <Button
                 type="button"
                 onClick={resetFilters}
-                className="rts-btn btn-primary border"
+                className="rts-btn btn-primary border bg-[#BA6827]"
               >
                 <X className="size-4" /> Reset
-              </button>
+              </Button>
             </div>
           </div>
         </div>

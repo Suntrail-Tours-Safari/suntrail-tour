@@ -5,6 +5,7 @@ import Header from "@/components/layout/Header";
 import ChunkLoadRecovery from "@/components/layout/ChunkLoadRecovery";
 import LegacyBackgrounds from "@/components/layout/LegacyBackgrounds";
 import LegacyScripts from "@/components/layout/LegacyScripts";
+import LegacyFaqAccordions from "@/components/layout/LegacyFaqAccordions";
 import PageChrome from "@/components/layout/PageChrome";
 
 export const metadata: Metadata = {
@@ -116,6 +117,7 @@ export default function RootLayout({
       </head>
       <body className="carcamping" suppressHydrationWarning>
         <ChunkLoadRecovery />
+        <LegacyFaqAccordions />
         <Header />
         {children}
         <LegacyBackgrounds />
