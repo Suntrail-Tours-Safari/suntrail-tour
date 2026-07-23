@@ -19,6 +19,7 @@ import {
   ChevronLeft,
   ChevronRight,
   Grid2X2,
+  LayoutGrid,
   List,
   MapPin,
   Search,
@@ -512,7 +513,7 @@ function Circuits() {
       </div>
 
       <div className="rts-tour-area inner rts-section-gap circuits-tour-area">
-        <div className="container">
+        <div className="container-x">
           <div className="section-inner">
             <div className="row g-5">
               <div className="col-xl-3 col-lg-4">
@@ -550,42 +551,54 @@ function Circuits() {
                       {filteredCircuits.length > 1 ? "s" : ""}
                     </span>
                   </div>
-                  <div className="flex flex-nowrap items-center justify-center gap-3 sm:justify-end">
-                    <button
+                  <div className="ml-auto flex shrink-0 flex-nowrap items-center justify-end gap-2">
+                    {/* <Button
                       type="button"
-                      className="filter"
+                      variant="outline"
+                      className="h-10 gap-2 border-neutral-200 bg-white px-3.5 text-sm font-medium text-neutral-700 shadow-sm transition-colors hover:border-neutral-300 hover:bg-neutral-50 hover:text-neutral-950 focus-visible:ring-2 focus-visible:ring-[#DA6C24]/30"
                       onClick={resetFilters}
                     >
-                      Clear Filter
-                    </button>
-                    <ul
-                      className="nav nav-tabs flex-nowrap items-center gap-2"
-                      role="tablist"
+                      <X className="size-4" aria-hidden="true" />
+                      <span>Effacer les filtres</span>
+                    </Button> */}
+                    <div
+                      className="-mr-[3.5px] inline-flex h-auto w-[157px] min-w-[157px] shrink-0 flex-nowrap items-center justify-between gap-2 border border-neutral-200 bg-transparent p-1"
+                      role="group"
+                      aria-label="Mode d'affichage"
                     >
-                      <li className="nav-item" role="presentation">
-                        <button
-                          className={`nav-link inline-flex size-10 items-center justify-center ${view === "grid" ? "active" : ""}`}
-                          type="button"
-                          aria-label="Vue grille"
-                          onClick={() => setView("grid")}
-                        >
-                          <Grid2X2 className="size-4" />
-                        </button>
-                      </li>
-                      <li className="nav-item" role="presentation">
-                        <button
-                          className={`nav-link inline-flex size-10 items-center justify-center ${view === "list" ? "active" : ""}`}
-                          type="button"
-                          aria-label="Vue liste"
-                          onClick={() => setView("list")}
-                        >
-                          <List className="size-4" />
-                        </button>
-                      </li>
-                    </ul>
+                      <Button
+                        variant="ghost"
+                        className={`!h-auto !w-[72px] !min-w-[72px] !max-w-[72px] py-3 !bg-[#BA6827] !text-white transition-all hover:!bg-[#BA6827] hover:!text-white focus-visible:ring-2 focus-visible:ring-[#DA6C24]/30 ${
+                          view === "grid" ? "" : ""
+                        }`}
+                        type="button"
+                        aria-label="Vue grille"
+                        aria-pressed={view === "grid"}
+                        title="Vue grille"
+                        onClick={() => setView("grid")}
+                      >
+                        {/* <Grid2X2 className="size-8" aria-hidden="true" /> */}
+                        <LayoutGrid className="size-10" aria-hidden="true" />
+                      </Button>
+
+                      <Button
+                        variant="ghost"
+                        className={`!h-auto !w-[72px] !min-w-[72px] !max-w-[72px] py-3 !border-1 !border-[#BA6827] transition-all hover:bg-white hover:text-neutral-950 focus-visible:ring-2 focus-visible:ring-[#DA6C24]/30 ${
+                          view === "list"
+                            ? "bg-white text-[#DA6C24] shadow-none hover:text-[#DA6C24]"
+                            : "text-neutral-500"
+                        }`}
+                        type="button"
+                        aria-label="Vue liste"
+                        aria-pressed={view === "list"}
+                        title="Vue liste"
+                        onClick={() => setView("list")}
+                      >
+                        <List className="size-10" aria-hidden="true" />
+                      </Button>
+                    </div>
                   </div>
                 </div>
-
                 {filteredCircuits.length > 0 ? (
                   <>
                     {view === "grid" ? (
