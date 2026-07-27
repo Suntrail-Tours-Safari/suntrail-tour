@@ -1,6 +1,6 @@
 "use client";
 
-import { MapPin } from "lucide-react";
+import { ChevronDown, MapPin } from "lucide-react";
 import { motion, useScroll, useTransform } from "motion/react";
 import React, { useEffect, useRef, useState } from "react";
 
@@ -58,42 +58,46 @@ export function ItineraryTimeline({
               </div>
 
               <div className="relative min-w-0 flex-1 pr-0 sm:pr-4">
-                <article className="group border border-black/10 bg-white px-4 py-3 rounded-3xl transition-all duration-300 hover:-translate-y-1 hover:border-[#BA6827]/40 hover:shadow-xs hover:shadow-[#BA6827]/50 sm:px-6 md:p-8">
-                  <div className="flex flex-wrap items-center gap-2 sm:gap-3">
-                    {/* <span className="inline-flex bg-[#173A33] px-4 py-2 text-xs font-bold uppercase tracking-[0.16em] text-[#F0C36A]">
-                      Etape {index + 1}
-                    </span> */}
-                    <span className="text-xl font-bold leading-snug text-[#BA6827]/35 dark:text-neutral-500 sm:text-2xl">
-                      {title}
-                    </span>
-                    {step.distance ? (
-                      <span className="flex w-full items-center gap-1 text-sm font-medium text-stone-400 sm:ml-auto sm:w-auto sm:text-base">
-                        <MapPin className="size-4 sm:size-5" />
-                        {step.distance}
+                <details className="group rounded-3xl border border-black/10 bg-white px-4 py-3 transition-all duration-300 open:border-[#BA6827]/40 open:shadow-xs open:shadow-[#BA6827]/50 hover:border-[#BA6827]/40 sm:px-6 md:p-8">
+                  <summary className="flex cursor-pointer list-none items-center gap-3 marker:content-none [&::-webkit-details-marker]:hidden">
+                    <div className="min-w-0 flex-1">
+                      <div className="flex flex-wrap items-center gap-2 sm:gap-3">
+                        <span className="text-xl font-bold leading-snug text-[#BA6827]/35 dark:text-neutral-500 sm:text-2xl">
+                          {title}
+                        </span>
+                        {step.distance ? (
+                          <span className="flex w-full items-center gap-1 text-sm font-medium text-stone-400 sm:ml-auto sm:w-auto sm:text-base">
+                            <MapPin className="size-4 sm:size-5" />
+                            {step.distance}
+                          </span>
+                        ) : null}
+                      </div>
+                      <span className="mt-2 block text-xl font-bold uppercase leading-snug text-[#BA6827] sm:text-2xl">
+                        {step.location}
                       </span>
+                    </div>
+                    <ChevronDown className="size-5 shrink-0 text-[#BA6827] transition-transform duration-300 group-open:rotate-180" />
+                  </summary>
+
+                  <div className="pt-4">
+                    <p className="max-w-3xl leading-7 text-[#5F6A66]">
+                      {step.desc}
+                    </p>
+
+                    {step.activities.length > 0 ? (
+                      <ul className="mt-3 flex flex-wrap gap-1.5">
+                        {step.activities.map((activity) => (
+                          <li
+                            key={activity}
+                            className="bg-[#F7F3EA] px-3 py-1.5 text-[13px] font-medium text-[#BA6827]"
+                          >
+                            {activity}
+                          </li>
+                        ))}
+                      </ul>
                     ) : null}
                   </div>
-
-                  <span className="mt-2 block text-xl font-bold uppercase leading-snug text-[#BA6827] sm:text-2xl">
-                    {step.location}
-                  </span>
-                  <p className="mt-4 max-w-3xl leading-7 text-[#5F6A66]">
-                    {step.desc}
-                  </p>
-
-                  {step.activities.length > 0 ? (
-                    <ul className="mt-0 flex flex-wrap gap-1.5">
-                      {step.activities.map((activity) => (
-                        <li
-                          key={activity}
-                          className="bg-[#F7F3EA] px-3 py-1.5 text-[13px] font-medium text-[#BA6827]"
-                        >
-                          {activity}
-                        </li>
-                      ))}
-                    </ul>
-                  ) : null}
-                </article>
+                </details>
               </div>
             </div>
           );

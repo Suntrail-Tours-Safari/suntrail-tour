@@ -17,10 +17,10 @@ import {
 import CampsLodge from "@/components/namibia/CampsLodge";
 import Faqs from "@/components/namibia/Faqs";
 import NamibiaSeason from "@/components/namibia/NamibiaSeason";
+import NamibiaCircuits from "@/components/namibia/NamibiaCircuits";
 import WhySuntrail from "@/components/namibia/WhySuntrail";
 import {
   chooseReasons,
-  circuits,
   entryConditions,
   sites,
   uniqueness,
@@ -452,68 +452,7 @@ export default function NamibiePage() {
             </Link>
           </div>
 
-          <div className="grid gap-4 lg:grid-cols-2">
-            {circuits.map((circuit) => (
-              <Card
-                key={circuit.title}
-                className="group grid overflow-hidden rounded-xl border border-stone-200 bg-white p-0 shadow-lg shadow-black/5 transition duration-300 hover:-translate-y-1 hover:shadow-2xl hover:shadow-black/10 md:min-h-[420px] md:grid-cols-[0.95fr_1.05fr]"
-              >
-                <div className="relative min-h-[280px] overflow-hidden bg-stone-950 md:min-h-full">
-                  <Image
-                    src={circuit.image}
-                    alt={circuit.title}
-                    fill
-                    sizes="(min-width: 1024px) 25vw, 100vw"
-                    loading="lazy"
-                    className="object-cover"
-                  />
-                  <div className="absolute inset-x-4 top-4 z-10 flex items-start justify-between gap-3 pointer-events-none">
-                    <span className="rounded-full bg-[#BA6827] px-3 py-1 text-sm font-semibold uppercase tracking-[0.12em] text-white shadow">
-                      {circuit.duration}
-                    </span>
-                    <span className="rounded-full bg-white/95 px-3 py-1 text-sm font-semibold uppercase tracking-[0.12em] text-stone-950 shadow">
-                      {circuit.badge}
-                    </span>
-                  </div>
-                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[oklch(0.18_0.02_60/0.85)] to-transparent p-5">
-                    <h3 className="mb-0 pb-0 font-display text-2xl text-white">
-                      {circuit.title}
-                    </h3>
-                    <p className="mt-0 pt-0 flex items-center gap-1.5 text-xs text-white">
-                      <MapPin className="size-5" /> {circuit.region}
-                    </p>
-                  </div>
-                </div>
-                <CardContent>
-                  <div className="flex flex-1 flex-col p-6 md:pt-12">
-                    <p className="text-sm leading-relaxed text-muted-foreground">
-                      {circuit.text}
-                    </p>
-                    <div className="mt-6 grid grid-cols-1 gap-4 border-t border-border pt-5">
-                      <div>
-                        <span className="text-xl text-muted-foreground">
-                          À partir de
-                        </span>{" "}
-                        <br />
-                        <span className="text-4xl mt-0 pt-0 font-display text-[#BA6827]">
-                          {circuit.price}
-                          <span className="ml-1 text-lg font-normal text-muted-foreground">
-                            / pers.
-                          </span>
-                        </span>
-                      </div>
-                      <Link
-                        href="/demande-devis"
-                        className="rts-btn btn-primary text-lg"
-                      >
-                        Demander un devis
-                      </Link>
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
+          <NamibiaCircuits />
         </div>
       </section>
 
