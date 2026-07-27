@@ -49,7 +49,7 @@ export function ItineraryTimeline({
           return (
             <div
               key={`${step.day}-${step.location}`}
-              className="flex justify-start pt-8 sm:pt-10 md:gap-0 md:pt-16"
+              className="flex justify-start pt-1.5 sm:pt-2 md:gap-0 md:pt-2.5"
             >
               <div className="sticky top-32 z-40 flex w-12 shrink-0 flex-col items-center self-start md:top-40 md:w-[72px] md:flex-row lg:w-[88px]">
                 <div className="absolute bg-[#BA6827] text-white left-3 flex h-10 w-10 items-center justify-center rounded-full shadow-sm md:left-3 p-4">
@@ -58,11 +58,11 @@ export function ItineraryTimeline({
               </div>
 
               <div className="relative min-w-0 flex-1 pr-0 sm:pr-4">
-                <details className="group rounded-3xl border border-black/10 bg-white px-4 py-3 transition-all duration-300 open:border-[#BA6827]/40 open:shadow-xs open:shadow-[#BA6827]/50 hover:border-[#BA6827]/40 sm:px-6 md:p-8">
+                <details className="group rounded-3xl border border-black/10 bg-white px-4 py-2.5 transition-all duration-300 open:border-[#BA6827]/40 open:shadow-xs open:shadow-[#BA6827]/50 hover:border-[#BA6827]/40 sm:px-5 md:p-4">
                   <summary className="flex cursor-pointer list-none items-center gap-3 marker:content-none [&::-webkit-details-marker]:hidden">
                     <div className="min-w-0 flex-1">
                       <div className="flex flex-wrap items-center gap-2 sm:gap-3">
-                        <span className="text-xl font-bold leading-snug text-[#BA6827]/35 dark:text-neutral-500 sm:text-2xl">
+                        <span className="!text-2xl font-bold leading-snug text-[#BA6827]/75 dark:text-neutral-500 sm:text-2xl">
                           {title}
                         </span>
                         {step.distance ? (
@@ -72,7 +72,7 @@ export function ItineraryTimeline({
                           </span>
                         ) : null}
                       </div>
-                      <span className="mt-2 block text-xl font-bold uppercase leading-snug text-[#BA6827] sm:text-2xl">
+                      <span className="mt-2 block !text-[2.2rem] font-bold uppercase leading-snug text-[#BA6827] sm:text-2xl">
                         {step.location}
                       </span>
                     </div>

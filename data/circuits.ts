@@ -14,7 +14,7 @@ export const circuitsData = [
       "Suivi des guépards et léopards avec la fondation AfriCat à Okonjima",
     ],
     duration: "9",
-    price: "7,040 €",
+    price: "7,040€",
     image: "/assets/images/destination/namibia/andbeyond-sossusvlei-camp.jpg",
     inclus: [
       "Accueil par un guide francophone à l'aéroport",
@@ -465,7 +465,7 @@ export const circuitsData = [
       "Randonnées sur le plateau du Waterberg",
     ],
     duration: "12",
-    price: "7,040 €",
+    price: "7,040€",
     image: "/assets/images/destination/namibia/skeleton-coast.jpg",
     inclus: [
       "Accueil par un guide francophone à l'aéroport",
@@ -950,7 +950,7 @@ export const circuitsData = [
       "Traque aux léopards et rencontre avec la Fondation AfriCat à Okonjima",
     ],
     duration: "13",
-    price: "7,040 €",
+    price: "7,040€",
     image: "/assets/images/destination/namibia/tour-guide.jpg",
     inclus: [
       "Guide accompagnateur/chauffeur francophone, de l'arrivée au départ du groupe (sauf extensions)",

@@ -176,9 +176,14 @@ export default async function CircuitDetailPage({ params }: CircuitPageProps) {
               </h2>
               <div className="mt-5 border-y border-stone-200 py-5">
                 <span className="text-md text-stone-500">A partir de</span>
-                <div className="text-5xl font-bold text-[#BA6827]">
+                <br />
+                <span className="text-5xl font-bold text-[#BA6827]">
                   {circuit.price}
-                </div>
+                  <span className="font-normal text-[16px] text-gray-400">
+                    {" "}
+                    /pers.
+                  </span>
+                </span>
               </div>
               <div className="grid grid-cols-1 gap-2 p-6">
                 {badges.map(({ icon: Icon, label }) => (
