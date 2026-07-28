@@ -59,24 +59,22 @@ export function ItineraryTimeline({
 
               <div className="relative min-w-0 flex-1 pr-0 sm:pr-4">
                 <details className="group rounded-3xl border border-black/10 bg-white px-4 py-2.5 transition-all duration-300 open:border-[#BA6827]/40 open:shadow-xs open:shadow-[#BA6827]/50 hover:border-[#BA6827]/40 sm:px-5 md:p-4">
-                  <summary className="flex cursor-pointer list-none items-center gap-3 marker:content-none [&::-webkit-details-marker]:hidden">
-                    <div className="min-w-0 flex-1">
-                      <div className="flex flex-wrap items-center gap-2 sm:gap-3">
-                        <span className="!text-2xl font-bold leading-snug text-[#BA6827]/75 dark:text-neutral-500 sm:text-2xl">
-                          {title}
-                        </span>
-                        {step.distance ? (
-                          <span className="flex w-full items-center gap-1 text-sm font-medium text-stone-400 sm:ml-auto sm:w-auto sm:text-base">
-                            <MapPin className="size-4 sm:size-5" />
-                            {step.distance}
-                          </span>
-                        ) : null}
-                      </div>
-                      <span className="mt-2 block !text-[2.2rem] font-bold uppercase leading-snug text-[#BA6827] sm:text-2xl">
-                        {step.location}
+                  <summary className="flex cursor-pointer list-none flex-col marker:content-none [&::-webkit-details-marker]:hidden">
+                    <div className="flex w-full items-center gap-2 sm:gap-3">
+                      <span className="!text-2xl font-bold leading-snug text-[#BA6827]/75 dark:text-neutral-500 sm:text-2xl">
+                        {title}
                       </span>
+                      {step.distance ? (
+                        <span className="flex items-center gap-1 text-sm font-medium text-stone-400 sm:text-base">
+                          <MapPin className="size-4 sm:size-5" />
+                          {step.distance}
+                        </span>
+                      ) : null}
+                      <ChevronDown className="ml-auto size-10 shrink-0 text-[#BA6827] transition-transform duration-300 group-open:rotate-180" />
                     </div>
-                    <ChevronDown className="size-5 shrink-0 text-[#BA6827] transition-transform duration-300 group-open:rotate-180" />
+                    <span className="mt-2 block !text-[2.2rem] font-bold uppercase leading-snug text-[#BA6827] sm:text-2xl">
+                      {step.location}
+                    </span>
                   </summary>
 
                   <div className="pt-4">
