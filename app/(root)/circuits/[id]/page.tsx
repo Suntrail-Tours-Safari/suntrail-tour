@@ -14,6 +14,16 @@ import {
   CalendarClock,
 } from "lucide-react";
 import TripFacts from "@/components/layout/Tripfacts";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
+import { AvailabilityForm } from "@/components/forms/AvailabilityForm";
+import { Button } from "@/components/ui/button";
 
 const badges = [
   {
@@ -88,7 +98,7 @@ export default async function CircuitDetailPage({ params }: CircuitPageProps) {
 
   return (
     <main>
-      <section className="relative min-h-[82vh] overflow-hidden bg-[#1B2420] px-6 py-28 text-white md:py-44">
+      <section className="relative min-h-[40vh] overflow-hidden bg-[#1B2420] px-6 py-28 text-white">
         <Image
           src={image}
           alt={circuit.title}
@@ -100,22 +110,11 @@ export default async function CircuitDetailPage({ params }: CircuitPageProps) {
         <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/60 to-black/25" />
         <div className="absolute inset-0 bg-gradient-to-b from-black/35 via-transparent to-black/75" />
         <div className="container-x relative pt-28 md:pt-72">
-          <Link
-            href="/circuits"
-            className="inline-flex items-center text-sm font-semibold uppercase tracking-[0.18em] text-[#D99A58] transition hover:text-white"
-          >
-            Retour aux circuits
-          </Link>
-          <p className="mt-8 text-sm font-semibold uppercase tracking-[0.2em] text-[#D99A58]">
-            {circuit.category} / {circuit.type}
-          </p>
-          <h1 className="mt-4 max-w-5xl text-4xl font-bold uppercase text-white md:text-6xl">
+          <h1 className="max-w-5xl mb-0 text-4xl font-bold uppercase text-white md:text-6xl">
             {circuit.title}
           </h1>
-          <p className="mt-6 max-w-4xl text-lg leading-8 text-white/90">
-            {circuit.desc}
-          </p>
-          <div className="mt-8 flex flex-wrap gap-3 text-sm font-semibold uppercase tracking-[0.12em]">
+          <p>{circuit.excerpt}</p>
+          <div className="flex flex-wrap gap-3 text-sm font-semibold uppercase tracking-[0.12em]">
             <span className="inline-flex items-center gap-2 rounded-full bg-white/95 px-4 py-2 text-stone-950">
               <CalendarDays className="size-4" /> {circuit.duration} days
             </span>
@@ -123,7 +122,7 @@ export default async function CircuitDetailPage({ params }: CircuitPageProps) {
               <Users className="size-4" /> {circuit.people} pers.
             </span>
             <span className="rounded-full bg-[#BA6827] px-4 py-2 text-white">
-              A partir de {circuit.price}
+              {circuit.category} / {circuit.type}
             </span>
           </div>
         </div>
@@ -148,7 +147,7 @@ export default async function CircuitDetailPage({ params }: CircuitPageProps) {
                       5 (2 review)
                     </li> */}
                   </ul>
-                  <p>{circuit.excerpt}</p>
+                  <p>{circuit.desc}</p>
                 </div>
                 <div className="min-w-max">
                   <div className="overflow-hidden rounded-md border border-[#BA6827] text-center">
@@ -162,9 +161,9 @@ export default async function CircuitDetailPage({ params }: CircuitPageProps) {
                   </div>
                 </div>
               </div>
-              <div>
+              {/* <div>
                 <TripFacts tripFacts={circuit.tripFacts} />
-              </div>
+              </div> */}
             </div>
             <CircuitsTabs id={id} />
           </div>
@@ -198,12 +197,21 @@ export default async function CircuitDetailPage({ params }: CircuitPageProps) {
                   </div>
                 ))}
               </div>
-              <Link
-                href="/demande-devis"
-                className="mt-6 py-3 inline-flex w-full justify-center text-center border rounded-lg bg-[#BA6827] text-white"
-              >
-                Demander un devis
-              </Link>
+              <Dialog>
+                <DialogTrigger className="w-full">
+                  <a className="rts-btn btn-primary !w-full !max-w-none text-center">
+                    Vérifier la disponibilité
+                  </a>
+                </DialogTrigger>
+                <DialogContent className="max-h-[80vh] w-full overflow-y-auto sm:max-w-7xl">
+                  <DialogHeader className="pt-15">
+                    <DialogTitle>Vérifier la disponibilité</DialogTitle>
+                  </DialogHeader>
+                  <AvailabilityForm
+                    circuit={{ name: circuit.title, slug: circuit.slug }}
+                  />
+                </DialogContent>
+              </Dialog>
               <Link
                 href="/contact"
                 className="mt-3 inline-flex py-3 w-full items-center justify-center rounded-lg border border-stone-300 font-semibold uppercase tracking-[0.12em] text-stone-800 transition hover:border-[#BA6827] hover:text-[#BA6827]"

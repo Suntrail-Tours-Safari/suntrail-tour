@@ -72,7 +72,7 @@ export function ItineraryTimeline({
                       ) : null}
                       <ChevronDown className="ml-auto size-10 shrink-0 text-[#BA6827] transition-transform duration-300 group-open:rotate-180" />
                     </div>
-                    <span className="mt-2 block !text-[2.2rem] font-bold uppercase leading-snug text-[#BA6827] sm:text-2xl">
+                    <span className="mt-2 block !text-[1.9rem] font-bold uppercase leading-snug text-[#BA6827] sm:text-2xl">
                       {step.location}
                     </span>
                   </summary>

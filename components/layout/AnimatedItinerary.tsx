@@ -231,6 +231,9 @@ export default function AnimatedItinerary({
     x: points[0].x,
     y: points[0].y,
     mode: modeAt[0] as "plane" | GroundMode,
+    // true while flying the first (abroad → Windhoek) leg, i.e. landing;
+    // false while flying the last (Windhoek → abroad) leg, i.e. departing.
+    landing: true,
   });
   const [revealKey, setRevealKey] = useState(0);
   const startRef = useRef<number | null>(null);
@@ -246,7 +249,12 @@ export default function AnimatedItinerary({
         timeline[0];
       if (seg.type === "dwell") {
         const p = points[seg.at];
-        setMarker({ x: p.x, y: p.y, mode: seg.mode });
+        setMarker((m) => ({
+          x: p.x,
+          y: p.y,
+          mode: seg.mode,
+          landing: m.landing,
+        }));
       } else {
         const span = seg.end - seg.start || 1;
         const localT = (elapsed - seg.start) / span;
@@ -256,6 +264,9 @@ export default function AnimatedItinerary({
           x: lerp(a.x, b.x, localT),
           y: lerp(a.y, b.y, localT),
           mode: seg.mode,
+          // The very first travel leg (from index 0, "abroad") is the plane
+          // descending into Windhoek. Every other plane leg is a departure.
+          landing: seg.mode === "plane" && seg.from === 0,
         });
       }
       rafRef.current = requestAnimationFrame(frame);
@@ -274,7 +285,7 @@ export default function AnimatedItinerary({
       <div className="mb-3 flex items-center justify-between">
         <span className="flex flex-col items-start gap-2 text-md font-medium text-[var(--ink)]">
           <div className="flex items-center gap-2">
-            <Plane className="h-8 w-8 text-[var(--teal-deep)]" />
+            <Plane className="h-8 w-8 rotate-180 text-[var(--teal-deep)]" />
             Arrivée : Windhoek
           </div>
           <div className="flex items-center gap-2">
@@ -406,7 +417,12 @@ export default function AnimatedItinerary({
                 transition: "opacity 400ms ease",
               }}
             >
-              <div className="flex h-10 w-10 items-center justify-center">
+              <div
+                className="flex h-10 w-10 items-center justify-center transition-transform duration-300"
+                style={{
+                  transform: marker.landing ? "rotate(180deg)" : "rotate(0deg)",
+                }}
+              >
                 <Plane className="h-8 w-8 text-[var(--ink)]" />
               </div>
             </foreignObject>

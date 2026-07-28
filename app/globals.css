@@ -339,3 +339,9 @@ body {
   height: 100%;
   object-fit: cover;
 }
+.availability-placeholder::placeholder {
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif !important;
+  font-style: normal !important;
+  font-weight: 400 !important;
+  letter-spacing: normal !important;
+}
