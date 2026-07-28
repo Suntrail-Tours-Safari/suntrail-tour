@@ -328,7 +328,7 @@ export function AvailabilityForm({
                     return (
                       <Field data-invalid={fieldState.invalid}>
                         <FieldLabel
-                          className="!flex items-center gap-2"
+                          className="!flex items-center gap-2 text-xl"
                           htmlFor="availability-adults"
                         >
                           Adultes
@@ -369,7 +369,7 @@ export function AvailabilityForm({
                     return (
                       <Field data-invalid={fieldState.invalid}>
                         <FieldLabel
-                          className="!flex items-center gap-2"
+                          className="!flex items-center gap-2 text-xl"
                           htmlFor="availability-children"
                         >
                           Enfants (- 12 ans)
@@ -455,9 +455,9 @@ export function AvailabilityForm({
                       <FieldContent>
                         <label
                           htmlFor="availability-consent"
-                          className="flex cursor-pointer items-start gap-3 text-sm leading-6 text-[#5F6A66]"
+                          className="!flex w-full flex-row items-center gap-3 text-base leading-6 text-[#5F6A66]"
                         >
-                          <Input
+                          <input
                             type="checkbox"
                             id="availability-consent"
                             required
@@ -468,12 +468,12 @@ export function AvailabilityForm({
                             aria-describedby={
                               fieldState.invalid ? errorId : undefined
                             }
-                            className="mt-1 size-4 shrink-0 rounded border-[#1B2420]/20 accent-[#BA6827]"
+                            className="!m-0 !h-5 !w-5 !max-w-5 shrink-0 accent-[#BA6827]"
                           />
-                          <FieldDescription className="text-[#5F6A66]">
+                          <span className="m-0 inline text-[#5F6A66]">
                             J'accepte d'être contacté(e) par Suntrail Tours
                             &amp; Safaris au sujet de cette demande.
-                          </FieldDescription>
+                          </span>
                         </label>
                         {fieldState.invalid && (
                           <FieldError
