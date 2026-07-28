@@ -65,7 +65,7 @@ export function ItineraryTimeline({
                         {title}
                       </span>
                       {step.distance ? (
-                        <span className="flex items-center gap-1 text-sm font-medium text-stone-400 sm:text-base">
+                        <span className="flex items-center gap-1 pl-10 text-sm font-medium text-stone-400 sm:text-base">
                           <MapPin className="size-4 sm:size-5" />
                           {step.distance}
                         </span>
