@@ -23,6 +23,7 @@ import {
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { devisFormSchema } from "@/lib/validation/devis";
+import posthog from "posthog-js";
 
 type FormData = z.infer<typeof devisFormSchema>;
 
@@ -244,6 +245,16 @@ export default function DevisForm() {
         throw new Error("Request failed");
       }
 
+      posthog.capture("quote_request_submitted", {
+        destinations: data.destinations,
+        type_of_trip: data.typeVoyage || undefined,
+        adults: data.nbAdultes,
+        children: data.nbEnfants,
+        budget_range: data.budget,
+        accommodation: data.hebergement || undefined,
+        transport: data.transport || undefined,
+        acquisition_source: data.source || undefined,
+      });
       setStatus("success");
       form.reset();
       agesArray.replace([]);

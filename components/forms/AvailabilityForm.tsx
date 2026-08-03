@@ -16,6 +16,7 @@ import {
 import { Controller, useForm } from "react-hook-form";
 import { toast } from "sonner";
 import * as z from "zod";
+import posthog from "posthog-js";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -68,9 +69,7 @@ export type AvailabilityFormCircuit = {
 };
 
 export type AvailabilityFormProps = {
-  /** The circuit this form is attached to (e.g. one of your Namibia circuit data objects) */
   circuit: AvailabilityFormCircuit;
-  /** Where to POST the request. Defaults to /api/disponibilite */
   endpoint?: string;
 };
 
@@ -111,6 +110,13 @@ export function AvailabilityForm({
         }),
       });
       if (!res.ok) throw new Error("Request failed");
+
+      posthog.capture("availability_request_submitted", {
+        circuit_slug: circuit.slug,
+        flexibility: data.flexibility,
+        adults: data.adults,
+        children: data.children,
+      });
       setSubmitted({ fullName: data.fullName });
     } catch {
       toast("Une erreur est survenue", {
@@ -156,7 +162,6 @@ export function AvailabilityForm({
       <CardContent className="px-0 pt-6">
         <form id="availability-form" onSubmit={form.handleSubmit(onSubmit)}>
           <FieldSet className="grid gap-5 lg:grid-cols-2">
-            {/* Contact details */}
             <FieldGroup className="grid gap-5 rounded-xl border border-[#1B2420]/10 bg-white p-5 sm:grid-cols-2 sm:p-6 lg:col-span-2">
               <Controller
                 name="fullName"
@@ -271,7 +276,6 @@ export function AvailabilityForm({
               />
             </FieldGroup>
 
-            {/* Start Date */}
             <FieldGroup className="rounded-xl border border-[#1B2420]/10 bg-[#FBF9F4] p-5 sm:p-6">
               <Controller
                 name="startDate"
@@ -313,7 +317,6 @@ export function AvailabilityForm({
               />
             </FieldGroup>
 
-            {/* Travellers */}
             <FieldGroup className="rounded-xl border border-[#1B2420]/10 bg-[#FBF9F4] p-5 sm:p-6">
               <FieldLegend variant="label" className="!flex items-center gap-2">
                 <Users className="size-4 text-[#BA6827]" />
@@ -404,7 +407,6 @@ export function AvailabilityForm({
               </div>
             </FieldGroup>
 
-            {/* Extra Notes */}
             <FieldGroup className="rounded-xl border border-[#1B2420]/10 bg-[#FBF9F4] p-5 sm:p-6 lg:col-span-2">
               <Controller
                 name="notes"
@@ -440,7 +442,6 @@ export function AvailabilityForm({
               />
             </FieldGroup>
 
-            {/* Consent */}
             <FieldGroup className="rounded-xl border border-[#BA6827]/20 bg-[#BA6827]/5 p-4 lg:col-span-2">
               <Controller
                 name="consent"

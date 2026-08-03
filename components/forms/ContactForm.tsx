@@ -2,6 +2,7 @@
 
 import { ArrowUpRight, Clock3, Send, Loader2, AlertCircle } from "lucide-react";
 import { useState } from "react";
+import posthog from "posthog-js";
 
 import { Button } from "@/components/ui/button";
 
@@ -73,6 +74,12 @@ export default function ContactForm() {
         throw new Error("Request failed");
       }
 
+      posthog.capture("contact_form_submitted", {
+        subject: payload.subject,
+        destination: payload.destination,
+        has_phone: Boolean(payload.telephone),
+        has_country: Boolean(payload.pays),
+      });
       setSubmitted(true);
     } catch (err) {
       console.error("Erreur lors de l'envoi du message :", err);
@@ -177,7 +184,12 @@ export default function ContactForm() {
               <label htmlFor="subject" className={fieldLabelClassName}>
                 Sujet <RequiredMark />
               </label>
-              <select id="subject" required className={selectClassName}>
+              <select
+                id="subject"
+                name="subject"
+                required
+                className={selectClassName}
+              >
                 <option value="">Choisissez un sujet</option>
                 <option value="devis">Demande de devis personnalise</option>
                 <option value="info">Renseignements sur une destination</option>
@@ -191,7 +203,11 @@ export default function ContactForm() {
               <label htmlFor="destination" className={fieldLabelClassName}>
                 Destination d&apos;interet
               </label>
-              <select id="destination" className={selectClassName}>
+              <select
+                id="destination"
+                name="destination"
+                className={selectClassName}
+              >
                 <option value="">Selectionnez une destination</option>
                 <option value="namibie">Namibie</option>
                 <option value="botswana">Botswana</option>
