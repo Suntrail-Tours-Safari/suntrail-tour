@@ -17,8 +17,8 @@ Plateforme web bilingue orientee conversion, concue pour presenter des circuits 
 | Formulaires | React Hook Form + Zod |
 | Emails transactionnels | Resend |
 | Analytics | PostHog (EU host, opt-out par defaut, RGPD) |
-| Hebergement | Vercel |
-| DNS | Wix DNS -> Vercel |
+| Hebergement | ---- |
+| DNS | ---- |
 
 ## Structure du projet
 
