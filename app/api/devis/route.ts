@@ -1,18 +1,16 @@
 // app/api/devis/route.ts
 import { NextRequest, NextResponse } from "next/server";
-import nodemailer from "nodemailer";
+import { Resend } from "resend";
 import { devisFormSchema } from "@/lib/validation/devis";
 
-// ---------- Nodemailer transporter ----------
-const transporter = nodemailer.createTransport({
-  host: "mail.spacemail.com",
-  port: 465,
-  secure: true,
-  auth: {
-    user: process.env.SPACEMAIL_USER,
-    pass: process.env.SPACEMAIL_PASSWORD,
-  },
-});
+const resend = new Resend(process.env.RESEND_API_KEY);
+
+// While in development (domain not yet verified with Resend), all mail must
+// be sent from this address, and can only be delivered to the email address
+// you signed up to Resend with. Once you verify suntrailtours.com in the
+// Resend dashboard, swap these two constants for your real addresses.
+const FROM_ADDRESS = "Suntrail Tours & Safaris <onboarding@resend.dev>";
+const DEV_RECIPIENT = process.env.RESEND_DEV_RECIPIENT as string; // your Resend account email
 
 export async function POST(req: NextRequest) {
   try {
@@ -49,9 +47,9 @@ export async function POST(req: NextRequest) {
         : "";
 
     // ---------- Internal notification email ----------
-    await transporter.sendMail({
-      from: `"Suntrail Tours & Safaris" <${process.env.SPACEMAIL_USER}>`,
-      to: process.env.SPACEMAIL_USER,
+    const internalResult = await resend.emails.send({
+      from: FROM_ADDRESS,
+      to: DEV_RECIPIENT,
       replyTo: data.email,
       subject: `[Devis] ${destinationsLabel} – ${data.prenom} ${data.nom}`,
       html: `
@@ -128,9 +126,24 @@ export async function POST(req: NextRequest) {
       `,
     });
 
+    if (internalResult.error) {
+      console.error(
+        "[/api/devis] Resend error (internal):",
+        internalResult.error,
+      );
+      return NextResponse.json(
+        { error: "Erreur interne du serveur." },
+        { status: 500 },
+      );
+    }
+
     // ---------- Automatic confirmation email to the client ----------
-    await transporter.sendMail({
-      from: `"Suntrail Tours & Safaris" <${process.env.SPACEMAIL_USER}>`,
+    // NOTE: while the domain is unverified in Resend, this send will only
+    // actually be delivered if `data.email` matches your Resend account
+    // email. In dev this call is safe to leave in — it just won't be
+    // delivered for arbitrary test addresses until you verify the domain.
+    const confirmationResult = await resend.emails.send({
+      from: FROM_ADDRESS,
       to: data.email,
       subject:
         "Votre demande de devis a bien été reçue – Suntrail Tours & Safaris",
@@ -228,6 +241,16 @@ export async function POST(req: NextRequest) {
 </html>
       `,
     });
+
+    if (confirmationResult.error) {
+      // Don't fail the whole request just because the confirmation email
+      // couldn't be delivered (very common in dev if data.email isn't your
+      // Resend account email) — the internal notification already succeeded.
+      console.warn(
+        "[/api/devis] Resend warning (confirmation not delivered):",
+        confirmationResult.error,
+      );
+    }
 
     return NextResponse.json(
       { message: "Demande reçue avec succès." },

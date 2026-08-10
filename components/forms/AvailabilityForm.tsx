@@ -75,7 +75,7 @@ export type AvailabilityFormProps = {
 
 export function AvailabilityForm({
   circuit,
-  endpoint = "/api/disponibilite",
+  endpoint = "/api/availability",
 }: AvailabilityFormProps) {
   const [submitted, setSubmitted] = React.useState<{ fullName: string } | null>(
     null,
@@ -128,7 +128,7 @@ export function AvailabilityForm({
 
   if (submitted) {
     return (
-      <Card className="w-full sm:max-w-lg">
+      <Card className="w-full">
         <CardContent className="px-6 py-10 text-center sm:px-10">
           <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#F7F3EA]">
             <CheckCircle2 className="size-7 text-[#BA6827]" />

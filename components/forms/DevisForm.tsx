@@ -10,6 +10,7 @@ import {
   Loader2,
   CheckCircle2,
   AlertCircle,
+  Send,
 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
@@ -263,6 +264,30 @@ export default function DevisForm() {
       setStatus("error");
     }
   };
+
+  if (status === "success") {
+    return (
+      <div className="rounded-[10px] bg-[#FBF9F4] px-6 py-16 text-center md:px-9">
+        <span className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-[#BA6827]/10 text-[#BA6827]">
+          <Send className="h-7 w-7" />
+        </span>
+        <h3 className="mb-3 text-3xl font-semibold text-[#1B2420]">
+          Demande envoyee
+        </h3>
+        <p className="mx-auto max-w-md text-sm leading-7 text-[#5F665E]">
+          Merci pour votre demande de devis. Notre equipe l&apos;examine et vous
+          recontactera dans les 24 heures avec une proposition personnalisee.
+        </p>
+        <button
+          type="button"
+          onClick={() => setStatus("idle")}
+          className="mt-8 text-[13px] font-semibold uppercase tracking-[0.05em] text-[#BA6827] underline underline-offset-4 hover:text-[#a45a22]"
+        >
+          Envoyer une nouvelle demande
+        </button>
+      </div>
+    );
+  }
 
   return (
     <div className="rounded-[10px] bg-[#FBF9F4] px-6 py-10 md:px-9">
@@ -710,13 +735,6 @@ export default function DevisForm() {
                 </>
               )}
             </Button>
-
-            {status === "success" && (
-              <p className="flex items-center gap-1.5 text-[13px] font-medium text-emerald-700">
-                <CheckCircle2 className="h-4 w-4" />
-                Votre demande a bien ete envoyee. Nous vous repondrons sous 24h.
-              </p>
-            )}
 
             {status === "error" && (
               <p className="flex items-center gap-1.5 text-[13px] font-medium text-red-700">
