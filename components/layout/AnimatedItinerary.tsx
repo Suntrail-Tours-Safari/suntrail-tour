@@ -2,9 +2,10 @@
 
 import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
-import { Car, Bus, Plane, Ship, RotateCcw } from "lucide-react";
+import { Car, Bus, Ship, Plane, RotateCcw } from "lucide-react";
 
 type GroundMode = "car" | "minibus" | "boat";
+type MarkerMode = "landing" | "takeoff" | GroundMode;
 
 type ItineraryStop = {
   day: string | number;
@@ -35,8 +36,9 @@ const GROUND_LABEL: Record<GroundMode, string> = {
 
 /**
  * Same projection as NamibiaCardMap.tsx (real lat/lon, longitude compressed
- * by cos(avg. latitude), viewBox 680x671) — keep these files' coordinates in
- * sync if you re-project or add new destinations.
+ * by cos(avg. latitude)), viewBox widened to 760x671 to fit the Kavango/
+ * Zambezi/Chobe/Victoria Falls corridor used by the multi-country circuit —
+ * keep these files' coordinates in sync if you re-project or add destinations.
  */
 const NAMIBIA_CITIES: Record<string, { x: number; y: number }> = {
   windhoek: { x: 278.4, y: 313.5 },
@@ -62,11 +64,21 @@ const NAMIBIA_CITIES: Record<string, { x: number; y: number }> = {
   "intu afrika": { x: 316.3, y: 406.3 },
   naankuse: { x: 288.5, y: 330.6 },
   "na'ankuse": { x: 288.5, y: 330.6 },
+  grootfontein: { x: 326.6, y: 162.4 },
+  rundu: { x: 403.0, y: 80.0 },
+  bagani: { x: 491.9, y: 89.5 },
+  okavango: { x: 491.9, y: 89.5 },
+  kongola: { x: 569.5, y: 72.8 },
+  zambeze: { x: 569.5, y: 72.8 },
+  kwando: { x: 569.5, y: 72.8 },
+  kasane: { x: 653.0, y: 74.3 },
+  "chutes victoria": { x: 685.9, y: 79.6 },
+  "victoria falls": { x: 685.9, y: 79.6 },
 };
 
 const WINDHOEK = NAMIBIA_CITIES.windhoek;
-/** Fixed off-map point representing "international flight", just beyond the country's NE edge. */
-const ABROAD = { x: 660, y: 25 };
+/** Fixed off-map point representing "international flight", beyond the map's NE edge. */
+const ABROAD = { x: 745, y: 25 };
 
 const NAMIBIA_OUTLINE =
   "M244.1,617.0 L209.6,578.9 L191.4,542.0 L181.2,492.9 L169.7,456.4 L154.2,378.7 L153.1,318.3 L147.2,290.8 L129.1,270.0 L105.2,228.3 L80.7,167.8 L70.6,136.1 L32.8,86.9 L30.0,48.2 L52.4,38.6 L80.2,30.0 L110.3,31.5 L137.9,54.3 L145.0,50.8 L333.2,48.6 L365.4,72.8 L477.8,79.9 L563.2,59.4 L601.2,47.9 L631.3,50.8 L649.7,62.2 L650.0,66.3 L623.8,77.7 L609.7,77.8 L580.1,97.6 L562.3,76.8 L490.7,94.5 L456.2,96.1 L454.8,275.8 L409.0,277.6 L409.0,424.8 L409.0,611.2 L367.5,637.0 L342.6,640.6 L313.4,631.1 L292.5,627.4 L284.7,605.9 L266.4,592.0 L244.1,617.0 Z";
@@ -88,6 +100,79 @@ const sameSpot = (a: { x: number; y: number }, b: { x: number; y: number }) =>
 
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 
+// --- Label collision avoidance -------------------------------------------
+// When two destinations sit close together on the map (e.g. the Kavango/
+// Zambezi river towns, or the Otjiwarongo/Okonjima/Waterberg cluster), their
+// default "just to the top-right of the dot" label placement overlaps and
+// becomes unreadable. This tries a sequence of alternative placements
+// around each dot and picks the first one that doesn't collide with a
+// previously placed label's bounding box.
+type LabelBox = { x: number; y: number; w: number; h: number };
+const LABEL_W = 92;
+const LABEL_H = 30;
+
+/** Expanding ring of candidate label-center offsets around a point, checked closest-first. */
+function spiralCandidates(): { dx: number; dy: number }[] {
+  const radii = [22, 36, 54, 78, 108, 145, 190];
+  const angles = [-60, -30, -90, 30, 60, -120, 0, 120, 150, -150, 180, 90];
+  const out: { dx: number; dy: number }[] = [];
+  for (const r of radii) {
+    for (const a of angles) {
+      const rad = (a * Math.PI) / 180;
+      out.push({ dx: Math.cos(rad) * r, dy: Math.sin(rad) * r });
+    }
+  }
+  return out;
+}
+const CANDIDATE_OFFSETS = spiralCandidates();
+
+function boxesOverlap(a: LabelBox, b: LabelBox) {
+  return (
+    a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y
+  );
+}
+
+/** Returns, per point, the {dx,dy} offset (from point to label *center*) that avoids
+ * every previously-placed label. Guaranteed to terminate — worst case falls back to
+ * the closest candidate even if it still overlaps, rather than looping forever. */
+function layoutLabels(
+  pts: { x: number; y: number }[],
+): { dx: number; dy: number }[] {
+  const placed: LabelBox[] = [];
+  return pts.map((p) => {
+    let chosen = CANDIDATE_OFFSETS[0];
+    let found = false;
+    for (const cand of CANDIDATE_OFFSETS) {
+      const cx = p.x + cand.dx;
+      const cy = p.y + cand.dy;
+      const box: LabelBox = {
+        x: cx - LABEL_W / 2,
+        y: cy - LABEL_H / 2,
+        w: LABEL_W,
+        h: LABEL_H,
+      };
+      if (!placed.some((b) => boxesOverlap(box, b))) {
+        chosen = cand;
+        placed.push(box);
+        found = true;
+        break;
+      }
+    }
+    if (!found) {
+      const cx = p.x + chosen.dx;
+      const cy = p.y + chosen.dy;
+      placed.push({
+        x: cx - LABEL_W / 2,
+        y: cy - LABEL_H / 2,
+        w: LABEL_W,
+        h: LABEL_H,
+      });
+    }
+    return chosen;
+  });
+}
+// ---------------------------------------------------------------------------
+
 type TimelineSegment =
   | {
       type: "travel";
@@ -95,21 +180,21 @@ type TimelineSegment =
       to: number;
       start: number;
       end: number;
-      mode: "plane" | GroundMode;
+      mode: MarkerMode;
     }
   | {
       type: "dwell";
       at: number;
       start: number;
       end: number;
-      mode: "plane" | GroundMode;
+      mode: MarkerMode;
     };
 
 export default function AnimatedItinerary({
   stops,
   transportMode = "car",
   duration = 22,
-  dwellSeconds = 0.5,
+  dwellSeconds = 1.8,
 }: AnimatedItineraryProps) {
   const GroundIcon = GROUND_ICON[transportMode];
 
@@ -158,10 +243,17 @@ export default function AnimatedItinerary({
     ...withEnd,
     { day: "✈", location: "Vol international", x: ABROAD.x, y: ABROAD.y },
   ];
-  // Mode of the leg arriving at each point (index 0 = mode of the very first leg too)
-  const modeAt: ("plane" | GroundMode)[] = points.map((_, i) =>
-    i <= 1 || i === points.length - 1 ? "plane" : transportMode,
-  );
+
+  // Mode of the leg arriving at each point:
+  // - index 1 is reached via the very first leg (abroad -> Windhoek) = landing
+  // - the last index is reached via the very last leg (Windhoek -> abroad) = takeoff
+  // - everything in between is the chosen ground transport
+  const lastIndex = points.length - 1;
+  const modeAt: MarkerMode[] = points.map((_, i) => {
+    if (i === 1) return "landing";
+    if (i === lastIndex) return "takeoff";
+    return transportMode;
+  });
 
   // --- Build a timeline mixing travel segments (distance-weighted) with a
   // fixed dwell pause at every real city stop (not the two off-map "abroad" points).
@@ -200,10 +292,6 @@ export default function AnimatedItinerary({
 
   // --- Keyframes for the reveal line: pathLength must match the *marker's*
   // cumulative distance travelled, not a naive linear 0→1 over totalLoop.
-  // Otherwise the line (which doesn't know about dwell pauses) drifts out of
-  // sync with the marker (which does pause). Holding the value flat across
-  // each dwell segment, and stepping it by the same distance-weight the
-  // marker uses for each travel segment, keeps the two perfectly in lockstep.
   const cumDist = [0];
   for (let i = 0; i < weights.length; i++) {
     cumDist.push(cumDist[i] + weights[i] / totalWeight);
@@ -218,22 +306,15 @@ export default function AnimatedItinerary({
   });
   const revealTimesNorm = revealTimes.map((tm) => tm / totalLoop);
 
-  // Cumulative fractions (0-1) of each *stop* point, used only for the label pop-in timing below.
-  const stopArrivalFractions = points.map((_, i) => {
-    const seg = timeline.find((s) =>
-      s.type === "travel" ? s.to === i : s.at === i,
-    );
-    return seg ? seg.start / totalLoop : 0;
-  });
+  // --- Label placement, decluttered against every other stop's label
+  const realStops = points.slice(1, -1);
+  const labelOffsets = layoutLabels(realStops);
 
   // --- Continuous, looping marker driven by requestAnimationFrame
   const [marker, setMarker] = useState({
     x: points[0].x,
     y: points[0].y,
-    mode: modeAt[0] as "plane" | GroundMode,
-    // true while flying the first (abroad → Windhoek) leg, i.e. landing;
-    // false while flying the last (Windhoek → abroad) leg, i.e. departing.
-    landing: true,
+    mode: "landing" as MarkerMode,
   });
   const [revealKey, setRevealKey] = useState(0);
   const startRef = useRef<number | null>(null);
@@ -249,12 +330,7 @@ export default function AnimatedItinerary({
         timeline[0];
       if (seg.type === "dwell") {
         const p = points[seg.at];
-        setMarker((m) => ({
-          x: p.x,
-          y: p.y,
-          mode: seg.mode,
-          landing: m.landing,
-        }));
+        setMarker({ x: p.x, y: p.y, mode: seg.mode });
       } else {
         const span = seg.end - seg.start || 1;
         const localT = (elapsed - seg.start) / span;
@@ -264,9 +340,6 @@ export default function AnimatedItinerary({
           x: lerp(a.x, b.x, localT),
           y: lerp(a.y, b.y, localT),
           mode: seg.mode,
-          // The very first travel leg (from index 0, "abroad") is the plane
-          // descending into Windhoek. Every other plane leg is a departure.
-          landing: seg.mode === "plane" && seg.from === 0,
         });
       }
       rafRef.current = requestAnimationFrame(frame);
@@ -278,7 +351,9 @@ export default function AnimatedItinerary({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [stops, transportMode, duration, dwellSeconds, revealKey]);
 
-  const isPlane = marker.mode === "plane";
+  const isLanding = marker.mode === "landing";
+  const isTakeoff = marker.mode === "takeoff";
+  const isPlane = isLanding || isTakeoff;
 
   return (
     <div className="w-full rounded-xl border border-[var(--sand)] bg-[var(--paper)] p-4">
@@ -313,7 +388,7 @@ export default function AnimatedItinerary({
       <div className="overflow-x-auto">
         <svg
           key={revealKey}
-          viewBox="0 0 680 671"
+          viewBox="0 0 760 671"
           width="100%"
           className="mx-auto block max-w-4xl"
         >
@@ -367,37 +442,55 @@ export default function AnimatedItinerary({
             }}
           />
 
-          {/* Stops — each unique city gets exactly one marker + label now */}
-          {points.slice(1, -1).map((p, i) => (
-            <g key={`${p.day}-${p.location}-${i}`}>
-              <circle
-                cx={p.x}
-                cy={p.y}
-                r={7}
-                fill="var(--paper)"
-                stroke="var(--teal-deep)"
-                strokeWidth={2}
-              />
-              <text
-                x={p.x + 10}
-                y={p.y - 10}
-                className="fill-[var(--ink)] text-[14px] font-medium"
-              >
-                {p.day === "-" ? (
-                  p.location
-                ) : (
-                  <>
-                    <tspan x={p.x + 10} dy="0" className="font-semibold">
-                      J{p.day}
-                    </tspan>
-                    <tspan x={p.x + 10} dy="16">
-                      {p.location}
-                    </tspan>
-                  </>
+          {/* Stops — each unique city gets exactly one marker + a decluttered label */}
+          {realStops.map((p, i) => {
+            const { dx, dy } = labelOffsets[i];
+            const labelCx = p.x + dx;
+            const labelCy = p.y + dy;
+            return (
+              <g key={`${p.day}-${p.location}-${i}`}>
+                <circle
+                  cx={p.x}
+                  cy={p.y}
+                  r={7}
+                  fill="var(--paper)"
+                  stroke="var(--teal-deep)"
+                  strokeWidth={2}
+                />
+                {/* Leader line from the dot to the label whenever the label had to move away */}
+                {(Math.abs(dx) > 4 || Math.abs(dy) > 4) && (
+                  <line
+                    x1={p.x}
+                    y1={p.y}
+                    x2={labelCx}
+                    y2={labelCy}
+                    stroke="var(--teal-deep)"
+                    strokeOpacity={0.4}
+                    strokeWidth={1}
+                  />
                 )}
-              </text>
-            </g>
-          ))}
+                <text
+                  x={labelCx}
+                  y={labelCy}
+                  textAnchor="middle"
+                  className="fill-[var(--ink)] text-[14px] font-medium"
+                >
+                  {p.day === "-" ? (
+                    p.location
+                  ) : (
+                    <>
+                      <tspan x={labelCx} dy="-8" className="font-semibold">
+                        J{p.day}
+                      </tspan>
+                      <tspan x={labelCx} dy="16">
+                        {p.location}
+                      </tspan>
+                    </>
+                  )}
+                </text>
+              </g>
+            );
+          })}
 
           {/* Moving marker: two stacked icons, cross-fading via plain opacity so it always renders */}
           <g transform={`translate(${marker.x}, ${marker.y})`}>
@@ -420,7 +513,7 @@ export default function AnimatedItinerary({
               <div
                 className="flex h-10 w-10 items-center justify-center transition-transform duration-300"
                 style={{
-                  transform: marker.landing ? "rotate(180deg)" : "rotate(0deg)",
+                  transform: isLanding ? "rotate(180deg)" : "rotate(0deg)",
                 }}
               >
                 <Plane className="h-8 w-8 text-[var(--ink)]" />

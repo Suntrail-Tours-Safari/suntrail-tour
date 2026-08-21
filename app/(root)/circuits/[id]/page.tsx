@@ -1,7 +1,7 @@
 import CircuitsTabs from "@/components/layout/CircuitsTabs";
 import Footer1 from "@/components/layout/Footer1";
 import { circuitsData } from "@/data/circuits";
-import { CalendarDays, ChevronDown, Star, Users } from "lucide-react";
+import { CalendarDays, ChevronDown, Download, Star, Users } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -214,9 +214,16 @@ export default async function CircuitDetailPage({ params }: CircuitPageProps) {
               </Dialog>
               <Link
                 href="/contact"
-                className="mt-3 inline-flex py-3 w-full items-center justify-center rounded-lg border border-stone-300 font-semibold uppercase tracking-[0.12em] text-stone-800 transition hover:border-[#BA6827] hover:text-[#BA6827]"
+                className="!inline-flex !w-full !max-w-none items-center justify-center gap-2 whitespace-nowrap rts-btn !border !border-[#BA6827] !bg-transparent !text-[#BA6827] leading-none hover:!bg-[#BA6827] hover:!text-white"
               >
-                Nous contacter
+                <span className="leading-none">Nous Contacter</span>
+              </Link>
+              <Link
+                href="#"
+                className="mt-3 !inline-flex !w-full !max-w-none items-center justify-center gap-2 whitespace-nowrap rts-btn btn-primary leading-none"
+              >
+                <Download className="h-6 w-6 shrink-0" />
+                <span className="leading-none">Telecharger le circuit</span>
               </Link>
             </div>
           </aside>
