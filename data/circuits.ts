@@ -49,10 +49,10 @@ export const circuitsData = [
           "Observation des étoiles sous le ciel du Namib",
         ],
         images: [
-          "/assets/images/circuits/honey-moon-luxury/day1.webp",
-          "/assets/images/circuits/honey-moon-luxury/day1.1.webp",
-          "/assets/images/circuits/honey-moon-luxury/1.2.jpg",
-          "/assets/images/circuits/honey-moon-luxury/day1.webp",
+          "/assets/images/circuits/honeymoon-luxury/sossusvlei-1.avif",
+          "/assets/images/circuits/honeymoon-luxury/sossusvlei-1.webp",
+          "/assets/images/circuits/honeymoon-luxury/sossusvlei-3.jpg",
+          "/assets/images/circuits/honeymoon-luxury/safari-nocturne-3.jpg",
         ],
       },
       {
@@ -64,7 +64,12 @@ export const circuitsData = [
           "Observation de la faune adaptée au désert",
           "Moments de détente avec vue panoramique",
         ],
-        images: [honeymonn1, honeymonn1, honeymonn1, honeymonn1],
+        images: [
+          "/assets/images/circuits/honeymoon-luxury/sesriem-1.webp",
+          "/assets/images/circuits/honeymoon-luxury/sesriem-2.jpg",
+          "/assets/images/circuits/honeymoon-luxury/sesriem-3.jfif",
+          "/assets/images/circuits/honeymoon-luxury/sesriem-4.webp",
+        ],
       },
       {
         day: 3,
@@ -73,7 +78,12 @@ export const circuitsData = [
         activities: [
           "Croisière en bateau à la recherche des dauphins et otaries",
         ],
-        images: [honeymonn1, honeymonn1, honeymonn1, honeymonn1],
+        images: [
+          "/assets/images/circuits/honeymoon-luxury/croisiere-en-bateau-1.jpg",
+          "/assets/images/circuits/honeymoon-luxury/croisiere-en-bateau-2.jpg",
+          "/assets/images/circuits/honeymoon-luxury/croisiere-en-bateau-3.webp",
+          "/assets/images/circuits/honeymoon-luxury/croisiere-en-bateau-4.jpg",
+        ],
       },
       {
         day: 4,
@@ -82,7 +92,12 @@ export const circuitsData = [
         activities: [
           "Excursion Sandwich Harbour en 4x4 dans les dunes du Namib",
         ],
-        images: [honeymonn1, honeymonn1, honeymonn1, honeymonn1],
+        images: [
+          "/assets/images/circuits/honeymoon-luxury/sandwich-harbour-1.jpg",
+          "/assets/images/circuits/honeymoon-luxury/sandwich-harbour-2.jpg",
+          "/assets/images/circuits/honeymoon-luxury/sandwich-harbour-3.webp",
+          "/assets/images/circuits/honeymoon-luxury/sandwich-harbour-4.jpg",
+        ],
       },
       {
         day: 5,
@@ -92,21 +107,36 @@ export const circuitsData = [
           "Visite guidée du site de Twyfelfontein",
           "Elephant / nature drive (option, ~6h)",
         ],
-        images: [honeymonn1, honeymonn1, honeymonn1, honeymonn1],
+        images: [
+          "/assets/images/circuits/honeymoon-luxury/twyfelfontein-1.jpg",
+          "/assets/images/circuits/honeymoon-luxury/twyfelfontein-2.webp",
+          "/assets/images/circuits/honeymoon-luxury/twyfelfontein-3.jpg",
+          "/assets/images/circuits/honeymoon-luxury/twyfelfontein-4.jpg",
+        ],
       },
       {
         day: 6,
         location: "Etosha",
         desc: "Arrivée au parc national d'Etosha, le plus vaste et emblématique du pays, avec séjour à Ongava Lodge sur une réserve privée adjacente.",
         activities: ["Safari à la journée ou demi-journée (option)"],
-        images: [honeymonn1, honeymonn1, honeymonn1, honeymonn1],
+        images: [
+          "/assets/images/circuits/honeymoon-luxury/etosha-1.webp",
+          "/assets/images/circuits/honeymoon-luxury/etosha-2.jpg",
+          "/assets/images/circuits/honeymoon-luxury/etosha-3.jpg",
+          "/assets/images/circuits/honeymoon-luxury/etosha-4.jpeg",
+        ],
       },
       {
         day: 7,
         location: "Etosha",
         desc: "Deuxième journée à Etosha, autour du célèbre pan (lac salé asséché) qui donne son nom au parc.",
         activities: ["Safari nocturne sur la réserve du lodge (option)"],
-        images: [honeymonn1, honeymonn1, honeymonn1, honeymonn1],
+        images: [
+          "/assets/images/circuits/honeymoon-luxury/safari-nocturne-1.jpg",
+          "/assets/images/circuits/honeymoon-luxury/safari-nocturne-2.webp",
+          "/assets/images/circuits/honeymoon-luxury/safari-nocturne-3.jpg",
+          "/assets/images/circuits/honeymoon-luxury/safari-nocturne-4.jfif",
+        ],
       },
       {
         day: 8,
@@ -118,14 +148,18 @@ export const circuitsData = [
           "Bushman Walk (option)",
           "Night Hide - observation des animaux nocturnes (option)",
         ],
-        images: [honeymonn1, honeymonn1, honeymonn1, honeymonn1],
+        images: [
+          "/assets/images/circuits/honeymoon-luxury/day1.webp",
+          "/assets/images/circuits/honeymoon-luxury/day1.1.webp",
+          "/assets/images/circuits/honeymoon-luxury/1.2.jpg",
+          "/assets/images/circuits/honeymoon-luxury/day1.webp",
+        ],
       },
       {
         day: 9,
         location: "Windhoek",
         desc: "Retour du véhicule de location à l'aéroport international de Windhoek avant le vol retour.",
         activities: [],
-        images: [honeymonn1, honeymonn1, honeymonn1, honeymonn1],
       },
     ],
     itineraryDetails: [
@@ -376,7 +410,6 @@ export const circuitsData = [
         desc: "Retour du véhicule de location chez le loueur à l'aéroport international de Windhoek.",
         activities: [],
         distance: "267 km - 3h",
-        images: [honeymonn1, honeymonn1, honeymonn1, honeymonn1],
       },
     ],
     itineraryDetails: [
@@ -623,7 +656,6 @@ export const circuitsData = [
         location: "Windhoek",
         desc: "Retour du véhicule de location à l'aéroport international de Windhoek avant le vol retour.",
         activities: [],
-        images: [honeymonn1, honeymonn1, honeymonn1, honeymonn1],
       },
     ],
     itineraryDetails: [
@@ -798,10 +830,10 @@ export const circuitsData = [
           "Game drive demi-journée ou de nuit (option, 650 N$ / 750 N$)",
         ],
         images: [
-          "/assets/images/circuits/sud-vers-nord/1.3.jpg",
-          "/assets/images/circuits/sud-vers-nord/1.4.jpg",
-          "/assets/images/circuits/sud-vers-nord/1.5.jpg",
-          "/assets/images/circuits/sud-vers-nord/1.3.jpg",
+          "/assets/images/circuits/honeymoon-luxury/etosha-1.webp",
+          "/assets/images/circuits/honeymoon-luxury/etosha-2.jpg",
+          "/assets/images/circuits/honeymoon-luxury/etosha-3.jpg",
+          "/assets/images/circuits/honeymoon-luxury/etosha-4.jpeg",
         ],
       },
       {
@@ -810,10 +842,10 @@ export const circuitsData = [
         desc: "Séjour à Mondjila Safari Camp, à 32 km de la porte Anderson du parc, alternative abordable au sud d'Etosha. Safari au volant du véhicule de location.",
         activities: ["Safari guidé par un expert à la demi-journée"],
         images: [
-          "/assets/images/circuits/sud-vers-nord/1.3.jpg",
-          "/assets/images/circuits/sud-vers-nord/1.4.jpg",
-          "/assets/images/circuits/sud-vers-nord/1.5.jpg",
-          "/assets/images/circuits/sud-vers-nord/1.3.jpg",
+          "/assets/images/circuits/honeymoon-luxury/etosha-1.webp",
+          "/assets/images/circuits/honeymoon-luxury/etosha-2.jpg",
+          "/assets/images/circuits/honeymoon-luxury/etosha-3.jpg",
+          "/assets/images/circuits/honeymoon-luxury/etosha-4.jpeg",
         ],
       },
       {
@@ -822,10 +854,10 @@ export const circuitsData = [
         desc: "Deuxième journée à Mondjila Safari Camp pour continuer l'exploration du parc national d'Etosha.",
         activities: [],
         images: [
-          "/assets/images/circuits/sud-vers-nord/1.3.jpg",
-          "/assets/images/circuits/sud-vers-nord/1.4.jpg",
-          "/assets/images/circuits/sud-vers-nord/1.5.jpg",
-          "/assets/images/circuits/sud-vers-nord/1.3.jpg",
+          "/assets/images/circuits/honeymoon-luxury/etosha-1.webp",
+          "/assets/images/circuits/honeymoon-luxury/etosha-2.jpg",
+          "/assets/images/circuits/honeymoon-luxury/etosha-3.jpg",
+          "/assets/images/circuits/honeymoon-luxury/etosha-4.jpeg",
         ],
       },
       {
@@ -836,10 +868,10 @@ export const circuitsData = [
           "Damaraland faune Excursion en 4x4 découvert (option, ~8h)",
         ],
         images: [
-          "/assets/images/circuits/sud-vers-nord/1.3.jpg",
-          "/assets/images/circuits/sud-vers-nord/1.4.jpg",
-          "/assets/images/circuits/sud-vers-nord/1.5.jpg",
-          "/assets/images/circuits/sud-vers-nord/1.3.jpg",
+          "/assets/images/circuits/sud-vers-nord/damaraland-1.jpg",
+          "/assets/images/circuits/sud-vers-nord/damaraland-2.jpg",
+          "/assets/images/circuits/sud-vers-nord/damaraland-3.jpg",
+          "/assets/images/circuits/sud-vers-nord/damaraland-4.jpg",
         ],
       },
       {
@@ -850,10 +882,10 @@ export const circuitsData = [
           "Scenic Drive dans le lit éphémère de la rivière AbaHuab (chance d'apercevoir les éléphants du désert)",
         ],
         images: [
-          "/assets/images/circuits/sud-vers-nord/1.3.jpg",
-          "/assets/images/circuits/sud-vers-nord/1.4.jpg",
-          "/assets/images/circuits/sud-vers-nord/1.5.jpg",
-          "/assets/images/circuits/sud-vers-nord/1.3.jpg",
+          "/assets/images/circuits/honeymoon-luxury/twyfelfontein-1.jpg",
+          "/assets/images/circuits/honeymoon-luxury/twyfelfontein-2.webp",
+          "/assets/images/circuits/honeymoon-luxury/twyfelfontein-3.jpg",
+          "/assets/images/circuits/honeymoon-luxury/twyfelfontein-4.jpg",
         ],
       },
       {
@@ -865,10 +897,10 @@ export const circuitsData = [
           "Excursion Sandwich Harbour en 4x4 dans les dunes du Namib",
         ],
         images: [
-          "/assets/images/circuits/sud-vers-nord/1.3.jpg",
-          "/assets/images/circuits/sud-vers-nord/1.4.jpg",
-          "/assets/images/circuits/sud-vers-nord/1.5.jpg",
-          "/assets/images/circuits/sud-vers-nord/1.3.jpg",
+          "/assets/images/circuits/honeymoon-luxury/croisiere-en-bateau-1.jpg",
+          "/assets/images/circuits/honeymoon-luxury/croisiere-en-bateau-2.jpg",
+          "/assets/images/circuits/honeymoon-luxury/croisiere-en-bateau-3.webp",
+          "/assets/images/circuits/honeymoon-luxury/croisiere-en-bateau-4.jpg",
         ],
       },
       {
@@ -877,10 +909,10 @@ export const circuitsData = [
         desc: "Deuxième journée à l'Artemis Hotel Swakopmund, entre centre-ville historique et plage.",
         activities: [],
         images: [
-          "/assets/images/circuits/sud-vers-nord/1.3.jpg",
-          "/assets/images/circuits/sud-vers-nord/1.4.jpg",
-          "/assets/images/circuits/sud-vers-nord/1.5.jpg",
-          "/assets/images/circuits/sud-vers-nord/1.3.jpg",
+          "/assets/images/circuits/sud-vers-nord/swakop-1.jpg",
+          "/assets/images/circuits/sud-vers-nord/swakop-2.webp",
+          "/assets/images/circuits/sud-vers-nord/swakop-3.jpg",
+          "/assets/images/circuits/sud-vers-nord/swakop-1.jpg",
         ],
       },
       {
@@ -894,10 +926,10 @@ export const circuitsData = [
           "Vols panoramiques en avion léger (option)",
         ],
         images: [
-          "/assets/images/circuits/sud-vers-nord/1.3.jpg",
-          "/assets/images/circuits/sud-vers-nord/1.4.jpg",
-          "/assets/images/circuits/sud-vers-nord/1.5.jpg",
-          "/assets/images/circuits/sud-vers-nord/1.3.jpg",
+          "/assets/images/circuits/honeymoon-luxury/sossusvlei-1.avif",
+          "/assets/images/circuits/honeymoon-luxury/sossusvlei-1.webp",
+          "/assets/images/circuits/honeymoon-luxury/sossusvlei-3.jpg",
+          "/assets/images/circuits/honeymoon-luxury/safari-nocturne-3.jpg",
         ],
       },
       {
@@ -906,10 +938,10 @@ export const circuitsData = [
         desc: "Deuxième journée au Mirage Desert Lodge, conçu dans un mélange de luxe et de nature avec vue sur le désert du Namib.",
         activities: [],
         images: [
-          "/assets/images/circuits/sud-vers-nord/1.3.jpg",
-          "/assets/images/circuits/sud-vers-nord/1.4.jpg",
-          "/assets/images/circuits/sud-vers-nord/1.5.jpg",
-          "/assets/images/circuits/sud-vers-nord/1.3.jpg",
+          "/assets/images/circuits/honeymoon-luxury/sossusvlei-1.avif",
+          "/assets/images/circuits/honeymoon-luxury/sossusvlei-1.webp",
+          "/assets/images/circuits/honeymoon-luxury/sossusvlei-3.jpg",
+          "/assets/images/circuits/honeymoon-luxury/safari-nocturne-3.jpg",
         ],
       },
       {
@@ -923,10 +955,10 @@ export const circuitsData = [
           "Quad dans les dunes (option)",
         ],
         images: [
-          "/assets/images/circuits/sud-vers-nord/1.3.jpg",
-          "/assets/images/circuits/sud-vers-nord/1.4.jpg",
-          "/assets/images/circuits/sud-vers-nord/1.5.jpg",
-          "/assets/images/circuits/sud-vers-nord/1.3.jpg",
+          "/assets/images/circuits/sud-vers-nord/mariental-1.jpg",
+          "/assets/images/circuits/sud-vers-nord/mariental-2.webp",
+          "/assets/images/circuits/sud-vers-nord/mariental-3.jfif",
+          "/assets/images/circuits/sud-vers-nord/mariental-1.jpg",
         ],
       },
       {
@@ -935,10 +967,10 @@ export const circuitsData = [
         desc: "Retour à Windhoek, capitale de la Namibie depuis 1990, fondée vers 1844 par Jonker Afrikaner. Séjour à l'Olive Grove Guest House, établissement haut de gamme proche du centre-ville.",
         activities: ["Windhoek Township Tour (option)"],
         images: [
-          "/assets/images/circuits/sud-vers-nord/1.3.jpg",
-          "/assets/images/circuits/sud-vers-nord/1.4.jpg",
-          "/assets/images/circuits/sud-vers-nord/1.5.jpg",
-          "/assets/images/circuits/sud-vers-nord/1.3.jpg",
+          "/assets/images/circuits/sud-vers-nord/windhoek-1.avif",
+          "/assets/images/circuits/sud-vers-nord/windhoek-2.jpg",
+          "/assets/images/circuits/sud-vers-nord/windhoek-3.jfif",
+          "/assets/images/circuits/sud-vers-nord/windhoek-1.avif",
         ],
       },
       {
@@ -946,12 +978,6 @@ export const circuitsData = [
         location: "Windhoek",
         desc: "Retour du véhicule de location à l'aéroport international de Windhoek avant le vol retour.",
         activities: [],
-        images: [
-          "/assets/images/circuits/sud-vers-nord/1.3.jpg",
-          "/assets/images/circuits/sud-vers-nord/1.4.jpg",
-          "/assets/images/circuits/sud-vers-nord/1.5.jpg",
-          "/assets/images/circuits/sud-vers-nord/1.3.jpg",
-        ],
       },
     ],
     itineraryDetails: [
@@ -1192,7 +1218,6 @@ export const circuitsData = [
         desc: "Rencontre avec un guide du centre de recherche AfriCat pour un échange sur le rôle de la fondation. Retour à Windhoek avec suffisamment de temps pour le vol retour depuis l'aéroport international.",
         activities: ["Rencontre avec un guide du centre de recherche AfriCat"],
         accommodation: "Petit-déjeuner",
-        images: [honeymonn1, honeymonn1, honeymonn1, honeymonn1],
       },
     ],
     itineraryDetails: [
@@ -1274,6 +1299,7 @@ export const circuitsData = [
     },
     donwnloadLink: "#",
   },
+
   {
     id: 6,
     slug: "namibie-botswana-chutes-victoria-15-jours",
@@ -1316,7 +1342,12 @@ export const circuitsData = [
         location: "Okonjima",
         desc: "Départ de Windhoek vers la réserve privée d'Okonjima, sanctuaire dédié à la protection des grands félins namibiens et siège de la fondation AfriCat.",
         activities: ["Réserve de l'AfriCat Foundation"],
-        images: [honeymonn1, honeymonn1, honeymonn1, honeymonn1],
+        images: [
+          "/assets/images/circuits/namibie-botswana-victoria/okonjima-1.jpg",
+          "/assets/images/circuits/namibie-botswana-victoria/okonjima-2.jpg",
+          "/assets/images/circuits/namibie-botswana-victoria/okonjima-3.jpg",
+          "/assets/images/circuits/namibie-botswana-victoria/okonjima-4.jpg",
+        ],
       },
       {
         day: "2-3",
@@ -1325,41 +1356,72 @@ export const circuitsData = [
         activities: [
           "Traversée libre du parc en 4x4, observation aux points d'eau",
         ],
-        images: [honeymonn1, honeymonn1, honeymonn1, honeymonn1],
+        images: [
+          "/assets/images/circuits/namibie-botswana-victoria/etosha-1.webp",
+          "/assets/images/circuits/namibie-botswana-victoria/etosha-2.jpg",
+          "/assets/images/circuits/namibie-botswana-victoria/etosha-3.jpg",
+          "/assets/images/circuits/namibie-botswana-victoria/etosha-4.jpeg",
+        ],
       },
       {
         day: "4-5",
         location: "Grootfontein",
         desc: "Étape dans un havre discret niché dans le bush namibien à Fiume Bush Camp — une parenthèse de calme entre deux temps forts du voyage.",
         activities: [],
-        images: [honeymonn1, honeymonn1, honeymonn1, honeymonn1],
+        images: [
+          "/assets/images/circuits/namibie-botswana-victoria/grootfontein-1.jpg",
+          "/assets/images/circuits/namibie-botswana-victoria/grootfontein-2.webp",
+          "/assets/images/circuits/namibie-botswana-victoria/grootfontein-3.webp",
+          "/assets/images/circuits/namibie-botswana-victoria/grootfontein-4.jpg",
+        ],
       },
       {
         day: 6,
         location: "Rundu",
         desc: "Nuit posée au bord du fleuve Kavango, frontalier avec l'Angola, à Hakusembe River Lodge.",
         activities: [],
-        images: [honeymonn1, honeymonn1, honeymonn1, honeymonn1],
+        images: [
+          "/assets/images/circuits/namibie-botswana-victoria/kavango-river-1.jpg",
+          "/assets/images/circuits/namibie-botswana-victoria/kavango-river-2.jpg",
+          "/assets/images/circuits/namibie-botswana-victoria/kavango-river-3.jpg",
+          "/assets/images/circuits/namibie-botswana-victoria/kavango-river-4.jpg",
+        ],
       },
       {
         day: "7-8",
         location: "Bagani",
         desc: "Deux nuits aux portes du panhandle de l'Okavango — région de canaux et d'îlots où la vie sauvage se révèle au fil de l'eau. Séjour à Divava Okavango Lodge.",
         activities: ["Sorties en mokoro ou bateau (en option, sur place)"],
+        images: [
+          "/assets/images/circuits/namibie-botswana-victoria/okavango-panhandle-1.jpg",
+          "/assets/images/circuits/namibie-botswana-victoria/okavango-panhandle-2.jpg",
+          "/assets/images/circuits/namibie-botswana-victoria/okavongo-panhandle-3.jpg",
+          "/assets/images/circuits/namibie-botswana-victoria/okavango-panhandle-4.webp",
+        ],
       },
       {
         day: "9-10",
         location: "Kongola",
         desc: "Escale de luxe face au fleuve Kwando, dans l'une des régions les plus giboyeuses de Namibie, à Namushasha River Villa.",
         activities: [],
-        images: [honeymonn1, honeymonn1, honeymonn1, honeymonn1],
+        images: [
+          "/assets/images/circuits/namibie-botswana-victoria/kwando-1.avif",
+          "/assets/images/circuits/namibie-botswana-victoria/kwando-2.avif",
+          "/assets/images/circuits/namibie-botswana-victoria/kwando-3.jpg",
+          "/assets/images/circuits/namibie-botswana-victoria/kwando-4.jpg",
+        ],
       },
       {
         day: 11,
         location: "Kasane, Botswana",
         desc: "Passage au Botswana, porte d'entrée du parc national de Chobe, célèbre pour ses troupeaux d'éléphants le long de la rivière. Séjour à River View Lodge.",
         activities: [],
-        images: [honeymonn1, honeymonn1, honeymonn1, honeymonn1],
+        images: [
+          "/assets/images/circuits/namibie-botswana-victoria/chobe-1.jpg",
+          "/assets/images/circuits/namibie-botswana-victoria/chobe-2.jpg",
+          "/assets/images/circuits/namibie-botswana-victoria/chobe-3.jpeg",
+          "/assets/images/circuits/namibie-botswana-victoria/chobe-4.jpg",
+        ],
       },
       {
         day: "12-13",
@@ -1368,14 +1430,19 @@ export const circuitsData = [
         activities: [
           "Survol en hélicoptère des chutes Victoria (~12-15 min, inclus)",
         ],
-        images: [honeymonn1, honeymonn1, honeymonn1, honeymonn1],
+        images: [
+          "/assets/images/circuits/namibie-botswana-victoria/victoria-falls-1.jpg",
+          "/assets/images/circuits/namibie-botswana-victoria/victoria-falls-2.avif",
+          "/assets/images/circuits/namibie-botswana-victoria/victoria-falls-3.webp",
+          "/assets/images/circuits/namibie-botswana-victoria/victoria-falls-4.jpg",
+        ],
       },
       {
         day: "14-15",
         location: "Départ",
         desc: "Transfert final vers l'aéroport des chutes Victoria.",
         activities: [],
-        images: [honeymonn1, honeymonn1, honeymonn1, honeymonn1],
+        images: [],
       },
     ],
     itineraryDetails: [
