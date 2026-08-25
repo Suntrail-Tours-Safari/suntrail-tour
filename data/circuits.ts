@@ -1,3 +1,5 @@
+import honeymonn1 from "@/public/assets/images/about/01.webp";
+
 export const circuitsData = [
   {
     id: 1,
@@ -46,6 +48,12 @@ export const circuitsData = [
           "Excursion au coucher du soleil",
           "Observation des étoiles sous le ciel du Namib",
         ],
+        images: [
+          "/assets/images/circuits/honey-moon-luxury/day1.webp",
+          "/assets/images/circuits/honey-moon-luxury/day1.1.webp",
+          "/assets/images/circuits/honey-moon-luxury/1.2.jpg",
+          "/assets/images/circuits/honey-moon-luxury/day1.webp",
+        ],
       },
       {
         day: 2,
@@ -56,6 +64,7 @@ export const circuitsData = [
           "Observation de la faune adaptée au désert",
           "Moments de détente avec vue panoramique",
         ],
+        images: [honeymonn1, honeymonn1, honeymonn1, honeymonn1],
       },
       {
         day: 3,
@@ -64,6 +73,7 @@ export const circuitsData = [
         activities: [
           "Croisière en bateau à la recherche des dauphins et otaries",
         ],
+        images: [honeymonn1, honeymonn1, honeymonn1, honeymonn1],
       },
       {
         day: 4,
@@ -72,6 +82,7 @@ export const circuitsData = [
         activities: [
           "Excursion Sandwich Harbour en 4x4 dans les dunes du Namib",
         ],
+        images: [honeymonn1, honeymonn1, honeymonn1, honeymonn1],
       },
       {
         day: 5,
@@ -81,18 +92,21 @@ export const circuitsData = [
           "Visite guidée du site de Twyfelfontein",
           "Elephant / nature drive (option, ~6h)",
         ],
+        images: [honeymonn1, honeymonn1, honeymonn1, honeymonn1],
       },
       {
         day: 6,
         location: "Etosha",
         desc: "Arrivée au parc national d'Etosha, le plus vaste et emblématique du pays, avec séjour à Ongava Lodge sur une réserve privée adjacente.",
         activities: ["Safari à la journée ou demi-journée (option)"],
+        images: [honeymonn1, honeymonn1, honeymonn1, honeymonn1],
       },
       {
         day: 7,
         location: "Etosha",
         desc: "Deuxième journée à Etosha, autour du célèbre pan (lac salé asséché) qui donne son nom au parc.",
         activities: ["Safari nocturne sur la réserve du lodge (option)"],
+        images: [honeymonn1, honeymonn1, honeymonn1, honeymonn1],
       },
       {
         day: 8,
@@ -104,12 +118,14 @@ export const circuitsData = [
           "Bushman Walk (option)",
           "Night Hide - observation des animaux nocturnes (option)",
         ],
+        images: [honeymonn1, honeymonn1, honeymonn1, honeymonn1],
       },
       {
         day: 9,
         location: "Windhoek",
         desc: "Retour du véhicule de location à l'aéroport international de Windhoek avant le vol retour.",
         activities: [],
+        images: [honeymonn1, honeymonn1, honeymonn1, honeymonn1],
       },
     ],
     itineraryDetails: [
@@ -178,6 +194,8 @@ export const circuitsData = [
       language: "Guide francophone à l'arrivée",
       groupSize: "2 personnes (voyage privatif)",
     },
+    donwnloadLink: "#",
+    images: [honeymonn1, honeymonn1, honeymonn1, honeymonn1],
   },
 
   {
@@ -235,6 +253,7 @@ export const circuitsData = [
         desc: "Accueil à l'aéroport international de Windhoek, prise en main du véhicule de location et briefing sur l'itinéraire par un guide francophone. Windhoek, fondée vers 1844 par Jonker Afrikaner, est la capitale de la Namibie depuis 1990.",
         activities: ["Windhoek Township Tour (option)"],
         distance: "49 km - 40 min",
+        images: [honeymonn1, honeymonn1, honeymonn1, honeymonn1],
       },
       {
         day: 2,
@@ -247,6 +266,7 @@ export const circuitsData = [
           "Quad dans les dunes (option)",
         ],
         distance: "257 km - 3h",
+        images: [honeymonn1, honeymonn1, honeymonn1, honeymonn1],
       },
       {
         day: 3,
@@ -257,6 +277,7 @@ export const circuitsData = [
           "Safari au coucher du soleil",
         ],
         distance: "339 km - 4h",
+        images: [honeymonn1, honeymonn1, honeymonn1, honeymonn1],
       },
       {
         day: 4,
@@ -266,6 +287,7 @@ export const circuitsData = [
           "Excursion guidée à Sossusvlei incluant un déjeuner dans les dunes",
         ],
         distance: "",
+        images: [honeymonn1, honeymonn1, honeymonn1, honeymonn1],
       },
       {
         day: 5,
@@ -275,6 +297,7 @@ export const circuitsData = [
           "Croisière en bateau à la recherche des dauphins et otaries",
         ],
         distance: "347 km - 4h40",
+        images: [honeymonn1, honeymonn1, honeymonn1, honeymonn1],
       },
       {
         day: 6,
@@ -284,6 +307,7 @@ export const circuitsData = [
           "Excursion Sandwich Harbour en 4x4 dans les dunes du Namib",
         ],
         distance: "",
+        images: [honeymonn1, honeymonn1, honeymonn1, honeymonn1],
       },
       {
         day: 7,
@@ -296,6 +320,7 @@ export const circuitsData = [
           "Balade en charrette (option)",
         ],
         distance: "158 km - 2h20",
+        images: [honeymonn1, honeymonn1, honeymonn1, honeymonn1],
       },
       {
         day: 8,
@@ -305,6 +330,7 @@ export const circuitsData = [
           "Scenic Drive dans le lit éphémère de la rivière AbaHuab (chance d'apercevoir les éléphants du désert)",
         ],
         distance: "227 km - 3h40",
+        images: [honeymonn1, honeymonn1, honeymonn1, honeymonn1],
       },
       {
         day: 9,
@@ -314,6 +340,7 @@ export const circuitsData = [
           "Journée complète de safari dans le parc national d'Etosha",
         ],
         distance: "309 km - 3h30",
+        images: [honeymonn1, honeymonn1, honeymonn1, honeymonn1],
       },
       {
         day: 10,
@@ -321,6 +348,7 @@ export const circuitsData = [
         desc: "Deuxième journée à l'Etosha Safari Lodge, perché sur une colline à 10 km de l'entrée Anderson Gate.",
         activities: [],
         distance: "",
+        images: [honeymonn1, honeymonn1, honeymonn1, honeymonn1],
       },
       {
         day: 11,
@@ -330,6 +358,7 @@ export const circuitsData = [
           "Safaris à la journée ou demi-journée dans le parc (option)",
         ],
         distance: "176 km - 4h",
+        images: [honeymonn1, honeymonn1, honeymonn1, honeymonn1],
       },
       {
         day: 12,
@@ -339,6 +368,7 @@ export const circuitsData = [
           "Suivi du rhinocéros blanc à pied (départ 6h30, durée 4h, réservation préalable indispensable)",
         ],
         distance: "321 km - 3h30",
+        images: [honeymonn1, honeymonn1, honeymonn1, honeymonn1],
       },
       {
         day: 13,
@@ -346,6 +376,7 @@ export const circuitsData = [
         desc: "Retour du véhicule de location chez le loueur à l'aéroport international de Windhoek.",
         activities: [],
         distance: "267 km - 3h",
+        images: [honeymonn1, honeymonn1, honeymonn1, honeymonn1],
       },
     ],
     itineraryDetails: [
@@ -447,6 +478,7 @@ export const circuitsData = [
       language: "Guide francophone à l'arrivée",
       groupSize: "2 personnes (voyage privatif)",
     },
+    donwnloadLink: "#",
   },
 
   {
@@ -494,6 +526,7 @@ export const circuitsData = [
         location: "Windhoek",
         desc: "Accueil à l'aéroport international de Windhoek, prise en main du véhicule de location et briefing sur l'itinéraire par un guide francophone. Séjour au Londiningi Guesthouse, tenu par Nathalie et Alexandre, réputé pour ses repas de gibier « à la Française ».",
         activities: ["Windhoek Township Tour (option)"],
+        images: [honeymonn1, honeymonn1, honeymonn1, honeymonn1],
       },
       {
         day: 2,
@@ -503,6 +536,7 @@ export const circuitsData = [
           "Excursions en 4x4 dans les dunes du Kalahari (option)",
           "Randonnées sur pistes balisées (option)",
         ],
+        images: [honeymonn1, honeymonn1, honeymonn1, honeymonn1],
       },
       {
         day: 3,
@@ -514,12 +548,14 @@ export const circuitsData = [
           "Vol en montgolfière à Sossusvlei (option)",
           "Vols panoramiques en avion léger (option)",
         ],
+        images: [honeymonn1, honeymonn1, honeymonn1, honeymonn1],
       },
       {
         day: 4,
         location: "Sesriem",
         desc: "Deuxième journée à Sossusvlei Lodge pour explorer les plus hautes dunes du monde.",
         activities: [],
+        images: [honeymonn1, honeymonn1, honeymonn1, honeymonn1],
       },
       {
         day: 5,
@@ -531,24 +567,28 @@ export const circuitsData = [
           "Sentiers de randonnée balisés (option)",
           "Excursion demi-journée à Sossusvlei (option)",
         ],
+        images: [honeymonn1, honeymonn1, honeymonn1, honeymonn1],
       },
       {
         day: 6,
         location: "Cape Cross",
         desc: "Route vers Cape Cross, sur la Skeleton Coast, abritant la plus grande colonie de reproduction d'otaries au monde (jusqu'à 210 000 individus en novembre-décembre). Séjour à Cape Cross Lodge.",
         activities: ["Seal Visit - visite de la réserve d'otaries (option)"],
+        images: [honeymonn1, honeymonn1, honeymonn1, honeymonn1],
       },
       {
         day: 7,
         location: "Cape Cross",
         desc: "Deuxième journée à Cape Cross Lodge, entre Skeleton Coast et Damaraland.",
         activities: ["Excursion au Messum Crater (option, ~5h minimum)"],
+        images: [honeymonn1, honeymonn1, honeymonn1, honeymonn1],
       },
       {
         day: 8,
         location: "Palmwag",
         desc: "Route vers Palmwag, perle du Damaraland, dont la concession abrite zèbres de montagne, girafes, oryx, springboks, koudous, éléphants du désert et rhinocéros noirs. Séjour à Palmwag Lodge.",
         activities: ["Excursion faune Damaraland en 4x4 découvert (option)"],
+        images: [honeymonn1, honeymonn1, honeymonn1, honeymonn1],
       },
       {
         day: 9,
@@ -557,6 +597,7 @@ export const circuitsData = [
         activities: [
           "Promenades guidées matin/après-midi (option, dès 12 ans)",
         ],
+        images: [honeymonn1, honeymonn1, honeymonn1, honeymonn1],
       },
       {
         day: 10,
@@ -565,6 +606,7 @@ export const circuitsData = [
         activities: [
           "Observations quotidiennes du lion, du léopard et du guépard, suivies d'un court safari (option)",
         ],
+        images: [honeymonn1, honeymonn1, honeymonn1, honeymonn1],
       },
       {
         day: 11,
@@ -574,12 +616,14 @@ export const circuitsData = [
           "Marche guidée (8h00-11h30, option)",
           "Nature drive (option)",
         ],
+        images: [honeymonn1, honeymonn1, honeymonn1, honeymonn1],
       },
       {
         day: 12,
         location: "Windhoek",
         desc: "Retour du véhicule de location à l'aéroport international de Windhoek avant le vol retour.",
         activities: [],
+        images: [honeymonn1, honeymonn1, honeymonn1, honeymonn1],
       },
     ],
     itineraryDetails: [
@@ -680,6 +724,7 @@ export const circuitsData = [
       language: "Guide francophone à l'arrivée",
       groupSize: "2 personnes (voyage privatif)",
     },
+    donwnloadLink: "#",
   },
 
   {
@@ -738,6 +783,12 @@ export const circuitsData = [
         activities: [
           "Léopard tracking en 4x4 découvert (collier émetteur, réussite non garantie)",
         ],
+        images: [
+          "/assets/images/circuits/sud-vers-nord/day1.webp",
+          "/assets/images/circuits/sud-vers-nord/day1.1.webp",
+          "/assets/images/circuits/sud-vers-nord/1.2.jpg",
+          "/assets/images/circuits/sud-vers-nord/day1.webp",
+        ],
       },
       {
         day: 2,
@@ -746,18 +797,36 @@ export const circuitsData = [
         activities: [
           "Game drive demi-journée ou de nuit (option, 650 N$ / 750 N$)",
         ],
+        images: [
+          "/assets/images/circuits/sud-vers-nord/1.3.jpg",
+          "/assets/images/circuits/sud-vers-nord/1.4.jpg",
+          "/assets/images/circuits/sud-vers-nord/1.5.jpg",
+          "/assets/images/circuits/sud-vers-nord/1.3.jpg",
+        ],
       },
       {
         day: 3,
         location: "Etosha",
         desc: "Séjour à Mondjila Safari Camp, à 32 km de la porte Anderson du parc, alternative abordable au sud d'Etosha. Safari au volant du véhicule de location.",
         activities: ["Safari guidé par un expert à la demi-journée"],
+        images: [
+          "/assets/images/circuits/sud-vers-nord/1.3.jpg",
+          "/assets/images/circuits/sud-vers-nord/1.4.jpg",
+          "/assets/images/circuits/sud-vers-nord/1.5.jpg",
+          "/assets/images/circuits/sud-vers-nord/1.3.jpg",
+        ],
       },
       {
         day: 4,
         location: "Etosha",
         desc: "Deuxième journée à Mondjila Safari Camp pour continuer l'exploration du parc national d'Etosha.",
         activities: [],
+        images: [
+          "/assets/images/circuits/sud-vers-nord/1.3.jpg",
+          "/assets/images/circuits/sud-vers-nord/1.4.jpg",
+          "/assets/images/circuits/sud-vers-nord/1.5.jpg",
+          "/assets/images/circuits/sud-vers-nord/1.3.jpg",
+        ],
       },
       {
         day: 5,
@@ -766,6 +835,12 @@ export const circuitsData = [
         activities: [
           "Damaraland faune Excursion en 4x4 découvert (option, ~8h)",
         ],
+        images: [
+          "/assets/images/circuits/sud-vers-nord/1.3.jpg",
+          "/assets/images/circuits/sud-vers-nord/1.4.jpg",
+          "/assets/images/circuits/sud-vers-nord/1.5.jpg",
+          "/assets/images/circuits/sud-vers-nord/1.3.jpg",
+        ],
       },
       {
         day: 6,
@@ -773,6 +848,12 @@ export const circuitsData = [
         desc: "Twyfelfontein, site archéologique classé au patrimoine mondial de l'UNESCO depuis 2007, avec environ 2000 gravures rupestres laissées par les premiers Bushmen. Séjour à Twyfelfontein Country Lodge, à 4 km des gravures.",
         activities: [
           "Scenic Drive dans le lit éphémère de la rivière AbaHuab (chance d'apercevoir les éléphants du désert)",
+        ],
+        images: [
+          "/assets/images/circuits/sud-vers-nord/1.3.jpg",
+          "/assets/images/circuits/sud-vers-nord/1.4.jpg",
+          "/assets/images/circuits/sud-vers-nord/1.5.jpg",
+          "/assets/images/circuits/sud-vers-nord/1.3.jpg",
         ],
       },
       {
@@ -783,12 +864,24 @@ export const circuitsData = [
           "Croisière en bateau à la recherche des dauphins et otaries",
           "Excursion Sandwich Harbour en 4x4 dans les dunes du Namib",
         ],
+        images: [
+          "/assets/images/circuits/sud-vers-nord/1.3.jpg",
+          "/assets/images/circuits/sud-vers-nord/1.4.jpg",
+          "/assets/images/circuits/sud-vers-nord/1.5.jpg",
+          "/assets/images/circuits/sud-vers-nord/1.3.jpg",
+        ],
       },
       {
         day: 8,
         location: "Swakopmund",
         desc: "Deuxième journée à l'Artemis Hotel Swakopmund, entre centre-ville historique et plage.",
         activities: [],
+        images: [
+          "/assets/images/circuits/sud-vers-nord/1.3.jpg",
+          "/assets/images/circuits/sud-vers-nord/1.4.jpg",
+          "/assets/images/circuits/sud-vers-nord/1.5.jpg",
+          "/assets/images/circuits/sud-vers-nord/1.3.jpg",
+        ],
       },
       {
         day: 9,
@@ -800,12 +893,24 @@ export const circuitsData = [
           "Vol en montgolfière à Sossusvlei (option)",
           "Vols panoramiques en avion léger (option)",
         ],
+        images: [
+          "/assets/images/circuits/sud-vers-nord/1.3.jpg",
+          "/assets/images/circuits/sud-vers-nord/1.4.jpg",
+          "/assets/images/circuits/sud-vers-nord/1.5.jpg",
+          "/assets/images/circuits/sud-vers-nord/1.3.jpg",
+        ],
       },
       {
         day: 10,
         location: "Sossusvlei",
         desc: "Deuxième journée au Mirage Desert Lodge, conçu dans un mélange de luxe et de nature avec vue sur le désert du Namib.",
         activities: [],
+        images: [
+          "/assets/images/circuits/sud-vers-nord/1.3.jpg",
+          "/assets/images/circuits/sud-vers-nord/1.4.jpg",
+          "/assets/images/circuits/sud-vers-nord/1.5.jpg",
+          "/assets/images/circuits/sud-vers-nord/1.3.jpg",
+        ],
       },
       {
         day: 11,
@@ -817,18 +922,36 @@ export const circuitsData = [
           "Promenades guidées avec les Bushmen",
           "Quad dans les dunes (option)",
         ],
+        images: [
+          "/assets/images/circuits/sud-vers-nord/1.3.jpg",
+          "/assets/images/circuits/sud-vers-nord/1.4.jpg",
+          "/assets/images/circuits/sud-vers-nord/1.5.jpg",
+          "/assets/images/circuits/sud-vers-nord/1.3.jpg",
+        ],
       },
       {
         day: 12,
         location: "Windhoek",
         desc: "Retour à Windhoek, capitale de la Namibie depuis 1990, fondée vers 1844 par Jonker Afrikaner. Séjour à l'Olive Grove Guest House, établissement haut de gamme proche du centre-ville.",
         activities: ["Windhoek Township Tour (option)"],
+        images: [
+          "/assets/images/circuits/sud-vers-nord/1.3.jpg",
+          "/assets/images/circuits/sud-vers-nord/1.4.jpg",
+          "/assets/images/circuits/sud-vers-nord/1.5.jpg",
+          "/assets/images/circuits/sud-vers-nord/1.3.jpg",
+        ],
       },
       {
         day: 13,
         location: "Windhoek",
         desc: "Retour du véhicule de location à l'aéroport international de Windhoek avant le vol retour.",
         activities: [],
+        images: [
+          "/assets/images/circuits/sud-vers-nord/1.3.jpg",
+          "/assets/images/circuits/sud-vers-nord/1.4.jpg",
+          "/assets/images/circuits/sud-vers-nord/1.5.jpg",
+          "/assets/images/circuits/sud-vers-nord/1.3.jpg",
+        ],
       },
     ],
     itineraryDetails: [
@@ -930,6 +1053,7 @@ export const circuitsData = [
       language: "Guide francophone à l'arrivée",
       groupSize: "2 personnes (voyage privatif)",
     },
+    donwnloadLink: "#",
   },
 
   {
@@ -982,6 +1106,7 @@ export const circuitsData = [
           "Découverte des activités de conservation de la fondation Na'ankuse",
         ],
         accommodation: "Naankuse Lodge - Pension complète",
+        images: [honeymonn1, honeymonn1, honeymonn1, honeymonn1],
       },
       {
         day: "3-4",
@@ -993,6 +1118,7 @@ export const circuitsData = [
         ],
         accommodation:
           "Wolwedans - Petit-déjeuner, déjeuner et dîner (incl. boissons et activités sélectionnées)",
+        images: [honeymonn1, honeymonn1, honeymonn1, honeymonn1],
       },
       {
         day: "5",
@@ -1005,6 +1131,7 @@ export const circuitsData = [
         ],
         accommodation:
           "Kulala Desert Lodge - Petit-déjeuner, déjeuner et dîner",
+        images: [honeymonn1, honeymonn1, honeymonn1, honeymonn1],
       },
       {
         day: "6-7",
@@ -1015,6 +1142,7 @@ export const circuitsData = [
         ],
         accommodation:
           "Swakopmund Guesthouse - Petit-déjeuner (déjeuner et dîner libres)",
+        images: [honeymonn1, honeymonn1, honeymonn1, honeymonn1],
       },
       {
         day: "8",
@@ -1026,6 +1154,7 @@ export const circuitsData = [
         ],
         accommodation:
           "Mowani Mountain Camp - Petit-déjeuner, déjeuner et dîner",
+        images: [honeymonn1, honeymonn1, honeymonn1, honeymonn1],
       },
       {
         day: "9-10",
@@ -1037,6 +1166,7 @@ export const circuitsData = [
           "Observation de rhinocéros blancs et noirs",
         ],
         accommodation: "Ongava Lodge - Tout compris",
+        images: [honeymonn1, honeymonn1, honeymonn1, honeymonn1],
       },
       {
         day: "11",
@@ -1045,6 +1175,7 @@ export const circuitsData = [
         activities: ["Safari panoramique à travers le parc national d'Etosha"],
         accommodation:
           "Mushara Bush Camp - Petit-déjeuner et dîner (déjeuner en cours de route)",
+        images: [honeymonn1, honeymonn1, honeymonn1, honeymonn1],
       },
       {
         day: "12",
@@ -1053,6 +1184,7 @@ export const circuitsData = [
         activities: ["Traque aux léopards dans la nature l'après-midi"],
         accommodation:
           "Okonjima Plain Camp - Petit-déjeuner, déjeuner et dîner",
+        images: [honeymonn1, honeymonn1, honeymonn1, honeymonn1],
       },
       {
         day: "13",
@@ -1060,6 +1192,7 @@ export const circuitsData = [
         desc: "Rencontre avec un guide du centre de recherche AfriCat pour un échange sur le rôle de la fondation. Retour à Windhoek avec suffisamment de temps pour le vol retour depuis l'aéroport international.",
         activities: ["Rencontre avec un guide du centre de recherche AfriCat"],
         accommodation: "Petit-déjeuner",
+        images: [honeymonn1, honeymonn1, honeymonn1, honeymonn1],
       },
     ],
     itineraryDetails: [
@@ -1139,6 +1272,7 @@ export const circuitsData = [
       language: "Guide francophone accompagnateur",
       groupSize: "2 personnes (voyage privatif, groupe possible)",
     },
+    donwnloadLink: "#",
   },
   {
     id: 6,
@@ -1182,6 +1316,7 @@ export const circuitsData = [
         location: "Okonjima",
         desc: "Départ de Windhoek vers la réserve privée d'Okonjima, sanctuaire dédié à la protection des grands félins namibiens et siège de la fondation AfriCat.",
         activities: ["Réserve de l'AfriCat Foundation"],
+        images: [honeymonn1, honeymonn1, honeymonn1, honeymonn1],
       },
       {
         day: "2-3",
@@ -1190,18 +1325,21 @@ export const circuitsData = [
         activities: [
           "Traversée libre du parc en 4x4, observation aux points d'eau",
         ],
+        images: [honeymonn1, honeymonn1, honeymonn1, honeymonn1],
       },
       {
         day: "4-5",
         location: "Grootfontein",
         desc: "Étape dans un havre discret niché dans le bush namibien à Fiume Bush Camp — une parenthèse de calme entre deux temps forts du voyage.",
         activities: [],
+        images: [honeymonn1, honeymonn1, honeymonn1, honeymonn1],
       },
       {
         day: 6,
         location: "Rundu",
         desc: "Nuit posée au bord du fleuve Kavango, frontalier avec l'Angola, à Hakusembe River Lodge.",
         activities: [],
+        images: [honeymonn1, honeymonn1, honeymonn1, honeymonn1],
       },
       {
         day: "7-8",
@@ -1214,12 +1352,14 @@ export const circuitsData = [
         location: "Kongola",
         desc: "Escale de luxe face au fleuve Kwando, dans l'une des régions les plus giboyeuses de Namibie, à Namushasha River Villa.",
         activities: [],
+        images: [honeymonn1, honeymonn1, honeymonn1, honeymonn1],
       },
       {
         day: 11,
         location: "Kasane, Botswana",
         desc: "Passage au Botswana, porte d'entrée du parc national de Chobe, célèbre pour ses troupeaux d'éléphants le long de la rivière. Séjour à River View Lodge.",
         activities: [],
+        images: [honeymonn1, honeymonn1, honeymonn1, honeymonn1],
       },
       {
         day: "12-13",
@@ -1228,12 +1368,14 @@ export const circuitsData = [
         activities: [
           "Survol en hélicoptère des chutes Victoria (~12-15 min, inclus)",
         ],
+        images: [honeymonn1, honeymonn1, honeymonn1, honeymonn1],
       },
       {
         day: "14-15",
         location: "Départ",
         desc: "Transfert final vers l'aéroport des chutes Victoria.",
         activities: [],
+        images: [honeymonn1, honeymonn1, honeymonn1, honeymonn1],
       },
     ],
     itineraryDetails: [
@@ -1333,5 +1475,7 @@ export const circuitsData = [
       language: "Guide francophone (briefing à l'arrivée)",
       groupSize: "2 personnes (voyage privatif)",
     },
+    donwnloadLink:
+      "/assets/circuits-doc/circuit-namibie-botswana-chutes-victoria.pdf",
   },
 ];

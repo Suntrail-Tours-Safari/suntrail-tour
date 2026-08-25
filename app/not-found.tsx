@@ -48,7 +48,7 @@ export default function NotFound() {
       />
 
       {/* Two‑column grid on md+ */}
-      <div className="relative z-10 mx-auto grid w-full  grid-cols-1 place-items-center gap-12 md:grid-cols-2">
+      <div className="relative z-10 mx-auto grid w-full  grid-cols-1 place-items-center gap-12 md:grid-cols-2 md:px-[200px]">
         {/* ─── Main content column – left aligned texts ─── */}
         <div className="flex w-full flex-col items-start text-left animate-[fade-in_0.7s_ease-out]">
           <p className="mb-6 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#BA6827]">

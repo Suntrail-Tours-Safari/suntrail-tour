@@ -219,8 +219,9 @@ export default async function CircuitDetailPage({ params }: CircuitPageProps) {
                 <span className="leading-none">Nous Contacter</span>
               </Link>
               <Link
-                href="#"
+                href={circuit.donwnloadLink}
                 className="mt-3 !inline-flex !w-full !max-w-none items-center justify-center gap-2 whitespace-nowrap rts-btn btn-primary leading-none"
+                target="_blank"
               >
                 <Download className="h-6 w-6 shrink-0" />
                 <span className="leading-none">Telecharger le circuit</span>
