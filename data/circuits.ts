@@ -228,7 +228,7 @@ export const circuitsData = [
       language: "Guide francophone à l'arrivée",
       groupSize: "2 personnes (voyage privatif)",
     },
-    donwnloadLink: "#",
+    donwnloadLink: "/assets/circuits-doc/Honeymoon Luxury..pdf",
     images: [honeymonn1, honeymonn1, honeymonn1, honeymonn1],
   },
 
@@ -571,7 +571,7 @@ export const circuitsData = [
       language: "Guide francophone à l'arrivée",
       groupSize: "2 personnes (voyage privatif)",
     },
-    donwnloadLink: "#",
+    donwnloadLink: "/assets/circuits-doc/classique .pdf",
   },
 
   {
@@ -871,7 +871,7 @@ export const circuitsData = [
       language: "Guide francophone à l'arrivée",
       groupSize: "2 personnes (voyage privatif)",
     },
-    donwnloadLink: "#",
+    donwnloadLink: "/assets/circuits-doc/Landscape.pdf",
   },
 
   {
@@ -1194,7 +1194,7 @@ export const circuitsData = [
       language: "Guide francophone à l'arrivée",
       groupSize: "2 personnes (voyage privatif)",
     },
-    donwnloadLink: "#",
+    donwnloadLink: "/assets/circuits-doc/Classique du nord vers le sud.pdf",
   },
 
   {
