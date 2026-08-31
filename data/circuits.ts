@@ -287,7 +287,12 @@ export const circuitsData = [
         desc: "Accueil à l'aéroport international de Windhoek, prise en main du véhicule de location et briefing sur l'itinéraire par un guide francophone. Windhoek, fondée vers 1844 par Jonker Afrikaner, est la capitale de la Namibie depuis 1990.",
         activities: ["Windhoek Township Tour (option)"],
         distance: "49 km - 40 min",
-        images: [honeymonn1, honeymonn1, honeymonn1, honeymonn1],
+        images: [
+          "/assets/images/circuits/sud-vers-nord/windhoek-1.avif",
+          "/assets/images/circuits/sud-vers-nord/windhoek-2.jpg",
+          "/assets/images/circuits/sud-vers-nord/windhoek-3.jfif",
+          "/assets/images/circuits/sud-vers-nord/windhoek-1.avif",
+        ],
       },
       {
         day: 2,
@@ -300,7 +305,12 @@ export const circuitsData = [
           "Quad dans les dunes (option)",
         ],
         distance: "257 km - 3h",
-        images: [honeymonn1, honeymonn1, honeymonn1, honeymonn1],
+        images: [
+          "/assets/images/circuits/sud-vers-nord/mariental-1.jpg",
+          "/assets/images/circuits/sud-vers-nord/mariental-2.webp",
+          "/assets/images/circuits/sud-vers-nord/mariental-3.jfif",
+          "/assets/images/circuits/sud-vers-nord/mariental-1.jpg",
+        ],
       },
       {
         day: 3,
@@ -311,7 +321,12 @@ export const circuitsData = [
           "Safari au coucher du soleil",
         ],
         distance: "339 km - 4h",
-        images: [honeymonn1, honeymonn1, honeymonn1, honeymonn1],
+        images: [
+          "/assets/images/circuits/nature/sesriem-1.webp",
+          "/assets/images/circuits/nature/sesriem-2.jpg",
+          "/assets/images/circuits/nature/sesriem-3.jfif",
+          "/assets/images/circuits/nature/sesriem-4.webp",
+        ],
       },
       {
         day: 4,
@@ -321,7 +336,12 @@ export const circuitsData = [
           "Excursion guidée à Sossusvlei incluant un déjeuner dans les dunes",
         ],
         distance: "",
-        images: [honeymonn1, honeymonn1, honeymonn1, honeymonn1],
+        images: [
+          "/assets/images/circuits/honeymoon-luxury/sossusvlei-1.avif",
+          "/assets/images/circuits/honeymoon-luxury/sossusvlei-1.webp",
+          "/assets/images/circuits/honeymoon-luxury/sossusvlei-3.jpg",
+          "/assets/images/circuits/honeymoon-luxury/safari-nocturne-3.jpg",
+        ],
       },
       {
         day: 5,
@@ -331,7 +351,12 @@ export const circuitsData = [
           "Croisière en bateau à la recherche des dauphins et otaries",
         ],
         distance: "347 km - 4h40",
-        images: [honeymonn1, honeymonn1, honeymonn1, honeymonn1],
+        images: [
+          "/assets/images/circuits/nature-et-conservation/croisiere-en-bateau-1.jpg",
+          "/assets/images/circuits/nature-et-conservation/croisiere-en-bateau-2.jpg",
+          "/assets/images/circuits/nature-et-conservation/croisiere-en-bateau-3.webp",
+          "/assets/images/circuits/nature-et-conservation/croisiere-en-bateau-4.jpg",
+        ],
       },
       {
         day: 6,
@@ -341,7 +366,12 @@ export const circuitsData = [
           "Excursion Sandwich Harbour en 4x4 dans les dunes du Namib",
         ],
         distance: "",
-        images: [honeymonn1, honeymonn1, honeymonn1, honeymonn1],
+        images: [
+          "/assets/images/circuits/honeymoon-luxury/sandwich-harbour-1.jpg",
+          "/assets/images/circuits/honeymoon-luxury/sandwich-harbour-2.jpg",
+          "/assets/images/circuits/honeymoon-luxury/sandwich-harbour-3.webp",
+          "/assets/images/circuits/honeymoon-luxury/sandwich-harbour-4.jpg",
+        ],
       },
       {
         day: 7,
@@ -354,7 +384,12 @@ export const circuitsData = [
           "Balade en charrette (option)",
         ],
         distance: "158 km - 2h20",
-        images: [honeymonn1, honeymonn1, honeymonn1, honeymonn1],
+        images: [
+          "/assets/images/circuits/classique-14-jours/spitzkoppe.jpg",
+          "/assets/images/circuits/classique-14-jours/spitzkoppe-1.webp",
+          "/assets/images/circuits/classique-14-jours/spitzkoppe-3.jfif",
+          "/assets/images/circuits/classique-14-jours/spitzkoppe-4.jfif",
+        ],
       },
       {
         day: 8,
@@ -364,7 +399,12 @@ export const circuitsData = [
           "Scenic Drive dans le lit éphémère de la rivière AbaHuab (chance d'apercevoir les éléphants du désert)",
         ],
         distance: "227 km - 3h40",
-        images: [honeymonn1, honeymonn1, honeymonn1, honeymonn1],
+        images: [
+          "/assets/images/circuits/honeymoon-luxury/twyfelfontein-1.jpg",
+          "/assets/images/circuits/honeymoon-luxury/twyfelfontein-2.webp",
+          "/assets/images/circuits/honeymoon-luxury/twyfelfontein-3.jpg",
+          "/assets/images/circuits/honeymoon-luxury/twyfelfontein-4.jpg",
+        ],
       },
       {
         day: 9,
@@ -374,7 +414,12 @@ export const circuitsData = [
           "Journée complète de safari dans le parc national d'Etosha",
         ],
         distance: "309 km - 3h30",
-        images: [honeymonn1, honeymonn1, honeymonn1, honeymonn1],
+        images: [
+          "/assets/images/circuits/nature-et-conservation/etosha-1.webp",
+          "/assets/images/circuits/nature-et-conservation/etosha-2.jpg",
+          "/assets/images/circuits/nature-et-conservation/etosha-3.jpg",
+          "/assets/images/circuits/nature-et-conservation/etosha-4.jpeg",
+        ],
       },
       {
         day: 10,
@@ -382,7 +427,12 @@ export const circuitsData = [
         desc: "Deuxième journée à l'Etosha Safari Lodge, perché sur une colline à 10 km de l'entrée Anderson Gate.",
         activities: [],
         distance: "",
-        images: [honeymonn1, honeymonn1, honeymonn1, honeymonn1],
+        images: [
+          "/assets/images/circuits/nature-et-conservation/etosha-1.webp",
+          "/assets/images/circuits/nature-et-conservation/etosha-2.jpg",
+          "/assets/images/circuits/nature-et-conservation/etosha-3.jpg",
+          "/assets/images/circuits/nature-et-conservation/etosha-4.jpeg",
+        ],
       },
       {
         day: 11,
@@ -392,7 +442,12 @@ export const circuitsData = [
           "Safaris à la journée ou demi-journée dans le parc (option)",
         ],
         distance: "176 km - 4h",
-        images: [honeymonn1, honeymonn1, honeymonn1, honeymonn1],
+        images: [
+          "/assets/images/circuits/nature-et-conservation/etosha-1.webp",
+          "/assets/images/circuits/nature-et-conservation/etosha-2.jpg",
+          "/assets/images/circuits/nature-et-conservation/etosha-3.jpg",
+          "/assets/images/circuits/nature-et-conservation/etosha-4.jpeg",
+        ],
       },
       {
         day: 12,
@@ -402,7 +457,12 @@ export const circuitsData = [
           "Suivi du rhinocéros blanc à pied (départ 6h30, durée 4h, réservation préalable indispensable)",
         ],
         distance: "321 km - 3h30",
-        images: [honeymonn1, honeymonn1, honeymonn1, honeymonn1],
+        images: [
+          "/assets/images/circuits/nature/waterberg.jfif",
+          "/assets/images/circuits/nature/waterberg-1.jfif",
+          "/assets/images/circuits/nature/waterberg-2.jpg",
+          "/assets/images/circuits/nature/waterberg.jfif",
+        ],
       },
       {
         day: 13,
@@ -559,7 +619,12 @@ export const circuitsData = [
         location: "Windhoek",
         desc: "Accueil à l'aéroport international de Windhoek, prise en main du véhicule de location et briefing sur l'itinéraire par un guide francophone. Séjour au Londiningi Guesthouse, tenu par Nathalie et Alexandre, réputé pour ses repas de gibier « à la Française ».",
         activities: ["Windhoek Township Tour (option)"],
-        images: [honeymonn1, honeymonn1, honeymonn1, honeymonn1],
+        images: [
+          "/assets/images/circuits/sud-vers-nord/windhoek-1.avif",
+          "/assets/images/circuits/sud-vers-nord/windhoek-2.jpg",
+          "/assets/images/circuits/sud-vers-nord/windhoek-3.jfif",
+          "/assets/images/circuits/sud-vers-nord/windhoek-1.avif",
+        ],
       },
       {
         day: 2,
@@ -569,7 +634,12 @@ export const circuitsData = [
           "Excursions en 4x4 dans les dunes du Kalahari (option)",
           "Randonnées sur pistes balisées (option)",
         ],
-        images: [honeymonn1, honeymonn1, honeymonn1, honeymonn1],
+        images: [
+          "/assets/images/circuits/sud-vers-nord/mariental-1.jpg",
+          "/assets/images/circuits/sud-vers-nord/mariental-2.webp",
+          "/assets/images/circuits/sud-vers-nord/mariental-3.jfif",
+          "/assets/images/circuits/sud-vers-nord/mariental-1.jpg",
+        ],
       },
       {
         day: 3,
@@ -581,14 +651,24 @@ export const circuitsData = [
           "Vol en montgolfière à Sossusvlei (option)",
           "Vols panoramiques en avion léger (option)",
         ],
-        images: [honeymonn1, honeymonn1, honeymonn1, honeymonn1],
+        images: [
+          "/assets/images/circuits/honeymoon-luxury/sossusvlei-1.avif",
+          "/assets/images/circuits/honeymoon-luxury/sossusvlei-1.webp",
+          "/assets/images/circuits/honeymoon-luxury/sossusvlei-3.jpg",
+          "/assets/images/circuits/honeymoon-luxury/safari-nocturne-3.jpg",
+        ],
       },
       {
         day: 4,
         location: "Sesriem",
         desc: "Deuxième journée à Sossusvlei Lodge pour explorer les plus hautes dunes du monde.",
         activities: [],
-        images: [honeymonn1, honeymonn1, honeymonn1, honeymonn1],
+        images: [
+          "/assets/images/circuits/nature/sesriem-1.webp",
+          "/assets/images/circuits/nature/sesriem-2.jpg",
+          "/assets/images/circuits/nature/sesriem-3.jfif",
+          "/assets/images/circuits/nature/sesriem-4.webp",
+        ],
       },
       {
         day: 5,
@@ -600,28 +680,48 @@ export const circuitsData = [
           "Sentiers de randonnée balisés (option)",
           "Excursion demi-journée à Sossusvlei (option)",
         ],
-        images: [honeymonn1, honeymonn1, honeymonn1, honeymonn1],
+        images: [
+          "/assets/images/circuits/honeymoon-luxury/sesriem-1.webp",
+          "/assets/images/circuits/honeymoon-luxury/sesriem-2.jpg",
+          "/assets/images/circuits/honeymoon-luxury/sesriem-3.jfif",
+          "/assets/images/circuits/honeymoon-luxury/sesriem-4.webp",
+        ],
       },
       {
         day: 6,
         location: "Cape Cross",
         desc: "Route vers Cape Cross, sur la Skeleton Coast, abritant la plus grande colonie de reproduction d'otaries au monde (jusqu'à 210 000 individus en novembre-décembre). Séjour à Cape Cross Lodge.",
         activities: ["Seal Visit - visite de la réserve d'otaries (option)"],
-        images: [honeymonn1, honeymonn1, honeymonn1, honeymonn1],
+        images: [
+          "/assets/images/circuits/nature/messum-crater.jfif",
+          "/assets/images/circuits/nature/messum-crater-1.jfif",
+          "/assets/images/circuits/nature/messum-crater-2.jfif",
+          "/assets/images/circuits/nature/messum-crater.jfif",
+        ],
       },
       {
         day: 7,
         location: "Cape Cross",
         desc: "Deuxième journée à Cape Cross Lodge, entre Skeleton Coast et Damaraland.",
         activities: ["Excursion au Messum Crater (option, ~5h minimum)"],
-        images: [honeymonn1, honeymonn1, honeymonn1, honeymonn1],
+        images: [
+          "/assets/images/circuits/nature/messum-crater.jfif",
+          "/assets/images/circuits/nature/messum-crater-1.jfif",
+          "/assets/images/circuits/nature/messum-crater-2.jfif",
+          "/assets/images/circuits/nature/messum-crater.jfif",
+        ],
       },
       {
         day: 8,
         location: "Palmwag",
         desc: "Route vers Palmwag, perle du Damaraland, dont la concession abrite zèbres de montagne, girafes, oryx, springboks, koudous, éléphants du désert et rhinocéros noirs. Séjour à Palmwag Lodge.",
         activities: ["Excursion faune Damaraland en 4x4 découvert (option)"],
-        images: [honeymonn1, honeymonn1, honeymonn1, honeymonn1],
+        images: [
+          "/assets/images/circuits/nature-et-conservation/damaraland-1.jpg",
+          "/assets/images/circuits/nature-et-conservation/damaraland-2.jpg",
+          "/assets/images/circuits/nature-et-conservation/damaraland-3.jpg",
+          "/assets/images/circuits/nature-et-conservation/damaraland-4.jpg",
+        ],
       },
       {
         day: 9,
@@ -630,7 +730,12 @@ export const circuitsData = [
         activities: [
           "Promenades guidées matin/après-midi (option, dès 12 ans)",
         ],
-        images: [honeymonn1, honeymonn1, honeymonn1, honeymonn1],
+        images: [
+          "/assets/images/circuits/nature/damaraland.webp",
+          "/assets/images/circuits/nature/palmwag-lodge-1.jfif",
+          "/assets/images/circuits/nature-et-conservation/damaraland-3.jpg",
+          "/assets/images/circuits/nature/palmwag-lodge-2.jfif",
+        ],
       },
       {
         day: 10,
@@ -639,7 +744,12 @@ export const circuitsData = [
         activities: [
           "Observations quotidiennes du lion, du léopard et du guépard, suivies d'un court safari (option)",
         ],
-        images: [honeymonn1, honeymonn1, honeymonn1, honeymonn1],
+        images: [
+          "/assets/images/circuits/sud-vers-nord/day1.webp",
+          "/assets/images/circuits/sud-vers-nord/day1.1.webp",
+          "/assets/images/circuits/sud-vers-nord/1.2.jpg",
+          "/assets/images/circuits/sud-vers-nord/day1.webp",
+        ],
       },
       {
         day: 11,
@@ -649,7 +759,12 @@ export const circuitsData = [
           "Marche guidée (8h00-11h30, option)",
           "Nature drive (option)",
         ],
-        images: [honeymonn1, honeymonn1, honeymonn1, honeymonn1],
+        images: [
+          "/assets/images/circuits/nature/waterberg.jfif",
+          "/assets/images/circuits/nature/waterberg-1.jfif",
+          "/assets/images/circuits/nature/waterberg-2.jpg",
+          "/assets/images/circuits/nature/waterberg.jfif",
+        ],
       },
       {
         day: 12,
@@ -1132,7 +1247,12 @@ export const circuitsData = [
           "Découverte des activités de conservation de la fondation Na'ankuse",
         ],
         accommodation: "Naankuse Lodge - Pension complète",
-        images: [honeymonn1, honeymonn1, honeymonn1, honeymonn1],
+        images: [
+          "/assets/images/circuits/nature-et-conservation/j-1.jfif",
+          "/assets/images/circuits/nature-et-conservation/j-1-1.webp",
+          "/assets/images/circuits/nature-et-conservation/j-1-2.jpg",
+          "/assets/images/circuits/nature-et-conservation/j-1.jfif",
+        ],
       },
       {
         day: "3-4",
@@ -1144,7 +1264,12 @@ export const circuitsData = [
         ],
         accommodation:
           "Wolwedans - Petit-déjeuner, déjeuner et dîner (incl. boissons et activités sélectionnées)",
-        images: [honeymonn1, honeymonn1, honeymonn1, honeymonn1],
+        images: [
+          "/assets/images/circuits/nature-et-conservation/namibrand-1.jpg",
+          "/assets/images/circuits/nature-et-conservation/namibrand-2.jfif",
+          "/assets/images/circuits/nature-et-conservation/namibrand-3.webp",
+          "/assets/images/circuits/nature-et-conservation/namibrand-4.jfif",
+        ],
       },
       {
         day: "5",
@@ -1157,7 +1282,12 @@ export const circuitsData = [
         ],
         accommodation:
           "Kulala Desert Lodge - Petit-déjeuner, déjeuner et dîner",
-        images: [honeymonn1, honeymonn1, honeymonn1, honeymonn1],
+        images: [
+          "/assets/images/circuits/nature-et-conservation/sossusvlei-1.avif",
+          "/assets/images/circuits/nature-et-conservation/sossusvlei-1.webp",
+          "/assets/images/circuits/nature-et-conservation/sossusvlei-3.jpg",
+          "/assets/images/circuits/nature-et-conservation/sossusvlei-1.avif",
+        ],
       },
       {
         day: "6-7",
@@ -1168,7 +1298,12 @@ export const circuitsData = [
         ],
         accommodation:
           "Swakopmund Guesthouse - Petit-déjeuner (déjeuner et dîner libres)",
-        images: [honeymonn1, honeymonn1, honeymonn1, honeymonn1],
+        images: [
+          "/assets/images/circuits/nature-et-conservation/croisiere-en-bateau-1.jpg",
+          "/assets/images/circuits/nature-et-conservation/croisiere-en-bateau-2.jpg",
+          "/assets/images/circuits/nature-et-conservation/croisiere-en-bateau-3.webp",
+          "/assets/images/circuits/nature-et-conservation/croisiere-en-bateau-4.jpg",
+        ],
       },
       {
         day: "8",
@@ -1180,7 +1315,12 @@ export const circuitsData = [
         ],
         accommodation:
           "Mowani Mountain Camp - Petit-déjeuner, déjeuner et dîner",
-        images: [honeymonn1, honeymonn1, honeymonn1, honeymonn1],
+        images: [
+          "/assets/images/circuits/nature-et-conservation/damaraland-1.jpg",
+          "/assets/images/circuits/nature-et-conservation/damaraland-2.jpg",
+          "/assets/images/circuits/nature-et-conservation/damaraland-3.jpg",
+          "/assets/images/circuits/nature-et-conservation/damaraland-4.jpg",
+        ],
       },
       {
         day: "9-10",
@@ -1192,7 +1332,12 @@ export const circuitsData = [
           "Observation de rhinocéros blancs et noirs",
         ],
         accommodation: "Ongava Lodge - Tout compris",
-        images: [honeymonn1, honeymonn1, honeymonn1, honeymonn1],
+        images: [
+          "/assets/images/circuits/nature-et-conservation/etosha-1.webp",
+          "/assets/images/circuits/nature-et-conservation/etosha-2.jpg",
+          "/assets/images/circuits/nature-et-conservation/etosha-3.jpg",
+          "/assets/images/circuits/nature-et-conservation/etosha-4.jpeg",
+        ],
       },
       {
         day: "11",
@@ -1201,7 +1346,12 @@ export const circuitsData = [
         activities: ["Safari panoramique à travers le parc national d'Etosha"],
         accommodation:
           "Mushara Bush Camp - Petit-déjeuner et dîner (déjeuner en cours de route)",
-        images: [honeymonn1, honeymonn1, honeymonn1, honeymonn1],
+        images: [
+          "/assets/images/circuits/nature-et-conservation/etosha-1.webp",
+          "/assets/images/circuits/nature-et-conservation/etosha-2.jpg",
+          "/assets/images/circuits/nature-et-conservation/etosha-3.jpg",
+          "/assets/images/circuits/nature-et-conservation/etosha-4.jpeg",
+        ],
       },
       {
         day: "12",
@@ -1210,7 +1360,12 @@ export const circuitsData = [
         activities: ["Traque aux léopards dans la nature l'après-midi"],
         accommodation:
           "Okonjima Plain Camp - Petit-déjeuner, déjeuner et dîner",
-        images: [honeymonn1, honeymonn1, honeymonn1, honeymonn1],
+        images: [
+          "/assets/images/circuits/sud-vers-nord/day1.webp",
+          "/assets/images/circuits/sud-vers-nord/day1.1.webp",
+          "/assets/images/circuits/sud-vers-nord/1.2.jpg",
+          "/assets/images/circuits/sud-vers-nord/day1.webp",
+        ],
       },
       {
         day: "13",
