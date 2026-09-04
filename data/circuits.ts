@@ -1472,7 +1472,8 @@ export const circuitsData = [
     ],
     duration: "15 days",
     price: "Sur devis",
-    image: "/images/namibie-botswana-chutes-victoria.jpg",
+    image:
+      "/assets/images/circuits/namibie-botswana-victoria/victoria-falls-1.jpg",
     inclus: [
       "Accueil et briefing d'arrivée à Windhoek, adapté à l'itinéraire",
       "Location du véhicule 4x4 Toyota Fortuner (automatique ou manuelle), conduite libre",
