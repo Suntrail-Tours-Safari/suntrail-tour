@@ -10,9 +10,9 @@ import PageChrome from "@/components/layout/PageChrome";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.suntrailtours.com"),
-  title: "Suntrail Tours & Safaris | Voyages sur mesure en Afrique",
+  title: "Safari en Namibie avec guide francophone | Suntrail Tours & Safaris",
   description:
-    "Suntrail Tours & Safaris organise des voyages privés sur mesure en Namibie, Botswana, Mozambique, Rwanda, Zimbabwe et Zambie. Safaris, circuits guidés, autotours — découvrez l'Afrique dans toute sa splendeur.",
+    "Agence locale basée à Windhoek. Voyages sur mesure en Namibie, au Botswana et aux chutes Victoria, avec guides francophones et conseillers qui vous répondent en français.",
   keywords: [
     "safari Namibie",
     "voyage Botswana",
@@ -99,7 +99,11 @@ export default function RootLayout({
   return (
     <html lang="fr">
       <head>
-        <link rel="shortcut icon" type="image/x-icon" href="/assets/images/favicon.ico" />
+        <link
+          rel="shortcut icon"
+          type="image/x-icon"
+          href="/assets/images/favicon.ico"
+        />
         <link rel="stylesheet" href="/assets/css/plugins/swiper.min.css" />
         <link rel="stylesheet" href="/assets/fonts/custom-font.css" />
         <link rel="stylesheet" href="/assets/css/plugins/magnific-popup.css" />
@@ -112,7 +116,9 @@ export default function RootLayout({
         <link rel="stylesheet" href="/assets/css/style.css" />
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(travelAgencySchema) }}
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(travelAgencySchema),
+          }}
         />
       </head>
       <body className="carcamping" suppressHydrationWarning>
