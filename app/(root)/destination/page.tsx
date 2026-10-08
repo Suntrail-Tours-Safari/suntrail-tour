@@ -219,20 +219,11 @@ export default function DestinationPage() {
         </div>
         <div className="absolute inset-0 bg-gradient-to-r from-black/90 via-black/60 to-black/20" />
         <div className="absolute inset-0 bg-gradient-to-b from-black/45 via-transparent to-black/80" />
-        <div className="container-x relative">
-          <div className="pt-20">
-            <Link
-              href="/"
-              className="flex items-center gap-2 text-xs uppercase tracking-[0.25em] text-gold transition hover:text-ivory"
-            >
-              <span aria-hidden="true" className="opacity-60">
-                &larr;
-              </span>
-              Accueil
-            </Link>
-          </div>
-          <p className="eyebrow mt-6 text-gold">Nos destinations</p>
-          <h1 className="mt-3 max-w-4xl font-serif text-5xl leading-[0.95] tracking-tight sm:text-7xl lg:text-8xl text-white">
+        <div className="container-x relative pt-20 lg:pt-32">
+          <span className="inline-flex text-sm font-semibold uppercase tracking-[0.22em] text-[#F0C36A]">
+            Nos destinations
+          </span>
+          <h1 className="max-w-4xl font-serif text-5xl leading-[0.95] tracking-tight sm:text-7xl lg:text-8xl text-white">
             L'Afrique <br />
             en six chapitres.
           </h1>

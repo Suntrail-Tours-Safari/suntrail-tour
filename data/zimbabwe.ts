@@ -266,7 +266,7 @@ export const accommodations = [
   {
     title: "Somalisa Camp",
     subtitle: "Somalisa Camp — African Bush Camps",
-    location: "Hwange National Park",
+    location: "Parc National de Hwange",
     category: "Camp sous les étoiles",
     rating: 4.8,
     reviewCount: 178,
@@ -300,7 +300,7 @@ export const accommodations = [
   {
     title: "Rhino Safari Lodge",
     subtitle: "Rhino Safari Lodge",
-    location: "Lac Kariba · Matusadona National Park",
+    location: "Lac Kariba · Parc National de Matusadona",
     category: "Lodge safari",
     rating: 4.8,
     reviewCount: 194,
@@ -317,7 +317,7 @@ export const accommodations = [
   {
     title: "Kanga Camp",
     subtitle: "Kanga Camp — Mana Pools",
-    location: "Mana Pools National Park",
+    location: "Parc National de Mana Pools",
     category: "Camp de safari de luxe",
     rating: 4.9,
     reviewCount: 165,
@@ -334,7 +334,7 @@ export const accommodations = [
   {
     title: "Nyamatusi Camp",
     subtitle: "Nyamatusi Camp",
-    location: "Mana Pools National Park",
+    location: "Parc National de Mana Pools",
     category: "Camp de luxe",
     rating: 4.9,
     reviewCount: 152,
