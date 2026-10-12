@@ -89,10 +89,14 @@
     .image-area{
         position: relative;
         z-index: 1;
+        height: 400px;
+        overflow: hidden;
         a{
             position: relative;
             z-index: 1;
             display: block;
+            width: 100%;
+            height: 100%;
             &::after{
                 content: '';
                 position: absolute;
@@ -102,6 +106,13 @@
                 left: 0;
                 background: linear-gradient(180deg, rgba(0, 0, 0, 0) 27.58%, #000000 100%);
                 z-index: 1;
+            }
+            img{
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                object-position: center;
+                display: block;
             }
         }
     }

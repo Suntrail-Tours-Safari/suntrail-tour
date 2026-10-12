@@ -1335,38 +1335,96 @@
     },
     odoMeter: function () {
       $(document).ready(function () {
+        function whenOdometerReady(callback) {
+          if (typeof window.Odometer === "function") {
+            callback();
+            return;
+          }
+          var tries = 0;
+          var timer = setInterval(function () {
+            tries += 1;
+            if (typeof window.Odometer === "function" || tries > 40) {
+              clearInterval(timer);
+              if (typeof window.Odometer === "function") {
+                callback();
+              }
+            }
+          }, 50);
+        }
+
         function isInViewport(element) {
           const rect = element.getBoundingClientRect();
-          return (
-            rect.top >= 0 &&
-            rect.bottom <=
-              (window.innerHeight || document.documentElement.clientHeight)
-          );
+          const viewHeight =
+            window.innerHeight || document.documentElement.clientHeight;
+          return rect.top < viewHeight && rect.bottom > 0;
+        }
+
+        function ensureOdometer(element) {
+          if (element.odometer) {
+            return element.odometer;
+          }
+          return new window.Odometer({
+            el: element,
+            value: 0,
+            format: "d",
+            duration: 2000,
+          });
         }
 
         function triggerOdometer(element) {
           const $element = $(element);
-          if (!$element.hasClass("odometer-triggered")) {
-            const countNumber = $element.attr("data-count");
-            $element.html(countNumber);
-            $element.addClass("odometer-triggered"); // Add a class to prevent re-triggering
+          if ($element.hasClass("odometer-triggered")) {
+            return;
           }
+          const countNumber = $element.attr("data-count");
+          if (countNumber == null || countNumber === "") {
+            return;
+          }
+          $element.addClass("odometer-triggered");
+          ensureOdometer(element);
+          window.setTimeout(function () {
+            if (element.odometer) {
+              element.odometer.update(countNumber);
+            } else {
+              $element.text(countNumber);
+            }
+          }, 80);
         }
 
         function handleOdometer() {
-          $(".odometer").each(function () {
+          $(".odometer[data-count]").each(function () {
             if (isInViewport(this)) {
               triggerOdometer(this);
             }
           });
         }
 
-        // Check on page load
-        handleOdometer();
+        whenOdometerReady(function () {
+          $(".odometer[data-count]").each(function () {
+            ensureOdometer(this);
+          });
 
-        // Check on scroll
-        $(window).on("scroll", function () {
+          if ("IntersectionObserver" in window) {
+            var observer = new IntersectionObserver(
+              function (entries) {
+                entries.forEach(function (entry) {
+                  if (entry.isIntersecting) {
+                    triggerOdometer(entry.target);
+                    observer.unobserve(entry.target);
+                  }
+                });
+              },
+              { threshold: 0.25, rootMargin: "0px 0px -8% 0px" }
+            );
+            document
+              .querySelectorAll(".odometer[data-count]")
+              .forEach(function (el) {
+                observer.observe(el);
+              });
+          }
+
           handleOdometer();
+          $(window).on("scroll resize", handleOdometer);
         });
       });
     },
