@@ -1,13 +1,11 @@
-﻿/** @type {import('next').NextConfig} */
+﻿import createNextIntlPlugin from "next-intl/plugin";
+
+/** @type {import('next').NextConfig} */
 const nextConfig = {
   poweredByHeader: false,
   async redirects() {
     return [
-      {
-        source: "/contact.html",
-        destination: "/contact",
-        permanent: true,
-      },
+      { source: "/contact.html", destination: "/contact", permanent: true },
       {
         source: "/demande-devis.html",
         destination: "/demande-devis",
@@ -42,4 +40,5 @@ const nextConfig = {
   },
 };
 
-module.exports = nextConfig;
+const withNextIntl = createNextIntlPlugin();
+export default withNextIntl(nextConfig);

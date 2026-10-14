@@ -1,12 +1,15 @@
 import type { Metadata } from "next";
 // @ts-ignore
-import "./globals.css";
+import "../globals.css";
 import Header from "@/components/layout/Header";
 import ChunkLoadRecovery from "@/components/layout/ChunkLoadRecovery";
 import LegacyBackgrounds from "@/components/layout/LegacyBackgrounds";
 import LegacyScripts from "@/components/layout/LegacyScripts";
 import LegacyFaqAccordions from "@/components/layout/LegacyFaqAccordions";
 import PageChrome from "@/components/layout/PageChrome";
+import { hasLocale, NextIntlClientProvider } from "next-intl";
+import { routing } from "@/i18n/routing";
+import notFound from "./not-found";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.suntrailtours.com"),
@@ -91,13 +94,22 @@ const travelAgencySchema = {
   },
 };
 
-export default function RootLayout({
+export function generateStaticParams() {
+  return routing.locales.map((locale) => ({ locale }));
+}
+
+export default async function LocaleLayout({
   children,
+  params,
 }: Readonly<{
   children: React.ReactNode;
+  params: Promise<{ locale: string }>;
 }>) {
+  const { locale } = await params;
+  if (!hasLocale(routing.locales, locale)) notFound();
+
   return (
-    <html lang="fr">
+    <html lang={locale}>
       <head>
         <link
           rel="shortcut icon"
@@ -122,13 +134,15 @@ export default function RootLayout({
         />
       </head>
       <body className="carcamping" suppressHydrationWarning>
-        <ChunkLoadRecovery />
-        <LegacyFaqAccordions />
-        <Header />
-        {children}
-        <LegacyBackgrounds />
-        <PageChrome />
-        <LegacyScripts />
+        <NextIntlClientProvider>
+          <ChunkLoadRecovery />
+          <LegacyFaqAccordions />
+          <Header />
+          {children}
+          <LegacyBackgrounds />
+          <PageChrome />
+          <LegacyScripts />
+        </NextIntlClientProvider>
       </body>
     </html>
   );
