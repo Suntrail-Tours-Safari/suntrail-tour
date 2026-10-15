@@ -6,6 +6,7 @@ export const routing = defineRouting({
   defaultLocale: "fr",
 
   localePrefix: "always",
+  localeDetection: false,
 
   pathnames: {
     "/": "/",
@@ -13,6 +14,10 @@ export const routing = defineRouting({
     "/blog": {
       fr: "/blog",
       en: "/blog",
+    },
+    "/contact": {
+      fr: "/contact",
+      en: "/contact",
     },
   },
 });
