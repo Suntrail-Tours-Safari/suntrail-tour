@@ -13,11 +13,13 @@ import ContactForm from "@/components/forms/ContactForm";
 import Footer1 from "@/components/layout/Footer1";
 import { getTranslations } from "next-intl/server";
 
-export const metadata: Metadata = {
-  title: "Contact | Suntrail Tours & Safaris",
-  description:
-    "Contactez Suntrail Tours & Safaris, agence locale basee a Windhoek, pour preparer votre voyage sur mesure en Afrique australe.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations("Contact");
+  return {
+    title: `${t("breadcrumbContact")} | Suntrail Tours & Safaris`,
+    description: t("intro"),
+  };
+}
 
 const contactItems = [
   {

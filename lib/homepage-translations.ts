@@ -151,6 +151,13 @@ const sortedTranslations = [...translations].sort(
   ([sourceA], [sourceB]) => sourceB.length - sourceA.length,
 );
 const translationKeys = new Map(sortedTranslations);
+const englishPathRewrites = [
+  ["/engagements/notre-equipe", "/our-team"],
+  ["/engagements/notre-agence", "/our-agency"],
+  ["/engagements/a-propos", "/about"],
+  ["/demande-devis", "/request-a-quote"],
+  ["/circuits", "/tours"],
+] as const;
 const escapeRegExp = (value: string) =>
   value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 const sourcePattern = new RegExp(
@@ -175,10 +182,22 @@ export function translateHomepageMarkup(markup: string, locale: string) {
 
   if (locale !== "fr" && locale !== "en") return translatedMarkup;
 
+  const withEnglishPaths =
+    locale === "en"
+      ? englishPathRewrites.reduce(
+          (result, [frenchPath, englishPath]) =>
+            result.replace(
+              new RegExp(`href="${escapeRegExp(frenchPath)}(?=/|\")`, "g"),
+              `href="${englishPath}`,
+            ),
+          translatedMarkup,
+        )
+      : translatedMarkup;
+
   return Object.entries(inspirationSlugs).reduce((result, [id, slugs]) => {
     const localizedSlug = slugs[locale as SiteLocale];
     return result
       .replaceAll(`/inspirations/${slugs.fr}`, `/inspirations/${localizedSlug}`)
       .replaceAll(`/inspirations/${id}`, `/inspirations/${localizedSlug}`);
-  }, translatedMarkup);
+  }, withEnglishPaths);
 }

@@ -11,11 +11,24 @@ import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { notFound } from "next/navigation";
 import { routing } from "@/i18n/routing";
 
-export const metadata: Metadata = {
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const isEnglish = locale === "en";
+  const title = isEnglish
+    ? "Namibia Safaris & Tailor-Made Tours | Suntrail Tours & Safaris"
+    : "Safari en Namibie avec guide francophone | Suntrail Tours & Safaris";
+  const description = isEnglish
+    ? "A local travel agency based in Windhoek, creating tailor-made journeys in Namibia, Botswana and Southern Africa with expert local guides."
+    : "Agence locale basée à Windhoek. Voyages sur mesure en Namibie, au Botswana et aux chutes Victoria, avec guides francophones et conseillers qui vous répondent en français.";
+
+  return {
   metadataBase: new URL("https://www.suntrailtours.com"),
-  title: "Safari en Namibie avec guide francophone | Suntrail Tours & Safaris",
-  description:
-    "Agence locale basée à Windhoek. Voyages sur mesure en Namibie, au Botswana et aux chutes Victoria, avec guides francophones et conseillers qui vous répondent en français.",
+  title,
+  description,
   keywords: [
     "safari Namibie",
     "voyage Botswana",
@@ -35,30 +48,29 @@ export const metadata: Metadata = {
     follow: true,
   },
   alternates: {
-    canonical: "https://www.suntrailtours.com/fr/",
+    canonical: `https://www.suntrailtours.com/${locale}/`,
   },
   openGraph: {
     type: "website",
-    title: "Suntrail Tours & Safaris | Voyages Privés en Afrique Australe",
-    description:
-      "Safaris et voyages sur mesure en Namibie, Botswana, Rwanda, Zimbabwe, Zambie & Mozambique. Une expertise locale pour des expériences inoubliables.",
-    url: "https://www.suntrailtours.com/fr/",
+    title,
+    description,
+    url: `https://www.suntrailtours.com/${locale}/`,
     images: ["/assets/images/banner/leopard.webp"],
-    locale: "fr_FR",
+    locale: isEnglish ? "en_US" : "fr_FR",
     siteName: "Suntrail Tours & Safaris",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Suntrail Tours & Safaris | Voyages Privés en Afrique Australe",
-    description:
-      "Safaris sur mesure en Namibie, Botswana, Rwanda, Zimbabwe, Zambie & Mozambique.",
+    title,
+    description,
     images: ["/assets/images/banner/leopard.webp"],
   },
   other: {
     "geo.region": "NA",
-    "geo.placename": "Windhoek, Namibie",
+    "geo.placename": isEnglish ? "Windhoek, Namibia" : "Windhoek, Namibie",
   },
-};
+  };
+}
 
 const travelAgencySchema = {
   "@context": "https://schema.org",

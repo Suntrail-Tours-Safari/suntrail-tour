@@ -2,16 +2,20 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { Link } from "@/i18n/navigation";
 import { ArrowLeft, MapPin } from "lucide-react";
+import { getTranslations } from "next-intl/server";
 
 import Footer1 from "@/components/layout/Footer1";
 import { sites } from "@/data/botswana";
 import Faqs from "@/components/botswana/Faqs";
 
-export const metadata: Metadata = {
-  title: "Tous les sites du Botswana | Suntrail",
-  description:
-    "Explorez les sites incontournables du Botswana: Okavango, Chobe, Moremi, Makgadikgadi, Kalahari et Okavango Panhandle.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations("Destination");
+  const botswana = t.raw("botswana") as { metaDescription: string };
+  return {
+    title: `${t("viewAllPlaces")} · Botswana | Suntrail`,
+    description: botswana.metaDescription,
+  };
+}
 
 export default function BotswanaSitesPage() {
   return (

@@ -4,18 +4,20 @@ import Footer1 from "@/components/layout/Footer1";
 import { ChevronRight } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 
-export const metadata: Metadata = {
-  title:
-    "Demande de Devis | Suntrail Tours & Safaris — Namibie, Botswana, Rwanda, Zimbabwe",
-  description:
-    "Demandez un devis gratuit pour votre voyage sur mesure en Namibie, Botswana, Rwanda, Zimbabwe, Zambie ou Mozambique. Agence locale basée à Windhoek. Réponse sous 24h.",
-  robots: "index, follow",
-  alternates: {
-    canonical: "https://www.suntrailts.com/contact",
-  },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const locale = await getLocale();
+  const t = await getTranslations("Quote");
+  return {
+    title: t("metaTitle"),
+    description: t("metaDescription"),
+    robots: "index, follow",
+    alternates: {
+      canonical: `https://www.suntrailtours.com/${locale}/${locale === "en" ? "request-a-quote" : "demande-devis"}`,
+    },
+  };
+}
 
 export default async function page() {
   const t = await getTranslations("Quote");

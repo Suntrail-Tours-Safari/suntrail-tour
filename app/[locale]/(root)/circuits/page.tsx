@@ -2,7 +2,16 @@
 import Circuits from "@/components/layout/Circuits";
 import Footer1 from "@/components/layout/Footer1";
 import { Link } from "@/i18n/navigation";
+import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations("Tours");
+  return {
+    title: t("metaTitle"),
+    description: t("metaDescription"),
+  };
+}
 
 export default async function CircuitsPage() {
   const t = await getTranslations("Tours");
