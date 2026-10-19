@@ -1,4 +1,7 @@
+"use client";
+
 import { useEffect, useState } from "react";
+import { useTranslations } from "next-intl";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   Sun,
@@ -15,22 +18,9 @@ import {
   Zap,
 } from "lucide-react";
 
-const months = [
-  { short: "Jan", season: 0 },
-  { short: "Fév", season: 0 },
-  { short: "Mar", season: 1 },
-  { short: "Avr", season: 1 },
-  { short: "Mai", season: 2 },
-  { short: "Juin", season: 2 },
-  { short: "Juil", season: 2 },
-  { short: "Aoû", season: 3 },
-  { short: "Sep", season: 3 },
-  { short: "Oct", season: 3 },
-  { short: "Nov", season: 0 },
-  { short: "Déc", season: 0 },
-];
+const monthSeasonIndexes = [0, 0, 1, 1, 2, 2, 2, 3, 3, 3, 0, 0];
 
-const seasons = [
+const seasonVisuals = [
   {
     id: 0,
     period: "Nov — Janv",
@@ -178,6 +168,11 @@ const StarRating = ({ rating }: { rating: number }) => (
 );
 
 export default function Bostwana() {
+  const t = useTranslations("Destination");
+  const n = t.raw("botswana") as any;
+  const w = n.weatherLabels;
+  const months = n.monthLabels.map((short: string, i: number) => ({ short, season: monthSeasonIndexes[i] }));
+  const seasons = seasonVisuals.map((season, index) => ({ ...season, ...n.seasonData[index] }));
   const [activeSeason, setActiveSeason] = useState(3);
   const [liveWeather, setLiveWeather] = useState<LiveWeather | null>(null);
   const [liveWeatherError, setLiveWeatherError] = useState(false);
@@ -186,13 +181,13 @@ export default function Bostwana() {
   const liveTemp = liveWeather
     ? `${liveWeather.temperature}°C`
     : season.tempHigh;
-  const currentTempLabel = liveWeather ? liveTemp : "Indisponible";
+  const currentTempLabel = liveWeather ? liveTemp : w.unavailable;
   const humidity = liveWeather ? `${liveWeather.humidity}%` : season.humidity;
   const wind = liveWeather
-    ? `${liveWeather.windSpeed} km/h en moyenne`
+    ? `${liveWeather.windSpeed} km/h ${w.averageWind}`
     : season.id === 0 || season.id === 1
-      ? "Vents chauds du nord"
-      : "Vents froids nocturnes";
+      ? w.warmWinds
+      : w.dryWinds;
   const temperatureBar = liveWeather
     ? Math.min(100, Math.max(0, (liveWeather.temperature / 42) * 100))
     : season.tempBar;
@@ -266,7 +261,7 @@ export default function Bostwana() {
           transition={{ duration: 0.6 }}
           className="grid grid-cols-6 sm:grid-cols-12 gap-1 mb-6"
         >
-          {months.map((m, i) => (
+          {months.map((m: { short: string; season: number }, i: number) => (
             <button
               key={m.short}
               onClick={() => setActiveSeason(m.season)}
@@ -305,7 +300,7 @@ export default function Bostwana() {
 
             {season.featured && (
               <div className="absolute top-4 right-4 z-10 px-3 py-1.5 text-[9px] font-body font-bold uppercase tracking-[0.2em] bg-[#BA6827] text-white rounded-sm">
-                ★ Top safari
+                ★ {w.topSafari}
               </div>
             )}
 
@@ -323,7 +318,7 @@ export default function Bostwana() {
                     />
                     <div>
                       <p className="mb-1 font-body text-[10px] font-semibold uppercase tracking-[0.18em] text-white">
-                        Temparature actuelle
+                        {w.temperature}
                       </p>
                       <span className="font-display text-6xl md:text-6xl font-light text-white leading-none">
                         {currentTempLabel}
@@ -357,17 +352,17 @@ export default function Bostwana() {
                   </span>
                   <p className="mt-2 font-body text-[10px] font-semibold uppercase tracking-[0.18em] text-white/75">
                     {liveWeather
-                      ? "Moyenne actuelle du Botswana"
+                    ? w.currentAverage
                       : liveWeatherError
-                        ? "Moyennes saisonnieres"
-                        : "Chargement meteo..."}
+                        ? w.seasonalAverages
+                        : w.loadingWeather}
                   </p>
                 </div>
 
                 {/* Rating */}
                 <div className="mt-6 md:mt-8 pt-6 border-t border-secondary-foreground/10">
                   <p className="text-[9px] font-body font-semibold uppercase tracking-[0.2em] text-white mb-2">
-                    Période safari
+                    {w.period}
                   </p>
                   <div className="flex items-center gap-3">
                     <StarRating rating={season.rating} />
@@ -384,7 +379,7 @@ export default function Bostwana() {
               {/* MIDDLE — Climate metrics */}
               <div className="p-6 md:p-10 border-b md:border-b-0 md:border-r border-secondary-foreground/10">
                 <p className="text-[9px] font-body font-semibold uppercase tracking-[0.22em] text-white mb-6">
-                  Conditions
+                  {w.conditions}
                 </p>
 
                 {/* Temp bar */}
@@ -392,7 +387,7 @@ export default function Bostwana() {
                   <div className="flex justify-between items-center mb-2">
                     <span className="flex items-center gap-1.5 text-sm md:text-md font-body text-white">
                       <Thermometer className="w-4 h-4 md:w-5 md:h-5" />
-                      Température
+                      {w.temperature}
                     </span>
                     <span className="text-sm md:text-md font-body font-semibold text-white">
                       {currentTempLabel}
@@ -408,8 +403,8 @@ export default function Bostwana() {
                     />
                   </div>
                   <div className="mt-2 flex items-center justify-between font-body text-[11px] font-semibold text-white/80">
-                    <span>Min {season.tempLow}</span>
-                    <span>Max {season.tempHigh}</span>
+                    <span>{w.min} {season.tempLow}</span>
+                    <span>{w.max} {season.tempHigh}</span>
                   </div>
                 </div>
 
@@ -418,7 +413,7 @@ export default function Bostwana() {
                   <div className="flex justify-between items-center mb-2">
                     <span className="flex items-center gap-1.5 text-sm md:text-md font-body text-white">
                       <CloudRain className="w-4 h-4 md:w-5 md:h-5" />
-                      Précipitations
+                      {w.precipitation}
                     </span>
                     <span className="text-sm md:text-md font-body font-semibold text-white">
                       {season.rain}
@@ -432,7 +427,7 @@ export default function Bostwana() {
                   <div className="flex justify-between items-center mb-1">
                     <span className="flex items-center gap-1.5 text-sm md:text-md font-body text-white">
                       <Droplets className="w-4 h-4 md:w-5 md:h-5" />
-                      Humidité
+                      {w.humidity}
                     </span>
                     <span className="text-sm md:text-md font-body font-semibold text-white">
                       {humidity}
@@ -445,7 +440,7 @@ export default function Bostwana() {
                   <div className="flex justify-between items-center mb-1">
                     <span className="flex items-center gap-1.5 text-sm md:text-md font-body text-white">
                       <Eye className="w-4 h-4 md:w-5 md:h-5" />
-                      Fréquentation
+                      {w.crowd}
                     </span>
                     <span className="text-sm md:text-md font-body font-semibold text-white">
                       {season.crowd}
@@ -467,11 +462,11 @@ export default function Bostwana() {
               {/* RIGHT — Highlights + description */}
               <div className="p-6 md:p-10 flex flex-col">
                 <p className="text-[9px] font-body font-semibold uppercase tracking-[0.22em] text-white mb-6">
-                  À ne pas manquer
+                  {w.mustSee}
                 </p>
 
                 <div className="space-y-3 flex-1">
-                  {season.highlights.map((h, i) => {
+                  {season.highlights.map((h: string, i: number) => {
                     const Icon = season.highlightIcons[i];
                     return (
                       <div key={h} className="flex items-center gap-3">

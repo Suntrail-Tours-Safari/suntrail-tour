@@ -1,21 +1,15 @@
-﻿import CountryCampsLodge from "@/components/destination/CountryCampsLodge";
-import { accommodations } from "@/data/mozambique";
+"use client";
 
-const lodgeTabs = [
-  { value: "all", label: "Tous les lodges", regions: [] },
-  {
-    value: "bazaruto-vilanculos",
-    label: "Bazaruto & Vilanculos",
-    regions: ["bazaruto", "vilanculos"],
-  },
-  {
-    value: "tofo-inhambane",
-    label: "Tofo & Inhambane",
-    regions: ["tofo", "inhambane"],
-  },
-  { value: "maputo", label: "Maputo", regions: ["maputo"] },
-];
+import CountryCampsLodge from "@/components/destination/CountryCampsLodge";
+import { accommodations } from "@/data/mozambique";
+import { useTranslations } from "next-intl";
 
 export default function CampsLodge() {
-  return <CountryCampsLodge accommodations={accommodations} tabs={lodgeTabs} />;
+  const t = useTranslations("Destination");
+  const z = t.raw("mozambique") as any;
+  const localized = accommodations.map((camp, index) => ({ ...camp, ...z.camps[index] }));
+  const values = ["all", "bazaruto-vilanculos", "tofo-inhambane", "maputo"];
+  const regions = [[], ["bazaruto", "vilanculos"], ["tofo", "inhambane"], ["maputo"]];
+  const tabs = z.lodgeTabs.map((label: string, index: number) => ({ value: values[index], label, regions: regions[index] }));
+  return <CountryCampsLodge accommodations={localized} tabs={tabs} />;
 }

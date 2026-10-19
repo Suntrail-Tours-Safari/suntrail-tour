@@ -2,6 +2,7 @@
 
 import CountrySeason from "@/components/destination/CountrySeason";
 import { seasons } from "@/data/rwanda";
+import { useLocale, useTranslations } from "next-intl";
 import { Bird, Camera, CloudRain, CloudSun, Droplets, Eye, Star, Sun } from "lucide-react";
 
 const monthSeasonMap = [
@@ -101,15 +102,21 @@ const profiles = [
   },
 ];
 export default function RwandaSeason() {
+  const t = useTranslations("Destination");
+  const locale = useLocale();
+  const z = t.raw("rwanda") as any;
+  const localizedProfiles = profiles.map((profile, index) => ({ ...profile, ...z.profiles[index] }));
+  const monthNames = locale === "fr" ? ["Jan", "Fév", "Mar", "Avr", "Mai", "Juin", "Juil", "Aoû", "Sep", "Oct", "Nov", "Déc"] : ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  const localizedMonths = monthSeasonMap.map((month, index) => ({ ...month, short: monthNames[index] }));
   return (
     <CountrySeason
-      countryName="du Rwanda"
+      countryName={locale === "fr" ? "du Rwanda" : "Rwanda"}
       timezone="Africa/Kigali"
       weatherLocations={weatherLocations}
-      seasons={seasons}
-      profiles={profiles}
+      seasons={z.seasons ?? seasons}
+      profiles={localizedProfiles}
       temperatureScaleMax={32}
-      monthSeasonMap={monthSeasonMap}
+      monthSeasonMap={localizedMonths}
     />
   );
 }

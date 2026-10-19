@@ -1,5 +1,6 @@
 import englishMessages from "@/messages/en.json";
 import frenchMessages from "@/messages/fr.json";
+import { inspirationSlugs, type SiteLocale } from "@/lib/inspiration-slugs";
 
 type HomepageKey = keyof typeof englishMessages.Homepage;
 
@@ -88,6 +89,7 @@ const translations: Array<[string, HomepageKey]> = [
   ["Lune de miel", "honeymoon"],
   ["Voyage de noces", "honeymoon"],
   ["Voyage de luxe", "luxuryTravel"],
+  ["Voyages de luxe", "luxuryTravel"],
   ["En famille", "familyTravel"],
   ["Partir à deux", "couplesGetaway"],
   ["Escapade à deux", "couplesGetaway"],
@@ -166,8 +168,17 @@ export function translateHomepageMarkup(markup: string, locale: string) {
 
   if (!messages) return markup;
 
-  return markup.replace(
+  const translatedMarkup = markup.replace(
     sourcePattern,
     (source) => messages[translationKeys.get(source)!],
   );
+
+  if (locale !== "fr" && locale !== "en") return translatedMarkup;
+
+  return Object.entries(inspirationSlugs).reduce((result, [id, slugs]) => {
+    const localizedSlug = slugs[locale as SiteLocale];
+    return result
+      .replaceAll(`/inspirations/${slugs.fr}`, `/inspirations/${localizedSlug}`)
+      .replaceAll(`/inspirations/${id}`, `/inspirations/${localizedSlug}`);
+  }, translatedMarkup);
 }

@@ -1,5 +1,6 @@
 ﻿import React from "react";
 import { notFound } from "next/navigation";
+import { useTranslations } from "next-intl";
 import { circuitsData } from "@/data/circuits";
 import { ItineraryTimeline } from "@/components/ui/itinerary-timeline";
 import { Separator } from "@/components/ui/separator";
@@ -80,11 +81,14 @@ const iconChipClass =
   "flex size-8 shrink-0 items-center justify-center rounded-lg bg-background/70 text-muted-foreground transition-colors duration-200 group-data-active:bg-[#BA6827] group-data-active:text-white";
 
 function CircuitsTabs({ id }: CircuitsTabsProps) {
-  const circuit = getCircuitById(id);
+  const t = useTranslations("Tours");
+  const sourceCircuit = getCircuitById(id);
 
-  if (!circuit) {
+  if (!sourceCircuit) {
     notFound();
   }
+  const translations = t.raw("circuitTranslations") as Record<string, Record<string, any>>;
+  const circuit = { ...sourceCircuit, ...translations[sourceCircuit.slug] };
 
   const hasItineraryMap = circuit.itinerary.length > 0;
 
@@ -100,32 +104,32 @@ function CircuitsTabs({ id }: CircuitsTabsProps) {
             <span className={iconChipClass}>
               <Compass className="size-[18px]" />
             </span>
-            <span>Aperçu</span>
+            <span>{t("overview")}</span>
           </TabsTrigger>
           <TabsTrigger value="itinerary" className={triggerClass}>
             <span className={iconChipClass}>
               <Route className="size-[18px]" />
             </span>
-            <span>Itinéraire</span>
+            <span>{t("itinerary")}</span>
           </TabsTrigger>
           <TabsTrigger value="inclusions" className={triggerClass}>
             <span className={iconChipClass}>
               <ListChecks className="size-[18px]" />
             </span>
-            <span>Inclus / Exclus</span>
+            <span>{t("included")} / {t("notIncluded")}</span>
           </TabsTrigger>
           <TabsTrigger value="map" className={triggerClass}>
             <span className={iconChipClass}>
               <MapIcon className="size-[18px]" />
             </span>
-            <span>Carte</span>
+            <span>{t("map")}</span>
           </TabsTrigger>
         </TabsList>
       </div>
 
       <TabsContent value="apercu" className="mt-6 p-8 ">
-        <SectionEyebrow>Ce qui rend ce circuit unique</SectionEyebrow>
-        <SectionTitle>Points forts</SectionTitle>
+        <SectionEyebrow>{t("uniqueTour")}</SectionEyebrow>
+        <SectionTitle>{t("highlights")}</SectionTitle>
         <p className="mt-4 text-[15px] leading-7 text-stone-600">
           {circuit.desc}
         </p>
@@ -139,8 +143,8 @@ function CircuitsTabs({ id }: CircuitsTabsProps) {
       <TabsContent value="inclusions" className="">
         <div className="grid rounded-2xl bg-white md:grid-cols-[1fr_auto_1fr]">
           <div className="bg-white p-8">
-            <SectionEyebrow>Ce qui est prévu</SectionEyebrow>
-            <SectionTitle>Inclus</SectionTitle>
+            <SectionEyebrow>{t("whatIsPlanned")}</SectionEyebrow>
+            <SectionTitle>{t("included")}</SectionTitle>
             <BulletList items={circuit.inclus} variant="include" />
           </div>
 
@@ -150,16 +154,16 @@ function CircuitsTabs({ id }: CircuitsTabsProps) {
           />
 
           <div className="bg-white p-8 ">
-            <SectionEyebrow>À prévoir séparément</SectionEyebrow>
-            <SectionTitle>Exclus</SectionTitle>
+            <SectionEyebrow>{t("planSeparately")}</SectionEyebrow>
+            <SectionTitle>{t("notIncluded")}</SectionTitle>
             <BulletList items={circuit.exclusions} variant="exclude" />
           </div>
         </div>
       </TabsContent>
 
       <TabsContent value="map" className="mt-6 p-8">
-        <SectionEyebrow>Où vous emmène ce voyage</SectionEyebrow>
-        <SectionTitle>Carte du circuit</SectionTitle>
+        <SectionEyebrow>{t("whereItTakesYou")}</SectionEyebrow>
+        <SectionTitle>{t("map")}</SectionTitle>
         {hasItineraryMap ? (
           <div className="mt-5 overflow-hidden rounded-2xl border border-stone-200">
             <CircuitItineraryMap slug={circuit.slug} />
@@ -168,8 +172,7 @@ function CircuitsTabs({ id }: CircuitsTabsProps) {
           <div className="mt-5 flex flex-col items-center gap-3 rounded-2xl border border-dashed border-stone-300 bg-stone-50 px-8 py-12 text-center">
             <MapIcon className="size-8 text-stone-300" />
             <p className="max-w-sm text-[15px] leading-7 text-stone-500">
-              La carte détaillée de ce circuit sera transmise avec votre devis
-              personnalisé.
+              {t("detailedMapUnavailable")}
             </p>
           </div>
         )}

@@ -19,8 +19,32 @@ export const routing = defineRouting({
       fr: "/contact",
       en: "/contact",
     },
+    "/engagements/a-propos": {
+      fr: "/engagements/a-propos",
+      en: "/about",
+    },
+    "/engagements/notre-agence": {
+      fr: "/engagements/notre-agence",
+      en: "/our-agency",
+    },
+    "/engagements/notre-equipe": {
+      fr: "/engagements/notre-equipe",
+      en: "/our-team",
+    },
+    "/destination/namibie": {
+      fr: "/destination/namibie",
+      en: "/destination/namibia",
+    },
+    "/destination/namibie/[site]": {
+      fr: "/destination/namibie/[site]",
+      en: "/destination/namibia/[site]",
+    },
+    "/destination/zambie": {
+      fr: "/destination/zambie",
+      en: "/destination/zambia",
+    },
   },
 });
 
 export const { Link, redirect, usePathname, useRouter } =
-  createNavigation(routing);
+  createNavigation(routing as any);

@@ -1,7 +1,7 @@
-﻿import Footer1 from "@/components/layout/Footer1";
+import Footer1 from "@/components/layout/Footer1";
 import LogoPartners from "@/components/layout/LogoPartners";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
-import { services, whyUs } from "@/data";
+import { services } from "@/data";
 import {
   Award,
   CheckCircle2,
@@ -12,47 +12,47 @@ import {
   Sparkles,
 } from "lucide-react";
 import Image from "next/image";
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import React from "react";
+import { getTranslations } from "next-intl/server";
 
-const stats = [
-  {
-    value: "100%",
-    label: "Francophone",
-    detail: "Equipe et documentation",
-  },
-  {
-    value: "24h/24",
-    label: "Assistance terrain",
-    detail: "Pendant votre voyage",
-  },
-  {
-    value: "6",
-    label: "Destinations",
-    detail: "Afrique australe",
-  },
-  {
-    value: "Windhoek",
-    label: "Base locale",
-    detail: "Siege operationnel",
-  },
-];
+const statValues = ["100%", "24/7", "6", "Windhoek"];
 
-const accreditations = [
-  ["Namibia Tourism Board", "NTB TSO00410"],
-  ["Travelife", "Partenaire 2026"],
-  ["Le Petit Fute", "Recommande"],
-  ["TripAdvisor", "Top classe"],
-];
+export async function generateMetadata() {
+  const t = await getTranslations("Engagement");
+  return {
+    title: t("agencyMetaTitle"),
+    description: t("agencyMetaDescription"),
+  };
+}
 
-function page() {
+async function page() {
+  const t = await getTranslations("Engagement");
+  const heroBadges = t.raw("agencyHeroBadges") as string[];
+  const storyParagraphs = t.raw("agencyStoryParagraphs") as string[];
+  const agencyStats = t.raw("agencyStats") as Array<{
+    label: string;
+    detail: string;
+  }>;
+  const accreditations = t.raw("agencyAccreditations") as Array<{
+    name: string;
+    label: string;
+  }>;
+  const localizedServices = t.raw("agencyServices") as Array<{
+    title: string;
+    text: string;
+  }>;
+  const localizedWhyUs = t.raw("agencyWhyUs") as Array<{
+    title: string;
+    desc: string;
+  }>;
   return (
     <>
       {/* Hero Section */}
       <section className="relative min-h-[88vh] overflow-hidden bg-[#13231F] px-6 py-28 text-white md:py-44">
         <Image
           src="/assets/images/breadcrumb/02.webp"
-          alt=""
+          alt={t("agencyHeroAlt")}
           fill
           priority
           sizes="100vw"
@@ -65,22 +65,16 @@ function page() {
           <div className="max-w-5xl">
             <span className="inline-flex items-center gap-2 border-l-2 border-[#F0C36A] bg-white/10 px-4 py-2 text-sm font-semibold uppercase tracking-[0.28em] text-[#F0C36A] backdrop-blur-sm">
               <MapPin className="h-4 w-4" />
-              Notre agence
+              {t("agencyEyebrow")}
             </span>
             <h1 className="mt-6 text-4xl font-bold uppercase leading-[1.05] text-white md:text-6xl lg:text-7xl">
-              Agence locale, voyages sur mesure
+              {t("agencyTitle")}
             </h1>
             <p className="mt-6 max-w-3xl text-lg leading-8 text-white/85 md:text-xl">
-              De la premiere idee au suivi sur place, Suntrail coordonne
-              itineraires, hebergements, guides, transferts et assistance pour
-              des voyages realistes, fluides et personnalises.
+              {t("agencyIntro")}
             </p>
             <div className="mt-10 flex flex-wrap gap-3">
-              {[
-                "Basee a Windhoek",
-                "Expertise francophone",
-                "Afrique australe",
-              ].map((item) => (
+              {heroBadges.map((item) => (
                 <span
                   key={item}
                   className="inline-flex items-center gap-2 border border-white/20 bg-white/10 px-4 py-3 text-xl font-medium text-white/90 backdrop-blur-sm"
@@ -100,41 +94,22 @@ function page() {
           <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-[1.05fr_0.95fr]">
             <div className="max-w-4xl">
               <span className="mb-4 inline-flex text-md font-semibold uppercase tracking-[0.24em] text-[#BA6827]">
-                Notre histoire
+                {t("agencyStoryEyebrow")}
               </span>
               <h2 className="text-3xl font-bold uppercase leading-tight text-[#173A33] md:text-5xl">
-                Le voyagiste francophone de premier plan en Namibie
+                {t("agencyStoryTitle")}
               </h2>
               <div className="mt-8 space-y-5 text-base leading-8 text-[#4F5D58] md:text-lg">
-                <p>
-                  Suntrail Tours &amp; Safaris est une agence locale fondee et
-                  operee depuis Windhoek, Namibie, specialisee dans les voyages
-                  sur mesure en Afrique australe. Notre base namibienne n'est
-                  pas un detail : c'est notre avantage fondamental. Nous
-                  connaissons les routes, les camps, les saisons et les gens,
-                  parce que nous y vivons.
-                </p>
-                <p>
-                  Des annees d'experience de terrain nous ont permis de
-                  constituer un reseau de partenaires rigoureusement
-                  selectionnes, des lodges aux guides, en passant par les
-                  operateurs d'activites, pour offrir une experience coherente
-                  du premier contact jusqu'au retour a l'aeroport.
-                </p>
-                <p>
-                  Notre positionnement est clair : nous sommes un operateur de
-                  niche, francophone, specialise dans l'Afrique australe. Pas
-                  une agence generaliste, pas un comparateur en ligne. Une
-                  equipe qui connait son territoire et met cette connaissance au
-                  service de chaque voyage.
-                </p>
+                {storyParagraphs.map((paragraph) => (
+                  <p key={paragraph}>{paragraph}</p>
+                ))}
               </div>
               <div className="mt-10 flex flex-col items-start gap-4 sm:flex-row sm:items-center">
                 <Link
                   href="/demande-devis"
                   className="inline-flex items-center justify-center rts-btn btn-primary"
                 >
-                  Planifier mon voyage
+                  {t("planTrip")}
                 </Link>
 
                 <Link
@@ -151,32 +126,30 @@ function page() {
                 <div className="relative h-[360px] md:h-[220px]">
                   <Image
                     src="/assets/images/destination/31.webp"
-                    alt="Equipe Suntrail sur le terrain en Afrique australe"
+                    alt={t("agencyTeamImageAlt")}
                     fill
                     sizes="(min-width: 1024px) 45vw, 100vw"
                     className="object-cover"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#06100E]/95 via-[#06100E]/65 to-transparent" />
-                  `r`n{" "}
                   <div className="absolute inset-0 bg-gradient-to-r from-[#06100E]/75 via-[#06100E]/35 to-transparent" />
                 </div>
                 <div className="absolute bottom-0 left-0 right-0 p-6 text-white md:p-8 mb-20">
                   <strong className="block text-4xl font-bold leading-tight">
-                    Voyagiste francophone de premier plan
+                    {t("agencyHighlightTitle")}
                   </strong>
                   <p className="mt-3 max-w-md text-sm leading-6 text-white">
-                    Des safaris, autotours et sejours concus depuis le terrain,
-                    avec une lecture fine des distances, saisons et lodges.
+                    {t("agencyHighlightText")}
                   </p>
                 </div>
               </div>
               <div className="relative -mt-12 ml-auto w-[92%] border border-black/10 bg-white p-6 shadow-xl md:w-[82%] md:p-8">
                 <h4 className="mb-5 flex items-center gap-2 text-lg font-bold uppercase text-[#173A33]">
                   <Award className="h-5 w-5 text-[#BA6827]" />
-                  Reconnu par
+                  {t("agencyRecognizedBy")}
                 </h4>
                 <div className="space-y-3">
-                  {accreditations.map(([name, label]) => (
+                  {accreditations.map(({ name, label }) => (
                     <div
                       key={name}
                       className="flex items-center justify-between gap-4 border-b border-black/10 pb-3 last:border-0 last:pb-0"
@@ -198,10 +171,10 @@ function page() {
       <section className="bg-[#10231F] py-16 text-white md:py-28">
         <div className="container-x">
           <div className="grid grid-cols-1 gap-px rounded-4xl overflow-hidden border border-white/10 bg-white/10 sm:grid-cols-2 lg:grid-cols-4">
-            {stats.map((stat) => (
+            {agencyStats.map((stat, index) => (
               <div key={stat.label} className="bg-[#10231F] p-6 md:py-15">
                 <strong className="block text-4xl font-bold uppercase text-[#F0C36A] md:text-5xl">
-                  {stat.value}
+                  {statValues[index]}
                 </strong>
                 <span className="mt-4 block text-2xl font-semibold text-white">
                   {stat.label}
@@ -220,18 +193,18 @@ function page() {
         <div className="container-x">
           <div className="mb-12 max-w-5xl">
             <span className="mb-4 inline-flex text-md font-semibold uppercase tracking-[0.24em] text-[#BA6827]">
-              Nos services
+              {t("agencyServicesEyebrow")}
             </span>
             <h2 className="text-3xl font-bold uppercase leading-tight text-[#173A33] md:text-5xl">
-              Ce que nous faisons mieux que quiconque
+              {t("agencyServicesTitle")}
             </h2>
             <p className="mt-5 text-lg leading-8 text-[#5F6A66]">
-              Nous sommes specialises dans six domaines ou notre ancrage local
-              fait toute la difference.
+              {t("agencyServicesIntro")}
             </p>
           </div>
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
             {services.map((service, idx) => {
+              const copy = localizedServices[idx] ?? service;
               const ServiceIcon = service.icon as React.ElementType;
 
               return (
@@ -244,11 +217,11 @@ function page() {
                       <ServiceIcon className="h-10 w-10" />
                     </div>
                     <h3 className="text-xl font-bold uppercase leading-snug text-[#173A33]">
-                      {service.title}
+                      {copy.title}
                     </h3>
                   </CardHeader>
                   <CardContent className="px-7 pb-7">
-                    <p className="leading-7 text-[#5F6A66]">{service.text}</p>
+                    <p className="leading-7 text-[#5F6A66]">{copy.text}</p>
                   </CardContent>
                 </Card>
               );
@@ -263,19 +236,18 @@ function page() {
           <div className="mb-14 grid grid-cols-1 gap-8 md:grid-cols-[0.8fr_1.2fr] md:items-end">
             <div>
               <span className="mb-4 inline-flex text-md font-semibold uppercase tracking-[0.24em] text-[#BA6827]">
-                Ce qui nous distingue
+                {t("agencyWhyEyebrow")}
               </span>
               <h2 className="text-3xl font-bold uppercase leading-tight text-[#173A33] md:text-5xl">
-                Pourquoi choisir Suntrail
+                {t("agencyWhyTitle")}
               </h2>
               <p className="max-w-4xl text-lg leading-8 text-[#5F6A66] md:ml-auto">
-                Nous ne sommes pas une agence parmi d'autres. Voici ce qui rend
-                notre approche fondamentalement differente.
+                {t("agencyWhyIntro")}
               </p>
             </div>
           </div>
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-            {whyUs.map((item, idx) => (
+            {localizedWhyUs.map((item, idx) => (
               <div
                 key={idx}
                 className="group border border-black/10 bg-white p-6 transition-all duration-300 hover:border-[#BA6827]/40 hover:shadow-xl hover:shadow-black/10 md:p-8"
@@ -309,9 +281,9 @@ function page() {
         <div className="container-x">
           <div className="max-w-4xl mx-auto items-center text-center">
             <span className="mb-4 inline-flex text-md font-semibold uppercase tracking-[0.24em] text-[#BA6827]">
-              Nos partenaires & accréditations
+              {t("agencyPartnersEyebrow")}
             </span>
-            <h2>Un réseau de confiance bâti sur le terrain</h2>
+            <h2>{t("agencyPartnersTitle")}</h2>
           </div>
         </div>
 
@@ -328,22 +300,20 @@ function page() {
             <div>
               <div className="mb-6">
                 <span className="mb-4 inline-flex text-sm font-semibold uppercase tracking-[0.22em] text-[#F0C36A]">
-                  Voyage sur mesure
+                  {t("agencyCtaEyebrow")}
                 </span>
                 <h2 className="text-3xl md:text-4xl lg:text-5xl text-white font-display font-bold mb-6">
-                  Contactez notre équipe à Windhoek
+                  {t("agencyCtaTitle")}
                 </h2>
                 <span className="text-white/80 text-2xl leading-relaxed max-w-6xl mx-auto">
-                  Notre bureau est ouvert du lundi au vendredi. Pour les
-                  urgences terrain, notre numéro mobile est disponible 24h/24
-                  pendant votre voyage.
+                  {t("agencyCtaText")}
                 </span>
               </div>
               <Link
                 href="/demande-devis"
                 className="rts-btn btn-primary uppercase"
               >
-                Demander un devis
+                {t("requestQuote")}
               </Link>
             </div>
             <div className="">
@@ -351,7 +321,7 @@ function page() {
                 {/* Téléphone bureau */}
                 <div>
                   <span className="text-xl font-semibold uppercase tracking-[0.22em] text-[#F0C36A]">
-                    Téléphone bureau
+                    {t("agencyOfficePhone")}
                   </span>
                   <br />
                   <Link
@@ -366,7 +336,7 @@ function page() {
                 {/* WhatsApp */}
                 <div>
                   <span className="text-xl font-semibold uppercase tracking-[0.22em] text-[#F0C36A]">
-                    WhatsApp
+                    {t("agencyWhatsApp")}
                   </span>
                   <br />
                   <Link
@@ -381,7 +351,7 @@ function page() {
                 {/* Email */}
                 <div>
                   <span className="text-xl font-semibold uppercase tracking-[0.22em] text-[#F0C36A]">
-                    Email
+                    {t("agencyEmail")}
                   </span>
                   <br />
                   <Link
@@ -396,7 +366,7 @@ function page() {
                 {/* Adresse */}
                 <div>
                   <span className="text-xl font-semibold uppercase tracking-[0.22em] text-[#F0C36A]">
-                    Adresse
+                    {t("agencyAddressLabel")}
                   </span>
                   <br />
                   <Link
@@ -404,7 +374,7 @@ function page() {
                     className="text-white hover:text-[#F0C36A]"
                     target="_blank"
                   >
-                    64, Schonlein Street, Windhoek, Namibie
+                    {t("agencyAddress")}
                   </Link>
                 </div>
               </div>

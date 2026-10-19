@@ -1,17 +1,15 @@
-﻿import CountryCampsLodge from "@/components/destination/CountryCampsLodge";
-import { accommodations } from "@/data/rwanda";
+"use client";
 
-const lodgeTabs = [
-  { value: "all", label: "Tous les lodges", regions: [] },
-  {
-    value: "volcans-nyungwe",
-    label: "Volcans & Nyungwe",
-    regions: ["volcans", "volcanoes", "nyungwe", "kinigi"],
-  },
-  { value: "akagera", label: "Akagera", regions: ["akagera", "ihema"] },
-  { value: "kigali", label: "Kigali", regions: ["kigali"] },
-];
+import CountryCampsLodge from "@/components/destination/CountryCampsLodge";
+import { accommodations } from "@/data/rwanda";
+import { useTranslations } from "next-intl";
 
 export default function CampsLodge() {
-  return <CountryCampsLodge accommodations={accommodations} tabs={lodgeTabs} />;
+  const t = useTranslations("Destination");
+  const z = t.raw("rwanda") as any;
+  const localized = accommodations.map((camp, index) => ({ ...camp, ...z.camps[index] }));
+  const values = ["all", "volcans-nyungwe", "akagera", "kigali"];
+  const regions = [[], ["volcanoes", "volcans", "nyungwe", "kinigi"], ["akagera", "ihema"], ["kigali"]];
+  const tabs = z.lodgeTabs.map((label: string, index: number) => ({ value: values[index], label, regions: regions[index] }));
+  return <CountryCampsLodge accommodations={localized} tabs={tabs} />;
 }

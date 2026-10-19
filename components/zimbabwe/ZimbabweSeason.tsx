@@ -1,7 +1,7 @@
 "use client";
 
 import CountrySeason from "@/components/destination/CountrySeason";
-import { seasons } from "@/data/zimbabwe";
+import { useLocale, useTranslations } from "next-intl";
 import { Bird, Camera, CloudRain, CloudSun, Droplets, Eye, Star, Sun } from "lucide-react";
 
 const weatherLocations = [
@@ -86,13 +86,17 @@ const profiles = [
   },
 ];
 export default function ZimbabweSeason() {
+  const locale = useLocale();
+  const t = useTranslations("Destination");
+  const z = t.raw("zimbabwe") as any;
+  const translatedProfiles = profiles.map((profile, index) => ({ ...profile, ...z.profiles[index] }));
   return (
     <CountrySeason
-      countryName="du Zimbabwe"
+      countryName={locale === "fr" ? "du Zimbabwe" : "Zimbabwe"}
       timezone="Africa/Harare"
       weatherLocations={weatherLocations}
-      seasons={seasons}
-      profiles={profiles}
+      seasons={z.seasons}
+      profiles={translatedProfiles}
       temperatureScaleMax={40}
     />
   );

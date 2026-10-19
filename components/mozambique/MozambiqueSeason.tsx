@@ -2,6 +2,7 @@
 
 import CountrySeason from "@/components/destination/CountrySeason";
 import { seasons } from "@/data/mozambique";
+import { useLocale, useTranslations } from "next-intl";
 import { Bird, CloudRain, CloudSun, Droplets, Eye, Star, Sun } from "lucide-react";
 
 const weatherLocations = [
@@ -86,13 +87,20 @@ const profiles = [
   },
 ];
 export default function MozambiqueSeason() {
+  const t = useTranslations("Destination");
+  const locale = useLocale();
+  const z = t.raw("mozambique") as any;
+  const localizedProfiles = profiles.map((profile, index) => ({ ...profile, ...z.profiles[index] }));
+  const monthNames = locale === "fr" ? ["Jan", "Fév", "Mar", "Avr", "Mai", "Juin", "Juil", "Aoû", "Sep", "Oct", "Nov", "Déc"] : ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  const monthSeasonMap = monthNames.map((short, index) => ({ short, season: index < 2 || index > 9 ? 0 : index < 4 ? 1 : index < 7 ? 2 : 3 }));
   return (
     <CountrySeason
-      countryName="du Mozambique"
+      countryName={locale === "fr" ? "du Mozambique" : "Mozambique"}
       timezone="Africa/Maputo"
       weatherLocations={weatherLocations}
-      seasons={seasons}
-      profiles={profiles}
+      seasons={z.seasons ?? seasons}
+      profiles={localizedProfiles}
+      monthSeasonMap={monthSeasonMap}
       temperatureScaleMax={38}
     />
   );

@@ -1,8 +1,10 @@
 ﻿import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { MapPin, Mail, Phone, MessageCircle, Check } from "lucide-react";
 import Link from "next/link";
+import { useTranslations } from "next-intl";
 
 export default function ContactSidebar() {
+  const t = useTranslations("Contact");
   return (
     <aside className="space-y-6">
       {/* Contact info card */}
@@ -12,7 +14,7 @@ export default function ContactSidebar() {
             <div className="flex h-20 w-20 items-center justify-center rounded-lg bg-gradient-to-br from-amber to-amber-mid text-white shadow-md shadow-amber-500/30">
               <MapPin className="h-15 w-15" />
             </div>
-            <h4>Nous contacter</h4>
+            <h4>{t("directTitle")}</h4>
           </CardTitle>
         </CardHeader>
         <CardContent className="space-y-5">
@@ -22,12 +24,12 @@ export default function ContactSidebar() {
             </div>
             <div>
               <h6 className="pl-4 text-[10px] font-semibold uppercase tracking-widest text-amber">
-                Adresse
+                {t("address")}
               </h6>
               <p className="text-sm text-text-body leading-relaxed">
                 64, Schonlein Street
                 <br />
-                Windhoek, Namibie
+                Windhoek, {t("namibia")}
               </p>
             </div>
           </div>
@@ -37,7 +39,7 @@ export default function ContactSidebar() {
             </div>
             <div>
               <h6 className="pl-4 text-[10px] font-semibold uppercase tracking-widest text-amber">
-                E-mail
+                {t("email")}
               </h6>
               <span className="text-2xl font-light leading-relaxed !text-[#BA6827]">
                 <Link
@@ -55,7 +57,7 @@ export default function ContactSidebar() {
             </div>
             <div>
               <h6 className="pl-4 text-[10px] font-semibold uppercase tracking-widest text-amber">
-                Téléphone
+                {t("phone")}
               </h6>
               <span className="text-2xl text-gray-300 font-light leading-relaxed">
                 <Link
@@ -121,7 +123,7 @@ export default function ContactSidebar() {
             </div>
             <div>
               <h6 className="pl-4 text-[10px] font-semibold uppercase tracking-widest text-amber">
-                Réseaux sociaux
+                {t("social")}
               </h6>
               <div className="flex gap-2 mt-1 flex-wrap">
                 <Link
@@ -195,17 +197,17 @@ export default function ContactSidebar() {
         <div className="absolute -bottom-6 left-5 h-20 w-20 rounded-full bg-white/5" />
         <CardHeader>
           <CardTitle className="text-lg font-bold relative z-10">
-            Pourquoi nous faire confiance ?
+            {t("whyTrust")}
           </CardTitle>
         </CardHeader>
         <CardContent className="space-y-3 relative z-10">
           {[
-            "Agence locale basée à Windhoek depuis plus de 10 ans",
-            "Devis 100 % gratuit et sans engagement",
-            "Réponse garantie sous 24 heures, 7 jours sur 7",
-            "Experts de 6 destinations en Afrique australe",
-            "Note 5/5 sur l'ensemble de nos avis clients",
-            "Paiements sécurisés, itinéraires sur mesure",
+            t("trustLocal"),
+            t("trustFree"),
+            `${t("trustReply")}, ${t("available")}`,
+            t("trustDestinations"),
+            t("trustRating"),
+            t("trustPayment"),
           ].map((text, i) => (
             <div
               key={i}

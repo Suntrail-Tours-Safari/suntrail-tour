@@ -11,6 +11,7 @@ import {
 
 import ContactForm from "@/components/forms/ContactForm";
 import Footer1 from "@/components/layout/Footer1";
+import { getTranslations } from "next-intl/server";
 
 export const metadata: Metadata = {
   title: "Contact | Suntrail Tours & Safaris",
@@ -21,7 +22,7 @@ export const metadata: Metadata = {
 const contactItems = [
   {
     icon: MapPin,
-    label: "Adresse",
+    label: "address",
     content: (
       <>
         64, Schonlein Street
@@ -32,12 +33,12 @@ const contactItems = [
   },
   {
     icon: Mail,
-    label: "E-mail",
+    label: "email",
     content: <Link href="mailto:info@suntrailts.com">info@suntrailts.com</Link>,
   },
   {
     icon: Phone,
-    label: "Telephone",
+    label: "phone",
     content: (
       <>
         <Link href="tel:+264813266654">+(264) 81 326 6654</Link>
@@ -48,7 +49,7 @@ const contactItems = [
   },
   {
     icon: MessageCircle,
-    label: "WhatsApp",
+    label: "whatsapp",
     content: (
       <Link href="https://wa.me/264813266654" target="_blank" rel="noopener">
         +(264) 81 326 6654
@@ -57,18 +58,15 @@ const contactItems = [
   },
 ];
 
-const trustItems = [
-  ["Agence locale depuis plus de 10 ans", "Basee a Windhoek, Namibie"],
-  ["Reponse garantie sous 24 heures", "7 jours sur 7"],
-  ["Devis 100 % gratuit, sans engagement", "Aucun frais de dossier"],
-  [
-    "Experts de 6 destinations africaines",
-    "Namibie, Botswana, Rwanda, Zimbabwe, Zambie, Mozambique",
-  ],
-  ["Note 5/5 sur l'ensemble de nos avis", "Itineraires sur mesure"],
-];
-
-export default function ContactPage() {
+export default async function ContactPage() {
+  const t = await getTranslations("Contact");
+  const trustItems = [
+    [t("trustLocal"), t("trustLocalDetail")],
+    [t("trustReply"), t("trustReplyDetail")],
+    [t("trustFree"), t("trustFreeDetail")],
+    [t("trustDestinations"), t("trustDestinationsDetail")],
+    [t("trustRating"), t("trustRatingDetail")],
+  ];
   return (
     <main>
       {/* Hero Section */}
@@ -83,17 +81,16 @@ export default function ContactPage() {
         <div className="container-x relative z-10 pt-20">
           <div className="mb-6 flex items-center gap-2 text-sm text-white/70">
             <Link href="/" className="transition hover:text-white">
-              Accueil
+              {t("breadcrumbHome")}
             </Link>
             <ChevronRight className="h-4 w-4" />
-            <span className="text-[#D49A3A]">Contact</span>
+            <span className="text-[#D49A3A]">{t("breadcrumbContact")}</span>
           </div>
           <h1 className="max-w-4xl text-4xl font-bold uppercase leading-tight text-white md:text-6xl">
-            Votre voyage sur mesure commence ici
+            {t("title")}
           </h1>
           <p className="mt-5 max-w-3xl text-base leading-8 text-white/82 md:text-lg">
-            Chaque itineraire commence par une conversation. Racontez-nous vos
-            envies, nos experts bases a Windhoek vous guident.
+            {t("intro")}
           </p>
         </div>
       </section>
@@ -108,10 +105,10 @@ export default function ContactPage() {
               <div className="overflow-hidden rounded-xl border border-[#DED8CB] bg-white">
                 <div className="bg-[#BA6827] px-6 py-5 text-white">
                   <h3 className="mb-1 text-base font-semibold text-white">
-                    Contactez-nous directement
+                    {t("directTitle")}
                   </h3>
                   <p className="mb-0 text-xs text-white/75">
-                    Disponible 7 jours sur 7
+                    {t("available")}
                   </p>
                 </div>
                 <div>
@@ -125,7 +122,7 @@ export default function ContactPage() {
                       </span>
                       <div className="text-sm leading-6 text-[#5F665E] [&_a]:text-[#BA6827] [&_a]:no-underline hover:[&_a]:underline">
                         <strong className="mb-0.5 block text-[12px] font-semibold uppercase tracking-[0.04em] text-[#1B2420]">
-                          {item.label}
+                          {t(item.label)}
                         </strong>
                         {item.content}
                       </div>
@@ -137,7 +134,7 @@ export default function ContactPage() {
               <div className="overflow-hidden rounded-xl border border-[#DED8CB] bg-white">
                 <div className="border-b border-[#DED8CB] bg-[#F7F3EA] px-6 py-5">
                   <h4 className="mb-0 text-base font-semibold text-[#1B2420]">
-                    Pourquoi nous faire confiance ?
+                    {t("whyTrust")}
                   </h4>
                 </div>
                 <div>

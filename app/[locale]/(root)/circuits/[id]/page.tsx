@@ -3,8 +3,9 @@ import Footer1 from "@/components/layout/Footer1";
 import { circuitsData } from "@/data/circuits";
 import { CalendarDays, ChevronDown, Download, Star, Users } from "lucide-react";
 import Image from "next/image";
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import { notFound } from "next/navigation";
+import { getTranslations } from "next-intl/server";
 import {
   BadgeCheck,
   Ban,
@@ -24,6 +25,15 @@ import {
 } from "@/components/ui/dialog";
 import { AvailabilityForm } from "@/components/forms/AvailabilityForm";
 import { Button } from "@/components/ui/button";
+
+const badgeKeys = [
+  "badgeBestPrice",
+  "badgeNoBookingFee",
+  "badgeLocalGuide",
+  "badgeFrenchSpeaking",
+  "badgeSecurePayment",
+  "badgeFlexibleBooking",
+] as const;
 
 const badges = [
   {
@@ -67,34 +77,44 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: CircuitPageProps) {
   const { id } = await params;
+  const t = await getTranslations("Tours");
+  const circuitTranslations = t.raw("circuitTranslations") as Record<string, Record<string, string>>;
   const circuit = circuitsData.find((item) => item.slug === id);
 
   if (!circuit) {
     return {
-      title: "Circuit introuvable | Suntrail",
+      title: `${t("tourNotFound")} | Suntrail`,
     };
   }
 
   return {
-    title: `${circuit.title} | Suntrail`,
-    description: circuit.desc,
+    title: `${circuitTranslations[circuit.slug]?.title ?? circuit.title} | Suntrail`,
+    description: circuitTranslations[circuit.slug]?.desc ?? circuit.desc,
   };
 }
 
 export default async function CircuitDetailPage({ params }: CircuitPageProps) {
+  const t = await getTranslations("Tours");
+  const circuitTranslations = t.raw("circuitTranslations") as Record<string, Record<string, any>>;
+  const translatedBadges = badges.map(({ icon }, index) => ({
+    icon,
+    label: t(badgeKeys[index]),
+  }));
   const { id } = await params;
-  const circuit = circuitsData.find((item) => item.slug === id);
+  const sourceCircuit = circuitsData.find((item) => item.slug === id);
 
-  if (!circuit) {
+  if (!sourceCircuit) {
     notFound();
   }
+  const circuit = { ...sourceCircuit, ...circuitTranslations[sourceCircuit.slug] };
 
   const image = circuit.image?.startsWith("/assets/")
     ? circuit.image
     : fallbackImage;
   const relatedCircuits = circuitsData
     .filter((item) => item.slug !== circuit.slug)
-    .slice(0, 3);
+    .slice(0, 3)
+    .map((item) => ({ ...item, ...circuitTranslations[item.slug] }));
 
   return (
     <main>
@@ -116,10 +136,10 @@ export default async function CircuitDetailPage({ params }: CircuitPageProps) {
           <p>{circuit.excerpt}</p>
           <div className="flex flex-wrap gap-3 text-sm font-semibold uppercase tracking-[0.12em]">
             <span className="inline-flex items-center gap-2 rounded-full bg-white/95 px-4 py-2 text-stone-950">
-              <CalendarDays className="size-4" /> {circuit.duration} days
+              <CalendarDays className="size-4" /> {circuit.duration} {t("days")}
             </span>
             <span className="inline-flex items-center gap-2 rounded-full bg-white/95 px-4 py-2 text-stone-950">
-              <Users className="size-4" /> {circuit.people} pers.
+              <Users className="size-4" /> {circuit.people} {t("travellerUnit")}
             </span>
             <span className="rounded-full bg-[#BA6827] px-4 py-2 text-white">
               {circuit.category} / {circuit.type}
@@ -140,7 +160,7 @@ export default async function CircuitDetailPage({ params }: CircuitPageProps) {
                   <ul className="flex items-center gap-4 mt-0 py-0 text-sm text-gray-600">
                     <li className="flex items-center gap-1 !text-[#BA6827]">
                       <i className="fa-regular fa-location-dot !text-[#BA6827]"></i>{" "}
-                      Namibie
+                      {t("departureFrom")}: {circuit.tripFacts?.departureFrom ?? t("destinationNamibia")}
                     </li>
                     {/* <li className="flex items-center gap-1">
                       <i className="fa-solid fa-star-sharp text-yellow-400"></i>
@@ -156,7 +176,7 @@ export default async function CircuitDetailPage({ params }: CircuitPageProps) {
                     </h2>
 
                     <p className="py-[17px] text-sm font-medium leading-none text-stone-950">
-                      days
+                      {t("days")}
                     </p>
                   </div>
                 </div>
@@ -171,21 +191,21 @@ export default async function CircuitDetailPage({ params }: CircuitPageProps) {
             <div className="p-4">
               {" "}
               <h2 className="text-2xl font-bold text-stone-950">
-                Reserver ce circuit
+                {t("bookThisTour")}
               </h2>
               <div className="mt-5 border-y border-stone-200 py-5">
-                <span className="text-md text-stone-500">A partir de</span>
+                <span className="text-md text-stone-500">{t("startingAt")}</span>
                 <br />
                 <span className="text-5xl font-bold text-[#BA6827]">
                   {circuit.price}
                   <span className="font-normal text-[16px] text-gray-400">
                     {" "}
-                    /pers.
+                    {t("perPersonShort")}
                   </span>
                 </span>
               </div>
               <div className="grid grid-cols-1 gap-2 p-6">
-                {badges.map(({ icon: Icon, label }) => (
+                {translatedBadges.map(({ icon: Icon, label }) => (
                   <div key={label} className="flex items-center gap-3">
                     <Icon
                       className="h-8 w-8 shrink-0 text-[#BA6827]"
@@ -200,12 +220,12 @@ export default async function CircuitDetailPage({ params }: CircuitPageProps) {
               <Dialog>
                 <DialogTrigger className="w-full">
                   <a className="rts-btn btn-primary !w-full !max-w-none text-center">
-                    Vérifier la disponibilité
+                    {t("availability")}
                   </a>
                 </DialogTrigger>
                 <DialogContent className="max-h-[80vh] w-full overflow-y-auto sm:max-w-7xl">
                   <DialogHeader className="pt-15">
-                    <DialogTitle>Vérifier la disponibilité</DialogTitle>
+                    <DialogTitle>{t("availability")}</DialogTitle>
                   </DialogHeader>
                   <AvailabilityForm
                     circuit={{ name: circuit.title, slug: circuit.slug }}
@@ -216,7 +236,7 @@ export default async function CircuitDetailPage({ params }: CircuitPageProps) {
                 href="/contact"
                 className="!inline-flex !w-full !max-w-none items-center justify-center gap-2 whitespace-nowrap rts-btn !border !border-[#BA6827] !bg-transparent !text-[#BA6827] leading-none hover:!bg-[#BA6827] hover:!text-white"
               >
-                <span className="leading-none">Nous Contacter</span>
+                <span className="leading-none">{t("contactUs")}</span>
               </Link>
               <Link
                 href={circuit.donwnloadLink}
@@ -224,7 +244,7 @@ export default async function CircuitDetailPage({ params }: CircuitPageProps) {
                 target="_blank"
               >
                 <Download className="h-6 w-6 shrink-0" />
-                <span className="leading-none">Telecharger le circuit</span>
+                <span className="leading-none">{t("downloadTour")}</span>
               </Link>
             </div>
           </aside>
@@ -235,14 +255,13 @@ export default async function CircuitDetailPage({ params }: CircuitPageProps) {
         <div className="container-x">
           <div className="">
             <span className="text-md font-semibold uppercase tracking-[0.18em] text-[color:var(--gold)]">
-              Découvrez plus
+              {t("discoverMore")}
             </span>
             <h2 className="mt-3 font-[Archivo] text-3xl font-bold tracking-tight text-[color:var(--ink)] md:text-5xl">
-              D&apos;autres circuits à explorer
+              {t("otherTours")}
             </h2>
             <p className="mt-4 font-[Spectral] text-lg leading-8 text-stone-600">
-              Poursuivez l&apos;inspiration avec trois itinéraires pensés pour
-              comparer les rythmes et les styles de voyage.
+              {t("relatedToursIntro")}
             </p>
           </div>
           <div className="mt-12 grid gap-6 md:grid-cols-3">
@@ -252,9 +271,8 @@ export default async function CircuitDetailPage({ params }: CircuitPageProps) {
                 : fallbackImage;
 
               return (
-                <Link href={`/circuits/${relatedCircuit.slug}`}>
+                <Link key={relatedCircuit.id} href={`/circuits/${relatedCircuit.slug}`}>
                   <article
-                    key={relatedCircuit.id}
                     className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-stone-200/70 bg-white shadow-[0_2px_12px_rgba(0,0,0,0.04)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_16px_36px_rgba(0,0,0,0.09)]"
                   >
                     <div className="relative aspect-[4/3] w-full overflow-hidden bg-[color:var(--ink)]">
@@ -273,7 +291,7 @@ export default async function CircuitDetailPage({ params }: CircuitPageProps) {
                         {relatedCircuit.price}
                         <span className="font-normal text-white/70">
                           {" "}
-                          /pers.
+                          {t("perPersonShort")}
                         </span>
                       </span>
 
@@ -287,9 +305,9 @@ export default async function CircuitDetailPage({ params }: CircuitPageProps) {
                             {relatedCircuit.title}
                           </Link>
                         </span>
-                        <p className="flex items-center gap-3  text-sm text-white/95">
+                          <p className="flex items-center gap-3  text-sm text-white/95">
                           <CalendarDays className="size-4" aria-hidden="true" />
-                          {relatedCircuit.duration} jours
+                          {relatedCircuit.duration} {t("days")}
                         </p>
                       </div>
                     </div>

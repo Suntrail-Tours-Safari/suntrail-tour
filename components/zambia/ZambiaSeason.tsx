@@ -1,7 +1,8 @@
-﻿"use client";
+"use client";
 
 import CountrySeason from "@/components/destination/CountrySeason";
 import { seasons } from "@/data/zambie";
+import { useLocale, useTranslations } from "next-intl";
 import {
   Bird,
   Camera,
@@ -100,14 +101,27 @@ const profiles = [
 ];
 
 export default function ZambiaSeason() {
+  const t = useTranslations("Destination");
+  const locale = useLocale();
+  const z = t.raw("zambia") as any;
+  const localizedProfiles = profiles.map((profile, index) => ({ ...profile, ...z.profiles[index] }));
+  const monthNames = locale === "fr"
+    ? ["Jan", "Fév", "Mar", "Avr", "Mai", "Juin", "Juil", "Aoû", "Sep", "Oct", "Nov", "Déc"]
+    : ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  const monthSeasonMap = monthNames.map((short, index) => ({
+    short,
+    season: index < 2 || index > 9 ? 0 : index < 4 ? 1 : index < 7 ? 2 : 3,
+  }));
   return (
     <CountrySeason
-      countryName="de Zambie"
+      countryName={locale === "fr" ? "de Zambie" : "Zambia"}
       timezone="Africa/Lusaka"
       weatherLocations={weatherLocations}
-      seasons={seasons}
-      profiles={profiles}
+      seasons={z.seasons ?? seasons}
+      profiles={localizedProfiles}
+      monthSeasonMap={monthSeasonMap}
       temperatureScaleMax={40}
     />
   );
 }
+

@@ -1,6 +1,7 @@
 ﻿"use client";
 
 import { useState } from "react";
+import { useTranslations } from "next-intl";
 import Image from "next/image";
 import Link from "next/link";
 import { CheckCircle, MapPin, Sparkles, Star } from "lucide-react";
@@ -10,21 +11,21 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Button } from "../ui/button";
 
-const lodgeTabs = [
-  { value: "all", label: "Tous les camps", regions: [] },
+const lodgeTabValues = [
+  { value: "all", index: 0, regions: [] },
   {
     value: "okavango-moremi",
-    label: "Okavango & Moremi",
+    index: 1,
     regions: ["okavango", "moremi"],
   },
   {
     value: "linyanti-chobe",
-    label: "Linyanti & Chobe",
+    index: 2,
     regions: ["linyanti", "chobe"],
   },
   {
     value: "makgadikgadi-kalahari",
-    label: "Makgadikgadi & Kalahari",
+    index: 3,
     regions: ["makgadikgadi", "kalahari"],
   },
 ];
@@ -34,15 +35,18 @@ function getCampRegion(camp: (typeof accommodations)[number]) {
 }
 
 function CampGrid({ camps }: { camps: typeof accommodations }) {
+  const t = useTranslations("Destination");
+  const n = t.raw("botswana") as any;
   const initialVisibleCount = 4;
   const [showAll, setShowAll] = useState(false);
   const visibleCamps = showAll ? camps : camps.slice(0, initialVisibleCount);
-  const remainingCount = camps.length - initialVisibleCount;
+  const remainingCount = Math.max(0, camps.length - initialVisibleCount);
 
   return (
     <div className="space-y-8">
       <div className="grid gap-6 xl:grid-cols-2">
-        {visibleCamps.map((camp) => {
+        {visibleCamps.map((baseCamp) => {
+          const camp = { ...baseCamp, ...n.camps[accommodations.indexOf(baseCamp)] };
           return (
             <Card
               key={camp.title}
@@ -103,7 +107,7 @@ function CampGrid({ camps }: { camps: typeof accommodations }) {
 
                 <div className="mt-4 border-t border-[#1B2420]/10 pt-3">
                   <div className="mb-3 flex flex-wrap gap-1.5">
-                    {camp.features.slice(0, 3).map((feature) => (
+                    {camp.features.slice(0, 3).map((feature: string) => (
                       <span
                         key={feature}
                         className="rounded-md bg-[#2F6E62]/10 px-2 py-1 text-[10px] font-bold uppercase tracking-[0.1em] text-[#1F4D44]"
@@ -114,7 +118,7 @@ function CampGrid({ camps }: { camps: typeof accommodations }) {
                   </div>
 
                   <div className="flex flex-wrap gap-1.5">
-                    {camp.awards.map((award) => (
+                    {camp.awards.map((award: string) => (
                       <span
                         key={award}
                         className="inline-flex items-center gap-1.5 rounded-md bg-[#C28A35]/10 px-2 py-1 text-[11px] font-semibold text-[#9A6725]"
@@ -138,7 +142,7 @@ function CampGrid({ camps }: { camps: typeof accommodations }) {
             onClick={() => setShowAll(true)}
             className="rounded-md !bg-[#BA6827] py-8 text-sm font-bold uppercase tracking-[0.12em] !text-white shadow-lg shadow-black/10 transition hover:!bg-[#9F6C25]"
           >
-            Voir le(s) {remainingCount} lodges restants
+            {n.showRemainingLodges.replace("{count}", String(remainingCount))}
           </Button>
         </div>
       ) : null}
@@ -146,6 +150,9 @@ function CampGrid({ camps }: { camps: typeof accommodations }) {
   );
 }
 function CampsLodge() {
+  const t = useTranslations("Destination");
+  const n = t.raw("botswana") as any;
+  const lodgeTabs = lodgeTabValues.map((tab) => ({ ...tab, label: n.lodgeTabs[tab.index] }));
   return (
     <div className="space-y-10">
       <Tabs defaultValue="all" className="gap-8">

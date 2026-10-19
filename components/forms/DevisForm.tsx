@@ -25,6 +25,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { devisFormSchema } from "@/lib/validation/devis";
 import posthog from "posthog-js";
+import { useTranslations } from "next-intl";
 
 type FormData = z.infer<typeof devisFormSchema>;
 
@@ -151,6 +152,14 @@ function FormSection({
 }
 
 export default function DevisForm() {
+  const t = useTranslations("Quote");
+  const destinationLabels = t.raw("destinationOptions") as string[];
+  const countryLabels = t.raw("countryOptions") as string[];
+  const languageLabels = t.raw("languageOptions") as string[];
+  const tripTypeLabels = t.raw("tripTypes") as string[];
+  const accommodationLabels = t.raw("accommodationOptions") as string[];
+  const transportLabels = t.raw("transportOptions") as string[];
+  const referralLabels = t.raw("referralOptions") as string[];
   const [status, setStatus] = useState<"idle" | "success" | "error">("idle");
   const form = useForm<FormData>({
     resolver: zodResolver(devisFormSchema),
@@ -272,18 +281,17 @@ export default function DevisForm() {
           <Send className="h-7 w-7" />
         </span>
         <h3 className="mb-3 text-3xl font-semibold text-[#1B2420]">
-          Demande envoyee
+          {t("successTitle")}
         </h3>
         <p className="mx-auto max-w-md text-sm leading-7 text-[#5F665E]">
-          Merci pour votre demande de devis. Notre equipe l&apos;examine et vous
-          recontactera dans les 24 heures avec une proposition personnalisee.
+          {t("successMessage")}
         </p>
         <button
           type="button"
           onClick={() => setStatus("idle")}
           className="mt-8 text-[13px] font-semibold uppercase tracking-[0.05em] text-[#BA6827] underline underline-offset-4 hover:text-[#a45a22]"
         >
-          Envoyer une nouvelle demande
+          {t("startAgain")}
         </button>
       </div>
     );
@@ -292,30 +300,26 @@ export default function DevisForm() {
   return (
     <div className="rounded-[10px] bg-[#FBF9F4] px-6 py-10 md:px-9">
       <div className="mb-10">
-        <div className="sub-title">Agence locale · Windhoek · Namibie</div>
+        <div className="sub-title">{t("localAgency")}</div>
         <h3 className="mb-0 text-3xl font-semibold leading-tight text-[#1B2420] md:text-4xl">
-          Demandez votre devis personnalise
+          {t("title")}
         </h3>
         <p className="mt-4 max-w-3xl text-sm leading-7 text-[#5F665E]">
-          Remplissez le formulaire ci-dessous pour recevoir une proposition de
-          voyage sur mesure adaptee a vos envies et votre budget. Notre equipe
-          d&apos;experts vous repondra dans{" "}
-          <span className="text-[#BA6827]">les 24 heures</span> avec une
-          proposition personnalisee.
+          {t("formIntro")}
         </p>
       </div>
 
       <form onSubmit={handleSubmit(onSubmit)} noValidate>
-        <FormSection title="1. Vos informations personnelles">
+        <FormSection title={t("personalDetails")}>
           <FieldGroup className="grid grid-cols-1 gap-x-4 gap-y-5 md:grid-cols-2">
             <Field data-invalid={!!errors.prenom}>
               <FieldLabel htmlFor="prenom" className={fieldLabelClassName}>
-                Prenom <RequiredMark />
+                {t("firstName")} <RequiredMark />
               </FieldLabel>
               <Input
                 id="prenom"
                 autoComplete="given-name"
-                placeholder="Votre prenom"
+                placeholder={t("firstNamePlaceholder")}
                 className={fieldControlClassName}
                 {...register("prenom")}
               />
@@ -324,12 +328,12 @@ export default function DevisForm() {
 
             <Field data-invalid={!!errors.nom}>
               <FieldLabel htmlFor="nom" className={fieldLabelClassName}>
-                Nom <RequiredMark />
+                {t("lastName")} <RequiredMark />
               </FieldLabel>
               <Input
                 id="nom"
                 autoComplete="family-name"
-                placeholder="Votre nom de famille"
+                placeholder={t("lastNamePlaceholder")}
                 className={fieldControlClassName}
                 {...register("nom")}
               />
@@ -338,7 +342,7 @@ export default function DevisForm() {
 
             <Field data-invalid={!!errors.email}>
               <FieldLabel htmlFor="email" className={fieldLabelClassName}>
-                Adresse e-mail <RequiredMark />
+                {t("email")} <RequiredMark />
               </FieldLabel>
               <Input
                 id="email"
@@ -353,7 +357,7 @@ export default function DevisForm() {
 
             <Field data-invalid={!!errors.telephone}>
               <FieldLabel htmlFor="telephone" className={fieldLabelClassName}>
-                Telephone / WhatsApp
+                {t("phone")}
               </FieldLabel>
               <Input
                 id="telephone"
@@ -368,17 +372,17 @@ export default function DevisForm() {
 
             <Field data-invalid={!!errors.pays}>
               <FieldLabel htmlFor="pays" className={fieldLabelClassName}>
-                Pays d&apos;origine
+                {t("country")}
               </FieldLabel>
               <select
                 id="pays"
                 className={selectClassName}
                 {...register("pays")}
               >
-                <option value="">Selectionnez votre pays</option>
-                {paysOptions.map((pays) => (
+                <option value="">{t("chooseCountry")}</option>
+                {paysOptions.map((pays, index) => (
                   <option key={pays} value={pays}>
-                    {pays}
+                    {countryLabels[index] ?? pays}
                   </option>
                 ))}
               </select>
@@ -387,17 +391,17 @@ export default function DevisForm() {
 
             <Field>
               <FieldLabel htmlFor="langue" className={fieldLabelClassName}>
-                Langue preferee
+                {t("language")}
               </FieldLabel>
               <select
                 id="langue"
                 className={selectClassName}
                 {...register("langue")}
               >
-                <option value="">Choisissez une langue</option>
-                {langueOptions.map((langue) => (
+                <option value="">{t("chooseLanguage")}</option>
+                {langueOptions.map((langue, index) => (
                   <option key={langue} value={langue}>
-                    {langue}
+                    {languageLabels[index] ?? langue}
                   </option>
                 ))}
               </select>
@@ -405,14 +409,14 @@ export default function DevisForm() {
           </FieldGroup>
         </FormSection>
 
-        <FormSection title="2. Details du voyage">
+        <FormSection title={t("tripDetails")}>
           <FieldGroup className="grid gap-y-5">
             <Field data-invalid={!!errors.destinations}>
               <FieldLabel className={fieldLabelClassName}>
-                Destination(s) souhaitee(s) <RequiredMark />
+                {t("destinations")} <RequiredMark />
               </FieldLabel>
               <div className="grid grid-cols-2 gap-2.5 md:grid-cols-3">
-                {destinationsList.map((destination) => {
+                {destinationsList.map((destination, index) => {
                   const isChecked = selectedDestinations.includes(
                     destination.value,
                   );
@@ -441,7 +445,7 @@ export default function DevisForm() {
                         <span className="text-lg leading-none text-[#BA6827]">
                           {destination.flag}
                         </span>
-                        {destination.label}
+                        {destinationLabels[index] ?? destination.label}
                       </span>
                     </label>
                   );
@@ -452,17 +456,17 @@ export default function DevisForm() {
 
             <Field>
               <FieldLabel htmlFor="typeVoyage" className={fieldLabelClassName}>
-                Type de voyage
+                {t("tripType")}
               </FieldLabel>
               <select
                 id="typeVoyage"
                 className={selectClassName}
                 {...register("typeVoyage")}
               >
-                <option value="">Choisissez une formule</option>
-                {typeVoyageOptions.map((typeVoyage) => (
+                <option value="">{t("chooseTripType")}</option>
+                {typeVoyageOptions.map((typeVoyage, index) => (
                   <option key={typeVoyage} value={typeVoyage}>
-                    {typeVoyage}
+                    {tripTypeLabels[index] ?? typeVoyage}
                   </option>
                 ))}
               </select>
@@ -474,7 +478,7 @@ export default function DevisForm() {
                   htmlFor="dateArrivee"
                   className={fieldLabelClassName}
                 >
-                  Date d&apos;arrivee <RequiredMark />
+                  {t("arrivalDate")} <RequiredMark />
                 </FieldLabel>
                 <Input
                   id="dateArrivee"
@@ -495,7 +499,7 @@ export default function DevisForm() {
                   htmlFor="dateRetour"
                   className={fieldLabelClassName}
                 >
-                  Date de retour <RequiredMark />
+                  {t("returnDate")} <RequiredMark />
                 </FieldLabel>
                 <Input
                   id="dateRetour"
@@ -511,14 +515,14 @@ export default function DevisForm() {
             <div className="grid grid-cols-1 gap-x-4 gap-y-5 md:grid-cols-2">
               <Field data-invalid={!!errors.nbAdultes}>
                 <FieldLabel htmlFor="nbAdultes" className={fieldLabelClassName}>
-                  Nombre d&apos;adultes <RequiredMark />
+                  {t("adults")} <RequiredMark />
                 </FieldLabel>
                 <select
                   id="nbAdultes"
                   className={selectClassName}
                   {...register("nbAdultes")}
                 >
-                  <option value="">Selectionnez</option>
+                  <option value="">{t("select")}</option>
                   {["1", "2", "3", "4", "5", "6", "7+"].map((count) => (
                     <option key={count} value={count}>
                       {count}
@@ -530,14 +534,14 @@ export default function DevisForm() {
 
               <Field>
                 <FieldLabel htmlFor="nbEnfants" className={fieldLabelClassName}>
-                  Nombre d&apos;enfants
+                  {t("children")}
                 </FieldLabel>
                 <select
                   id="nbEnfants"
                   className={selectClassName}
                   {...register("nbEnfants")}
                 >
-                  <option value="0">Aucun enfant</option>
+                  <option value="0">{t("noChildren")}</option>
                   <option value="1">1</option>
                   <option value="2">2</option>
                   <option value="3">3</option>
@@ -549,16 +553,16 @@ export default function DevisForm() {
             {agesArray.fields.length > 0 ? (
               <Field>
                 <FieldLabel className={fieldLabelClassName}>
-                  Age(s) des enfants
+                  {t("childrenAges")}
                 </FieldLabel>
                 <FieldDescription className="mb-0 text-xs text-[#5F665E]">
-                  Indiquez l&apos;age au moment du voyage (0-17 ans).
+                  {t("ageNote")}
                 </FieldDescription>
                 <div className="mt-2.5 flex flex-wrap gap-2.5">
                   {agesArray.fields.map((age, index) => (
                     <Field key={age.id} className="min-w-[85px] gap-1">
                       <FieldLabel className="mb-0 text-[11px] font-semibold uppercase tracking-[0.05em] text-[#5F665E]">
-                        Enfant {index + 1}
+                        {t("child")} {index + 1}
                       </FieldLabel>
                       <Controller
                         name={`agesEnfants.${index}.age`}
@@ -569,8 +573,8 @@ export default function DevisForm() {
                             value={field.value}
                             onChange={field.onChange}
                           >
-                            <option value="">Age</option>
-                            <option value="moins-1">Moins de 1 an</option>
+                            <option value="">{t("age")}</option>
+                            <option value="moins-1">{t("underOne")}</option>
                             {Array.from({ length: 17 }, (_, i) => i + 1).map(
                               (childAge) => (
                                 <option
@@ -592,14 +596,14 @@ export default function DevisForm() {
 
             <Field data-invalid={!!errors.budget}>
               <FieldLabel htmlFor="budget" className={fieldLabelClassName}>
-                Budget par personne <RequiredMark />
+                {t("budget")} <RequiredMark />
               </FieldLabel>
               <select
                 id="budget"
                 className={selectClassName}
                 {...register("budget")}
               >
-                <option value="">Choisissez une tranche de budget</option>
+                <option value="">{t("chooseBudget")}</option>
                 {budgetOptions.map((budget) => (
                   <option key={budget} value={budget}>
                     {budget}
@@ -611,11 +615,11 @@ export default function DevisForm() {
           </FieldGroup>
         </FormSection>
 
-        <FormSection title="3. Preferences & message" isLast>
+        <FormSection title={t("preferences")} isLast>
           <FieldGroup className="grid grid-cols-1 gap-x-4 gap-y-5 md:grid-cols-2">
             <Field>
               <FieldLabel htmlFor="hebergement" className={fieldLabelClassName}>
-                Type d&apos;hebergement
+                {t("accommodation")}
               </FieldLabel>
               <select
                 id="hebergement"
@@ -623,9 +627,9 @@ export default function DevisForm() {
                 {...register("hebergement")}
               >
                 <option value="">Selectionnez</option>
-                {hebergementOptions.map((hebergement) => (
+                {hebergementOptions.map((hebergement, index) => (
                   <option key={hebergement} value={hebergement}>
-                    {hebergement}
+                    {accommodationLabels[index] ?? hebergement}
                   </option>
                 ))}
               </select>
@@ -633,7 +637,7 @@ export default function DevisForm() {
 
             <Field>
               <FieldLabel htmlFor="transport" className={fieldLabelClassName}>
-                Mode de transport
+                {t("transport")}
               </FieldLabel>
               <select
                 id="transport"
@@ -641,9 +645,9 @@ export default function DevisForm() {
                 {...register("transport")}
               >
                 <option value="">Selectionnez</option>
-                {transportOptions.map((transport) => (
+                {transportOptions.map((transport, index) => (
                   <option key={transport} value={transport}>
-                    {transport}
+                    {transportLabels[index] ?? transport}
                   </option>
                 ))}
               </select>
@@ -651,17 +655,17 @@ export default function DevisForm() {
 
             <Field className="md:col-span-2">
               <FieldLabel htmlFor="source" className={fieldLabelClassName}>
-                Comment avez-vous entendu parler de nous ?
+                {t("source")}
               </FieldLabel>
               <select
                 id="source"
                 className={selectClassName}
                 {...register("source")}
               >
-                <option value="">Choisissez une reponse</option>
-                {sourceOptions.map((source) => (
+                <option value="">{t("chooseAnswer")}</option>
+                {sourceOptions.map((source, index) => (
                   <option key={source} value={source}>
-                    {source}
+                    {referralLabels[index] ?? source}
                   </option>
                 ))}
               </select>
@@ -669,11 +673,11 @@ export default function DevisForm() {
 
             <Field className="md:col-span-2">
               <FieldLabel htmlFor="message" className={fieldLabelClassName}>
-                Decrivez votre voyage ideal
+                {t("idealTrip")}
               </FieldLabel>
               <Textarea
                 id="message"
-                placeholder="Vos envies, contraintes particulieres, experiences passees en Afrique, interets specifiques (photographie animaliere, randonnee, gastronomie locale)..."
+                placeholder={t("messagePlaceholder")}
                 className={`${fieldControlClassName} min-h-[150px] resize-y`}
                 {...register("message")}
               />
@@ -696,14 +700,12 @@ export default function DevisForm() {
               htmlFor="consent"
               className="mb-0 block text-[13px] font-normal leading-6 text-[#5F665E]"
             >
-              J&apos;accepte que Suntrail Tours &amp; Safaris utilise les
-              informations soumises pour me contacter au sujet de ma demande.
-              Consultez notre{" "}
+              {t("consent")} {" "}
               <a
                 href="/confidentialite"
                 className="text-[#BA6827] underline underline-offset-2"
               >
-                politique de confidentialite
+                {t("privacyPolicy")}
               </a>
               .
             </FieldLabel>
@@ -714,7 +716,7 @@ export default function DevisForm() {
         <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-[#DED8CB] pt-6">
           <p className="mb-0 flex items-center gap-1.5 text-[13px] text-[#5F665E]">
             <Clock3 className="h-4 w-4 text-[#BA6827]" />
-            Reponse sous 24 h &bull; 7 jours sur 7
+            {t("replyTime")}
           </p>
 
           <div className="flex flex-col items-end gap-2">
@@ -725,12 +727,12 @@ export default function DevisForm() {
             >
               {form.formState.isSubmitting ? (
                 <>
-                  Envoi en cours...
+                  {t("sending")}
                   <Loader2 className="ml-2 h-4 w-4 animate-spin" />
                 </>
               ) : (
                 <>
-                  Envoyer mon message
+                  {t("submit")}
                   <ArrowUpRight className="ml-2 h-4 w-4" />
                 </>
               )}
@@ -739,8 +741,7 @@ export default function DevisForm() {
             {status === "error" && (
               <p className="flex items-center gap-1.5 text-[13px] font-medium text-red-700">
                 <AlertCircle className="h-4 w-4" />
-                Une erreur est survenue. Veuillez reessayer ou nous contacter
-                directement.
+                {t("error")}
               </p>
             )}
           </div>

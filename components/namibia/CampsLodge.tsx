@@ -8,6 +8,7 @@ import { accommodations } from "@/data/namibie";
 import { Card, CardContent } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Button } from "../ui/button";
+import { useTranslations } from "next-intl";
 
 const lodgeTabs = [
   { value: "all", label: "Tous les lodges", regions: [] },
@@ -37,7 +38,7 @@ function getCampRegion(camp: (typeof accommodations)[number]) {
   return camp.location.split("·")[0].trim().toLowerCase();
 }
 
-function CampGrid({ camps }: { camps: typeof accommodations }) {
+function CampGrid({ camps, copies, remainingLabel }: { camps: typeof accommodations; copies: Array<{ category: string; location: string; text: string; awards: string[]; features: string[] }>; remainingLabel: string }) {
   const initialVisibleCount = 4;
   const [showAll, setShowAll] = useState(false);
   const visibleCamps = showAll ? camps : camps.slice(0, initialVisibleCount);
@@ -47,6 +48,7 @@ function CampGrid({ camps }: { camps: typeof accommodations }) {
     <div className="space-y-8">
       <div className="grid gap-6 xl:grid-cols-2">
         {visibleCamps.map((camp) => {
+          const copy = copies[accommodations.findIndex((item) => item.title === camp.title)] ?? camp;
           return (
             <Card
               key={camp.title}
@@ -63,7 +65,7 @@ function CampGrid({ camps }: { camps: typeof accommodations }) {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#1B2420]/90 via-[#1B2420]/25 to-transparent" />
                 <span className="absolute left-4 top-4 rounded-md bg-[#C28A35] px-3 py-1 text-[11px] font-bold uppercase tracking-[0.14em] text-white shadow">
-                  {camp.category}
+                  {copy.category}
                 </span>
                 {/* <span className="absolute right-4 top-4 inline-flex items-center gap-1.5 rounded-md bg-white/95 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.14em] text-[#1F4D44] shadow">
                   <Sparkles className="h-3.5 w-3.5 text-[#C28A35]" />
@@ -75,7 +77,7 @@ function CampGrid({ camps }: { camps: typeof accommodations }) {
                   </span>
                   <p className="flex items-center gap-1.5 text-xs font-medium text-white/90">
                     <MapPin className="h-3.5 w-3.5 shrink-0" />
-                    {camp.location}
+                    {copy.location}
                   </p>
                 </div>
               </div>
@@ -101,13 +103,13 @@ function CampGrid({ camps }: { camps: typeof accommodations }) {
                   </div>
 
                   <p className="text-sm leading-6 text-[#20251F]/75 md:leading-7">
-                    {camp.text}
+                    {copy.text}
                   </p>
                 </div>
 
                 <div className="mt-4 border-t border-[#1B2420]/10 pt-3">
                   <div className="mb-3 flex flex-wrap gap-1.5">
-                    {camp.features.slice(0, 3).map((feature) => (
+                    {copy.features.slice(0, 3).map((feature) => (
                       <span
                         key={feature}
                         className="rounded-md bg-[#2F6E62]/10 px-2 py-1 text-[10px] font-bold uppercase tracking-[0.1em] text-[#1F4D44]"
@@ -118,7 +120,7 @@ function CampGrid({ camps }: { camps: typeof accommodations }) {
                   </div>
 
                   <div className="flex flex-wrap gap-1.5">
-                    {camp.awards.map((award) => (
+                    {copy.awards.map((award) => (
                       <span
                         key={award}
                         className="inline-flex items-center gap-1.5 rounded-md bg-[#C28A35]/10 px-2 py-1 text-[11px] font-semibold text-[#9A6725]"
@@ -142,7 +144,7 @@ function CampGrid({ camps }: { camps: typeof accommodations }) {
             onClick={() => setShowAll(true)}
             className="rounded-md !bg-[#BA6827] py-8 text-sm font-bold uppercase tracking-[0.12em] !text-white shadow-lg shadow-black/10 transition hover:!bg-[#9F6C25]"
           >
-            Voir le(s) {remainingCount} lodges restants
+            {remainingLabel.replace("{count}", String(remainingCount))}
           </Button>
         </div>
       ) : null}
@@ -150,12 +152,15 @@ function CampGrid({ camps }: { camps: typeof accommodations }) {
   );
 }
 function CampsLodge() {
+  const t = useTranslations("Destination");
+  const n = t.raw("namibia") as { camps: Array<{ category: string; location: string; text: string; awards: string[]; features: string[] }>; lodgeTabs: string[]; showRemainingLodges: string };
+  const tabs = lodgeTabs.map((tab, index) => ({ ...tab, label: n.lodgeTabs[index] ?? tab.label }));
   return (
     <div className="space-y-10">
       <Tabs defaultValue="all" className="gap-8">
         <div className="overflow-x-auto">
           <TabsList className="mx-auto flex w-full min-w-max max-w-6xl flex-nowrap justify-start gap-8 rounded-none border-x-0 border-t-0 border-b border-[rgba(27,36,32,0.14)] bg-transparent p-0 text-[#283228] !shadow-none !ring-0">
-            {lodgeTabs.map((tab) => (
+            {tabs.map((tab) => (
               <TabsTrigger
                 key={tab.value}
                 value={tab.value}
@@ -168,10 +173,10 @@ function CampsLodge() {
         </div>
 
         <TabsContent value="all">
-          <CampGrid camps={accommodations} />
+          <CampGrid camps={accommodations} copies={n.camps} remainingLabel={n.showRemainingLodges} />
         </TabsContent>
 
-        {lodgeTabs
+        {tabs
           .filter((tab) => tab.value !== "all")
           .map((tab) => (
             <TabsContent key={tab.value} value={tab.value}>
@@ -181,6 +186,8 @@ function CampsLodge() {
                     getCampRegion(camp).includes(region),
                   ),
                 )}
+                copies={n.camps}
+                remainingLabel={n.showRemainingLodges}
               />
             </TabsContent>
           ))}

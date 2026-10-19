@@ -295,6 +295,7 @@ import { ChevronDown, MapPin } from "lucide-react";
 import { motion, useScroll, useTransform } from "motion/react";
 import Image, { type StaticImageData } from "next/image";
 import React, { useEffect, useRef, useState } from "react";
+import { useTranslations } from "next-intl";
 
 type ItineraryImage = string | StaticImageData;
 
@@ -312,6 +313,7 @@ export function ItineraryTimeline({
 }: {
   items: ItineraryTimelineItem[];
 }) {
+  const t = useTranslations("Tours");
   const ref = useRef<HTMLDivElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
   const [height, setHeight] = useState(0);
@@ -338,7 +340,7 @@ export function ItineraryTimeline({
     >
       <div ref={ref} className="relative">
         {items.map((step, index) => {
-          const title = `Jour ${step.day}`;
+          const title = `${t("day")} ${step.day}`;
           const day = `J${step.day}`;
 
           return (

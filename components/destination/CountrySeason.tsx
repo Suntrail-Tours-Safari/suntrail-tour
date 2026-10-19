@@ -3,6 +3,7 @@
 import { useEffect, useState, type ComponentType, type CSSProperties } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { CloudRain, Droplets, Eye, Star, Thermometer, Wind } from "lucide-react";
+import { useLocale, useTranslations } from "next-intl";
 
 type Icon = ComponentType<{ className?: string; style?: CSSProperties }>;
 
@@ -109,7 +110,14 @@ export default function CountrySeason({
   temperatureScaleMax = 42,
   monthSeasonMap,
 }: CountrySeasonProps) {
-  const months = monthSeasonMap ?? defaultMonths;
+  const locale = useLocale();
+  const t = useTranslations("Destination");
+  const months = (monthSeasonMap ?? defaultMonths).map((month, index) => ({
+    ...month,
+    short: new Intl.DateTimeFormat(locale, { month: "short" }).format(
+      new Date(2026, index, 1),
+    ),
+  }));
   const [activeSeason, setActiveSeason] = useState(activeDefault);
   const [liveWeather, setLiveWeather] = useState<LiveWeather | null>(null);
   const [liveWeatherError, setLiveWeatherError] = useState(false);
@@ -117,13 +125,13 @@ export default function CountrySeason({
   const profile = profiles[activeSeason];
   const WeatherIcon = profile.skyIcon;
   const liveTemp = liveWeather ? `${liveWeather.temperature}°C` : profile.tempHigh;
-  const currentTempLabel = liveWeather ? liveTemp : "Indisponible";
+  const currentTempLabel = liveWeather ? liveTemp : t("unavailable");
   const humidity = liveWeather ? `${liveWeather.humidity}%` : profile.humidity;
   const wind = liveWeather
-    ? `${liveWeather.windSpeed} km/h en moyenne`
+    ? `${liveWeather.windSpeed} km/h ${t("averageWind")}`
     : activeSeason <= 1
-      ? "Vents chauds de saison"
-      : "Vents secs de saison";
+      ? t("warmSeasonalWinds")
+      : t("drySeasonalWinds");
   const temperatureBar = liveWeather
     ? Math.min(100, Math.max(0, (liveWeather.temperature / temperatureScaleMax) * 100))
     : profile.tempBar;
@@ -223,7 +231,7 @@ export default function CountrySeason({
 
             {season.featured && (
               <div className="absolute top-4 right-4 z-10 px-3 py-1.5 text-[9px] font-body font-bold uppercase tracking-[0.2em] bg-[#BA6827] text-white rounded-sm">
-                ★ Top safari
+                ★ {t("topSafari")}
               </div>
             )}
 
@@ -240,7 +248,7 @@ export default function CountrySeason({
                     />
                     <div>
                       <p className="mb-1 font-body text-[10px] font-semibold uppercase tracking-[0.18em] text-white">
-                        Temparature actuelle
+                        {t("currentTemperature")}
                       </p>
                       <span className="font-display text-6xl md:text-6xl font-light text-white leading-none">
                         {currentTempLabel}
@@ -248,7 +256,7 @@ export default function CountrySeason({
                       <div className="mt-3 grid grid-cols-2 gap-2">
                         <div className="border border-white/20 rounded-3xl bg-white/10 px-3 py-2">
                           <span className="font-body text-[9px] font-semibold uppercase tracking-[0.16em] text-white/70">
-                            Min
+                            {t("minimum")}
                           </span>
                           <span className="font-body text-4xl font-semibold text-white">
                             {profile.tempLow}
@@ -256,7 +264,7 @@ export default function CountrySeason({
                         </div>
                         <div className="border border-white/20 rounded-3xl bg-white/10 px-3 py-2">
                           <span className="font-body text-[9px] font-semibold uppercase tracking-[0.16em] text-white/70">
-                            Max
+                            {t("maximum")}
                           </span>
                           <span className="font-body text-4xl font-semibold text-white">
                             {profile.tempHigh}
@@ -274,16 +282,16 @@ export default function CountrySeason({
                   </span>
                   <p className="mt-2 font-body text-[10px] font-semibold uppercase tracking-[0.18em] text-white/75">
                     {liveWeather
-                      ? `Moyenne actuelle ${countryName}`
+                      ? t("currentAverage", { country: countryName })
                       : liveWeatherError
-                        ? "Moyennes saisonnieres"
-                        : "Chargement meteo..."}
+                        ? t("seasonalAverages")
+                        : t("loadingWeather")}
                   </p>
                 </div>
 
                 <div className="mt-6 md:mt-8 pt-6 border-t border-secondary-foreground/10">
                   <p className="text-[9px] font-body font-semibold uppercase tracking-[0.2em] text-white mb-2">
-                    Période safari
+                    {t("safariPeriod")}
                   </p>
                   <div className="flex items-center gap-3">
                     <StarRating rating={profile.rating} />
@@ -296,14 +304,14 @@ export default function CountrySeason({
 
               <div className="p-6 md:p-10 border-b md:border-b-0 md:border-r border-secondary-foreground/10">
                 <p className="text-[9px] font-body font-semibold uppercase tracking-[0.22em] text-white mb-6">
-                  Conditions
+                  {t("conditions")}
                 </p>
 
                 <div className="mb-5">
                   <div className="flex justify-between items-center mb-2">
                     <span className="flex items-center gap-1.5 text-sm md:text-md font-body text-white">
                       <Thermometer className="w-4 h-4 md:w-5 md:h-5" />
-                      Température
+                      {t("temperature")}
                     </span>
                     <span className="text-sm md:text-md font-body font-semibold text-white">
                       {currentTempLabel}
@@ -319,8 +327,8 @@ export default function CountrySeason({
                     />
                   </div>
                   <div className="mt-2 flex items-center justify-between font-body text-[11px] font-semibold text-white/80">
-                    <span>Min {profile.tempLow}</span>
-                    <span>Max {profile.tempHigh}</span>
+                    <span>{t("minimum")} {profile.tempLow}</span>
+                    <span>{t("maximum")} {profile.tempHigh}</span>
                   </div>
                 </div>
 
@@ -328,7 +336,7 @@ export default function CountrySeason({
                   <div className="flex justify-between items-center mb-2">
                     <span className="flex items-center gap-1.5 text-sm md:text-md font-body text-white">
                       <CloudRain className="w-4 h-4 md:w-5 md:h-5" />
-                      Précipitations
+                      {t("precipitation")}
                     </span>
                     <span className="text-sm md:text-md font-body font-semibold text-white">
                       {profile.rain}
@@ -341,7 +349,7 @@ export default function CountrySeason({
                   <div className="flex justify-between items-center mb-1">
                     <span className="flex items-center gap-1.5 text-sm md:text-md font-body text-white">
                       <Droplets className="w-4 h-4 md:w-5 md:h-5" />
-                      Humidité
+                      {t("humidity")}
                     </span>
                     <span className="text-sm md:text-md font-body font-semibold text-white">
                       {humidity}
@@ -353,7 +361,7 @@ export default function CountrySeason({
                   <div className="flex justify-between items-center mb-1">
                     <span className="flex items-center gap-1.5 text-sm md:text-md font-body text-white">
                       <Eye className="w-4 h-4 md:w-5 md:h-5" />
-                      Fréquentation
+                      {t("visitorLevels")}
                     </span>
                     <span className="text-sm md:text-md font-body font-semibold text-white">
                       {profile.crowd}
@@ -373,7 +381,7 @@ export default function CountrySeason({
 
               <div className="p-6 md:p-10 flex flex-col">
                 <p className="text-[9px] font-body font-semibold uppercase tracking-[0.22em] text-white mb-6">
-                  À ne pas manquer
+                  {t("mustSee")}
                 </p>
 
                 <div className="space-y-3 flex-1">

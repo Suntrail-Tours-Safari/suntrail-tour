@@ -1,9 +1,12 @@
 ﻿import CircuitItinerarySection from "@/components/layout/CircuitItineraryMap";
 import Circuits from "@/components/layout/Circuits";
 import Footer1 from "@/components/layout/Footer1";
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
+import { getTranslations } from "next-intl/server";
 
-export default function CircuitsPage() {
+export default async function CircuitsPage() {
+  const t = await getTranslations("Tours");
+  const home = await getTranslations("Homepage");
   return (
     <>
       <div
@@ -13,15 +16,15 @@ export default function CircuitsPage() {
         <div className="container h-100">
           <div className="breadcrumb-area-wrapper">
             <div className="nav-bread-crumb">
-              <Link href="/">Accueil</Link>
+              <Link href="/">{home("home")}</Link>
               <span>
                 <i className="fa-regular fa-chevron-right" />
               </span>
               <Link href="/circuits" className="current">
-                Circuits
+                {t("allTours")}
               </Link>
             </div>
-            <h1 className="title">Tous nos circuits</h1>
+            <h1 className="title">{t("allTours")}</h1>
           </div>
         </div>
       </div>

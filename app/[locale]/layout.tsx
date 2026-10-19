@@ -8,8 +8,8 @@ import LegacyScripts from "@/components/layout/LegacyScripts";
 import LegacyFaqAccordions from "@/components/layout/LegacyFaqAccordions";
 import PageChrome from "@/components/layout/PageChrome";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
+import { notFound } from "next/navigation";
 import { routing } from "@/i18n/routing";
-import notFound from "./not-found";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.suntrailtours.com"),

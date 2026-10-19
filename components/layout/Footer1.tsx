@@ -1,9 +1,12 @@
 import React from "react";
 import { Separator } from "@/components/ui/separator";
 import Image from "next/image";
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
+import { useTranslations } from "next-intl";
 
 function Footer1() {
+  const t = useTranslations("Footer");
+  const home = useTranslations("Homepage");
   return (
     <footer className="bg-[#212121] py-20 text-white md:py-28">
       <div className="container-x">
@@ -21,54 +24,54 @@ function Footer1() {
             </Link>
             <p className="pt-3 text-white md:pt-4">
               Suntrail Tours & Safaris <br />
-              Afrique australe sur mesure.
+              {t("slogan")}
             </p>
 
             <div className=""></div>
           </div>
           <div className="">
-            <h5 className="text-white">Liens Rapides</h5>
+            <h5 className="text-white">{t("quickLinks")}</h5>
             <ul className="flex flex-col gap-0">
               <li className="!my-0 inline-flex items-center gap-0.5 !py-0 text-[13px] leading-none text-white">
                 <svg viewBox="0 0 24 24" fill="white" className="h-3 w-3">
                   <path d="M9 18l6-6-6-6" />
                 </svg>
-                <Link href="/circuits">Circuits</Link>
+                <Link href="/circuits">{t("circuits")}</Link>
               </li>
               <li className="!my-0 inline-flex items-center gap-0.5 !py-0 text-[13px] leading-none text-white">
                 <svg viewBox="0 0 24 24" fill="white" className="h-3 w-3">
                   <path d="M9 18l6-6-6-6" />
                 </svg>
-                <Link href="/destination">Destinations</Link>
+                <Link href="/destination">{t("destinations")}</Link>
               </li>
               <li className="!my-0 inline-flex items-center gap-0.5 !py-0 text-[13px] leading-none text-white">
                 <svg viewBox="0 0 24 24" fill="white" className="h-3 w-3">
                   <path d="M9 18l6-6-6-6" />
                 </svg>
-                <Link href="/a-propos">À propos</Link>
+                <Link href="/engagements/a-propos">{t("about")}</Link>
               </li>
               <li className="!my-0 inline-flex items-center gap-0.5 !py-0 text-[13px] leading-none text-white">
                 <svg viewBox="0 0 24 24" fill="white" className="h-3 w-3">
                   <path d="M9 18l6-6-6-6" />
                 </svg>
-                <Link href="/demande-devis">Demande de devis</Link>
+                <Link href="/demande-devis">{t("quoteRequest")}</Link>
               </li>
               <li className="!my-0 inline-flex items-center gap-0.5 !py-0 text-[13px] leading-none text-white">
                 <svg viewBox="0 0 24 24" fill="white" className="h-3 w-3">
                   <path d="M9 18l6-6-6-6" />
                 </svg>
-                <Link href="/contact">Contact</Link>
+                <Link href="/contact">{t("contact")}</Link>
               </li>
             </ul>
           </div>
           <div className="">
-            <h5 className="text-white">Destinations</h5>
+            <h5 className="text-white">{t("destinations")}</h5>
             <ul className="flex flex-col gap-0">
               <li className="!my-0 inline-flex items-center gap-0.5 !py-0 text-[13px] leading-none text-white">
                 <svg viewBox="0 0 24 24" fill="white" className="h-3 w-3">
                   <path d="M9 18l6-6-6-6" />
                 </svg>
-                <Link href="/destination/namibie">Namibie</Link>
+                <Link href="/destination/namibie">{home("namibia")}</Link>
               </li>
               <li className="!my-0 inline-flex items-center gap-0.5 !py-0 text-[13px] leading-none text-white">
                 <svg viewBox="0 0 24 24" fill="white" className="h-3 w-3">
@@ -86,7 +89,7 @@ function Footer1() {
                 <svg viewBox="0 0 24 24" fill="white" className="h-3 w-3">
                   <path d="M9 18l6-6-6-6" />
                 </svg>
-                <Link href="/destination/zambie">Zambie</Link>
+                <Link href="/destination/zambie">{home("zambia")}</Link>
               </li>
               <li className="!my-0 inline-flex items-center gap-0.5 !py-0 text-[13px] leading-none text-white">
                 <svg viewBox="0 0 24 24" fill="white" className="h-3 w-3">
@@ -103,31 +106,31 @@ function Footer1() {
             </ul>
           </div>
           <div>
-            <h5 className="text-white">Informations</h5>
+            <h5 className="text-white">{t("information")}</h5>
             <ul className="flex flex-col gap-0">
               <li className="!my-0 inline-flex items-center gap-0.5 !py-0 text-[13px] leading-none text-white">
                 <svg viewBox="0 0 24 24" fill="white" className="h-3 w-3">
                   <path d="M9 18l6-6-6-6" />
                 </svg>
-                <Link href="/contact">Centre d'aide</Link>
+                <Link href="/contact">{t("helpCenter")}</Link>
               </li>
               <li className="!my-0 inline-flex items-center gap-0.5 !py-0 text-[13px] leading-none text-white">
                 <svg viewBox="0 0 24 24" fill="white" className="h-3 w-3">
                   <path d="M9 18l6-6-6-6" />
                 </svg>
-                <Link href="/demande-devis">Demander un devis</Link>
+                <Link href="/demande-devis">{t("requestQuote")}</Link>
               </li>
               <li className="!my-0 inline-flex items-center gap-0.5 !py-0 text-[13px] leading-none text-white">
                 <svg viewBox="0 0 24 24" fill="white" className="h-3 w-3">
                   <path d="M9 18l6-6-6-6" />
                 </svg>
-                <Link href="#">Politique de confidentialité</Link>
+                <Link href="#">{t("privacyPolicy")}</Link>
               </li>
               <li className="!my-0 inline-flex items-center gap-0.5 !py-0 text-[13px] leading-none text-white">
                 <svg viewBox="0 0 24 24" fill="white" className="h-3 w-3">
                   <path d="M9 18l6-6-6-6" />
                 </svg>
-                <Link href="#">FAQ</Link>
+                <Link href="#">{t("faq")}</Link>
               </li>
             </ul>
           </div>
@@ -138,7 +141,7 @@ function Footer1() {
           <div className="col-lg-12">
             <div className="copyright-area-start !mt-6 !pt-4">
               <p className="text-white">
-                Copyright © {new Date().getFullYear()} Tous droits réservés. -{" "}
+                Copyright © {new Date().getFullYear()} {t("copyright")} -{" "}
                 <span className="text-white hover:text-[]">
                   <a href="/">Suntrail Tours &amp; Safaris</a>
                 </span>

@@ -1,8 +1,6 @@
-"use client";
-
-import { useState } from "react";
+import { getTranslations } from "next-intl/server";
 import Image from "next/image";
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import {
   CheckCircle,
   ChevronRight,
@@ -28,13 +26,17 @@ import { Card, CardContent, CardHeader } from "@/components/ui/card";
 //import { Button } from "@/components/ui/button";
 import Bostwana from "@/components/botswana/BotswanaSeasons";
 import bgImage from "@/public/assets/images/destination/botswana/chobe.jpg";
-import { motion } from "framer-motion";
-import WhySuntrail from "@/components/botswana/WhySuntrail";
 import CampsLodge from "@/components/botswana/CampsLodge";
 import Footer1 from "@/components/layout/Footer1";
 import Faqs from "@/components/botswana/Faqs";
 
-function BotswanaMapCard() {
+export async function generateMetadata() {
+  const t = await getTranslations("Destination");
+  const n = t.raw("botswana") as { metaTitle: string; metaDescription: string };
+  return { title: n.metaTitle, description: n.metaDescription };
+}
+
+function BotswanaMapCard({ labels }: { labels: { mapAlt: string; position: string; location: string } }) {
   return (
     <div className="overflow-hidden rounded-2xl border border-border bg-card shadow-xl shadow-black/10">
       <div className="relative min-h-[450px]">
@@ -46,7 +48,7 @@ function BotswanaMapCard() {
           allowFullScreen
           loading="lazy"
           referrerPolicy="no-referrer-when-downgrade"
-          title="Carte Google Maps du Botswana"
+          title={labels.mapAlt}
           className="h-[350px] w-full"
         />
 
@@ -55,10 +57,10 @@ function BotswanaMapCard() {
             <div>
               <p className="text-xs font-semibold tracking-[0.18em] text-[#BA6827]">
                 <span className="uppercase font-semibold text-[#000000]">
-                  Position
+                  {labels.position}
                 </span>{" "}
                 <br />
-                Au coeur de l'Afrique australe
+                {labels.location}
               </p>
             </div>
             <div className="rounded-lg border border-stone-200 bg-white px-4 py-2 text-right text-md text-stone-600 shadow-sm">
@@ -72,7 +74,15 @@ function BotswanaMapCard() {
   );
 }
 
-export default function BotswanaPage() {
+export default async function BotswanaPage() {
+  const t = await getTranslations('Destination');
+  const n = t.raw("botswana") as any;
+  const pageInfo = info.map((item, index) => ({ ...item, ...n.info[index] }));
+  const pageReasons = chooseReasons.map((item, index) => ({ ...item, ...n.reasons[index] }));
+  const pageSites = sites.map((item, index) => ({ ...item, ...n.sites[index] }));
+  const pageUniqueness = uniqueness.map((item, index) => ({ ...item, ...n.uniqueness[index] }));
+  const pageCircuits = circuits.map((item, index) => ({ ...item, ...n.circuits[index] }));
+  const pageEntryConditions = entryConditions.map((item, index) => ({ ...item, ...n.entryConditions[index] }));
   return (
     <main>
       <section className="relative min-h-[90vh] overflow-hidden bg-[#1B2420] px-6 py-28 text-white md:py-44">
@@ -102,28 +112,20 @@ export default function BotswanaPage() {
             </Link>
             <span className="text-md text-[#BA6827]">Botswana</span>
           </div> */}
-          {/* <p className="text-sm font-semibold uppercase tracking-[0.18em] text-white/75">
-            Destination
-          </p> */}
+          {/* <p className="text-sm font-semibold uppercase tracking-[0.18em] text-white/75">{t("pageCategory")}</p> */}
           <h1 className="mt-3 max-w-5xl text-4xl font-bold uppercase text-white md:text-6xl">
-            Le Botswana
+            {n.heroTitle}
             {/* Le Botswana, l'elegance sauvage de l'Afrique australe */}
           </h1>
           <p className="mt-6 max-w-4xl text-lg leading-8 text-white">
-            Entre les plaines du Kalahari, les marais luxuriants de l'Okavango
-            et les rivieres sauvages de Chobe, le Botswana revele une Afrique
-            preservee, exclusive et profondement immersive.
+            {n.heroText}
           </p>
           <div className="mt-10 flex flex-wrap gap-4">
-            <Link href="#circuits" className="rts-btn btn-primary">
-              Decouvrir nos circuits
-            </Link>
+            <Link href="#circuits" className="rts-btn btn-primary">{t("discoverTours")}</Link>
             <Link
               href="/demande-devis"
               className="rts-btn botswana-hero-quote border border-white/70 bg-transparent text-white hover:border-[#BA6827] hover:bg-transparent"
-            >
-              Demander un devis
-            </Link>
+            >{t("requestQuote")}</Link>
           </div>
         </div>
       </section>
@@ -133,7 +135,7 @@ export default function BotswanaPage() {
         <div className="container-x">
           <div className="relative z-20 -mt-px py-10">
             <div className="mx-auto grid grid-cols-2 divide-x divide-[oklch(1_0_0/0.12)] md:grid-cols-4">
-              {info.map((item) => (
+              {pageInfo.map((item) => (
                 <div key={item.label} className="px-5 py-7 text-center sm:px-8">
                   <span className="text-[11px] md:text-[12px] uppercase text-[#FFF8F1]">
                     {item.label}
@@ -155,40 +157,30 @@ export default function BotswanaPage() {
           <div className="grid grid-cols-1 gap-12 items-center md:grid-cols-12">
             <div className="space-y-4 md:col-span-7">
               <span className="text-3xl text-[#BA6827] font-display">
-                À la découverte du Botswana
+                {n.introEyebrow}
               </span>
               <h2 className="text-3xl md:text-4xl lg:text-5xl font-display font-bold">
-                Un sanctuaire africain d'exception
+                {n.introTitle}
               </h2>
               <p className="text-justify text-muted-foreground leading-relaxed">
-                Le Botswana est une destination d'exception pour les voyageurs
-                en quête d'espaces infinis, de safaris exclusifs et d'une nature
-                encore intacte. Réputé pour sa politique de conservation
-                exemplaire, le pays offre une expérience de voyage rare, où la
-                faune règne en maître et où chaque rencontre se vit dans le
-                calme, l'authenticité et le respect de l'environnement.
+                {n.introParagraphs[0]}
               </p>
               <p className="text-justify text-muted-foreground leading-relaxed">
-                Des plaines du Kalahari aux marais luxuriants de l'Okavango, des
-                pans salés de Makgadikgadi aux rivières sauvages de Chobe — le
-                Botswana révèle une Afrique élégante, préservée et profondément
-                immersive.
+                {n.introParagraphs[1]}
               </p>
 
               <div className="mt-10 flex flex-col sm:flex-row items-start sm:items-center gap-4">
                 <Link
                   href="/demande-devis"
                   className="inline-flex items-center justify-center rts-btn btn-primary"
-                >
-                  Planifier mon voyage
-                </Link>
+                >{t("planMyJourney")}</Link>
 
                 <Link
                   href="tel:+26771234567"
                   className="!inline-flex items-center justify-center gap-2 whitespace-nowrap rts-btn !border !border-[#BA6827] !bg-transparent !text-[#BA6827] leading-none hover:!bg-[#BA6827] hover:!text-[#BA6827]"
                 >
                   <Phone className="h-6 w-6 shrink-0" />
-                  <span className="leading-none">(+267) 71 234 567</span>
+                  <span className="leading-none">{n.countryPhone}</span>
                 </Link>
               </div>
             </div>
@@ -196,10 +188,7 @@ export default function BotswanaPage() {
             {/* Image div - centered vertically */}
             <div className="flex items-center justify-center h-full md:col-span-5 bg-[#F2F6F0] border-l-4 border-[#2F4A3A] px-10">
               <span className="text-justify italic text-muted-foreground/80 block pl-4 ">
-                « Au Botswana, les safaris se vivent loin des foules. Ici, c'est
-                la qualité de l'expérience qui prime — un éléphant à portée de
-                main, un ciel étoilé sans limite, le silence absolu des grands
-                espaces. »
+                {n.introQuote}
               </span>
             </div>
           </div>
@@ -215,19 +204,15 @@ export default function BotswanaPage() {
                 width={30}
                 height={30}
                 src="/assets/images/banner/icon/06.svg"
-                alt="icon"
+                alt=""
               />
-              Pourquoi choisir le Botswana
+              {n.whyEyebrow}
             </span>
-            <h2>4 raisons de tomber amoureux</h2>
-            <p>
-              Le Botswana séduit par son approche du safari haut de gamme et
-              responsable. Voici pourquoi il s'impose comme l'une des plus
-              grandes aventures africaines.
-            </p>
+            <h2>{n.whyTitle}</h2>
+            <p>{n.whyIntro}</p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-4 lg:grid-cols-4 gap-6">
-            {chooseReasons.map((reason, idx) => (
+            {pageReasons.map((reason, idx) => (
               <Card
                 key={idx}
                 className="group relative overflow-hidden rounded-2xl border-0 bg-gradient-to-br from-white to-slate-50 dark:from-card dark:to-muted/20 shadow-md hover:shadow-xl transition-all duration-500 hover:-translate-y-2"
@@ -286,19 +271,13 @@ export default function BotswanaPage() {
                 width={30}
                 height={30}
                 src="/assets/images/banner/icon/06.svg"
-                alt="icon"
-              />
-              Incontournables
-            </span>
-            <h2>Les sites à ne pas manquer</h2>
-            <p>
-              Des marais de l'Okavango aux étendues silencieuses du Kalahari,
-              voici les joyaux qui font du Botswana une destination hors du
-              commun.
-            </p>
+                alt=""
+              />{t("mustSeePlaces")}</span>
+            <h2>{t("mustSeePlaces")}</h2>
+            <p>{n.sitesIntro}</p>
           </div>
           <div className="grid grid-cols-1 gap-5 md:grid-cols-4">
-            {sites.map((site, idx) => {
+            {pageSites.map((site, idx) => {
               const isWide = idx === 0 || idx === 4;
 
               return (
@@ -344,9 +323,7 @@ export default function BotswanaPage() {
             <Link
               href="/destination/botswana/sites"
               className="rts-btn btn-primary"
-            >
-              Voir plus de sites
-            </Link>
+            >{t("viewMorePlaces")}</Link>
           </div> */}
         </div>
       </section>
@@ -360,19 +337,13 @@ export default function BotswanaPage() {
                 width={30}
                 height={30}
                 src="/assets/images/banner/icon/06.svg"
-                alt="icon"
-              />
-              Expériences signature
-            </span>
-            <h2>Ce que seul le Botswana peut offrir</h2>
-            <p>
-              Des expériences rares, conçues pour ceux qui cherchent davantage
-              qu'un safari — une immersion totale au cœur de la nature
-              africaine.
-            </p>
+                alt=""
+              />{t("signatureExperiences")}</span>
+            <h2>{n.signatureTitle}</h2>
+            <p>{n.signatureIntro}</p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {uniqueness.map((item, idx) => (
+            {pageUniqueness.map((item, idx) => (
               <Card
                 key={idx}
                 className="group relative overflow-hidden rounded-2xl border-0 bg-gradient-to-br from-white to-slate-50 dark:from-card dark:to-muted/20 shadow-md hover:shadow-xl transition-all duration-300 hover:-translate-y-2"
@@ -412,7 +383,7 @@ export default function BotswanaPage() {
 
                   {/* Tags */}
                   <div className="flex flex-wrap gap-2 pt-1">
-                    {item.tags.map((tag, tagIdx) => (
+                    {item.tags.map((tag: string, tagIdx: number) => (
                       <span
                         key={tagIdx}
                         className={`inline-flex items-center gap-1.5 text-lg px-3 py-1.5 rounded-full ${item.iconBgColor}/10 ${item.iconColor} font-medium transition-all duration-200 cursor-default leading-none`}
@@ -430,7 +401,7 @@ export default function BotswanaPage() {
                   <div className="mt-4 pt-2 border-t border-slate-100 dark:border-border">
                     <div className="flex items-center gap-2 text-xs text-muted-foreground">
                       <item.icon className="w-8 h-8 opacity-50" />
-                      <span className="text-lg">Expérience authentique</span>
+                      <span className="text-lg">{t("authenticExperience")}</span>
                     </div>
                   </div>
                 </CardContent>
@@ -450,27 +421,21 @@ export default function BotswanaPage() {
                   width={30}
                   height={30}
                   src="/assets/images/banner/icon/06.svg"
-                  alt="icon"
-                />
-                Circuits favoris
-              </span>
+                  alt=""
+                />{t("featuredTours")}</span>
               <h2 className="mt-4 text-3xl font-bold tracking-tight text-gray-950 md:text-4xl lg:text-5xl">
-                Nos circuits phares au Botswana
+                {n.featuredToursTitle}
               </h2>
               <p className="mt-4 max-w-4xl text-base leading-relaxed text-gray-600 md:text-lg">
-                Des itinéraires soigneusement construits, alliant safaris
-                d'exception, hébergements de caractère et expériences
-                immersives.
+                {n.featuredToursIntro}
               </p>
             </div>
 
-            <Link href="/demande-devis" className="rts-btn btn-primary">
-              Creer mon itineraire
-            </Link>
+            <Link href="/demande-devis" className="rts-btn btn-primary">{t("createItinerary")}</Link>
           </div>
 
           <div className="grid gap-4 lg:grid-cols-2">
-            {circuits.map((circuit) => (
+            {pageCircuits.map((circuit) => (
               <Card
                 key={circuit.title}
                 className="group grid overflow-hidden rounded-xl border border-stone-200 bg-white p-0 shadow-lg shadow-black/5 transition duration-300 hover:-translate-y-1 hover:shadow-2xl hover:shadow-black/10 md:min-h-[420px] md:grid-cols-[0.95fr_1.05fr]"
@@ -508,23 +473,19 @@ export default function BotswanaPage() {
                     </p>
                     <div className="mt-6 grid grid-cols-1 gap-4 border-t border-border pt-5">
                       <div>
-                        <span className="text-xl text-muted-foreground">
-                          À partir de
-                        </span>{" "}
+                        <span className="text-xl text-muted-foreground">{t("startingFrom")}</span>{" "}
                         <br />
                         <span className="text-4xl mt-0 pt-0 font-display text-[#BA6827]">
                           {circuit.price}
                           <span className="ml-1 text-lg font-normal text-muted-foreground">
-                            / pers.
+                            / {n.perPerson}
                           </span>
                         </span>
                       </div>
                       <Link
                         href="/demande-devis"
                         className="rts-btn btn-primary text-lg"
-                      >
-                        Demander un devis
-                      </Link>
+                      >{t("requestQuote")}</Link>
                     </div>
                   </div>
                 </CardContent>
@@ -538,7 +499,7 @@ export default function BotswanaPage() {
       <section className="relative overflow-hidden bg-[#1B2420] py-20 text-white lg:py-28">
         <Image
           src={bgImage}
-          alt="Safari sur la rivière Chobe au Botswana"
+          alt={n.bannerImageAlt}
           aria-hidden="true"
           fill
           sizes="100vw"
@@ -552,24 +513,18 @@ export default function BotswanaPage() {
           <div className="rounded-2xl border border-white/10 bg-white/[0.07] p-7 shadow-2xl shadow-black/20 backdrop-blur-md md:p-10 lg:p-12">
             <div className="grid gap-8 md:grid-cols-[1fr_auto] md:items-center">
               <div>
-                <span className="mb-10 inline-flex items-center rounded-full border border-[#D49A3A]/40 bg-[#D49A3A]/15 px-4 py-2 text-xs font-bold uppercase tracking-[0.18em] text-[#F0C46C]">
-                  Voyage sur mesure
-                </span>
+                <span className="mb-10 inline-flex items-center rounded-full border border-[#D49A3A]/40 bg-[#D49A3A]/15 px-4 py-2 text-xs font-bold uppercase tracking-[0.18em] text-[#F0C46C]">{t("tailorMadeJourney")}</span>
                 <h2 className="mt-6 max-w-4xl font-display text-4xl font-bold leading-tight text-white md:text-5xl">
-                  Votre aventure botswanaise commence ici
+                {n.ctaOneTitle}
                 </h2>
                 <p className="mt-5 max-w-3xl font-body text-base leading-[1.8] text-white/78 md:text-lg">
-                  Dites-nous votre période, votre style de voyage et vos envies
-                  : nous composons un itinéraire fluide entre lodges, réserves
-                  et expériences.
+                  {n.ctaOneText}
                 </p>
               </div>
               <Link
                 href="/demande-devis"
                 className="rts-btn btn-primary w-full justify-center text-center sm:w-auto"
-              >
-                Demander un devis
-              </Link>
+              >{t("requestQuote")}</Link>
             </div>
           </div>
         </div>
@@ -583,20 +538,15 @@ export default function BotswanaPage() {
                 width={30}
                 height={30}
                 src="/assets/images/banner/icon/06.svg"
-                alt="icon"
-              />
-              Avant de partir
-            </span>
-            <h2>Conditions d'entrée au Botswana</h2>
-            <p>
-              Tout ce qu'il faut savoir pour préparer votre voyage en toute
-              sérénité.
-            </p>
+                alt=""
+              />{t("beforeYouGo")}</span>
+            <h2>{n.beforeGoTitle}</h2>
+            <p>{n.beforeGoIntro}</p>
           </div>
 
           {/* Content Grid */}
           <div className="mt-16 grid gap-6 md:grid-cols-3">
-            {entryConditions.map((item, index) => (
+            {pageEntryConditions.map((item, index) => (
               <div
                 key={item.title}
                 className="group relative overflow-hidden rounded-3xl border border-white/10 bg-white/[0.04] p-7 shadow-2xl backdrop-blur transition duration-300 hover:-translate-y-1 hover:border-[#BA6827]/50 hover:bg-white/[0.07]"
@@ -634,16 +584,10 @@ export default function BotswanaPage() {
                 width={30}
                 height={30}
                 src="/assets/images/banner/icon/06.svg"
-                alt="icon"
-              />
-              Hébergements
-            </span>
-            <h2>Nos camps et lodges coups de cœur</h2>
-            <p>
-              Chacun de ces établissements a été sélectionné pour sa
-              localisation exceptionnelle, la qualité de ses guides naturalistes
-              et l'authenticité de l'expérience proposée.
-            </p>
+                alt=""
+              />{t("accommodationHeading")}</span>
+            <h2>{n.lodgesTitle}</h2>
+            <p>{n.lodgesIntro}</p>
           </div>
 
           <CampsLodge />
@@ -659,15 +603,10 @@ export default function BotswanaPage() {
                 width={30}
                 height={30}
                 src="/assets/images/banner/icon/06.svg"
-                alt="icon"
-              />
-              Climat & Saisons
-            </span>
-            <h2>Quand partir au Botswana ?</h2>
-            <p>
-              Le Botswana se visite toute l'année, mais chaque saison offre une
-              expérience différente et tout aussi mémorable.
-            </p>
+                alt=""
+              />{t("seasons")}</span>
+            <h2>{n.seasonTitle}</h2>
+            <p>{n.seasonIntro}</p>
           </div>
 
           <Bostwana />
@@ -683,11 +622,11 @@ export default function BotswanaPage() {
                 width={30}
                 height={30}
                 src="/assets/images/banner/icon/06.svg"
-                alt="icon"
+                alt=""
               />
-              Géographie
+              {n.geography}
             </span>
-            <h2>Où se trouve le Botswana ?</h2>
+            <h2>{n.whereTitle}</h2>
             {/* <p>
               Lorem ipsum dolor sit amet consectetur adipisicing elit. Impedit.
             </p> */}
@@ -695,13 +634,7 @@ export default function BotswanaPage() {
 
           <div className="grid gap-12 lg:grid-cols-[1.2fr_0.8fr]">
             {/* Left Column - Main Content */}
-            <motion.div
-              initial={{ opacity: 0, x: -30 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, ease: "easeOut" }}
-              className="space-y-10"
-            >
+            <div className="space-y-10">
               {/* Safety Section */}
               <div className="relative overflow-hidden rounded-2xl bg-[#BA6827]/10 dark:bg-[#BA6827] backdrop-blur-sm p-8">
                 <div className="flex items-start gap-4 mb-5">
@@ -710,22 +643,17 @@ export default function BotswanaPage() {
                   </div>
                   <div>
                     <h3 className="font-display text-xl font-semibold tracking-tight text-[#BA6827]">
-                      Un pays sûr et stable
+                      {n.safeTitle}
                     </h3>
                     <p className="mt-3 text-base leading-relaxed text-[#BA6827]/80">
-                      Le Botswana est considéré comme l'un des pays les plus
-                      sûrs d'Afrique pour les voyageurs. Sa stabilité politique,
-                      son faible taux de criminalité et sa population
-                      accueillante en font une destination de choix pour les
-                      safaris.
+                      {n.safeText}
                     </p>
                   </div>
                 </div>
                 <div className="flex items-center gap-2.5 text-md">
                   <span className="flex h-2 w-2 rounded-full bg-[#BA6827] animate-pulse" />
                   <span className="font-medium text-[#BA6827]">
-                    Taux de criminalité très bas • Destination prisée des
-                    voyageurs
+                    {n.safeNote}
                   </span>
                 </div>
               </div>
@@ -733,67 +661,21 @@ export default function BotswanaPage() {
               {/* Geography Section */}
               <div className="">
                 <p className="text-base leading-relaxed text-muted-foreground">
-                  Situé au cœur de l'Afrique australe, le Botswana est un pays
-                  enclavé bordé au nord par la
-                  <span className="font-semibold text-foreground">
-                    {" "}
-                    Zambie
-                  </span>{" "}
-                  et le
-                  <span className="font-semibold text-foreground">
-                    {" "}
-                    Zimbabwe
-                  </span>
-                  , à l'est par le
-                  <span className="font-semibold text-foreground">
-                    {" "}
-                    Zimbabwe
-                  </span>
-                  , au sud par l'
-                  <span className="font-semibold text-foreground">
-                    Afrique du Sud
-                  </span>
-                  , et à l'ouest et au nord-ouest par la
-                  <span className="font-semibold text-foreground">
-                    {" "}
-                    Namibie
-                  </span>
-                  .
+                  {n.geographyParagraphs[0]}
                 </p>
 
                 <p className="text-base leading-relaxed text-muted-foreground">
-                  Sans accès à la mer, le Botswana se distingue par la diversité
-                  de ses paysages intérieurs : le
-                  <span className="font-semibold text-foreground">
-                    {" "}
-                    delta de l'Okavango
-                  </span>{" "}
-                  (système fluvial intérieur unique au monde, classé au
-                  Patrimoine mondial de l'UNESCO), les plaines du
-                  <span className="font-semibold text-foreground">
-                    {" "}
-                    Kalahari
-                  </span>{" "}
-                  (semi-désert qui couvre 70% du territoire), les
-                  <span className="font-semibold text-foreground">
-                    {" "}
-                    pans de Makgadikgadi
-                  </span>{" "}
-                  (ancienne mer intérieure) et les rivières de Chobe et du
-                  Limpopo.
+                  {n.geographyParagraphs[1]}
                 </p>
               </div>
 
               {/* Key Facts Grid - Compact */}
               <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2 pt-6">
                 {[
-                  { icon: MapPin, label: "Capitale", value: "Gaborone" },
-                  { icon: Globe, label: "Superficie", value: "581 730 km²" },
-                  { icon: Clock, label: "Fuseau horaire", value: "GMT+2" },
-                  { icon: Plane, label: "Vol depuis Paris", value: "~14h" },
-                  { icon: Mountain, label: "Statut", value: "Pays enclavé" },
-                  { icon: Sun, label: "Région", value: "Afrique australe" },
-                ].map(({ icon: Icon, label, value }) => (
+                  MapPin, Globe, Clock, Plane, Mountain, Sun,
+                ].map((Icon, index) => {
+                  const { label, value } = n.geographyStats[index];
+                  return (
                   <div
                     key={label}
                     className="group relative overflow-hidden rounded-sm border border-[#1B2420] bg-transparent p-3 text-left transition-all duration-300 hover:-translate-y-0.5 hover:border-black hover:shadow-[0_16px_42px_rgba(27,36,32,0.08)]"
@@ -811,19 +693,14 @@ export default function BotswanaPage() {
                       {value}
                     </span>
                   </div>
-                ))}
+                );})}
               </div>
-            </motion.div>
+            </div>
 
             {/* Right Column - Africa Continent Card */}
-            <motion.div
-              initial={{ opacity: 0, x: 30 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: 0.2, ease: "easeOut" }}
-            >
+            <div>
               <div className="sticky top-24 space-y-6">
-                <BotswanaMapCard />
+                <BotswanaMapCard labels={n} />
 
                 <div className="rounded-xl border border-border bg-card py-6 shadow-sm transition-shadow hover:shadow-md">
                   <div className="flex items-start gap-4 px-10">
@@ -833,17 +710,16 @@ export default function BotswanaPage() {
                     <div>
                       <p className="font-semibold text-foreground">
                         <span className="font-semibold text-[#000000]">
-                          Pays enclavé, safaris immenses
+                          {n.keyFactTitle}
                         </span>{" "}
                         <br />
-                        Le Botswana partage ses frontières avec la Namibie, la
-                        Zambie, le Zimbabwe et l'Afrique du Sud.
+                        {n.keyFactText}
                       </p>
                     </div>
                   </div>
                 </div>
               </div>
-            </motion.div>
+            </div>
           </div>
         </div>
       </section>
@@ -869,26 +745,19 @@ export default function BotswanaPage() {
                   Voyage sur mesure au Botswana
                 </span> */}
               <h2 className="text-3xl md:text-4xl lg:text-5xl text-white font-display font-bold mb-6">
-                Prêt à découvrir le Botswana autrement ?
+                {n.finalTitle}
               </h2>
               <span className="text-white/80 text-2xl leading-relaxed max-w-6xl mx-auto">
-                Confiez-nous votre projet et créons ensemble un voyage sur
-                mesure au cœur de l'Afrique australe. Ici, dans l'émotion, le
-                confort et l'authenticité — notre équipe vous répond sous 24
-                heures.
+                {n.finalText}
               </span>
             </div>
             <div>
               <div className="mt-10 flex flex-wrap justify-center gap-4">
-                <Link href="#circuits" className="rts-btn btn-primary">
-                  Découvrir nos circuits
-                </Link>
+                <Link href="#circuits" className="rts-btn btn-primary">{t("discoverTours")}</Link>
                 <Link
                   href="/demande-devis"
                   className="rts-btn botswana-hero-quote border border-white/70 bg-transparent text-white hover:border-[#BA6827] hover:bg-transparent"
-                >
-                  Demander un devis
-                </Link>
+                >{t("requestQuote")}</Link>
               </div>
             </div>
           </div>

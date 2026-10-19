@@ -167,7 +167,7 @@ export const inspirations: Inspiration[] = [
   },
   {
     id: "safari-en-famille",
-    slug: "safari-en-famille",
+    slug: "en-famille",
     span: 2,
     eyebrow: "Inspiration voyage",
     title: "Safari en famille",

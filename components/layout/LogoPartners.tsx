@@ -1,8 +1,11 @@
 import Image from "next/image";
 import React from "react";
 import { partners } from "@/data";
+import { useTranslations } from "next-intl";
 
 function LogoPartners() {
+  const t = useTranslations("Engagement");
+  const partnerNotes = t.raw("agencyPartnerNotes") as string[];
   return (
     <>
       <div className="group relative overflow-hidden">
@@ -25,7 +28,7 @@ function LogoPartners() {
               />
 
               <span className="mt-4 translate-y-2 text-center text-xs font-semibold uppercase tracking-[0.18em] text-[#1F4D44] opacity-0 transition-all duration-300 group-hover/card:translate-y-0 group-hover/card:opacity-100">
-                {partner.desc}
+                {partnerNotes[index % partners.length] ?? partner.desc}
               </span>
             </div>
           ))}

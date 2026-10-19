@@ -5,6 +5,11 @@ import { useLocale } from "next-intl";
 import { ChevronDown } from "lucide-react";
 import { usePathname, useRouter } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
+import {
+  getInspirationIdFromSlug,
+  getInspirationSlug,
+  type SiteLocale,
+} from "@/lib/inspiration-slugs";
 
 const LANGUAGES = [
   { code: "fr", label: "Français" },
@@ -45,8 +50,16 @@ export default function LanguageSwitcher() {
     if (code === locale) return;
 
     document.cookie = `suntrail-locale=${code}; path=/; max-age=31536000; samesite=lax`;
+    const inspirationMatch = pathname.match(/^\/inspirations\/([^/]+)$/);
+    const inspirationId = inspirationMatch
+      ? getInspirationIdFromSlug(inspirationMatch[1])
+      : undefined;
+    const nextPath = inspirationId
+      ? `/inspirations/${getInspirationSlug(inspirationId, code as SiteLocale)}`
+      : pathname;
     startTransition(() => {
-      router.replace(pathname, { locale: code });
+      // A locale change is the same page in another language; keep the reader's position.
+      router.replace(nextPath, { locale: code, scroll: false });
     });
   };
 

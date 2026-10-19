@@ -1,8 +1,10 @@
 // app/not-found.tsx
-import Link from "next/link";
-import { ArrowLeft, ArrowUpRight, Compass } from "lucide-react";
+import { getTranslations } from "next-intl/server";
+import { Link } from "@/i18n/navigation";
+import { ArrowLeft } from "lucide-react";
 
-export default function NotFound() {
+export default async function NotFound() {
+  const t = await getTranslations("NotFound");
   return (
     <main className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[#FBF9F4] px-6 py-20">
       {/* Topographic contour background (unchanged) */}
@@ -52,7 +54,7 @@ export default function NotFound() {
         {/* ─── Main content column – left aligned texts ─── */}
         <div className="flex w-full flex-col items-start text-left animate-[fade-in_0.7s_ease-out]">
           <p className="mb-6 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#BA6827]">
-            Erreur 404 &middot; Hors piste
+            {t("eyebrow")}
           </p>
 
           {/* Route illustration – centered for visual balance */}
@@ -230,13 +232,11 @@ export default function NotFound() {
           </h1>
 
           <h2 className="mb-4 text-2xl font-semibold leading-snug text-[#1B2420] md:text-3xl">
-            Ce sentier s&apos;arrête ici.
+            {t("title")}
           </h2>
 
           <p className="mb-10  text-sm leading-relaxed text-[#5F665E]">
-            La page que vous cherchez n&apos;existe pas ou a changé
-            d&apos;adresse. Le reste de la carte, en revanche, est bien réel —
-            reprenons la route à partir d&apos;un point connu.
+            {t("description")}
           </p>
 
           {/* Buttons left aligned */}
@@ -246,18 +246,18 @@ export default function NotFound() {
               className="!inline-flex items-center justify-center gap-2 rts-btn btn-primary"
             >
               <ArrowLeft className="h-6 w-6 shrink-0" />
-              Retour à l&apos;accueil
+              {t("home")}
             </Link>
             <Link
               href="/circuits"
               className="rts-btn botswana-hero-quote border border-gray-300 bg-transparent text-gray-300 hover:border-[#BA6827] hover:bg-transparent"
             >
-              Voir nos circuits
+              {t("tours")}
             </Link>
           </div>
 
           <p className="mt-20 text-xs text-[#5F665E]">
-            Agence locale &middot; Windhoek &middot; Namibie
+            {t("location")}
           </p>
         </div>
 
@@ -346,7 +346,7 @@ export default function NotFound() {
               fill="#1B2420"
               opacity="0.65"
             >
-              SIGNAL PERDU
+              {t("signalLost")}
             </text>
             <text
               x="150"
@@ -357,7 +357,7 @@ export default function NotFound() {
               fill="#5F665E"
               letterSpacing="0.04em"
             >
-              Erreur 404 &middot; position introuvable
+              {t("signalDescription")}
             </text>
           </svg>
         </div>

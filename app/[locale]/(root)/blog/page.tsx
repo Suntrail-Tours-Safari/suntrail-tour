@@ -1,10 +1,12 @@
 import React from "react";
+import { getTranslations } from "next-intl/server";
 
-function page() {
+async function page() {
+  const t = await getTranslations("Editorial");
   return (
     <>
       <div>
-        <h1>Blog Page</h1>
+        <h1>{t("blog")}</h1>
       </div>
     </>
   );

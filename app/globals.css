@@ -421,3 +421,10 @@ body {
   font-weight: 400 !important;
   letter-spacing: normal !important;
 }
+
+/* Keep the longer commitments label on one line in the desktop navigation. */
+.header-ten .main-nav-area ul.rts-desktop-menu > .menu-item > a[href="#"] {
+  white-space: nowrap;
+  font-size: 14px;
+  padding-inline: 12px;
+}

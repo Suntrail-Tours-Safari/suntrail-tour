@@ -9,45 +9,44 @@ import {
   HeartHandshake,
   Leaf,
   MapPin,
-  MessageCircle,
   ShieldCheck,
-  Sparkles,
 } from "lucide-react";
 import Image from "next/image";
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import React from "react";
-
-const heroBadges = ["Durabilite", "Communautes locales", "Faune sauvage"];
+import { getTranslations } from "next-intl/server";
 
 const pillarIcons = [Leaf, HeartHandshake, ShieldCheck];
 
-const proofPoints = [
-  {
-    label: "NTB",
-    value: "TSO00410",
-    text: "Immatriculation officielle Namibia Tourism Board",
-  },
-  {
-    label: "Travelife",
-    value: "Partner",
-    text: "Referentiel international du tourisme responsable",
-  },
-];
+export async function generateMetadata() {
+  const t = await getTranslations("Engagement");
+  return {
+    title: t("aboutMetaTitle"),
+    description: t("aboutMetaDescription"),
+  };
+}
 
-const ctaHighlights = [
-  "Itineraires sur mesure",
-  "Conseils depuis Windhoek",
-  "Partenaires selectionnes",
-];
-
-function page() {
+async function page() {
+  const t = await getTranslations("Engagement");
+  const localizedOperationWays = t.raw("operationWays") as Array<{
+    title: string;
+    text: string;
+  }>;
+  const heroBadges = t.raw("aboutHeroBadges") as string[];
+  const approachParagraphs = t.raw("aboutApproachParagraphs") as string[];
+  const principles = t.raw("aboutPrinciples") as string[];
+  const proofPoints = t.raw("aboutProofPoints") as Array<{
+    label: string;
+    value: string;
+    text: string;
+  }>;
   return (
     <>
       {/* Hero Section */}
       <section className="relative min-h-[88vh] overflow-hidden bg-[#13231F] px-6 py-28 text-white md:py-44">
         <Image
           src="/assets/images/about/01.webp"
-          alt="Paysage d'Afrique australe au lever du jour"
+          alt={t("aboutHeroAlt")}
           fill
           priority
           sizes="100vw"
@@ -58,15 +57,14 @@ function page() {
         <div className="container-x relative flex min-h-[70vh] items-end pb-4 pt-32 md:pt-60">
           <div className="max-w-5xl">
             <span className="inline-flex items-center gap-2 border-l-2 border-[#F0C36A] bg-white/10 px-4 py-2 text-sm font-semibold uppercase tracking-[0.28em] text-[#F0C36A] backdrop-blur-sm">
-              <MapPin className="h-4 w-4" />A propos
+              <MapPin className="h-4 w-4" />
+              {t("aboutEyebrow")}
             </span>
             <h1 className="mt-6 max-w-4xl text-4xl font-bold uppercase leading-[1.05] text-white md:text-6xl lg:text-7xl">
-              Voyager mieux, depuis le terrain
+              {t("aboutTitle")}
             </h1>
             <p className="mt-6 max-w-3xl text-lg leading-8 text-white/85 md:text-xl">
-              Chez Suntrail Tours &amp; Safaris, la durabilite n'est pas une
-              certification a afficher. C'est le socle de chaque voyage que nous
-              concevons a travers l'Afrique australe.
+              {t("aboutIntro")}
             </p>
             <div className="mt-10 flex flex-wrap gap-3">
               {heroBadges.map((badge) => (
@@ -89,32 +87,18 @@ function page() {
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:items-center">
             <div className="">
               <span className="mb-4 inline-flex text-md font-semibold uppercase tracking-[0.24em] text-[#BA6827]">
-                Notre approche
+                {t("aboutApproach")}
               </span>
               <h2 className="text-3xl font-bold uppercase leading-tight text-[#173A33] md:text-5xl">
-                Une agence locale engagee pour un tourisme utile
+                {t("aboutApproachTitle")}
               </h2>
               <div className="mt-8 space-y-5 text-base leading-8 text-[#4F5D58] md:text-lg">
-                <p>
-                  Fondee a Windhoek et immatriculee au Namibia Tourism Board,
-                  Suntrail Tours &amp; Safaris est un operateur francophone de
-                  premier plan en Afrique australe. Notre engagement pour la
-                  durabilite est formalise par notre statut de Partenaire
-                  Travelife.
-                </p>
-                <p>
-                  Ce statut ne se limite pas a une case a cocher. Il structure
-                  notre facon de selectionner nos partenaires, de former notre
-                  equipe et de concevoir chaque itineraire pour qu'il contribue
-                  positivement aux territoires qu'il traverse.
-                </p>
+                {approachParagraphs.map((paragraph) => (
+                  <p key={paragraph}>{paragraph}</p>
+                ))}
               </div>
               <div className="mt-8 flex flex-wrap gap-3">
-                {[
-                  "Eco-responsable",
-                  "Communautes d'abord",
-                  "Ethique faune sauvage",
-                ].map((item) => (
+                {principles.map((item) => (
                   <span
                     key={item}
                     className="border border-[#173A33]/15 bg-white px-4 py-3 text-sm font-semibold uppercase tracking-[0.14em] text-[#173A33] shadow-sm"
@@ -128,16 +112,13 @@ function page() {
             <div className="relative overflow-hidden bg-[#10231F] p-8 text-white shadow-2xl shadow-[#10231F]/15 md:p-10">
               <div className="absolute right-0 top-0 h-28 w-28 border-l border-b border-white/10" />
               <span className="mb-6 inline-flex text-md font-semibold uppercase tracking-[0.24em] text-[#F0C36A]">
-                Notre mission
+                {t("aboutMission")}
               </span>
               <p className="border-l-4 border-[#F0C36A] pl-6 text-2xl font-semibold leading-snug md:text-3xl">
-                Suntrail Tours &amp; Safaris s'engage a offrir des experiences
-                de voyage authentiques qui respectent l'environnement naturel,
-                celebrent les cultures locales et contribuent au bien-etre des
-                communautes d'accueil.
+                {t("aboutMissionText")}
               </p>
               <p className="mt-8 text-sm uppercase tracking-[0.18em] text-white/55">
-                Declaration de durabilite Suntrail Tours &amp; Safaris - 2026
+                {t("aboutDeclaration")}
               </p>
             </div>
           </div>
@@ -149,19 +130,18 @@ function page() {
         <div className="container-x">
           <div className="mb-12 max-w-4xl">
             <span className="mb-4 inline-flex text-sm font-semibold uppercase tracking-[0.24em] text-[#BA6827]">
-              Notre facon d'operer
+              {t("aboutOperationsEyebrow")}
             </span>
             <h2 className="text-3xl font-bold uppercase leading-tight text-[#173A33] md:text-5xl">
-              Trois piliers du voyage responsable
+              {t("aboutOperationsTitle")}
             </h2>
             <p className="mt-5 text-lg leading-8 text-[#5F6A66]">
-              Chaque decision operationnelle chez Suntrail est evaluee a travers
-              ces trois prismes, du choix d'un partenaire d'hebergement a la
-              conception d'un itineraire.
+              {t("aboutOperationsIntro")}
             </p>
           </div>
           <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
             {operationWays.map((way, idx) => {
+              const copy = localizedOperationWays[idx] ?? way;
               const PillarIcon = pillarIcons[idx] ?? Leaf;
 
               return (
@@ -177,11 +157,11 @@ function page() {
                       <PillarIcon className="h-8 w-8" />
                     </div>
                     <h4 className="pr-10 text-xl font-bold uppercase leading-snug text-[#173A33]">
-                      {way.title}
+                      {copy.title}
                     </h4>
                   </CardHeader>
                   <CardContent className="px-7 pb-7 pt-0">
-                    <p className="leading-7 text-[#5F6A66]">{way.text}</p>
+                    <p className="leading-7 text-[#5F6A66]">{copy.text}</p>
                   </CardContent>
                 </Card>
               );
@@ -196,17 +176,14 @@ function page() {
           <div className="mb-6 grid grid-cols-1 gap-8 border-b border-[#173A33]/10 pb-10 lg:grid-cols-[0.78fr_1.22fr] lg:items-end">
             <div>
               <span className="mb-4 inline-flex text-sm font-semibold uppercase tracking-[0.24em] text-[#BA6827]">
-                Notre vision
+                {t("aboutVisionEyebrow")}
               </span>
               <h2 className="max-w-3xl text-3xl font-bold uppercase leading-tight text-[#173A33] md:text-5xl">
-                Notre feuille de route pour la durabilite
+                {t("aboutRoadmapTitle")}
               </h2>
             </div>
             <p className="max-w-3xl text-lg leading-8 text-[#5F6A66] lg:ml-auto">
-              Des engagements concrets, dates et publics, parce qu'une
-              declaration de durabilite sans calendrier n'est qu'un voeu pieux.
-              Chaque etape rend notre impact plus mesurable, plus local et plus
-              transparent.
+              {t("aboutRoadmapIntro")}
             </p>
           </div>
           <FeuileDeRoute />
@@ -220,17 +197,13 @@ function page() {
             <div>
               <span className="mb-4 inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.22em] text-[#F0C36A]">
                 <BadgeCheck className="h-5 w-5" />
-                Certification
+                {t("aboutCertification")}
               </span>
               <h2 className="max-w-3xl text-3xl font-bold uppercase leading-tight  md:text-5xl">
-                Partenaire Travelife certifie
+                {t("aboutCertificationTitle")}
               </h2>
               <p className="mt-6 max-w-4xl text-lg leading-8  md:text-xl">
-                Travelife est le referentiel international de durabilite pour
-                les agences de voyage. Notre certification garantit que nos
-                pratiques operationnelles, nos partenariats et notre politique
-                d'achat repondent a des criteres stricts d'impact
-                environnemental et social.
+                {t("aboutCertificationText")}
               </p>
             </div>
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-1">
@@ -260,7 +233,7 @@ function page() {
       <section className="relative overflow-hidden bg-[#2F6E62] py-20 text-white md:py-28">
         <Image
           src="/assets/images/cta/sorris-sorris.jpg"
-          alt="Paysage mineral de Namibie au coucher du soleil"
+          alt={t("aboutCtaImageAlt")}
           fill
           sizes="100vw"
           className="object-cover opacity-35"
@@ -270,17 +243,13 @@ function page() {
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
             <div>
               <span className="mb-5 inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.22em] text-[#F0C36A]">
-                Voyage responsable
+                {t("aboutCtaEyebrow")}
               </span>
               <h2 className="max-w-4xl text-3xl font-bold uppercase leading-tight text-white md:text-5xl">
-                Construisons un voyage qui a du sens, pas seulement un
-                itineraire
+                {t("aboutCtaTitle")}
               </h2>
               <p className="mt-6 max-w-3xl text-lg leading-8 text-white/82 md:text-xl">
-                Parlez-nous de vos envies, de votre rythme et de vos valeurs.
-                Notre equipe locale vous aide a imaginer une aventure
-                authentique, respectueuse des lieux traverses et vraiment
-                adaptee a votre facon de voyager.
+                {t("aboutCtaText")}
               </p>
             </div>
             <div>
@@ -289,13 +258,13 @@ function page() {
                   href="/demande-devis"
                   className="rts-btn btn-primary uppercase"
                 >
-                  Demander un devis
+                  {t("requestQuote")}
                 </Link>
                 <Link
                   href="/contact"
                   className="rts-btn botswana-hero-quote uppercase border border-white/70 bg-transparent text-white hover:border-[#BA6827] hover:bg-transparent"
                 >
-                  Nous Contacter
+                  {t("contactUs")}
                 </Link>
               </div>
             </div>

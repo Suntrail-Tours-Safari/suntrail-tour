@@ -1,4 +1,7 @@
+"use client";
+
 ﻿import CountryCampsLodge from "@/components/destination/CountryCampsLodge";
+import { useTranslations } from "next-intl";
 import { accommodations } from "@/data/zimbabwe";
 
 const lodgeTabs = [
@@ -8,5 +11,9 @@ const lodgeTabs = [
   { value: "mana-pools", label: "Mana Pools", regions: ["mana", "zambezi"] },
 ];
 export default function CampsLodge() {
-  return <CountryCampsLodge accommodations={accommodations} tabs={lodgeTabs} />;
+  const t = useTranslations("Destination");
+  const z = t.raw("zimbabwe") as any;
+  const translatedAccommodations = accommodations.map((camp, index) => ({ ...camp, ...z.camps[index] }));
+  const translatedTabs = lodgeTabs.map((tab, index) => ({ ...tab, label: z.lodgeTabs[index] }));
+  return <CountryCampsLodge accommodations={translatedAccommodations} tabs={translatedTabs} />;
 }

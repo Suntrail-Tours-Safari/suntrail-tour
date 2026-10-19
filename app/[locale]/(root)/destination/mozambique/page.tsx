@@ -1,14 +1,13 @@
-﻿import Link from "next/link";
+import { getTranslations } from "next-intl/server";
+import { Link } from "@/i18n/navigation";
 import Image from "next/image";
 import Footer1 from "@/components/layout/Footer1";
 import {
   Building2,
   CheckCircle,
-  ChevronRight,
   Clock,
   Globe2,
   MapPin,
-  Phone,
   Plane,
   Ruler,
 } from "lucide-react";
@@ -25,20 +24,21 @@ import {
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import bgImage from "@/public/assets/images/destination/mozambique/mozambiqueHero.jpg";
 
-const info = [
-  { label: "Superficie", value: "801 590 km²" },
-  { label: "Population", value: "≈ 33 millions" },
-  { label: "Animal emblématique", value: "Dugong" },
-  { label: "Territoire protégé", value: "≈ 26%" },
-];
+const geographyIcons = [Building2, Ruler, Clock, Plane, Globe2, MapPin];
 
-const reasons = [
-  "Admirer les dunes rouges de Sossusvlei et les paysages du Namib.",
-  "Vivre un safari accessible et riche dans le parc national d'Etosha.",
-  "Parcourir de grands espaces parfaits pour un autotour ou un circuit guide.",
-];
+export async function generateMetadata() {
+  const t = await getTranslations("Destination.mozambique");
+  return { title: t("metaTitle"), description: t("metaDescription") };
+}
 
-export default function NamibiePage() {
+export default async function MozambiquePage() {
+  const t = await getTranslations("Destination");
+  const z = (await t.raw("mozambique")) as any;
+  const localizedSites = sites.map((item, index) => ({ ...item, ...z.sites[index] }));
+  const localizedReasons = chooseReasons.map((item, index) => ({ ...item, ...z.reasons[index] }));
+  const localizedUniqueness = uniqueness.map((item, index) => ({ ...item, ...z.uniqueness[index] }));
+  const localizedCircuits = circuits.map((item, index) => ({ ...item, ...z.circuits[index] }));
+  const localizedEntryConditions = entryConditions.map((item, index) => ({ ...item, ...z.entryConditions[index] }));
   return (
     <main>
       {/* Hero Section */}
@@ -54,43 +54,18 @@ export default function NamibiePage() {
         <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/60 to-black/25" />
         <div className="absolute inset-0 bg-gradient-to-b from-black/35 via-transparent to-black/75" />
         <div className="container-x relative pt-28 md:pt-96">
-          {/* <div className="inline-flex gap-8 items-center pt-10">
-               <Link
-                 href="/"
-                 className="inline-flex items-center gap-1 text-white/75 hover:text-[#BA6827]"
-               >
-                 Accueil <ChevronRight className="h-6 w-6" />
-               </Link>
-               <Link
-                 href="/destination"
-                 className="inline-flex items-center gap-1 text-white/75 hover:text-[#BA6827]"
-               >
-                 Destinations <ChevronRight className="h-6 w-6" />
-               </Link>
-               <span className="text-md text-[#BA6827]">Botswana</span>
-             </div> */}
-          {/* <p className="text-sm font-semibold uppercase tracking-[0.18em] text-white/75">
-               Destination
-             </p> */}
           <h1 className="mt-3 max-w-5xl text-4xl font-bold uppercase text-white md:text-6xl">
-            Le Mozambique
-            {/* Le Botswana, l'elegance sauvage de l'Afrique australe */}
+            {z.heroTitle}
           </h1>
           <p className="mt-6 max-w-4xl text-lg leading-8 text-white">
-            De la résurgence de Gorongosa aux plages d'albâtre de Bazaruto, des
-            forêts miombo du Niassa aux récifs coralliens de l'archipel de
-            Quirimbas — le Mozambique est l'Afrique qui rencontre l'océan.
+            {z.heroText}
           </p>
           <div className="mt-10 flex flex-wrap gap-4">
-            <Link href="#circuits" className="rts-btn btn-primary">
-              Decouvrir nos circuits
-            </Link>
+            <Link href="#circuits" className="rts-btn btn-primary">{t("discoverTours")}</Link>
             <Link
               href="/demande-devis"
               className="rts-btn botswana-hero-quote border border-white/70 bg-transparent text-white hover:border-[#BA6827] hover:bg-transparent"
-            >
-              Demander un devis
-            </Link>
+            >{t("requestQuote")}</Link>
           </div>
         </div>
       </section>
@@ -100,7 +75,7 @@ export default function NamibiePage() {
         <div className="container-x">
           <div className="relative z-20 -mt-px py-10">
             <div className="mx-auto grid grid-cols-2 divide-x divide-[oklch(1_0_0/0.12)] md:grid-cols-4">
-              {info.map((item) => (
+              {z.info.map((item: any) => (
                 <div key={item.label} className="px-5 py-7 text-center sm:px-8">
                   <span className="text-[11px] md:text-[12px] uppercase text-[#FFF8F1]">
                     {item.label}
@@ -122,53 +97,27 @@ export default function NamibiePage() {
           <div className="grid grid-cols-1 gap-12 items-center md:grid-cols-12">
             <div className="space-y-4 md:col-span-7">
               <span className="text-3xl text-[#BA6827] font-display">
-                Safari & océan réunis
+                {z.introEyebrow}
               </span>
               <h2 className="text-3xl md:text-4xl lg:text-5xl font-display font-bold">
-                L'Afrique australe face à l'océan Indien
+{z.introTitle}
               </h2>
-              <p className="text-justify text-muted-foreground leading-relaxed">
-                Le Mozambique est l'une des rares destinations au monde où un
-                voyage peut commencer par un safari dans la brousse et se
-                terminer sur une plage déserte — sans que l'un n'efface l'autre.
-                Gorongosa, l'un des grands projets de restauration écologique du
-                continent, a retrouvé ses lions et ses éléphants après des
-                décennies de conflit. Plus au nord, le Niassa abrite l'une des
-                plus grandes populations de lions sauvages d'Afrique, dans un
-                parc presque entièrement vierge.
-              </p>
-              <p className="text-justify text-muted-foreground leading-relaxed">
-                Le littoral de 2 500 km est une succession d'archipels
-                coralliens, de mangroves et de baies turquoise. Bazaruto,
-                Quirimbas, Pemba — des noms qui évoquent une Afrique tropicale,
-                portuaire, swahili et créole à la fois.
-              </p>
+              <p className="text-justify text-muted-foreground leading-relaxed">{z.introParagraphs[0]}</p>
+              <p className="text-justify text-muted-foreground leading-relaxed">{z.introParagraphs[1]}</p>
 
               <div className="mt-10 flex flex-col sm:flex-row items-start sm:items-center gap-4">
                 <Link
                   href="/demande-devis"
                   className="inline-flex items-center justify-center rts-btn btn-primary"
-                >
-                  Planifier mon voyage
-                </Link>
+                >{t("planMyJourney")}</Link>
 
-                <Link
-                  href="tel:+26771234567"
-                  className="!inline-flex items-center justify-center gap-2 whitespace-nowrap rts-btn !border !border-[#BA6827] !bg-transparent !text-[#BA6827] leading-none hover:!bg-[#BA6827] hover:!text-[#BA6827]"
-                >
-                  <Phone className="h-6 w-6 shrink-0" />
-                  <span className="leading-none">(+267) 71 234 567</span>
-                </Link>
               </div>
             </div>
 
             {/* Image div - centered vertically */}
             <div className="flex items-center justify-center h-full md:col-span-5 bg-[#F2F6F0] border-l-4 border-[#007A78] px-10">
               <span className="text-justify italic text-muted-foreground/80 block pl-4 ">
-                « Gorongosa est l'un des projets de conservation les plus
-                ambitieux d'Afrique — un parc national que l'on a vu revenir à
-                la vie. Le combiner avec les plages de Bazaruto, c'est vivre
-                deux Afriques en un seul voyage.»
+                {z.introQuote}
               </span>
             </div>
           </div>
@@ -186,17 +135,13 @@ export default function NamibiePage() {
                 src="/assets/images/banner/icon/06.svg"
                 alt="icon"
               />
-              Pourquoi choisir le Mozambique
+              {z.whyEyebrow}
             </span>
-            <h2>4 raisons de tomber amoureux</h2>
-            <p>
-              Le Mozambique reste méconnu dans les itinéraires safari
-              classiques. C'est précisément ce qui en fait l'une des
-              destinations les plus intéressantes d'Afrique.
-            </p>
+            <h2>{z.whyTitle}</h2>
+            <p>{z.whyIntro}</p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-4 lg:grid-cols-4 gap-6">
-            {chooseReasons.map((reason, idx) => (
+            {localizedReasons.map((reason: any, idx: number) => (
               <Card
                 key={idx}
                 className="group relative overflow-hidden rounded-2xl border-0 bg-gradient-to-br from-white to-slate-50 dark:from-card dark:to-muted/20 shadow-md hover:shadow-xl transition-all duration-500 hover:-translate-y-2"
@@ -256,17 +201,14 @@ export default function NamibiePage() {
                 height={30}
                 src="/assets/images/banner/icon/06.svg"
                 alt="icon"
-              />
-              Incontournables
-            </span>
-            <h2>Les sites à ne pas manquer</h2>
+              />{t("mustSeePlaces")}</span>
+            <h2>{t("mustSeePlaces")}</h2>
             <p>
-              Du bush de Gorongosa aux eaux cristallines de Bazaruto, quatre
-              destinations qui définissent le Mozambique d'exception.
+              {z.sitesIntro}
             </p>
           </div>
           <div className="grid grid-cols-1 gap-5 md:grid-cols-4">
-            {sites.map((site, idx) => {
+            {localizedSites.map((site: any, idx: number) => {
               const isWide = idx === 0 || idx === 4;
 
               return (
@@ -310,11 +252,9 @@ export default function NamibiePage() {
           </div>
           {/* <div className="mt-10 flex justify-center">
                     <Link
-                      href="/destination/botswana/sites"
+                      href="#sites"
                       className="rts-btn btn-primary"
-                    >
-                      Voir plus de sites
-                    </Link>
+                    >{t("viewMorePlaces")}</Link>
                   </div> */}
         </div>
       </section>
@@ -329,18 +269,14 @@ export default function NamibiePage() {
                 height={30}
                 src="/assets/images/banner/icon/06.svg"
                 alt="icon"
-              />
-              Expériences signature
-            </span>
-            <h2>Ce que seul le Mozambique peut offrir</h2>
+              />{t("signatureExperiences")}</span>
+            <h2>{z.signatureTitle}</h2>
             <p>
-              Snorkeling avec les dugongs, safari dans un parc en pleine
-              renaissance, nuits sur une île corallienne sans réseau — des
-              expériences qu'on ne vit nulle part ailleurs en Afrique.
+              {z.signatureIntro}
             </p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
-            {uniqueness.map((item, idx) => (
+            {localizedUniqueness.map((item: any, idx: number) => (
               <Card
                 key={idx}
                 className="group relative overflow-hidden rounded-2xl border-0 bg-gradient-to-br from-white to-slate-50 dark:from-card dark:to-muted/20 shadow-md hover:shadow-xl transition-all duration-300 hover:-translate-y-2"
@@ -380,7 +316,7 @@ export default function NamibiePage() {
 
                   {/* Tags */}
                   <div className="flex flex-wrap gap-2 pt-1">
-                    {item.tags.map((tag, tagIdx) => (
+                    {item.tags.map((tag: string, tagIdx: number) => (
                       <span
                         key={tagIdx}
                         className={`inline-flex items-center gap-1.5 text-lg px-3 py-1.5 rounded-full ${item.iconBgColor}/10 ${item.iconColor} font-medium transition-all duration-200 cursor-default leading-none`}
@@ -398,7 +334,7 @@ export default function NamibiePage() {
                   <div className="mt-4 pt-2 border-t border-slate-100 dark:border-border">
                     <div className="flex items-center gap-2 text-xs text-muted-foreground">
                       <item.icon className="w-8 h-8 opacity-50" />
-                      <span className="text-lg">Expérience authentique</span>
+                      <span className="text-lg">{t("authenticExperience")}</span>
                     </div>
                   </div>
                 </CardContent>
@@ -419,26 +355,20 @@ export default function NamibiePage() {
                   height={30}
                   src="/assets/images/banner/icon/06.svg"
                   alt="icon"
-                />
-                Circuits favoris
-              </span>
+                />{t("featuredTours")}</span>
               <h2 className="mt-4 text-3xl font-bold tracking-tight text-gray-950 md:text-4xl lg:text-5xl">
-                Nos circuits phares au Mozambique
+                {z.toursTitle}
               </h2>
               <p className="mt-4 max-w-4xl text-base leading-relaxed text-gray-600 md:text-lg">
-                Des itinéraires qui combinent les meilleurs atouts du pays —
-                safari, côte et culture swahili — selon vos envies et votre
-                durée de voyage.
+                {z.toursIntro}
               </p>
             </div>
 
-            <Link href="/demande-devis" className="rts-btn btn-primary">
-              Creer mon itineraire
-            </Link>
+            <Link href="/demande-devis" className="rts-btn btn-primary">{t("createItinerary")}</Link>
           </div>
 
           <div className="grid gap-4 lg:grid-cols-2">
-            {circuits.map((circuit) => (
+            {localizedCircuits.map((circuit: any) => (
               <Card
                 key={circuit.title}
                 className="group grid overflow-hidden rounded-xl border border-stone-200 bg-white p-0 shadow-lg shadow-black/5 transition duration-300 hover:-translate-y-1 hover:shadow-2xl hover:shadow-black/10 md:min-h-[420px] md:grid-cols-[0.95fr_1.05fr]"
@@ -476,23 +406,19 @@ export default function NamibiePage() {
                     </p>
                     <div className="mt-6 grid grid-cols-1 gap-4 border-t border-border pt-5">
                       <div>
-                        <span className="text-xl text-muted-foreground">
-                          À partir de
-                        </span>{" "}
+                        <span className="text-xl text-muted-foreground">{t("startingFrom")}</span>{" "}
                         <br />
                         <span className="text-4xl mt-0 pt-0 font-display text-[#BA6827]">
                           {circuit.price}
                           <span className="ml-1 text-lg font-normal text-muted-foreground">
-                            / pers.
+                            / {z.perPerson}
                           </span>
                         </span>
                       </div>
                       <Link
                         href="/demande-devis"
                         className="rts-btn btn-primary text-lg"
-                      >
-                        Demander un devis
-                      </Link>
+                      >{t("requestQuote")}</Link>
                     </div>
                   </div>
                 </CardContent>
@@ -506,7 +432,7 @@ export default function NamibiePage() {
       <section className="relative overflow-hidden bg-[#1B2420] py-20 text-white lg:py-28">
         <Image
           src={bgImage}
-          alt="Plages tropicales et archipels du Mozambique"
+          alt={z.bannerImageAlt}
           aria-hidden="true"
           fill
           sizes="100vw"
@@ -520,30 +446,22 @@ export default function NamibiePage() {
           <div className="rounded-2xl border border-white/10 bg-white/[0.07] p-7 shadow-2xl shadow-black/20 backdrop-blur-md md:p-10 lg:p-12">
             <div className="grid gap-8 lg:grid-cols-2 lg:items-center">
               <div>
-                <span className="mb-10 inline-flex items-center rounded-full border border-[#D49A3A]/40 bg-[#D49A3A]/15 px-4 py-2 text-xs font-bold uppercase tracking-[0.18em] text-[#F0C46C]">
-                  Voyage sur mesure
-                </span>
+                <span className="mb-10 inline-flex items-center rounded-full border border-[#D49A3A]/40 bg-[#D49A3A]/15 px-4 py-2 text-xs font-bold uppercase tracking-[0.18em] text-[#F0C46C]">{t("tailorMadeJourney")}</span>
 
                 <h2 className="mt-6 max-w-3xl font-display text-4xl font-bold leading-tight text-white md:text-5xl">
-                  Votre aventure mozambicaine
-                  <br />
-                  commence ici
+                  {z.ctaOneTitle}
                 </h2>
 
                 <p className="mt-5 max-w-3xl text-base leading-8 text-white/78 md:text-lg">
-                  Gorongosa, Bazaruto, Quirimbas ou Niassa : nous imaginons un
-                  voyage équilibré entre safari, plages tropicales, plongée,
-                  croisières en dhow et lodges les pieds dans le sable.
+                  {z.ctaOneText}
                 </p>
               </div>
 
               <div className="flex justify-start lg:justify-end">
                 <Link
-                  href="https://suntrail-tour.vercel.app/demande-devis"
+                  href="/demande-devis"
                   className="rts-btn btn-primary w-full justify-center text-center sm:w-auto"
-                >
-                  Demander un devis
-                </Link>
+                >{t("requestQuote")}</Link>
               </div>
             </div>
           </div>
@@ -560,18 +478,15 @@ export default function NamibiePage() {
                 height={30}
                 src="/assets/images/banner/icon/06.svg"
                 alt="icon"
-              />
-              Avant de partir
-            </span>
-            <h2>Conditions d'entrée au Mozambique</h2>
+              />{t("beforeYouGo")}</span>
+            <h2>{z.beforeGoTitle}</h2>
             <p>
-              Tout ce qu'il faut savoir pour préparer votre voyage en toute
-              sérénité.
+              {z.beforeGoIntro}
             </p>
           </div>
 
           <div className="mt-16 grid gap-6 md:grid-cols-3">
-            {entryConditions.map((item, index) => (
+            {localizedEntryConditions.map((item: any, index: number) => (
               <div
                 key={item.title}
                 className="group relative overflow-hidden rounded-3xl border border-white/10 bg-white/[0.04] p-7 shadow-2xl backdrop-blur transition duration-300 hover:-translate-y-1 hover:border-[#BA6827]/50 hover:bg-white/[0.07]"
@@ -609,13 +524,10 @@ export default function NamibiePage() {
                 height={30}
                 src="/assets/images/banner/icon/06.svg"
                 alt="icon"
-              />
-              Hébergements
-            </span>
-            <h2>Nos lodges et camps coups de cœur</h2>
+              />{t("accommodationHeading")}</span>
+            <h2>{z.lodgesTitle}</h2>
             <p>
-              Du bush de Gorongosa aux villas sur pilotis de Bazaruto — une
-              sélection pour toutes les étapes de votre voyage au Mozambique.
+              {z.lodgesIntro}
             </p>
           </div>
           <CampsLodge />
@@ -632,14 +544,10 @@ export default function NamibiePage() {
                 height={30}
                 src="/assets/images/banner/icon/06.svg"
                 alt="icon"
-              />
-              Climat & Saisons
-            </span>
-            <h2>Quand partir au Mozambique ?</h2>
+              />{t("seasons")}</span>
+            <h2>{z.seasonTitle}</h2>
             <p>
-              Grâce à son climat tropical, le Mozambique peut se visiter toute
-              l'année. La saison sèche reste toutefois la période idéale pour
-              combiner safari et séjour balnéaire.
+              {z.seasonIntro}
             </p>
           </div>
           <MozambiqueSeason />
@@ -657,52 +565,21 @@ export default function NamibiePage() {
                 src="/assets/images/banner/icon/06.svg"
                 alt="icon"
               />
-              Géographie
+              {z.geography}
             </span>
-            <h2>Où se trouve le Mozambique ?</h2>
+            <h2>{z.whereTitle}</h2>
           </div>
           <div className="grid gap-5 lg:grid-cols-[0.92fr_1.08fr] lg:items-stretch">
             <div className="flex flex-col justify-between rounded-2xl bg-[#1B2420] p-5 text-white shadow-2xl shadow-black/10 md:p-6">
               <div>
                 <div className="mt-3 space-y-3 text-sm leading-6 text-white/78">
-                  <p>
-                    Un littoral immense tourné vers l'océan Indien. Le
-                    Mozambique s'étend sur plus de 2 500 kilomètres de côtes le
-                    long de l'océan Indien, faisant de lui l'un des plus grands
-                    pays côtiers d'Afrique. Il partage ses frontières avec la
-                    Tanzanie, le Malawi, la Zambie, le Zimbabwe, l'Afrique du
-                    Sud et l'Eswatini. Cette ouverture maritime explique la
-                    richesse exceptionnelle de ses récifs coralliens, de ses
-                    mangroves et de ses archipels tropicaux.
-                  </p>
-                  <p>
-                    À l'intérieur des terres, les plateaux, les savanes et les
-                    grandes vallées fluviales abritent plusieurs réserves
-                    naturelles majeures, dont le parc national de Gorongosa et
-                    la réserve du Niassa. Le fleuve Zambèze traverse le pays
-                    d'ouest en est avant de se jeter dans l'océan Indien.
-                  </p>
+                  {z.geographyParagraphs.map((paragraph: string) => <p key={paragraph}>{paragraph}</p>)}
                 </div>
               </div>
 
               <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-3">
-                {[
-                  { label: "Capitale", value: "Maputo", icon: Building2 },
-                  { label: "Superficie", value: "801 590 km²", icon: Ruler },
-                  { label: "Fuseau", value: "CAT (GMT+2)", icon: Clock },
-                  {
-                    label: "Vol depuis Paris",
-                    value: "13 à 15 h",
-                    icon: Plane,
-                  },
-                  { label: "Statut", value: "Pays côtier", icon: Globe2 },
-                  {
-                    label: "Frontières",
-                    value: "6 pays voisins",
-                    icon: MapPin,
-                  },
-                ].map((stat) => {
-                  const Icon = stat.icon;
+                {z.geographyStats.map((stat: any, index: number) => {
+                  const Icon = geographyIcons[index];
                   return (
                     <div
                       key={stat.label}
@@ -732,24 +609,17 @@ export default function NamibiePage() {
                     allowFullScreen
                     loading="lazy"
                     referrerPolicy="no-referrer-when-downgrade"
-                    title="Carte Google Maps du Mozambique"
+                    title={z.mapAlt}
                     className="h-full min-h-[280px] w-full"
                   />
                 </div>
                 <div className="flex flex-col justify-between gap-3">
                   <div className="rounded-xl border border-[#1B2420]/10 bg-white p-3">
                     <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#BA6827]">
-                      Frontières
+                      {z.bordersTitle}
                     </p>
                     <div className="mt-2 space-y-1.5">
-                      {[
-                        { name: "Tanzanie", detail: "nord" },
-                        { name: "Malawi", detail: "nord-ouest" },
-                        { name: "Zambie", detail: "ouest" },
-                        { name: "Zimbabwe", detail: "ouest" },
-                        { name: "Afrique du Sud", detail: "sud" },
-                        { name: "Eswatini", detail: "sud-ouest" },
-                      ].map((border) => (
+                      {z.borders.map((border: any) => (
                         <div
                           key={border.name}
                           className="flex items-start justify-between gap-4 border-b border-[#1B2420]/10 pb-1.5 last:border-0 last:pb-0"
@@ -767,17 +637,13 @@ export default function NamibiePage() {
 
                   <div className="rounded-xl bg-[#B47B2A] p-3 text-white">
                     <p className="text-xs font-bold uppercase tracking-[0.18em] text-white">
-                      Sécurité
+                      {z.safetyLabel}
                     </p>
                     <p className="mt-1.5 text-lg font-display font-bold text-white">
-                      Safaris et plages, avec une logistique maîtrisée.
+                      {z.safetyTitle}
                     </p>
                     <p className="mt-1.5 text-sm leading-5 text-white">
-                      Le Mozambique séduit par ses safaris et ses plages
-                      paradisiaques. En raison des longues distances et des
-                      conditions de sécurité variables selon les régions,
-                      Suntrail privilégie des itinéraires dans les zones
-                      touristiques les plus sûres et les mieux accessibles.
+                      {z.safetyText}
                     </p>
                   </div>
                 </div>
@@ -787,7 +653,7 @@ export default function NamibiePage() {
         </div>
       </section>
 
-      {/* Zimbabwe FAQS */}
+      {/* Mozambique FAQs */}
       <section className="rts-faq-area carcamping rts-section-gapTop bg-[#EFEAE0] py-20 md:py-28">
         <div className="container">
           <Faqs />
@@ -799,29 +665,22 @@ export default function NamibiePage() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-center">
             <div>
               {/* <span className="text-[#BA6827] font-semibold text-3xl uppercase tracking-wide mb-3">
-                  Voyage sur mesure au Botswana
+                  Voyage sur mesure au Mozambique
                 </span> */}
               <h2 className="text-3xl md:text-4xl lg:text-5xl text-white font-display font-bold mb-6">
-                Prêt à découvrir le Mozambique autrement ?
+                {z.finalTitle}
               </h2>
               <span className="text-white/80 text-2xl leading-relaxed max-w-6xl mx-auto">
-                Confiez-nous votre projet et créons ensemble un voyage sur
-                mesure au cœur des déserts namibiens. Dans l'émotion, le confort
-                et l'authenticité — notre équipe basée à Windhoek vous répond
-                sous 24 heures.
+                {z.finalText}
               </span>
             </div>
             <div>
               <div className="mt-10 flex flex-wrap justify-center gap-4">
-                <Link href="#circuits" className="rts-btn btn-primary">
-                  Découvrir nos circuits
-                </Link>
+                <Link href="#circuits" className="rts-btn btn-primary">{t("discoverTours")}</Link>
                 <Link
                   href="/demande-devis"
                   className="rts-btn botswana-hero-quote border border-white/70 bg-transparent text-white hover:border-[#BA6827] hover:bg-transparent"
-                >
-                  Demander un devis
-                </Link>
+                >{t("requestQuote")}</Link>
               </div>
             </div>
           </div>

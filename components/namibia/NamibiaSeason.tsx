@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
+import { useTranslations } from "next-intl";
 import {
   Bird,
   Camera,
@@ -18,18 +19,10 @@ import {
 } from "lucide-react";
 
 const months = [
-  { short: "Jan", season: 0 },
-  { short: "Fév", season: 1 },
-  { short: "Mar", season: 1 },
-  { short: "Avr", season: 1 },
-  { short: "Mai", season: 2 },
-  { short: "Juin", season: 2 },
-  { short: "Juil", season: 2 },
-  { short: "Aoû", season: 3 },
-  { short: "Sep", season: 3 },
-  { short: "Oct", season: 3 },
-  { short: "Nov", season: 0 },
-  { short: "Déc", season: 0 },
+  { index: 0, season: 0 }, { index: 1, season: 1 }, { index: 2, season: 1 },
+  { index: 3, season: 1 }, { index: 4, season: 2 }, { index: 5, season: 2 },
+  { index: 6, season: 2 }, { index: 7, season: 3 }, { index: 8, season: 3 },
+  { index: 9, season: 3 }, { index: 10, season: 0 }, { index: 11, season: 0 },
 ];
 
 const seasons = [
@@ -180,21 +173,33 @@ const StarRating = ({ rating }: { rating: number }) => (
 );
 
 export default function NamibiaSeason() {
+  const t = useTranslations("Destination");
+  const n = t.raw("namibia") as Record<string, any>;
   const [activeSeason, setActiveSeason] = useState(3);
   const [liveWeather, setLiveWeather] = useState<LiveWeather | null>(null);
   const [liveWeatherError, setLiveWeatherError] = useState(false);
-  const season = seasons[activeSeason];
+  const localizedSeasons: Array<(typeof seasons)[number]> = seasons.map((baseSeason, index) => ({
+    ...baseSeason,
+    ...n.seasons[index],
+    rain: n.rainValues[index],
+    humidity: n.humidityValues[index],
+    crowd: n.crowdValues[index],
+    ratingLabel: n.ratingLabels[index],
+    weatherLabel: n.weatherLabels[index],
+    highlights: n.seasons[index].tags as string[],
+  })) as Array<(typeof seasons)[number]>;
+  const season = localizedSeasons[activeSeason];
   const WeatherIcon = season.skyIcon;
   const liveTemp = liveWeather
     ? `${liveWeather.temperature}°C`
     : season.tempHigh;
-  const currentTempLabel = liveWeather ? liveTemp : "Indisponible";
+  const currentTempLabel = liveWeather ? liveTemp : n.unavailable;
   const humidity = liveWeather ? `${liveWeather.humidity}%` : season.humidity;
   const wind = liveWeather
-    ? `${liveWeather.windSpeed} km/h en moyenne`
+    ? `${liveWeather.windSpeed} km/h ${n.averageWind}`
     : season.id === 0 || season.id === 1
-      ? "Vents chauds du nord"
-      : "Vents frais du désert";
+      ? n.warmWinds
+      : n.dryWinds;
   const temperatureBar = liveWeather
     ? Math.min(100, Math.max(0, (liveWeather.temperature / 45) * 100))
     : season.tempBar;
@@ -269,7 +274,7 @@ export default function NamibiaSeason() {
         >
           {months.map((m) => (
             <button
-              key={m.short}
+              key={m.index}
               onClick={() => setActiveSeason(m.season)}
               style={
                 m.season === activeSeason
@@ -282,7 +287,7 @@ export default function NamibiaSeason() {
                   : "bg-card border border-border/60 text-muted-foreground hover:bg-muted"
               }`}
             >
-              {m.short}
+              {n.monthLabels[m.index]}
               {m.season === activeSeason && (
                 <span className="absolute bottom-0.5 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-[#BA6827]" />
               )}
@@ -305,7 +310,7 @@ export default function NamibiaSeason() {
 
             {season.featured && (
               <div className="absolute top-4 right-4 z-10 px-3 py-1.5 text-[9px] font-body font-bold uppercase tracking-[0.2em] bg-[#BA6827] text-white rounded-sm">
-                ★ Top safari
+                ★ {n.topSafari}
               </div>
             )}
 
@@ -322,7 +327,7 @@ export default function NamibiaSeason() {
                     />
                     <div>
                       <p className="mb-1 font-body text-[10px] font-semibold uppercase tracking-[0.18em] text-white">
-                        Température actuelle
+                        {n.currentTemperature}
                       </p>
                       <span className="font-display text-6xl md:text-6xl font-light text-white leading-none">
                         {currentTempLabel}
@@ -356,16 +361,16 @@ export default function NamibiaSeason() {
                   </span>
                   <p className="mt-2 font-body text-[10px] font-semibold uppercase tracking-[0.18em] text-white/75">
                     {liveWeather
-                      ? "Moyenne actuelle de Namibie"
+                      ? n.currentAverage
                       : liveWeatherError
-                        ? "Moyennes saisonnières"
-                        : "Chargement météo..."}
+                        ? n.seasonalAverages
+                        : n.loadingWeather}
                   </p>
                 </div>
 
                 <div className="mt-6 md:mt-8 pt-6 border-t border-secondary-foreground/10">
                   <p className="text-[9px] font-body font-semibold uppercase tracking-[0.2em] text-white mb-2">
-                    Période safari
+                    {n.safariPeriod}
                   </p>
                   <div className="flex items-center gap-3">
                     <StarRating rating={season.rating} />
@@ -381,14 +386,14 @@ export default function NamibiaSeason() {
 
               <div className="p-6 md:p-10 border-b md:border-b-0 md:border-r border-secondary-foreground/10">
                 <p className="text-[9px] font-body font-semibold uppercase tracking-[0.22em] text-white mb-6">
-                  Conditions
+                  {n.conditions}
                 </p>
 
                 <div className="mb-5">
                   <div className="flex justify-between items-center mb-2">
                     <span className="flex items-center gap-1.5 text-sm md:text-md font-body text-white">
                       <Thermometer className="w-4 h-4 md:w-5 md:h-5" />
-                      Température
+                      {n.temperature}
                     </span>
                     <span className="text-sm md:text-md font-body font-semibold text-white">
                       {currentTempLabel}
@@ -404,8 +409,8 @@ export default function NamibiaSeason() {
                     />
                   </div>
                   <div className="mt-2 flex items-center justify-between font-body text-[11px] font-semibold text-white/80">
-                    <span>Min {season.tempLow}</span>
-                    <span>Max {season.tempHigh}</span>
+                    <span>{n.minimum} {season.tempLow}</span>
+                    <span>{n.maximum} {season.tempHigh}</span>
                   </div>
                 </div>
 
@@ -413,7 +418,7 @@ export default function NamibiaSeason() {
                   <div className="flex justify-between items-center mb-2">
                     <span className="flex items-center gap-1.5 text-sm md:text-md font-body text-white">
                       <CloudRain className="w-4 h-4 md:w-5 md:h-5" />
-                      Précipitations
+                      {n.precipitation}
                     </span>
                     <span className="text-sm md:text-md font-body font-semibold text-white">
                       {season.rain}
@@ -426,7 +431,7 @@ export default function NamibiaSeason() {
                   <div className="flex justify-between items-center mb-1">
                     <span className="flex items-center gap-1.5 text-sm md:text-md font-body text-white">
                       <Droplets className="w-4 h-4 md:w-5 md:h-5" />
-                      Humidité
+                      {n.humidity}
                     </span>
                     <span className="text-sm md:text-md font-body font-semibold text-white">
                       {humidity}
@@ -438,7 +443,7 @@ export default function NamibiaSeason() {
                   <div className="flex justify-between items-center mb-1">
                     <span className="flex items-center gap-1.5 text-sm md:text-md font-body text-white">
                       <Eye className="w-4 h-4 md:w-5 md:h-5" />
-                      Fréquentation
+                      {n.visitorLevels}
                     </span>
                     <span className="text-sm md:text-md font-body font-semibold text-white">
                       {season.crowd}
@@ -458,7 +463,7 @@ export default function NamibiaSeason() {
 
               <div className="p-6 md:p-10 flex flex-col">
                 <p className="text-[9px] font-body font-semibold uppercase tracking-[0.22em] text-white mb-6">
-                  À ne pas manquer
+                  {n.mustSee}
                 </p>
 
                 <div className="space-y-3 flex-1">
@@ -490,7 +495,7 @@ export default function NamibiaSeason() {
         </AnimatePresence>
 
         <div className="mt-4 grid grid-cols-2 md:grid-cols-4 gap-2">
-          {seasons.map((s, i) => {
+          {localizedSeasons.map((s, i) => {
             const Icon = s.icon;
             return (
               <button

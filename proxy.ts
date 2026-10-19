@@ -8,18 +8,11 @@ export default function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
   const selectedLocale = request.cookies.get("suntrail-locale")?.value;
 
-  // Unprefixed visits default to French and honor a language chosen in the switcher.
-  if (pathname === "/") {
-    const frenchHome = request.nextUrl.clone();
-    frenchHome.pathname = selectedLocale === "en" ? "/en" : "/fr";
-    return NextResponse.redirect(frenchHome);
-  }
-
-  // Treat an English URL as the default only after the visitor chose English.
-  if (/^\/en(?:\/|$)/.test(pathname) && selectedLocale !== "en") {
-    const frenchPath = request.nextUrl.clone();
-    frenchPath.pathname = pathname.replace(/^\/en(?=\/|$)/, "/fr");
-    return NextResponse.redirect(frenchPath);
+  // Keep the visitor's selected language when legacy or raw links omit the locale prefix.
+  if (selectedLocale === "en" && !/^\/(?:fr|en)(?:\/|$)/.test(pathname)) {
+    const englishPath = request.nextUrl.clone();
+    englishPath.pathname = pathname === "/" ? "/en" : `/en${pathname}`;
+    return NextResponse.redirect(englishPath);
   }
 
   if (

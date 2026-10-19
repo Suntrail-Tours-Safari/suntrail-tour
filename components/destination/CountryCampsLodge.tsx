@@ -7,6 +7,7 @@ import { CheckCircle, MapPin, Star } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Button } from "@/components/ui/button";
+import { useTranslations } from "next-intl";
 
 type Accommodation = {
   title: string;
@@ -44,6 +45,7 @@ function getCampRegion(camp: Accommodation) {
 }
 
 function CampGrid({ camps }: { camps: Accommodation[] }) {
+  const t = useTranslations("Destination");
   const initialVisibleCount = 4;
   const [showAll, setShowAll] = useState(false);
   const visibleCamps = showAll ? camps : camps.slice(0, initialVisibleCount);
@@ -52,7 +54,7 @@ function CampGrid({ camps }: { camps: Accommodation[] }) {
   if (camps.length === 0) {
     return (
       <div className="rounded-xl border border-[#1B2420]/10 bg-[#FBF9F4] p-10 text-center text-sm font-semibold text-[#1B2420]/65">
-        Aucun lodge ne correspond à cette sélection.
+        {t("noLodgeMatches")}
       </div>
     );
   }
@@ -152,7 +154,7 @@ function CampGrid({ camps }: { camps: Accommodation[] }) {
             onClick={() => setShowAll(true)}
             className="rounded-md !bg-[#BA6827] py-8 text-sm font-bold uppercase tracking-[0.12em] !text-white shadow-lg shadow-black/10 transition hover:!bg-[#9F6C25]"
           >
-            Voir le(s) {remainingCount} lodges restants
+            {t("showRemainingLodges", { count: remainingCount })}
           </Button>
         </div>
       ) : null}
@@ -161,6 +163,7 @@ function CampGrid({ camps }: { camps: Accommodation[] }) {
 }
 
 export default function CountryCampsLodge({ accommodations, tabs }: CountryCampsLodgeProps) {
+  const t = useTranslations("Destination");
   return (
     <div className="space-y-10">
       <Tabs defaultValue="all" className="gap-8">
@@ -172,7 +175,7 @@ export default function CountryCampsLodge({ accommodations, tabs }: CountryCamps
                 value={tab.value}
                 className="relative h-12 appearance-none rounded-none !border-0 bg-transparent px-0 pb-4 pt-0 text-[15px] font-semibold tracking-wide text-[#283228]/80 !shadow-none !ring-0 outline-none transition-colors after:absolute after:inset-x-0 after:bottom-[-1px] after:h-[3px] after:origin-left after:scale-x-0 after:bg-[#C28A35] after:transition-transform focus-visible:!ring-0 data-[state=active]:bg-transparent data-[state=active]:text-[#1F4D44] data-[state=active]:!shadow-none data-[state=active]:!ring-0 data-[state=active]:after:scale-x-100"
               >
-                {tab.label}
+                {tab.value === "all" ? t("allCamps") : tab.label}
               </TabsTrigger>
             ))}
           </TabsList>

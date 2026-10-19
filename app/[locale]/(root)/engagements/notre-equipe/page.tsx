@@ -1,4 +1,4 @@
-﻿import Footer1 from "@/components/layout/Footer1";
+import Footer1 from "@/components/layout/Footer1";
 import { guides, valeurs } from "@/data";
 import {
   Award,
@@ -17,89 +17,56 @@ import {
   UsersRound,
 } from "lucide-react";
 import Image from "next/image";
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import React from "react";
-
-const heroBadges = [
-  "Equipe francophone",
-  "Basee a Windhoek",
-  "Experts terrain",
-];
+import { getTranslations } from "next-intl/server";
 
 const valueIcons = [Binoculars, HeartHandshake, ShieldCheck, Sparkles];
 
-const contactCards = [
-  {
-    icon: Phone,
-    title: "Par telephone",
-    text: "Notre equipe est joignable du lundi au vendredi. Pendant votre voyage, un numero mobile reste disponible pour les urgences terrain.",
-    links: [
-      {
-        label: "+(264) 61 304 2280",
-        href: "tel:+264613042280",
-        meta: "Bureau",
-      },
-      {
-        label: "+(264) 81 326 6654",
-        href: "https://wa.me/264813266654",
-        meta: "WhatsApp",
-        external: true,
-      },
-    ],
-  },
-  {
-    icon: Mail,
-    title: "Par email",
-    text: "Pour une demande de devis, un voyage en cours ou une question precise, un conseiller vous repond sous 24 a 48 heures ouvrees.",
-    links: [
-      {
-        label: "info@suntrailts.com",
-        href: "mailto:info@suntrailts.com",
-        meta: "Demandes generales & devis",
-      },
-    ],
-  },
-  {
-    icon: Globe2,
-    title: "En ligne",
-    text: "Le formulaire de devis nous donne les bonnes informations pour preparer une premiere proposition claire et realiste.",
-    links: [
-      {
-        label: "Formulaire de devis",
-        href: "/demande-devis",
-        meta: "Reponse sous 48h",
-      },
-    ],
-  },
-];
+const contactIcons = [Phone, Mail, Globe2];
 
-const processSteps = [
-  {
-    title: "Ecoute",
-    text: "Nous clarifions votre rythme, vos envies, vos contraintes et les experiences qui comptent vraiment.",
-  },
-  {
-    title: "Conception",
-    text: "Un conseiller construit l'itineraire avec les distances, les saisons et les partenaires les plus adaptes.",
-  },
-  {
-    title: "Suivi",
-    text: "Avant et pendant le voyage, vous gardez un contact direct avec une equipe qui connait votre dossier.",
-  },
-  {
-    title: "Terrain",
-    text: "Guides, lodges et logisticiens locaux coordonnent l'experience pour qu'elle reste fluide sur place.",
-  },
-];
+export async function generateMetadata() {
+  const t = await getTranslations("Engagement");
+  return {
+    title: t("teamMetaTitle"),
+    description: t("teamMetaDescription"),
+  };
+}
 
-function page() {
+async function page() {
+  const t = await getTranslations("Engagement");
+  const localizedGuides = t.raw("teamGuides") as Array<{
+    title: string;
+    text: string;
+    locations: string[];
+  }>;
+  const localizedValues = t.raw("teamValues") as Array<{
+    title: string;
+    text: string;
+  }>;
+  const heroBadges = t.raw("teamHeroBadges") as string[];
+  const storyParagraphs = t.raw("teamStoryParagraphs") as string[];
+  const contactCards = t.raw("teamContactCards") as Array<{
+    title: string;
+    text: string;
+    links: Array<{
+      label: string;
+      href: string;
+      meta: string;
+      external?: boolean;
+    }>;
+  }>;
+  const processSteps = t.raw("teamProcessSteps") as Array<{
+    title: string;
+    text: string;
+  }>;
   return (
     <>
       {/* Hero Section */}
       <section className="relative min-h-[88vh] overflow-hidden bg-[#13231F] px-6 py-28 text-white md:py-44">
         <Image
           src="/assets/images/about/01.webp"
-          alt="Paysage d'Afrique australe au lever du jour"
+          alt={t("teamHeroAlt")}
           fill
           priority
           sizes="100vw"
@@ -111,15 +78,13 @@ function page() {
           <div className="max-w-5xl">
             <span className="inline-flex items-center gap-2 border-l-2 border-[#F0C36A] bg-white/10 px-4 py-2 text-sm font-semibold uppercase tracking-[0.28em] text-[#F0C36A] backdrop-blur-sm">
               <UsersRound className="h-4 w-4" />
-              Notre equipe
+              {t("teamEyebrow")}
             </span>
             <h1 className="mt-6 max-w-4xl text-4xl font-bold uppercase leading-[1.05] text-white md:text-6xl lg:text-7xl">
-              Des specialistes passionnes par l'Afrique australe
+              {t("teamTitle")}
             </h1>
             <p className="mt-6 max-w-3xl text-lg leading-8 text-white/85 md:text-xl">
-              Conseillers, guides et partenaires locaux travaillent ensemble
-              pour transformer vos envies en itineraires precis, humains et
-              adaptes a votre maniere de voyager.
+              {t("teamIntro")}
             </p>
             <div className="mt-10 flex flex-wrap gap-3">
               {heroBadges.map((badge) => (
@@ -142,36 +107,20 @@ function page() {
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:items-center">
             <div className=" ">
               <span className="mb-4 inline-flex text-md font-semibold uppercase tracking-[0.24em] text-[#BA6827]">
-                Ce qui nous unit
+                {t("teamUnityEyebrow")}
               </span>
               <h2 className="text-3xl font-bold uppercase leading-tight text-[#173A33] md:text-5xl">
-                Une équipe locale, francophone, passionnée
+                {t("teamUnityTitle")}
               </h2>
               <div className="mt-8 space-y-5 text-base leading-8 text-[#4F5D58] md:text-lg">
-                <p>
-                  Suntrail Tours &amp; Safaris est une petite équipe à taille
-                  humaine — et c'est délibéré. Nous refusons de grossir au point
-                  de perdre ce qui fait notre force : la connaissance directe du
-                  terrain, la réactivité et le fait que chaque voyageur est
-                  suivi par une personne qui connaît son dossier par cœur.
-                </p>
-                <p>
-                  Notre équipe réunit des profils complémentaires — conseillers
-                  voyages bilingues, guides naturalistes, logisticiens terrain,
-                  spécialistes de la faune sauvage — tous basés en Namibie ou
-                  opérant régulièrement sur nos destinations. Zéro
-                  sous-traitance cachée, zéro centre d'appels délocalisé.
-                </p>
+                {storyParagraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
               </div>
             </div>
 
             <div className="relative overflow-hidden bg-[#10231F] p-8 py-18 text-white shadow-2xl shadow-[#10231F]/15 md:p-10">
               <div className="absolute right-0 top-0 h-28 w-28 border-l border-b border-white/10" />
               <p className="border-l-4 border-[#F0C36A] pl-6 text-2xl font-semibold leading-snug md:text-3xl">
-                « Nous offrons une expérience de voyage unique, grâce à une
-                connaissance directe des gens, des villes, des villages, des
-                traditions locales, des hôtels et des restaurants. C'est le
-                résultat d'années passées à traverser l'Afrique australe. »
+                {t("teamQuote")}
               </p>
               <p className="mt-8 text-sm uppercase tracking-[0.18em] text-white">
                 Suntrail Tours &amp; Safaris - 2026
@@ -187,21 +136,21 @@ function page() {
           <div className="mb-12 grid grid-cols-1 gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:items-end">
             <div>
               <span className="mb-4 inline-flex text-sm font-semibold uppercase tracking-[0.24em] text-[#BA6827]">
-                Nos guides partenaires
+                {t("teamGuidesEyebrow")}
               </span>
               <h2 className="text-3xl font-bold uppercase leading-tight text-[#173A33] md:text-5xl">
-                Des experts du terrain a vos cotes
+                {t("teamGuidesSectionTitle")}
               </h2>
             </div>
             <p className="max-w-3xl text-lg leading-8 text-[#5F6A66] lg:ml-auto">
-              Chaque guide que nous recommandons a ete rencontre, evalue et
-              retravaille avec nous sur le terrain. Ce sont des partenaires de
-              confiance, pas des noms sur une liste.
+              {t("teamGuidesIntro")}
             </p>
           </div>
 
           <div className="grid grid-cols-1 gap-2 md:grid-cols-4">
-            {guides.map((guide, idx) => (
+            {guides.map((guide, idx) => {
+              const copy = localizedGuides[idx] ?? guide;
+              return (
               <article
                 key={guide.id}
                 className="group relative min-h-[360px] overflow-hidden border border-black/10 bg-[#F7F3EA] p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[#BA6827]/40 hover:bg-white hover:shadow-2xl hover:shadow-[#173A33]/10"
@@ -213,10 +162,10 @@ function page() {
                   <Compass className="h-7 w-7" />
                 </div>
                 <h3 className="pr-10 text-xl font-bold uppercase leading-snug text-[#173A33]">
-                  {guide.title}
+                  {copy.title}
                 </h3>
                 <div className="mt-6 flex flex-wrap gap-3">
-                  {guide.locations.map((location) => (
+                  {copy.locations.map((location) => (
                     <span
                       key={location}
                       className="text-sm items-center font-semibold uppercase tracking-[0.12em] text-[#173A33]"
@@ -225,11 +174,12 @@ function page() {
                     </span>
                   ))}
                 </div>
-                <p className="mt-5 leading-7 text-[#5F6A66]">{guide.text}</p>
+                <p className="mt-5 leading-7 text-[#5F6A66]">{copy.text}</p>
 
                 <div className="absolute bottom-0 left-0 h-1 w-0 bg-[#BA6827] transition-all duration-300 group-hover:w-full" />
               </article>
-            ))}
+              );
+            })}
           </div>
         </div>
       </section>
@@ -240,29 +190,29 @@ function page() {
           <div className="mb-12 grid grid-cols-1 gap-8 lg:grid-cols-[0.75fr_1.25fr] lg:items-end">
             <div>
               <span className="mb-4 inline-flex text-sm font-semibold uppercase tracking-[0.24em] text-[#BA6827]">
-                Ce qui nous rassemble
+                {t("teamValuesEyebrow")}
               </span>
               <h2 className="text-3xl font-bold uppercase leading-tight text-[#173A33] md:text-5xl">
-                Nos valeurs d'equipe
+                {t("teamValuesTitle")}
               </h2>
             </div>
             <p className="max-w-3xl text-lg leading-8 text-[#5F6A66] lg:ml-auto">
-              Quatre convictions qui guident notre facon de travailler ensemble
-              et de servir nos voyageurs.
+              {t("teamValuesIntro")}
             </p>
           </div>
 
           <div className="grid grid-cols-1 gap-px border border-black/10 bg-black/10 md:grid-cols-2 xl:grid-cols-4">
             {valeurs.map((value, idx) => {
+              const copy = localizedValues[idx] ?? value;
               const ValueIcon = valueIcons[idx] ?? Award;
 
               return (
                 <article key={value.id} className="bg-white p-6 md:p-8">
                   <ValueIcon className="h-8 w-8 text-[#BA6827]" />
                   <h3 className="mt-6 text-xl font-bold uppercase leading-snug text-[#173A33]">
-                    {value.title}
+                    {copy.title}
                   </h3>
-                  <p className="mt-4 leading-7 text-[#5F6A66]">{value.text}</p>
+                  <p className="mt-4 leading-7 text-[#5F6A66]">{copy.text}</p>
                 </article>
               );
             })}
@@ -276,22 +226,20 @@ function page() {
           <div className="mb-12 grid grid-cols-1 gap-8 lg:grid-cols-[0.85fr_1.15fr] lg:items-end">
             <div>
               <span className="mb-4 inline-flex text-sm font-semibold uppercase tracking-[0.24em] text-[#BA6827]">
-                Parler a notre equipe
+                {t("teamContactEyebrow")}
               </span>
               <h2 className="text-3xl font-bold uppercase leading-tight text-[#173A33] md:text-5xl">
-                Un interlocuteur dedie, joignable directement
+                {t("teamContactTitle")}
               </h2>
             </div>
             <p className="max-w-3xl text-lg leading-8 text-[#5F6A66] lg:ml-auto">
-              Pas de formulaire anonyme, pas de centre d'appels. Quand vous nous
-              ecrivez, c'est un membre de notre equipe a Windhoek qui vous
-              repond, avec le contexte de votre destination et de votre projet.
+              {t("teamContactIntro")}
             </p>
           </div>
 
           <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
-            {contactCards.map((card) => {
-              const ContactIcon = card.icon;
+            {contactCards.map((card, idx) => {
+              const ContactIcon = contactIcons[idx] ?? Globe2;
 
               return (
                 <article
@@ -351,17 +299,13 @@ function page() {
           <div className="grid grid-cols-1 gap-8 md:grid-cols-[minmax(0,1.2fr)_auto] md:items-center">
             <div className="max-w-4xl">
               <span className="mb-4 inline-flex text-sm font-semibold uppercase tracking-[0.22em] text-[#F0C36A]">
-                Parlez a un conseiller
+                {t("teamCtaEyebrow")}
               </span>
               <h2 className="mb-6 font-display text-3xl font-bold text-white md:text-4xl lg:text-5xl">
-                Construisons votre voyage avec une equipe qui connait le
-                terrain.
+                {t("teamCtaTitle")}
               </h2>
               <span className="text-white/70 text-2xl leading-relaxed max-w-6xl mx-auto">
-                Echangez directement avec notre equipe a Windhoek. Nous affinons
-                vos envies, vos dates et votre budget pour vous proposer un
-                itineraire coherent, realiste et adapte a votre maniere de
-                voyager.
+                {t("teamCtaText")}
               </span>
             </div>
             <div>
@@ -370,13 +314,13 @@ function page() {
                   href="/demande-devis"
                   className="rts-btn btn-primary uppercase"
                 >
-                  Demander un devis
+                  {t("requestQuote")}
                 </Link>
                 <Link
                   href="/inspirations"
                   className="rts-btn botswana-hero-quote uppercase border border-white/70 bg-transparent text-white hover:border-[#BA6827] hover:bg-transparent"
                 >
-                  Voir les inspirations
+                  {t("teamOtherInspirations")}
                 </Link>
               </div>
             </div>

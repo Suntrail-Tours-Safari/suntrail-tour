@@ -29,8 +29,9 @@ import {
   X,
 } from "lucide-react";
 import Image from "next/image";
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import { useEffect, useMemo, useState } from "react";
+import { useTranslations } from "next-intl";
 import {
   InputGroup,
   InputGroupAddon,
@@ -100,6 +101,12 @@ function getImage(circuit: Circuit) {
 }
 
 function CircuitCard({ circuit, view }: { circuit: Circuit; view: ViewMode }) {
+  const t = useTranslations("Tours");
+  const circuitTranslations = t.raw("circuitTranslations") as Record<string, Partial<Circuit>>;
+  const filterTranslations = t.raw("filterValueTranslations") as Record<string, string>;
+  const localized = { ...circuit, ...circuitTranslations[circuit.slug] };
+  localized.category = filterTranslations[circuit.category] ?? localized.category;
+  localized.type = filterTranslations[circuit.type] ?? localized.type;
   const href = `/circuits/${circuit.slug}`;
 
   if (view === "list") {
@@ -111,14 +118,14 @@ function CircuitCard({ circuit, view }: { circuit: Circuit; view: ViewMode }) {
         >
           <Image
             src={getImage(circuit)}
-            alt={circuit.title}
+            alt={localized.title}
             fill
             sizes="(min-width: 1024px) 280px, 100vw"
             className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06]"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent" />
           <span className="absolute left-4 top-4 rounded-2xl bg-white/90 px-3 py-1 text-[11px] font-semibold uppercase tracking-wide text-stone-800 backdrop-blur-sm">
-            {circuit.category}
+            {localized.category}
           </span>
         </Link>
 
@@ -126,7 +133,7 @@ function CircuitCard({ circuit, view }: { circuit: Circuit; view: ViewMode }) {
           <div>
             <div className="mb-3 flex items-center gap-2 text-[13px] font-medium text-[#BA6827]">
               <Star className="size-3.5 fill-[#BA6827]" />
-              <span>Circuit {circuit.type}</span>
+              <span>{t("tripTypeLabel")} {localized.type}</span>
             </div>
 
             <h5 className="line-clamp-2 text-xl font-bold leading-snug tracking-tight text-stone-950">
@@ -134,12 +141,12 @@ function CircuitCard({ circuit, view }: { circuit: Circuit; view: ViewMode }) {
                 href={href}
                 className="block transition-colors group-hover:text-[#BA6827]"
               >
-                {circuit.title}
+                {localized.title}
               </Link>
             </h5>
 
             <p className="mt-2 line-clamp-2 text-[15px] leading-relaxed text-stone-500">
-              {circuit.desc}
+              {localized.desc}
             </p>
           </div>
 
@@ -147,24 +154,24 @@ function CircuitCard({ circuit, view }: { circuit: Circuit; view: ViewMode }) {
             <ul className="flex flex-wrap items-center gap-4 text-sm text-stone-600">
               <li className="flex items-center gap-1.5">
                 <CalendarDays className="size-8 text-stone-400" />
-                {circuit.duration} days
+                {circuit.duration} {t("days")}
               </li>
               <li className="flex items-center gap-1.5 border-l border-stone-200 pl-4">
                 <Users className="size-8 text-stone-400" />
-                {circuit.people} pers.
+                {circuit.people} {t("travellerUnit")}
               </li>
             </ul>
 
             <div className="flex items-center gap-4">
               <div className="text-right leading-tight">
                 <span className="block text-[11px] uppercase tracking-wide text-stone-400">
-                  Ã partir de
+                  {t("startingAt")}
                 </span>
                 <span className="text-lg font-bold text-stone-950">
                   {circuit.price}
                   <span className="text-sm font-medium text-stone-400">
                     {" "}
-                    /pers.
+                    {t("perPersonShort")}
                   </span>
                 </span>
               </div>
@@ -172,7 +179,7 @@ function CircuitCard({ circuit, view }: { circuit: Circuit; view: ViewMode }) {
                 href={href}
                 className="circuits-details-link inline-flex items-center gap-1.5 whitespace-nowrap rounded-2xl border border-stone-200 px-4 py-2 text-xl font-semibold text-stone-900 transition-colors group-hover:border-[#BA6827] group-hover:bg-[#BA6827] group-hover:!text-white hover:!text-white focus-visible:!text-white"
               >
-                Voir details
+                {t("tourDetails")}
                 <ChevronDown className="size-3.5 -rotate-90" />
               </Link>
             </div>
@@ -190,7 +197,7 @@ function CircuitCard({ circuit, view }: { circuit: Circuit; view: ViewMode }) {
       >
         <Image
           src={getImage(circuit)}
-          alt={circuit.title}
+          alt={localized.title}
           fill
           sizes="(min-width: 1024px) 33vw, 100vw"
           className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06]"
@@ -198,19 +205,19 @@ function CircuitCard({ circuit, view }: { circuit: Circuit; view: ViewMode }) {
         <div className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent" />
 
         <span className="absolute left-4 top-4 rounded-2xl bg-white/90 px-3 py-1 text-[11px] font-semibold uppercase tracking-wide text-stone-800 backdrop-blur-sm">
-          {circuit.category}
+          {localized.category}
         </span>
 
         <span className="absolute right-4 top-4 rounded-2xl bg-[#BA6827] px-3 py-2 text-[11px] font-semibold text-white backdrop-blur-sm">
           {circuit.price}
-          <span className="font-normal text-white/70"> /pers.</span>
+          <span className="font-normal text-white/70"> {t("perPersonShort")}</span>
         </span>
       </Link>
 
       <CardContent className="flex flex-1 flex-col px-6">
         <div className="mb-2 flex items-center gap-1.5 text-[13px] font-medium text-[#BA6827]">
           <Star className="size-3.5 fill-[#BA6827]" />
-          <span>Circuit {circuit.type}</span>
+          <span>{t("tripTypeLabel")} {localized.type}</span>
         </div>
 
         <h5 className="line-clamp-2 text-lg font-bold leading-snug tracking-tight text-stone-950">
@@ -218,22 +225,22 @@ function CircuitCard({ circuit, view }: { circuit: Circuit; view: ViewMode }) {
             href={href}
             className="block transition-colors group-hover:text-[#BA6827]"
           >
-            {circuit.title}
+            {localized.title}
           </Link>
         </h5>
 
         <span className="line-clamp-2 flex-1 text-[15px] leading-relaxed text-stone-500">
-          {circuit.desc}
+          {localized.desc}
         </span>
 
         <ul className="flex items-center gap-4 text-sm text-stone-600">
           <li className="flex items-center gap-1.5">
             <CalendarDays className="size-8 text-stone-400" />
-            {circuit.duration} days
+            {circuit.duration} {t("days")}
           </li>
           <li className="flex items-center gap-1.5 border-l border-stone-200 pl-4">
             <Users className="size-8 text-stone-400" />
-            {circuit.people} pers.
+            {circuit.people} {t("travellerUnit")}
           </li>
         </ul>
       </CardContent>
@@ -243,7 +250,7 @@ function CircuitCard({ circuit, view }: { circuit: Circuit; view: ViewMode }) {
           href={href}
           className="circuits-details-link flex w-full items-center justify-center gap-1.5 rounded-2xl border border-stone-200 py-3 text-xl font-semibold text-stone-900 transition-colors group-hover:border-[#BA6827] group-hover:bg-[#BA6827] group-hover:!text-white hover:!text-white focus-visible:!text-white"
         >
-          Voir details
+          {t("tourDetails")}
           <ChevronDown className="size-3.5 -rotate-90" />
         </Link>
       </CardFooter>
@@ -262,6 +269,7 @@ function FilterGroup({
   value: string;
   onChange: (value: string) => void;
 }) {
+  const t = useTranslations("Tours");
   const groupName = title
     .toLowerCase()
     .replace(/\s+/g, "-")
@@ -289,7 +297,7 @@ function FilterGroup({
                 onChange={() => onChange("all")}
                 className="!relative !m-0 !block !size-4 !h-4 !w-4 !max-w-none shrink-0 cursor-pointer !appearance-auto !rounded-full !opacity-100 accent-[#BA6827]"
               />
-              <span>Tous</span>
+              <span>{t("all")}</span>
             </label>
           </li>
           {options.map((option) => (
@@ -319,16 +327,31 @@ function FilterGroup({
 }
 
 function Circuits() {
+  const t = useTranslations("Tours");
+  const filterValueTranslations = t.raw("filterValueTranslations") as Record<string, string>;
+  const circuitTranslations = t.raw("circuitTranslations") as Record<string, Partial<Circuit>>;
   const [query, setQuery] = useState("");
-  const [category, setCategory] = useState("Toutes categories");
-  const [type, setType] = useState("Tous types");
-  const [people, setPeople] = useState("Tous voyageurs");
+  const [category, setCategory] = useState("all");
+  const [type, setType] = useState("all");
+  const [people, setPeople] = useState("all");
   const [view, setView] = useState<ViewMode>("grid");
   const [currentPage, setCurrentPage] = useState(1);
 
   const categories = useMemo(() => buildOptions("category"), []);
   const types = useMemo(() => buildOptions("type"), []);
   const peopleOptions = useMemo(() => buildOptions("people"), []);
+  const translatedCategories = categories.map((option) => ({
+    ...option,
+    label: filterValueTranslations[option.value] ?? option.label,
+  }));
+  const translatedTypes = types.map((option) => ({
+    ...option,
+    label: filterValueTranslations[option.value] ?? option.label,
+  }));
+  const translatedPeopleOptions = peopleOptions.map((option) => ({
+    ...option,
+    label: `${option.value} ${option.value === "1" ? t("travellerUnitSingular") : t("travellerUnit")}`,
+  }));
 
   const filteredCircuits = useMemo(() => {
     const search = normalize(query.trim());
@@ -336,14 +359,20 @@ function Circuits() {
     return circuits.filter((circuit) => {
       const matchesSearch =
         !search ||
-        [circuit.title, circuit.desc, circuit.category, circuit.type]
+        [
+          circuit.title,
+          circuit.desc,
+          circuitTranslations[circuit.slug]?.title,
+          circuitTranslations[circuit.slug]?.desc,
+          filterValueTranslations[circuit.category] ?? circuit.category,
+          filterValueTranslations[circuit.type] ?? circuit.type,
+        ]
           .filter(Boolean)
           .some((value) => normalize(String(value)).includes(search));
       const matchesCategory =
-        category === "Toutes categories" || circuit.category === category;
-      const matchesType = type === "Tous types" || circuit.type === type;
-      const matchesPeople =
-        people === "Tous voyageurs" || String(circuit.people) === people;
+        category === "all" || circuit.category === category;
+      const matchesType = type === "all" || circuit.type === type;
+      const matchesPeople = people === "all" || String(circuit.people) === people;
 
       return matchesSearch && matchesCategory && matchesType && matchesPeople;
     });
@@ -388,13 +417,13 @@ function Circuits() {
         <div className="container">
           <div className="form-area">
             <label className="custom-select circuits-search-field">
-              <p className="tag">Recherche</p>
+              <p className="tag">{t("search")}</p>
               {/* <Search className="dropdown-icon size-4 text-[#BA6827]" /> */}
               <InputGroup className="w-full py-4">
                 <InputGroupInput
                   value={query}
                   onChange={(event) => setQuery(event.target.value)}
-                  placeholder="Nom du circuit"
+                  placeholder={t("searchTour")}
                 />
                 <InputGroupAddon align="inline-end">
                   <SearchIcon />
@@ -402,27 +431,27 @@ function Circuits() {
               </InputGroup>
             </label>
             <label className="custom-select circuits-native-select">
-              <p className="tag">Categorie</p>
+              <p className="tag">{t("category")}</p>
               {/* <ChevronDown className="dropdown-icon size-8 text-[#BA6827]" /> */}
               <Select
                 value={category}
                 onValueChange={(value) =>
-                  setCategory(value ?? "Toutes categories")
+                  setCategory(value ?? "all")
                 }
               >
                 <SelectTrigger className="py-4">
-                  <SelectValue placeholder="Tous types" />
+                  <SelectValue placeholder={t("allCategories")} />
                 </SelectTrigger>
                 <SelectContent side="bottom">
                   <SelectGroup>
                     <SelectItem
-                      key="Toutes categories"
-                      value="Toutes categories"
+                      key="all"
+                      value="all"
                       className="text-md font-normal"
                     >
-                      Toutes categories
+                      {t("allCategories")}
                     </SelectItem>
-                    {categories.map((option) => (
+                    {translatedCategories.map((option) => (
                       <SelectItem
                         key={option.value}
                         value={option.value}
@@ -436,25 +465,25 @@ function Circuits() {
               </Select>
             </label>
             <label className="custom-select circuits-native-select">
-              <p className="tag">Type</p>
+              <p className="tag">{t("type")}</p>
               {/* <ChevronDown className="dropdown-icon size-4 text-[#BA6827]" /> */}
               <Select
                 value={type}
-                onValueChange={(value) => setType(value ?? "Tous types")}
+                onValueChange={(value) => setType(value ?? "all")}
               >
                 <SelectTrigger className="py-4">
-                  <SelectValue placeholder="Tous types" />
+                  <SelectValue placeholder={t("allTypes")} />
                 </SelectTrigger>
                 <SelectContent side="bottom">
                   <SelectGroup>
                     <SelectItem
-                      key="Tous types"
-                      value="Tous types"
+                      key="all"
+                      value="all"
                       className="text-md font-normal"
                     >
-                      Tous types
+                      {t("allTypes")}
                     </SelectItem>
-                    {types.map((option) => (
+                    {translatedTypes.map((option) => (
                       <SelectItem
                         key={option.value}
                         value={option.value}
@@ -468,25 +497,25 @@ function Circuits() {
               </Select>
             </label>
             <label className="custom-select circuits-native-select">
-              <p className="tag">Voyageurs</p>
+              <p className="tag">{t("travellers")}</p>
               {/* <ChevronDown className="dropdown-icon size-4 text-[#BA6827]" /> */}
               <Select
                 value={people}
-                onValueChange={(value) => setPeople(value ?? "Tous voyageurs")}
+                onValueChange={(value) => setPeople(value ?? "all")}
               >
                 <SelectTrigger className="py-4">
-                  <SelectValue placeholder="Tous types" />
+                  <SelectValue placeholder={t("allTravellers")} />
                 </SelectTrigger>
                 <SelectContent side="bottom">
                   <SelectGroup>
                     <SelectItem
-                      key="Tous voyageurs"
-                      value="Tous voyageurs"
+                      key="all"
+                      value="all"
                       className="text-md font-normal"
                     >
-                      Tous voyageurs
+                      {t("allTravellers")}
                     </SelectItem>
-                    {peopleOptions.map((option) => (
+                    {translatedPeopleOptions.map((option) => (
                       <SelectItem
                         key={option.value}
                         value={option.value}
@@ -505,7 +534,7 @@ function Circuits() {
                 onClick={resetFilters}
                 className="rts-btn btn-primary border bg-[#BA6827]"
               >
-                <X className="size-4" /> Reset
+                <X className="size-4" /> {t("reset")}
               </Button>
             </div>
           </div>
@@ -519,22 +548,22 @@ function Circuits() {
               <div className="col-xl-3 col-lg-4">
                 <div className="sticky-top circuits-sidebar-sticky">
                   <aside className="left-sidebar-area radius-10">
-                    <h2 className="title">Tous nos circuits</h2>
+                    <h2 className="title">{t("allTours")}</h2>
                     <FilterGroup
-                      title="Categorie"
-                      options={categories}
+                      title={t("category")}
+                      options={translatedCategories}
                       value={category}
                       onChange={setCategory}
                     />
                     <FilterGroup
-                      title="Type de voyage"
-                      options={types}
+                      title={t("tourType")}
+                      options={translatedTypes}
                       value={type}
                       onChange={setType}
                     />
                     <FilterGroup
-                      title="Voyageurs"
-                      options={peopleOptions}
+                      title={t("travellers")}
+                      options={translatedPeopleOptions}
                       value={people}
                       onChange={setPeople}
                     />
@@ -546,9 +575,7 @@ function Circuits() {
                 <div className="filter-small-top-full mb--30">
                   <div className="left-filter">
                     <span>
-                      {filteredCircuits.length} circuit
-                      {filteredCircuits.length > 1 ? "s" : ""} trouvé
-                      {filteredCircuits.length > 1 ? "s" : ""}
+                      {filteredCircuits.length} {t("toursFound")}
                     </span>
                   </div>
                   <div className="ml-auto flex shrink-0 flex-nowrap items-center justify-end gap-2">
@@ -559,12 +586,12 @@ function Circuits() {
                       onClick={resetFilters}
                     >
                       <X className="size-4" aria-hidden="true" />
-                      <span>Effacer les filtres</span>
+                      <span>{t("clearFilters")}</span>
                     </Button> */}
                     <div
                       className="-mr-[3.5px] inline-flex h-auto w-[157px] min-w-[157px] shrink-0 flex-nowrap items-center justify-between gap-2 border border-neutral-200 bg-transparent p-1"
                       role="group"
-                      aria-label="Mode d'affichage"
+                        aria-label={t("displayMode")}
                     >
                       <Button
                         variant="ghost"
@@ -572,9 +599,9 @@ function Circuits() {
                           view === "grid" ? "" : ""
                         }`}
                         type="button"
-                        aria-label="Vue grille"
+                        aria-label={t("gridView")}
                         aria-pressed={view === "grid"}
-                        title="Vue grille"
+                        title={t("gridView")}
                         onClick={() => setView("grid")}
                       >
                         {/* <Grid2X2 className="size-8" aria-hidden="true" /> */}
@@ -589,9 +616,9 @@ function Circuits() {
                             : "text-neutral-500"
                         }`}
                         type="button"
-                        aria-label="Vue liste"
+                        aria-label={t("listView")}
                         aria-pressed={view === "list"}
-                        title="Vue liste"
+                        title={t("listView")}
                         onClick={() => setView("list")}
                       >
                         <List className="size-10" aria-hidden="true" />
@@ -632,7 +659,7 @@ function Circuits() {
                               onClick={() => goToPage(currentPage - 1)}
                             >
                               <ChevronLeft className="size-5" />
-                              <span>Precedent</span>
+                              <span>{t("previous")}</span>
                             </button>
                           </PaginationItem>
 
@@ -666,7 +693,7 @@ function Circuits() {
                               className="inline-flex h-15 items-center gap-1.5 rounded-lg px-6 text-lg font-medium transition-colors hover:bg-stone-100 disabled:pointer-events-none disabled:opacity-50"
                               onClick={() => goToPage(currentPage + 1)}
                             >
-                              <span>Suivant</span>
+                              <span>{t("next")}</span>
                               <ChevronRight className="size-5" />
                             </button>
                           </PaginationItem>
@@ -676,17 +703,16 @@ function Circuits() {
                   </>
                 ) : (
                   <div className="circuits-empty radius-10 border text-center">
-                    <h3>Aucun circuit ne correspond a ces filtres.</h3>
+                    <h3>{t("noToursMatch")}</h3>
                     <p>
-                      Elargissez votre recherche ou demandez-nous un itineraire
-                      sur mesure.
+                      {t("broadenSearch")}
                     </p>
                     <button
                       type="button"
                       className="rts-btn btn-primary border"
                       onClick={resetFilters}
                     >
-                      Reinitialiser les filtres
+                      {t("resetFilters")}
                     </button>
                   </div>
                 )}

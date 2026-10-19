@@ -4,6 +4,7 @@ import Footer1 from "@/components/layout/Footer1";
 import { ChevronRight } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { getTranslations } from "next-intl/server";
 
 export const metadata: Metadata = {
   title:
@@ -16,7 +17,8 @@ export const metadata: Metadata = {
   },
 };
 
-export default function page() {
+export default async function page() {
+  const t = await getTranslations("Quote");
   return (
     <main>
       <section className="relative overflow-hidden bg-[#1B2420] px-6 py-28 text-white md:py-36">
@@ -29,11 +31,10 @@ export default function page() {
         <div className="absolute inset-0 bg-gradient-to-r from-[#1B2420]/95 via-[#1B2420]/78 to-[#1B2420]/45" />
         <div className="container-x relative z-10 pt-48">
           <h1 className="max-w-4xl text-4xl font-bold uppercase leading-tight text-white md:text-6xl">
-            Votre voyage sur mesure commence ici
+            {t("title")}
           </h1>
           <p className="mt-5 max-w-3xl text-2xl leading-8 text-white/95 md:text-lg">
-            Réponse garantie sous 24 heures — devis 100 % gratuit et sans
-            engagement
+            {t("subtitle")}
           </p>
           {/* Curve separator */}
           <div

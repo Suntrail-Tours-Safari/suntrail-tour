@@ -1,4 +1,5 @@
-﻿import Link from "next/link";
+import { getTranslations } from "next-intl/server";
+import { Link } from "@/i18n/navigation";
 import Image from "next/image";
 import Footer1 from "@/components/layout/Footer1";
 import {
@@ -29,36 +30,22 @@ import ZimbabweSeason from "@/components/zimbabwe/ZimbabweSeason";
 import Faqs from "@/components/zimbabwe/Faqs";
 import bgImage from "@/public/assets/images/destination/zimbabwe/zimbabweHero.jpg";
 
-const info = [
-  { label: "Superficie", value: "390 757 km²" },
-  { label: "Population", value: "≈ 16 millions" },
-  { label: "Animal emblématique", value: "Sable antelope" },
-  { label: "Territoire protégé", value: "≈ 13 %" },
-];
+const geographyIcons = [Building2, Ruler, Clock, Plane, Globe2, MapPin];
 
-const reasons = [
-  "Admirer les dunes rouges de Sossusvlei et les paysages du Namib.",
-  "Vivre un safari accessible et riche dans le parc national d'Etosha.",
-  "Parcourir de grands espaces parfaits pour un autotour ou un circuit guide.",
-];
+export async function generateMetadata() {
+  const t = await getTranslations("Destination");
+  const z = t.raw("zimbabwe") as { metaTitle: string; metaDescription: string };
+  return { title: z.metaTitle, description: z.metaDescription };
+}
 
-const geographyStats = [
-  { icon: MapPinned, label: "Capitale", value: "Windhoek" },
-  { icon: Compass, label: "Région", value: "Afrique australe" },
-  { icon: Ruler, label: "Superficie", value: "824 292 km²" },
-  { icon: Waves, label: "Façade", value: "Côte atlantique" },
-  { icon: Clock3, label: "Fuseau", value: "GMT+2" },
-  { icon: Plane, label: "Depuis Paris", value: "~12h de vol" },
-];
-
-const namibiaBorders = [
-  { name: "Angola", detail: "frontière nord" },
-  { name: "Botswana", detail: "frontière est" },
-  { name: "Afrique du Sud", detail: "frontière sud" },
-  { name: "Atlantique", detail: "côte ouest · 1 572 km" },
-];
-
-export default function NamibiePage() {
+export default async function ZimbabwePage() {
+  const t = await getTranslations("Destination");
+  const z = t.raw("zimbabwe") as any;
+  const pageReasons = chooseReasons.map((item, index) => ({ ...item, ...z.reasons[index] }));
+  const pageSites = sites.map((item, index) => ({ ...item, ...z.sites[index] }));
+  const pageUniqueness = uniqueness.map((item, index) => ({ ...item, ...z.uniqueness[index] }));
+  const pageCircuits = circuits.map((item, index) => ({ ...item, ...z.circuits[index] }));
+  const pageEntryConditions = entryConditions.map((item, index) => ({ ...item, ...z.entryConditions[index] }));
   return (
     <main>
       {/* Hero Section */}
@@ -89,28 +76,20 @@ export default function NamibiePage() {
                </Link>
                <span className="text-md text-[#BA6827]">Botswana</span>
              </div> */}
-          {/* <p className="text-sm font-semibold uppercase tracking-[0.18em] text-white/75">
-               Destination
-             </p> */}
+          {/* <p className="text-sm font-semibold uppercase tracking-[0.18em] text-white/75">{t("pageCategory")}</p> */}
           <h1 className="mt-3 max-w-5xl text-4xl font-bold uppercase text-white md:text-6xl">
-            Le Zimbabwe
+            {z.heroTitle}
             {/* Le Botswana, l'elegance sauvage de l'Afrique australe */}
           </h1>
           <p className="mt-6 max-w-4xl text-lg leading-8 text-white">
-            Des éléphants de Hwange aux canopées de Mana Pools, des rochers
-            sacrés de Matobo au tonnerre des chutes Victoria — le Zimbabwe
-            incarne le grand safari africain dans toute son intensité.
+            {z.heroText}
           </p>
           <div className="mt-10 flex flex-wrap gap-4">
-            <Link href="#circuits" className="rts-btn btn-primary">
-              Decouvrir nos circuits
-            </Link>
+            <Link href="#circuits" className="rts-btn btn-primary">{t("discoverTours")}</Link>
             <Link
               href="/demande-devis"
               className="rts-btn botswana-hero-quote border border-white/70 bg-transparent text-white hover:border-[#BA6827] hover:bg-transparent"
-            >
-              Demander un devis
-            </Link>
+            >{t("requestQuote")}</Link>
           </div>
         </div>
       </section>
@@ -120,7 +99,7 @@ export default function NamibiePage() {
         <div className="container-x">
           <div className="relative z-20 -mt-px py-10">
             <div className="mx-auto grid grid-cols-2 divide-x divide-[oklch(1_0_0/0.12)] md:grid-cols-4">
-              {info.map((item) => (
+              {z.info.map((item: { label: string; value: string }) => (
                 <div key={item.label} className="px-5 py-7 text-center sm:px-8">
                   <span className="text-[11px] md:text-[12px] uppercase text-[#FFF8F1]">
                     {item.label}
@@ -142,40 +121,30 @@ export default function NamibiePage() {
           <div className="grid grid-cols-1 gap-12 items-center md:grid-cols-12">
             <div className="space-y-4 md:col-span-7">
               <span className="text-3xl text-[#BA6827] font-display">
-                Le Zimbabwe renaissant
+                {z.introEyebrow}
               </span>
               <h2 className="text-3xl md:text-4xl lg:text-5xl font-display font-bold">
-                Un safari parmi les plus riches du continent
+                {z.introTitle}
               </h2>
               <p className="text-justify text-muted-foreground leading-relaxed">
-                Le Zimbabwe possède certains des parcs nationaux les plus
-                diversifiés et les moins fréquentés d'Afrique. Hwange abrite la
-                plus grande concentration d'éléphants sauvages au monde. Mana
-                Pools, classé au patrimoine mondial de l'UNESCO, est le seul
-                parc où les visiteurs peuvent marcher librement parmi la faune —
-                une liberté rare, encadrée par des guides d'exception.
+                {z.introParagraphs[0]}
               </p>
               <p className="text-justify text-muted-foreground leading-relaxed">
-                Les matobo Hills, paysage de rochers granitiques millénaires,
-                abritent la plus forte densité de léopards et de rhinocéros
-                blancs du pays — et les peintures rupestres des San, parmi les
-                plus riches d'Afrique australe.
+                {z.introParagraphs[1]}
               </p>
 
               <div className="mt-10 flex flex-col sm:flex-row items-start sm:items-center gap-4">
                 <Link
                   href="/demande-devis"
                   className="inline-flex items-center justify-center rts-btn btn-primary"
-                >
-                  Planifier mon voyage
-                </Link>
+                >{t("planMyJourney")}</Link>
 
                 <Link
                   href="tel:+26771234567"
                   className="!inline-flex items-center justify-center gap-2 whitespace-nowrap rts-btn !border !border-[#BA6827] !bg-transparent !text-[#BA6827] leading-none hover:!bg-[#BA6827] hover:!text-[#BA6827]"
                 >
                   <Phone className="h-6 w-6 shrink-0" />
-                  <span className="leading-none">(+267) 71 234 567</span>
+                  <span className="leading-none">{z.phone}</span>
                 </Link>
               </div>
             </div>
@@ -183,10 +152,7 @@ export default function NamibiePage() {
             {/* Image div - centered vertically */}
             <div className="flex items-center justify-center h-full md:col-span-5 bg-[#F2F6F0] border-l-4 border-[#7A4A21] px-10">
               <span className="text-justify italic text-muted-foreground/80 block pl-4 ">
-                « Mana Pools est le seul parc d'Afrique où l'on peut marcher
-                librement, sans guide obligatoire, parmi les éléphants et les
-                buffles. C'est une expérience qui change la façon de voir
-                l'Afrique.»
+                {z.introQuote}
               </span>
             </div>
           </div>
@@ -202,19 +168,15 @@ export default function NamibiePage() {
                 width={30}
                 height={30}
                 src="/assets/images/banner/icon/06.svg"
-                alt="icon"
+                alt=""
               />
-              Pourquoi choisir la Zambie
+              {z.whyEyebrow}
             </span>
-            <h2>4 raisons de tomber amoureux</h2>
-            <p>
-              Moins connu que ses voisins pour des raisons historiques, le
-              Zimbabwe a retrouvé son rang parmi les grandes destinations
-              safari. Voici pourquoi il mérite le voyage.
-            </p>
+            <h2>{z.whyTitle}</h2>
+            <p>{z.whyIntro}</p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-4 lg:grid-cols-4 gap-6">
-            {chooseReasons.map((reason, idx) => (
+            {pageReasons.map((reason, idx) => (
               <Card
                 key={idx}
                 className="group relative overflow-hidden rounded-2xl border-0 bg-gradient-to-br from-white to-slate-50 dark:from-card dark:to-muted/20 shadow-md hover:shadow-xl transition-all duration-500 hover:-translate-y-2"
@@ -274,17 +236,12 @@ export default function NamibiePage() {
                 height={30}
                 src="/assets/images/banner/icon/06.svg"
                 alt="icon"
-              />
-              Incontournables
-            </span>
-            <h2>Les sites à ne pas manquer</h2>
-            <p>
-              Quatre destinations qui définissent le Zimbabwe safari, du fleuve
-              aux collines granitiques.
-            </p>
+              />{t("mustSeePlaces")}</span>
+            <h2>{t("mustSeePlaces")}</h2>
+            <p>{z.sitesIntro}</p>
           </div>
           <div className="grid grid-cols-1 gap-5 md:grid-cols-4">
-            {sites.map((site, idx) => {
+            {pageSites.map((site, idx) => {
               const isWide = idx === 0 || idx === 4;
 
               return (
@@ -330,9 +287,7 @@ export default function NamibiePage() {
                     <Link
                       href="/destination/botswana/sites"
                       className="rts-btn btn-primary"
-                    >
-                      Voir plus de sites
-                    </Link>
+                    >{t("viewMorePlaces")}</Link>
                   </div> */}
         </div>
       </section>
@@ -347,18 +302,12 @@ export default function NamibiePage() {
                 height={30}
                 src="/assets/images/banner/icon/06.svg"
                 alt="icon"
-              />
-              Expériences signature
-            </span>
-            <h2>Ce que seul le Zimbabwe peut offrir</h2>
-            <p>
-              Marcher librement parmi les éléphants, traquer le rhinocéros à
-              pied, ou pagayer face aux buffles — des expériences qu'on ne vit
-              nulle part ailleurs.
-            </p>
+              />{t("signatureExperiences")}</span>
+            <h2>{z.signatureTitle}</h2>
+            <p>{z.signatureIntro}</p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
-            {uniqueness.map((item, idx) => (
+            {pageUniqueness.map((item, idx) => (
               <Card
                 key={idx}
                 className="group relative overflow-hidden rounded-2xl border-0 bg-gradient-to-br from-white to-slate-50 dark:from-card dark:to-muted/20 shadow-md hover:shadow-xl transition-all duration-300 hover:-translate-y-2"
@@ -398,7 +347,7 @@ export default function NamibiePage() {
 
                   {/* Tags */}
                   <div className="flex flex-wrap gap-2 pt-1">
-                    {item.tags.map((tag, tagIdx) => (
+                    {item.tags.map((tag: string, tagIdx: number) => (
                       <span
                         key={tagIdx}
                         className={`inline-flex items-center gap-1.5 text-lg px-3 py-1.5 rounded-full ${item.iconBgColor}/10 ${item.iconColor} font-medium transition-all duration-200 cursor-default leading-none`}
@@ -416,7 +365,7 @@ export default function NamibiePage() {
                   <div className="mt-4 pt-2 border-t border-slate-100 dark:border-border">
                     <div className="flex items-center gap-2 text-xs text-muted-foreground">
                       <item.icon className="w-8 h-8 opacity-50" />
-                      <span className="text-lg">Expérience authentique</span>
+                      <span className="text-lg">{t("authenticExperience")}</span>
                     </div>
                   </div>
                 </CardContent>
@@ -437,26 +386,20 @@ export default function NamibiePage() {
                   height={30}
                   src="/assets/images/banner/icon/06.svg"
                   alt="icon"
-                />
-                Circuits favoris
-              </span>
+                />{t("featuredTours")}</span>
               <h2 className="mt-4 text-3xl font-bold tracking-tight text-gray-950 md:text-4xl lg:text-5xl">
-                Nos circuits phares au Zimbabwe
+                {z.toursTitle}
               </h2>
               <p className="mt-4 max-w-4xl text-base leading-relaxed text-gray-600 md:text-lg">
-                Des itinéraires construits autour de la diversité du pays — de
-                la faune de Hwange à la liberté de Mana Pools, des rochers de
-                Matobo aux chutes Victoria.
+                {z.toursIntro}
               </p>
             </div>
 
-            <Link href="/demande-devis" className="rts-btn btn-primary">
-              Creer mon itineraire
-            </Link>
+            <Link href="/demande-devis" className="rts-btn btn-primary">{t("createItinerary")}</Link>
           </div>
 
           <div className="grid gap-4 lg:grid-cols-2">
-            {circuits.map((circuit) => (
+            {pageCircuits.map((circuit) => (
               <Card
                 key={circuit.title}
                 className="group grid overflow-hidden rounded-xl border border-stone-200 bg-white p-0 shadow-lg shadow-black/5 transition duration-300 hover:-translate-y-1 hover:shadow-2xl hover:shadow-black/10 md:min-h-[420px] md:grid-cols-[0.95fr_1.05fr]"
@@ -494,23 +437,19 @@ export default function NamibiePage() {
                     </p>
                     <div className="mt-6 grid grid-cols-1 gap-4 border-t border-border pt-5">
                       <div>
-                        <span className="text-xl text-muted-foreground">
-                          À partir de
-                        </span>{" "}
+                        <span className="text-xl text-muted-foreground">{t("startingFrom")}</span>{" "}
                         <br />
                         <span className="text-4xl mt-0 pt-0 font-display text-[#BA6827]">
                           {circuit.price}
                           <span className="ml-1 text-lg font-normal text-muted-foreground">
-                            / pers.
+                            / {z.perPerson}
                           </span>
                         </span>
                       </div>
                       <Link
                         href="/demande-devis"
                         className="rts-btn btn-primary text-lg"
-                      >
-                        Demander un devis
-                      </Link>
+                      >{t("requestQuote")}</Link>
                     </div>
                   </div>
                 </CardContent>
@@ -524,7 +463,7 @@ export default function NamibiePage() {
       <section className="relative overflow-hidden bg-[#1B2420] py-20 text-white lg:py-28">
         <Image
           src={bgImage}
-          alt="Safari et chutes Victoria au Zimbabwe"
+          alt={z.bannerImageAlt}
           aria-hidden="true"
           fill
           sizes="100vw"
@@ -538,30 +477,22 @@ export default function NamibiePage() {
           <div className="rounded-2xl border border-white/10 bg-white/[0.07] p-7 shadow-2xl shadow-black/20 backdrop-blur-md md:p-10 lg:p-12">
             <div className="grid gap-8 lg:grid-cols-2 lg:items-center">
               <div>
-                <span className="mb-10 inline-flex items-center rounded-full border border-[#D49A3A]/40 bg-[#D49A3A]/15 px-4 py-2 text-xs font-bold uppercase tracking-[0.18em] text-[#F0C46C]">
-                  Voyage sur mesure
-                </span>
+                <span className="mb-10 inline-flex items-center rounded-full border border-[#D49A3A]/40 bg-[#D49A3A]/15 px-4 py-2 text-xs font-bold uppercase tracking-[0.18em] text-[#F0C46C]">{t("tailorMadeJourney")}</span>
 
                 <h2 className="mt-6 max-w-3xl font-display text-4xl font-bold leading-tight text-white md:text-5xl">
-                  Votre aventure zimbabwéenne
-                  <br />
-                  commence ici
+                  {z.ctaOneTitle}
                 </h2>
 
                 <p className="mt-5 max-w-3xl text-base leading-8 text-white/78 md:text-lg">
-                  Hwange, Mana Pools, Matobo ou chutes Victoria : nous créons un
-                  itinéraire sur mesure entre safaris, marches guidées, lodges
-                  de charme et extensions vers le Botswana ou la Zambie.
+                  {z.ctaOneText}
                 </p>
               </div>
 
               <div className="flex justify-start lg:justify-end">
                 <Link
-                  href="https://suntrail-tour.vercel.app/demande-devis"
+                href="/demande-devis"
                   className="rts-btn btn-primary w-full justify-center text-center sm:w-auto"
-                >
-                  Demander un devis
-                </Link>
+                >{t("requestQuote")}</Link>
               </div>
             </div>
           </div>
@@ -578,18 +509,13 @@ export default function NamibiePage() {
                 height={30}
                 src="/assets/images/banner/icon/06.svg"
                 alt="icon"
-              />
-              Avant de partir
-            </span>
-            <h2>Conditions d'entrée au Zimbabwe</h2>
-            <p>
-              Tout ce qu'il faut savoir pour préparer votre voyage en toute
-              sérénité.
-            </p>
+              />{t("beforeYouGo")}</span>
+            <h2>{z.beforeGoTitle}</h2>
+            <p>{z.beforeGoIntro}</p>
           </div>
 
           <div className="mt-16 grid gap-6 md:grid-cols-3">
-            {entryConditions.map((item, index) => (
+            {pageEntryConditions.map((item, index) => (
               <div
                 key={item.title}
                 className="group relative overflow-hidden rounded-3xl border border-white/10 bg-white/[0.04] p-7 shadow-2xl backdrop-blur transition duration-300 hover:-translate-y-1 hover:border-[#BA6827]/50 hover:bg-white/[0.07]"
@@ -627,14 +553,9 @@ export default function NamibiePage() {
                 height={30}
                 src="/assets/images/banner/icon/06.svg"
                 alt="icon"
-              />
-              Hébergements
-            </span>
-            <h2>Nos lodges et camps coups de cœur</h2>
-            <p>
-              Une sélection pensée pour la qualité des guides, l'emplacement et
-              l'accès privilégié à la faune.
-            </p>
+              />{t("accommodationHeading")}</span>
+            <h2>{z.lodgesTitle}</h2>
+            <p>{z.lodgesIntro}</p>
           </div>
           <CampsLodge />
         </div>
@@ -650,15 +571,9 @@ export default function NamibiePage() {
                 height={30}
                 src="/assets/images/banner/icon/06.svg"
                 alt="icon"
-              />
-              Climat & Saisons
-            </span>
-            <h2>Quand partir au Zimbabwe ?</h2>
-            <p>
-              Comme ses voisins d'Afrique australe, le Zimbabwe offre ses
-              meilleurs safaris pendant la saison sèche, lorsque la végétation
-              se retire et que la faune se concentre autour des points d'eau.
-            </p>
+              />{t("seasons")}</span>
+            <h2>{z.seasonTitle}</h2>
+            <p>{z.seasonIntro}</p>
           </div>
           <ZimbabweSeason />
         </div>
@@ -675,52 +590,22 @@ export default function NamibiePage() {
                 src="/assets/images/banner/icon/06.svg"
                 alt="icon"
               />
-              Géographie
+              {z.geography}
             </span>
-            <h2>Où se trouve le Zimbabwe ?</h2>
+            <h2>{z.whereTitle}</h2>
           </div>
           <div className="grid gap-8 lg:grid-cols-[0.92fr_1.08fr] lg:items-stretch">
             <div className="flex flex-col justify-between rounded-2xl bg-[#1B2420] p-6 text-white shadow-2xl shadow-black/10 md:p-8">
               <div>
                 <div className="mt-5 space-y-4 text-sm leading-7 text-white/78">
-                  <p>
-                    Un pays de plateaux et de savanes. Pays enclavé d'Afrique
-                    australe, le Zimbabwe est entouré par la Zambie au nord, le
-                    Mozambique à l'est, l'Afrique du Sud au sud et le Botswana à
-                    l'ouest. Son relief est dominé par le Highveld, un plateau
-                    central situé entre 1 200 et 1 600 mètres d'altitude, qui
-                    descend progressivement vers les vallées du Zambèze et du
-                    Limpopo.
-                  </p>
-                  <p>
-                    Le fleuve Zambèze forme la frontière nord avec la Zambie sur
-                    plus de 700 kilomètres, donnant naissance aux célèbres
-                    chutes Victoria et alimentant le lac Kariba, l'un des plus
-                    grands réservoirs artificiels du monde. À l'est, les Eastern
-                    Highlands culminent à près de 2 600 mètres, offrant des
-                    paysages montagneux verdoyants.
-                  </p>
+                  <p>{z.geographyParagraphs[0]}</p>
+                  <p>{z.geographyParagraphs[1]}</p>
                 </div>
               </div>
 
               <div className="mt-6 grid grid-cols-2 gap-2 sm:grid-cols-3">
-                {[
-                  { label: "Capitale", value: "Harare", icon: Building2 },
-                  { label: "Superficie", value: "390 757 km²", icon: Ruler },
-                  { label: "Fuseau", value: "CAT (GMT+2)", icon: Clock },
-                  {
-                    label: "Vol depuis Paris",
-                    value: "14 à 16 h",
-                    icon: Plane,
-                  },
-                  { label: "Statut", value: "Pays enclavé", icon: Globe2 },
-                  {
-                    label: "Frontières",
-                    value: "4 pays voisins",
-                    icon: MapPin,
-                  },
-                ].map((stat) => {
-                  const Icon = stat.icon;
+                {z.geographyStats.map((stat: { label: string; value: string }, index: number) => {
+                  const Icon = geographyIcons[index];
                   return (
                     <div
                       key={stat.label}
@@ -750,22 +635,17 @@ export default function NamibiePage() {
                     allowFullScreen
                     loading="lazy"
                     referrerPolicy="no-referrer-when-downgrade"
-                    title="Carte Google Maps du Zimbabwe"
+                    title={z.mapAlt}
                     className="h-full min-h-[340px] w-full"
                   />
                 </div>
                 <div className="flex flex-col justify-between gap-4">
                   <div className="rounded-xl border border-[#1B2420]/10 bg-white p-4">
                     <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#BA6827]">
-                      Frontières
+                      {z.bordersTitle}
                     </p>
                     <div className="mt-3 space-y-2">
-                      {[
-                        { name: "Zambie", detail: "nord" },
-                        { name: "Mozambique", detail: "est" },
-                        { name: "Afrique du Sud", detail: "sud" },
-                        { name: "Botswana", detail: "ouest" },
-                      ].map((border) => (
+                      {z.borders.map((border: { name: string; detail: string }) => (
                         <div
                           key={border.name}
                           className="flex items-start justify-between gap-4 border-b border-[#1B2420]/10 pb-2 last:border-0 last:pb-0"
@@ -783,17 +663,13 @@ export default function NamibiePage() {
 
                   <div className="rounded-xl bg-[#B47B2A] p-4 text-white">
                     <p className="text-xs font-bold uppercase tracking-[0.18em] text-white">
-                      Sécurité
+                      {z.safetyLabel}
                     </p>
                     <p className="mt-2 text-xl font-display font-bold text-white">
-                      Voyage sûr et serein.
+                      {z.safetyTitle}
                     </p>
                     <p className="mt-2 text-sm leading-6 text-white">
-                      Le Zimbabwe est un pays politiquement stable pour les
-                      voyageurs, bien que certaines zones rurales isolées
-                      nécessitent une organisation logistique adaptée. Nos
-                      itinéraires tiennent compte de ces spécificités afin de
-                      garantir un voyage sûr et serein.
+                      {z.safetyText}
                     </p>
                   </div>
                 </div>
@@ -819,27 +695,19 @@ export default function NamibiePage() {
                   Voyage sur mesure au Botswana
                 </span> */}
               <h2 className="text-3xl md:text-4xl lg:text-5xl text-white font-display font-bold mb-6">
-                Prêt à découvrir le Zimbabwe <br />
-                autrement ?
+                {z.finalTitle}
               </h2>
               <span className="text-white/80 text-2xl leading-relaxed max-w-6xl mx-auto">
-                Confiez-nous votre projet et créons ensemble un voyage sur
-                mesure au cœur des déserts namibiens. Dans l'émotion, le confort
-                et l'authenticité — notre équipe basée à Windhoek vous répond
-                sous 24 heures.
+                {z.finalText}
               </span>
             </div>
             <div>
               <div className="mt-10 flex flex-wrap justify-center gap-4">
-                <Link href="#circuits" className="rts-btn btn-primary">
-                  Découvrir nos circuits
-                </Link>
+                <Link href="#circuits" className="rts-btn btn-primary">{t("discoverTours")}</Link>
                 <Link
                   href="/demande-devis"
                   className="rts-btn botswana-hero-quote border border-white/70 bg-transparent text-white hover:border-[#BA6827] hover:bg-transparent"
-                >
-                  Demander un devis
-                </Link>
+                >{t("requestQuote")}</Link>
               </div>
             </div>
           </div>

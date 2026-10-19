@@ -1,7 +1,8 @@
-﻿import Footer1 from "@/components/layout/Footer1";
+import Footer1 from "@/components/layout/Footer1";
 import { Compass, MapPin } from "lucide-react";
 import Image from "next/image";
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
+import { getLocale, getTranslations } from "next-intl/server";
 
 const destinationTemplateHtml = `
     <style>
@@ -126,84 +127,22 @@ const destinationTemplateHtml = `
     </section>
     <!-- rts Destinations area end -->
 
-    <!-- rts faq area start -->
-    <section class="rts-faq-area">
-        <div class="container">
-            <div class="section-inner">
-                <div class="row g-5">
-                    <div class="col-lg-4">
-                        <div class="image-area overflow-hidden radius-10 wow zoomIn" data-wow-delay="0.4s">
-                            <img class="wow scaleIn" data-wow-delay="0.4s" src="/assets/images/about/03.webp" alt="">
-                        </div>
-                    </div>
-                    <div class="col-lg-8">
-                        <div class="faq-content">
-                            <div class="section-title-area">
-                                <h2 class="section-title mb-0">Have questions?</h2>
-                            </div>
 
-                            <div class="accordion-faq-one mt--60">
-                                <div class="accordion" id="accordionExample">
-                                    <div class="accordion-item">
-                                        <h2 class="accordion-header">
-                                            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
-                                                Do I need any kayaking experience?
-                                            </button>
-                                        </h2>
-                                        <div id="collapseOne" class="accordion-collapse collapse show" data-bs-parent="#accordionExample">
-                                            <div class="accordion-body">
-                                                Our studio provides a wide range of creative services, including design, branding, web development, graphic design, and video production.
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="accordion-item">
-                                        <h2 class="accordion-header">
-                                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
-                                                Is kayaking safe for non-swimmers?
-                                            </button>
-                                        </h2>
-                                        <div id="collapseTwo" class="accordion-collapse collapse" data-bs-parent="#accordionExample">
-                                            <div class="accordion-body">
-                                                Our studio provides a wide range of creative services, including design, branding, web development, graphic design, and video production.
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="accordion-item">
-                                        <h2 class="accordion-header">
-                                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
-                                                What should I bring on a kayaking trip?
-                                            </button>
-                                        </h2>
-                                        <div id="collapseThree" class="accordion-collapse collapse" data-bs-parent="#accordionExample">
-                                            <div class="accordion-body">
-                                                Our studio provides a wide range of creative services, including design, branding, web development, graphic design, and video production.
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="accordion-item">
-                                        <h2 class="accordion-header">
-                                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFour" aria-expanded="false" aria-controls="collapseFour">
-                                                What happens if the weather is bad?
-                                            </button>
-                                        </h2>
-                                        <div id="collapseFour" class="accordion-collapse collapse" data-bs-parent="#accordionExample">
-                                            <div class="accordion-body">
-                                                Our studio provides a wide range of creative services, including design, branding, web development, graphic design, and video production.
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-    <!-- rts faq area end -->
 `;
 
-export default function DestinationPage() {
+export default async function DestinationPage() {
+  const t = await getTranslations("Destination");
+  const locale = await getLocale();
+  const destinationHtml = destinationTemplateHtml
+    .replaceAll('href="/destination/', `href="/${locale}/destination/`)
+    .replaceAll("/en/destination/namibie", locale === "en" ? "/en/destination/namibia" : "/fr/destination/namibie")
+    .replaceAll("/en/destination/zambie", locale === "en" ? "/en/destination/zambia" : "/fr/destination/zambie")
+    .replaceAll("Namibie", locale === "en" ? "Namibia" : "Namibie")
+    .replaceAll("Zambie", locale === "en" ? "Zambia" : "Zambie")
+    .replaceAll("Explore Now", locale === "en" ? "Explore now" : "Explorer")
+    .replaceAll("Tours", locale === "en" ? "Tours" : "Circuits")
+    .replaceAll("Where Will You Go Next?", locale === "en" ? "Where will you go next?" : "Où irez-vous ensuite ?")
+    .replaceAll("From romantic escapes to adventure-packed holidays find the <br> perfect destination for your dream trip.", locale === "en" ? "From romantic escapes to adventure-packed holidays, find the <br> perfect destination for your dream trip." : "Des escapades romantiques aux aventures, trouvez la <br> destination idéale pour votre voyage rêvé.");
   return (
     <main>
       <section className="relative overflow-hidden bg-forest px-6 pb-24 pt-40 text-ivory lg:pb-32 lg:pt-52">
@@ -221,29 +160,26 @@ export default function DestinationPage() {
         <div className="absolute inset-0 bg-gradient-to-b from-black/45 via-transparent to-black/80" />
         <div className="container-x relative pt-20 lg:pt-32">
           <span className="inline-flex text-sm font-semibold uppercase tracking-[0.22em] text-[#F0C36A]">
-            Nos destinations
+            {t("indexEyebrow")}
           </span>
           <h1 className="max-w-4xl font-serif text-5xl leading-[0.95] tracking-tight sm:text-7xl lg:text-8xl text-white">
-            L'Afrique <br />
-            en six chapitres.
+            {t("indexTitle")}
           </h1>
           <p className="mt-8 max-w-2xl text-lg leading-relaxed text-white/80">
-            De l'infini mineral namibien aux eaux turquoise du Mozambique,
-            chaque destination est un univers a part, compose sur mesure par nos
-            specialistes du continent.
+            {t("indexIntro")}
           </p>
           <div className="mt-10 flex flex-wrap gap-6 text-sm text-ivory/70">
             <span className="text-lg flex items-center gap-2">
-              <Compass className="size-4 text-gold" /> 6 pays signature
+              <Compass className="size-4 text-gold" /> 6 {t("signatureCountries")}
             </span>
             <span className="text-lg flex items-center gap-2">
-              <MapPin className="size-4 text-gold" /> +120 lodges selectionnes
+              <MapPin className="size-4 text-gold" /> +120 {t("selectedLodges")}
             </span>
           </div>
         </div>
       </section>
 
-      <div dangerouslySetInnerHTML={{ __html: destinationTemplateHtml }} />
+      <div dangerouslySetInnerHTML={{ __html: destinationHtml }} />
       <Footer1 />
     </main>
   );
