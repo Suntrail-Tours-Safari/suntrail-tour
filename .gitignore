@@ -3,3 +3,6 @@ node_modules/
 dev-server*.log
 next-start*.log
 Suntrail Web 2026/
+
+# Sentry Config File
+.env.sentry-build-plugin
