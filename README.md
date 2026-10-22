@@ -8,17 +8,19 @@ Plateforme web bilingue orientee conversion, concue pour presenter des circuits 
 
 ## Stack technique
 
-| Domaine | Technologie |
-|---|---|
-| Framework | Next.js (App Router) |
-| Langage | TypeScript |
-| Styling | Tailwind CSS + shadcn/ui |
-| Animations | Framer Motion |
-| Formulaires | React Hook Form + Zod |
-| Emails transactionnels | Resend |
-| Analytics | PostHog (EU host, opt-out par defaut, RGPD) |
-| Hebergement | Coming soon |
-| DNS | Coming soon |
+| Domaine                         | Technologie              |
+| ------------------------------- | ------------------------ |
+| Framework                       | Next.js (App Router)     |
+| Langage                         | TypeScript               |
+| Styling                         | Tailwind CSS + shadcn/ui |
+| Animations                      | Framer Motion            |
+| Formulaires                     | React Hook Form + Zod    |
+| Emails transactionnels          | Resend                   |
+| Analytics                       | PostHog                  |
+| Errors & Performance            | Sentry                   |
+| Content Management System (CMS) | Sanity                   |
+| Hebergement                     | Coming soon              |
+| DNS                             | Coming soon              |
 
 ## Structure du projet
 
