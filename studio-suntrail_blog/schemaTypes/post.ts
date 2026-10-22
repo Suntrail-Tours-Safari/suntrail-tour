@@ -17,6 +17,7 @@ export const post = defineType({
       type: "string",
       readOnly: true,
       hidden: true,
+      initialValue: "fr",
     }),
     defineField({
       name: "title",
@@ -40,8 +41,13 @@ export const post = defineType({
           const client = getClient({ apiVersion: "2025-01-01" });
           const id = (document?._id ?? "").replace(/^drafts\./, "");
           const taken = await client.fetch<boolean>(
-            `defined(*[_type == "post" && slug.current == $slug && language == $language && !(_id in [$id, "drafts." + $id])][0]._id)`,
-            { slug, language: document?.language, id },
+            `count(*[_type == "post" && slug.current == $slug && coalesce(language, "") == $language && !(_id in [$id, "drafts." + $id])]) > 0`,
+            {
+              slug,
+              // New documents may not have a language until the i18n plugin initializes them.
+              language: (document?.language as string | undefined) ?? "",
+              id,
+            },
           );
           return !taken;
         },
@@ -83,7 +89,7 @@ export const post = defineType({
     defineField({
       name: "body",
       title: "Contenu de l’article",
-      type: "blockContent",
+      type: "blogContent",
       group: "content",
     }),
     defineField({
