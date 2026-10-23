@@ -15,6 +15,10 @@ export const routing = defineRouting({
       fr: "/blog",
       en: "/blog",
     },
+    "/blog/[slug]": {
+      fr: "/blog/[slug]",
+      en: "/blog/[slug]",
+    },
     "/contact": {
       fr: "/contact",
       en: "/contact",

@@ -56,7 +56,7 @@ export default function LanguageSwitcher() {
       : undefined;
     const nextPath = inspirationId
       ? `/inspirations/${getInspirationSlug(inspirationId, code as SiteLocale)}`
-      : pathname;
+      : window.location.pathname.replace(/^\/(?:fr|en)(?=\/|$)/, "") || "/";
     startTransition(() => {
       // A locale change is the same page in another language; keep the reader's position.
       router.replace(nextPath, { locale: code, scroll: false });
