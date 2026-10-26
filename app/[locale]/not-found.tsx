@@ -1,10 +1,14 @@
 // app/not-found.tsx
 import { getTranslations } from "next-intl/server";
-import { Link } from "@/i18n/navigation";
+import { getLocale } from "next-intl/server";
+import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 
 export default async function NotFound() {
-  const t = await getTranslations("NotFound");
+  const [t, locale] = await Promise.all([
+    getTranslations("NotFound"),
+    getLocale(),
+  ]);
   return (
     <main className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[#FBF9F4] px-6 py-20">
       {/* Topographic contour background (unchanged) */}
@@ -242,14 +246,14 @@ export default async function NotFound() {
           {/* Buttons left aligned */}
           <div className="flex flex-wrap gap-4 mb-10">
             <Link
-              href="/"
+              href={`/${locale}`}
               className="!inline-flex items-center justify-center gap-2 rts-btn btn-primary"
             >
               <ArrowLeft className="h-6 w-6 shrink-0" />
               {t("home")}
             </Link>
             <Link
-              href="/circuits"
+              href={locale === "en" ? "/en/tours" : "/fr/circuits"}
               className="rts-btn botswana-hero-quote border border-gray-300 bg-transparent text-gray-300 hover:border-[#BA6827] hover:bg-transparent"
             >
               {t("tours")}

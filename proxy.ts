@@ -57,8 +57,8 @@ export default function proxy(request: NextRequest) {
 
 export const config = {
   matcher: [
-    "/((?!api|_next|_vercel|.*\\..*).*)",
     "/circuits/:path*",
     "/circuit/:path*",
+    "/((?!api|studio|admin|_next|_vercel|.*\\..*).*)",
   ],
 };
