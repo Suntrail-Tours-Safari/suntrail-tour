@@ -1,4 +1,4 @@
-import createNextIntlPlugin from "next-intl/plugin";
+﻿import createNextIntlPlugin from "next-intl/plugin";
 import { withSentryConfig } from "@sentry/nextjs/config";
 
 /** @type {import('next').NextConfig} */
@@ -45,6 +45,11 @@ const nextConfig = {
         source: "/circuits/ciruits-guides",
         destination: "/circuits/circuits-guides",
         permanent: true,
+      },
+      {
+        source: "/:locale(fr|en)/admin/:path*",
+        destination: "/admin/:path*",
+        permanent: false,
       },
     ];
   },
