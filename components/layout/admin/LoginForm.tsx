@@ -2,6 +2,8 @@
 
 import { useActionState, useState } from "react";
 import {
+  ArrowBigLeft,
+  ArrowLeft,
   ArrowRight,
   Eye,
   EyeOff,
@@ -17,6 +19,8 @@ import {
   InputGroupInput,
   InputGroupText,
 } from "@/components/ui/input-group";
+import Image from "next/image";
+import Link from "next/link";
 
 export default function LoginForm() {
   const [state, formAction, pending] = useActionState(login, {} as LoginState);
@@ -27,22 +31,24 @@ export default function LoginForm() {
       <div className="h-1.5 bg-gradient-to-r from-[#2f6e62] via-[#d99a58] to-[#e7c99c]" />
 
       <div className="px-7 pb-8 pt-8 sm:px-10 sm:pb-10 sm:pt-10">
-        <div className="mb-8 flex items-center gap-3">
-          <span className="grid size-11 place-items-center rounded-2xl bg-[#1b2420] text-[#f4d6a6] shadow-sm">
-            <ShieldCheck
-              aria-hidden="true"
-              className="size-5"
-              strokeWidth={1.8}
-            />
-          </span>
-          <div>
-            <p className="text-sm font-semibold tracking-wide text-[#1b2420]">
-              SUNTRAIL
-            </p>
-            <p className="mt-0.5 text-[11px] font-medium uppercase tracking-[0.16em] text-stone-500">
-              Espace équipe
-            </p>
+        <div className="mb-8 flex justify-between items-center gap-3">
+          <div className="">
+            <Link
+              href="/"
+              className="flex gap-2 items-center text-md font-semibold tracking-wide text-[#1b2420]"
+            >
+              <ArrowLeft className="w-6 h-6" />
+              Back
+            </Link>
           </div>
+
+          <Image
+            src="/assets/images/logo/logo.png"
+            alt="Suntrail Tours & Safaris"
+            width={200}
+            height={200}
+            className="h-auto w-36 md:w-48"
+          />
         </div>
 
         <div className="mb-8">
@@ -54,7 +60,8 @@ export default function LoginForm() {
           </h1>
           <p className="mt-3 text-sm leading-6 text-stone-600">
             Connectez-vous pour gérer les articles et le contenu éditorial de
-            Suntrail.
+            Suntrail : suivre l’état de chaque article, modifier rapidement un
+            titre, un résumé ou une date, puis publier, dépublier ou supprimer.
           </p>
         </div>
 

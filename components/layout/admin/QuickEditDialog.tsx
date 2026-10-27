@@ -1,13 +1,22 @@
 "use client";
 
-import { useEffect, useRef, useState, useTransition } from "react";
-import { X } from "lucide-react";
+import { useState, useTransition } from "react";
 
+import { Button } from "@/components/ui/button";
+import {
+  Dialog,
+  DialogClose,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { updatePost } from "@/app/admin/actions";
 import type { ActionResult, AdminPost } from "@/lib/admin/types";
 
-const label = "block text-sm font-medium text-stone-700";
+const label = "block text-[13px] font-medium text-stone-700 mb-3";
 
 export default function QuickEditDialog({
   post,
@@ -18,14 +27,9 @@ export default function QuickEditDialog({
   onClose: () => void;
   onDone: (result: ActionResult) => void;
 }) {
-  const ref = useRef<HTMLDialogElement>(null);
   const [excerpt, setExcerpt] = useState(post.excerpt ?? "");
   const [error, setError] = useState<string | null>(null);
   const [pending, start] = useTransition();
-
-  useEffect(() => {
-    ref.current?.showModal();
-  }, []);
 
   const length = excerpt.trim().length;
   const lengthOk = length >= 60 && length <= 200;
@@ -51,38 +55,20 @@ export default function QuickEditDialog({
   };
 
   return (
-    <dialog
-      ref={ref}
-      onClose={onClose}
-      onClick={(e) => e.target === ref.current && ref.current?.close()} // click on the backdrop
-      aria-labelledby="quick-edit-title"
-      className="m-auto w-full max-w-7xl rounded-2xl border border-stone-200 bg-white p-0 shadow-xl backdrop:bg-black/40"
-    >
-      <form onSubmit={submit} className="p-6">
-        <div className="flex items-start justify-between gap-4">
-          <div>
-            <h2
-              id="quick-edit-title"
-              className="font-serif text-xl text-stone-900"
-            >
-              Édition rapide
-            </h2>
-            <p className="mt-1 text-xs text-stone-500">
-              Le slug (URL) ne change pas. Le contenu et les images se modifient
-              dans l’éditeur complet.
-            </p>
-          </div>
-          <button
-            type="button"
-            onClick={() => ref.current?.close()}
-            aria-label="Fermer"
-            className="grid h-8 w-8 shrink-0 place-items-center rounded-full text-stone-500 hover:bg-stone-100"
-          >
-            <X className="h-4 w-4" />
-          </button>
-        </div>
+    // Controlled: the parent mounts this component when a post is being edited,
+    // so the dialog must start open. Closing (Esc, X, overlay, Annuler) calls onClose.
+    <Dialog open onOpenChange={(open) => !open && !pending && onClose()}>
+      <DialogContent className="sm:max-w-lg md:max-w-6xl">
+        <DialogHeader className="mt-10">
+          <DialogTitle>Édition rapide</DialogTitle>
+          <DialogDescription>
+            Le slug (URL) ne change pas. Le contenu et les images se modifient
+            dans l’éditeur complet.
+          </DialogDescription>
+        </DialogHeader>
 
-        <div className="mt-5 space-y-4">
+        {/* One form around the fields AND the footer buttons, so "Enregistrer" submits it */}
+        <form onSubmit={submit} className="space-y-4">
           <div>
             <label htmlFor="qe-title" className={label}>
               Titre
@@ -93,7 +79,7 @@ export default function QuickEditDialog({
               defaultValue={post.title}
               required
               maxLength={110}
-              className="mt-1.5 h-10"
+              className="mt-1.5 h-10 text-2xl!"
             />
           </div>
 
@@ -103,7 +89,7 @@ export default function QuickEditDialog({
                 Résumé
               </label>
               <span
-                className={`text-xs ${lengthOk ? "text-stone-400" : "text-red-600"}`}
+                className={`text-xl ${lengthOk ? "text-stone-400" : "text-red-600"}`}
                 aria-live="polite"
               >
                 {length}/200 (60 minimum)
@@ -117,7 +103,7 @@ export default function QuickEditDialog({
               maxLength={200}
               value={excerpt}
               onChange={(e) => setExcerpt(e.target.value)}
-              className="mt-1.5 w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-sm outline-none focus-visible:border-emerald-700 focus-visible:ring-2 focus-visible:ring-emerald-700/20"
+              className="mt-1.5 w-full rounded-lg border border-stone-300 bg-white text-gray-700! px-3 py-2 text-sm outline-none focus-visible:border-emerald-700 focus-visible:ring-2 focus-visible:ring-emerald-700/20"
             />
           </div>
 
@@ -132,7 +118,7 @@ export default function QuickEditDialog({
                 defaultValue={post.destination ?? ""}
                 maxLength={40}
                 placeholder="Ex. : Botswana"
-                className="mt-1.5 h-10"
+                className="mt-1.5 h-10 text-[14px]!"
               />
             </div>
             <div>
@@ -145,54 +131,61 @@ export default function QuickEditDialog({
                 type="datetime-local"
                 defaultValue={post.publishedAtLocal}
                 required
-                className="mt-1.5 h-10"
+                className="mt-1.5 h-10 text-[14px]!"
               />
             </div>
           </div>
 
-          <label className="flex items-start gap-2 text-sm text-stone-700">
+          <label className="flex items-center! justify-center! gap-5! text-[12px] text-stone-700">
             <input
               type="checkbox"
               name="publishNow"
               defaultChecked={post.hasPublished}
-              className="mt-0.5 h-4 w-4 accent-emerald-900"
+              className="h-4 w-4 accent-emerald-900 mr-2!"
             />
             <span>
               Publier immédiatement
-              <span className="block text-xs text-stone-500">
+              <span className="block text-[11px] text-stone-500">
                 Sinon, les modifications sont enregistrées en brouillon et
                 l’article en ligne reste inchangé.
               </span>
             </span>
           </label>
-        </div>
 
-        {error && (
-          <p
-            role="alert"
-            className="mt-4 rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-800"
-          >
-            {error}
-          </p>
-        )}
+          {error && (
+            <p
+              role="alert"
+              className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-800"
+            >
+              {error}
+            </p>
+          )}
 
-        <div className="mt-6 flex justify-end gap-2">
-          <button
-            type="button"
-            onClick={() => ref.current?.close()}
-            className="h-10 rounded-full border border-stone-300 px-5 text-sm font-medium text-stone-700 hover:bg-stone-50"
-          >
-            Annuler
-          </button>
-          <button
-            type="submit"
-            disabled={pending}
-            className="h-10 rounded-full bg-emerald-950 px-6 text-sm font-semibold text-amber-50 transition hover:bg-emerald-900 disabled:opacity-60"
-          >
-            {pending ? "Enregistrement…" : "Enregistrer"}
-          </button>
-        </div>
-      </form>
-    </dialog>
+          <DialogFooter>
+            <div className="grid grid-cols-1 md:grid-cols-2 text-[14px]! gap-4">
+              <DialogClose
+                render={
+                  <Button
+                    type="button"
+                    variant="outline"
+                    disabled={pending}
+                    className="py-4 px-6 border-red-800! text-red-800! hover:bg-red-50!"
+                  >
+                    Annuler
+                  </Button>
+                }
+              />
+              <Button
+                type="submit"
+                disabled={pending}
+                className="bg-emerald-950! text-amber-50! hover:bg-emerald-900! py-4 px-6"
+              >
+                {pending ? "Enregistrement…" : "Enregistrer"}
+              </Button>
+            </div>
+          </DialogFooter>
+        </form>
+      </DialogContent>
+    </Dialog>
   );
 }

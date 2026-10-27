@@ -43,6 +43,21 @@ const pill = (on: boolean) =>
       : "border-stone-300 bg-white text-stone-700 hover:border-emerald-800"
   }`;
 
+const base =
+  "inline-flex shrink-0 items-center justify-center whitespace-nowrap rounded-full border text-[12px] font-medium transition disabled:cursor-not-allowed disabled:opacity-50";
+const iconBtn = `${base} h-15! w-15!`;
+const textBtn = `${base} h-9 px-4`;
+const linkBtn = `${base} h-11 gap-2 px-4 text-[12px]`;
+
+const tone = {
+  neutral:
+    "border-stone-300! bg-white! text-stone-700! hover:bg-stone-50! hover:border-emerald-800! hover:text-emerald-800!",
+  primary:
+    "border-emerald-900! bg-emerald-900! text-amber-50! hover:bg-emerald-800!",
+  danger: "border-red-200! bg-white! text-red-700! hover:bg-red-50!",
+  dangerSolid: "border-red-700! bg-red-700! text-white! hover:bg-red-600!",
+};
+
 export default function PostsManager({
   posts,
   studioUrl,
@@ -216,19 +231,19 @@ export default function PostsManager({
                     <div className="min-w-0 space-y-2">
                       <div className="flex flex-wrap items-center gap-2">
                         <span
-                          className={`inline-block whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-medium ${STATUS[p.status].cls}`}
+                          className={`inline-block whitespace-nowrap rounded-2xl px-4 py-1 text-[12px] font-medium ${STATUS[p.status].cls}`}
                         >
                           {STATUS[p.status].label}
                         </span>
-                        <span className="rounded-md bg-stone-100 px-2 py-0.5 text-xs font-semibold text-stone-500">
+                        <span className="rounded-md bg-stone-100 px-2 py-0.5 text-md font-semibold text-stone-500">
                           {p.language?.toUpperCase() ?? "—"}
                         </span>
-                        <span className="text-xs text-stone-400">
+                        <span className="text-[12px] text-stone-400">
                           • Modifié : {p.updatedLabel}
                         </span>
                         {busy && (
                           <Loader2
-                            className="ml-2 h-4 w-4 animate-spin text-stone-400"
+                            className="ml-2 h-6 w-6 animate-spin text-stone-400"
                             aria-label="En cours"
                           />
                         )}
@@ -238,7 +253,7 @@ export default function PostsManager({
                         {p.title}
                       </h3>
 
-                      <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-stone-600">
+                      <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[12px] text-stone-600">
                         <span>
                           <strong className="font-medium text-stone-500">
                             Catégorie :
@@ -255,45 +270,51 @@ export default function PostsManager({
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-1 items-center gap-1.5 pt-2 sm:pt-0 shrink-0 border-t sm:border-t-0 border-stone-100">
-                    <div className="grid grid-cols-2 gap-4">
+                  <div className="flex shrink-0 flex-col gap-3 border-t border-stone-100 pt-3 sm:border-t-0 sm:pt-0">
+                    {/* Editor links */}
+                    <div className="flex flex-nowrap items-center gap-2">
                       <a
                         href={editUrl(p.id)}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className={`${btn} border-stone-300 text-stone-700 hover:bg-stone-50`}
+                        className={`${linkBtn} ${tone.neutral}`}
                       >
-                        <Pencil className="h-8 w-8" /> Éditeur complet
+                        <Pencil className="h-6 w-6 shrink-0" />
+                        <span>Éditeur complet</span>
                       </a>
+
                       {p.hasPublished && p.slug && p.language && (
                         <a
                           href={`/${p.language}/blog/${p.slug}`}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className={`${btn} border-stone-300 text-stone-700 hover:bg-stone-50`}
+                          className={`${linkBtn} ${tone.neutral}`}
                           title="Voir en ligne"
                         >
-                          <SquareArrowOutUpRight className="h-8 w-8" /> Voir
+                          <SquareArrowOutUpRight className="h-6 w-6 shrink-0" />
+                          <span>Voir</span>
                         </a>
                       )}
                     </div>
 
-                    {/* Editable buttons */}
-                    <div className="flex flex-nowrap items-center gap-2 mt-10">
+                    {/* Editable actions */}
+                    <div className="grid grid-cols-4 gap-2!">
                       {confirming ? (
                         <>
                           <button
                             type="button"
                             disabled={pending}
                             onClick={() => run(p.id, deletePost)}
-                            className={`${btn} border-red-700 bg-red-700 text-white hover:bg-red-600`}
+                            className={`${textBtn} ${tone.dangerSolid}`}
                           >
                             Confirmer
                           </button>
+
                           <button
                             type="button"
+                            disabled={pending}
                             onClick={() => setConfirmId(null)}
-                            className={`${btn} border-stone-300 text-stone-700 hover:bg-stone-50`}
+                            className={`${textBtn} ${tone.neutral}`}
                           >
                             Annuler
                           </button>
@@ -304,11 +325,11 @@ export default function PostsManager({
                             type="button"
                             disabled={pending}
                             onClick={() => setEditing(p)}
-                            className={`${btn} border-stone-300 text-stone-700 hover:bg-stone-50`}
+                            className={`${iconBtn} ${tone.neutral}`}
                             title="Édition rapide"
                             aria-label="Édition rapide"
                           >
-                            <PencilLine className="h-10 w-10" />
+                            <PencilLine className="size-6" />
                           </button>
 
                           {p.hasDraft && (
@@ -316,11 +337,11 @@ export default function PostsManager({
                               type="button"
                               disabled={pending}
                               onClick={() => run(p.id, publishPost)}
-                              className={`${btn} border-emerald-900 bg-emerald-900 text-amber-50 hover:bg-emerald-800`}
+                              className={`${iconBtn} ${tone.primary}`}
                               title="Publier"
                               aria-label="Publier"
                             >
-                              <Upload className="h-10 w-10" />
+                              <Upload className="size-6" />
                             </button>
                           )}
 
@@ -329,11 +350,11 @@ export default function PostsManager({
                               type="button"
                               disabled={pending}
                               onClick={() => run(p.id, unpublishPost)}
-                              className={`${btn} border-stone-300 text-stone-700 hover:bg-stone-50`}
+                              className={`${iconBtn} ${tone.neutral}`}
                               title="Dépublier"
                               aria-label="Dépublier"
                             >
-                              <EyeOff className="h-10 w-10" />
+                              <EyeOff className="size-6" />
                             </button>
                           )}
 
@@ -341,11 +362,11 @@ export default function PostsManager({
                             type="button"
                             disabled={pending}
                             onClick={() => setConfirmId(p.id)}
-                            className={`${btn} border-red-200 text-red-700 hover:bg-red-50`}
+                            className={`${iconBtn} ${tone.danger}`}
                             title="Supprimer"
                             aria-label="Supprimer"
                           >
-                            <Trash2 className="h-10 w-10" />
+                            <Trash2 className="size-6" />
                           </button>
                         </>
                       )}
