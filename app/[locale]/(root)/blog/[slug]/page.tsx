@@ -103,7 +103,7 @@ export default async function PostPage({
                   <ArrowLeft className="h-6 w-6" /> {t("back")}
                 </Link>
                 {/* No translation yet? The link goes to the blog list in the other language */}
-                <Link
+                {/* <Link
                   href={alternate ? `/blog/${alternate.slug}` : "/blog"}
                   locale={otherLocale}
                   hrefLang={otherLocale}
@@ -111,7 +111,7 @@ export default async function PostPage({
                 >
                   <Languages className="h-6 w-6" />
                   {alternate ? t("otherLanguage") : t("otherLanguageBlog")}
-                </Link>
+                </Link> */}
               </div>
 
               <p className="mb-3 text-sm font-semibold uppercase tracking-[0.2em] !text-amber-400/95">
@@ -190,7 +190,7 @@ export default async function PostPage({
           <p className="mt-3 !text-amber-50/75">{t("ctaText")}</p>
           <Link
             href="/contact"
-            className="mt-7 inline-flex h-11 items-center gap-2 rounded-full bg-amber-400 px-6 text-md font-semibold text-emerald-950 transition hover:bg-amber-300"
+            className="mt-7 inline-flex h-11 items-center gap-2 rounded-full bg-amber-400/95 px-6 text-md font-semibold text-amber-50/90 transition hover:bg-amber-300"
           >
             {t("ctaButton")} <ArrowRight className="h-6 w-6" />
           </Link>
