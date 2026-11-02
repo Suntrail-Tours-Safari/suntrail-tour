@@ -1,4 +1,5 @@
 import Footer1 from "@/components/layout/Footer1";
+import { circuitsData } from "@/data/circuits";
 import { inspirations } from "@/lib/constants";
 import { Link } from "@/i18n/navigation";
 import { notFound, redirect } from "next/navigation";
@@ -9,6 +10,7 @@ import {
   getInspirationSlug,
   type SiteLocale,
 } from "@/lib/inspiration-slugs";
+import { CalendarDays, ChevronDown, Users } from "lucide-react";
 
 type DetailCopy = {
   eyebrow: string;
@@ -47,10 +49,29 @@ export async function generateMetadata({ params }: PageProps) {
 export default async function Page({ params }: PageProps) {
   const { id } = await params;
   const { t, copy, inspiration } = await getCopy(id);
+  const tours = await getTranslations("Tours");
+  const circuitTranslations = tours.raw("circuitTranslations") as Record<
+    string,
+    { title?: string; desc?: string }
+  >;
   const locale = (await getLocale()) as SiteLocale;
   const localizedSlug = getInspirationSlug(inspiration.id, locale);
   if (id !== localizedSlug)
     redirect(`/${locale}/inspirations/${localizedSlug}`);
+
+  const categoryByInspiration: Record<string, string> = {
+    safari: "Safari",
+    "safari-en-famille": "En famille",
+    "escapade-a-deux": "Escapade a deux",
+    "voyage-de-luxe": "Voyage de luxe",
+    "voyage-de-noces": "Voyage de noces",
+    "safari-photo-ornitho": "Safari photo/ornitho",
+  };
+  const matchingCircuits = circuitsData
+    .filter(
+      (circuit) => circuit.categorie === categoryByInspiration[inspiration.id],
+    )
+    .map((circuit) => ({ ...circuit, ...circuitTranslations[circuit.slug] }));
 
   return (
     <>
@@ -133,6 +154,72 @@ export default async function Page({ params }: PageProps) {
           </ul>
         </div>
       </section>
+
+      {matchingCircuits.length > 0 && (
+        <section className="bg-white py-24 md:py-28">
+          <div className="container-x">
+            <h2 className="mb-10 font-display text-3xl font-bold md:text-5xl">
+              {t("relatedCategoryCircuitsTitle")}
+            </h2>
+            <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+              {matchingCircuits.map((circuit) => (
+                <article
+                  key={circuit.id}
+                  className="group overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
+                >
+                  <Link href={`/circuits/${circuit.slug}`} className="block">
+                    <div className="relative aspect-[4/3] overflow-hidden bg-stone-100">
+                      <Image
+                        src={circuit.image}
+                        alt={circuit.title}
+                        fill
+                        sizes="(min-width: 1280px) 33vw, (min-width: 768px) 50vw, 100vw"
+                        className="object-cover transition-transform duration-500 group-hover:scale-105"
+                      />
+                      <span className="absolute right-4 top-4 rounded-2xl bg-[#BA6827] px-3 py-2 text-[11px] font-semibold text-white backdrop-blur-sm">
+                        {circuit.price}
+                        <span className="font-normal text-white/70">
+                          {" "}
+                          {tours("perPersonShort")}
+                        </span>
+                      </span>
+                    </div>
+                    <div className="space-y-3 p-6">
+                      <h3 className="text-xl font-bold text-stone-900">
+                        {circuit.title}
+                      </h3>
+                      <p className="line-clamp-3 leading-7 text-stone-600">
+                        {circuit.desc}
+                      </p>
+                    </div>
+                  </Link>
+                  <div className="-mt-13! px-6 py-4">
+                    <ul className="flex items-center gap-4 px-6 pb-6 text-sm text-stone-600">
+                      <li className="flex items-center gap-1.5">
+                        <CalendarDays className="size-8 text-stone-400" />
+                        {circuit.duration} {tours("days")}
+                      </li>
+                      <li className="flex items-center gap-1.5 border-l border-stone-200 pl-4">
+                        <Users className="size-8 text-stone-400" />
+                        {circuit.people} {tours("travellerUnit")}
+                      </li>
+                    </ul>
+                  </div>
+                  <div className="border-t border-stone-100 px-6 py-4">
+                    <Link
+                      href={`/circuits/${circuit.slug}`}
+                      className="circuits-details-link flex w-full items-center justify-center gap-1.5 rounded-2xl border border-stone-200 py-3 text-xl font-semibold text-stone-900 transition-colors group-hover:border-[#BA6827] group-hover:bg-[#BA6827] group-hover:!text-white hover:!text-white focus-visible:!text-white"
+                    >
+                      {tours("tourDetails")}
+                      <ChevronDown className="size-3.5 -rotate-90" />
+                    </Link>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       <section className="bg-[#2F6E62] py-20 text-white md:py-28">
         <div className="container-x grid grid-cols-1 items-center gap-8 md:grid-cols-[minmax(0,1.2fr)_auto]">

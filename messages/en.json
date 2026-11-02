@@ -2625,6 +2625,12 @@
     "filterValueTranslations": {
       "Autotour": "Self-drive",
       "Circuit accompagné": "Guided tour",
+      "Safari": "Safari",
+      "Escapade a deux": "Couples’ getaway",
+      "En famille": "Family holiday",
+      "Voyage de noces": "Honeymoon",
+      "Safari photo/ornitho": "Birding safari",
+      "Voyage de luxe": "Luxury travel",
       "classique": "Classic",
       "luxe": "Luxury",
       "nature": "Nature",
@@ -2674,6 +2680,7 @@
     "detailCtaTitle": "Let’s turn this inspiration into a journey.",
     "detailCtaText": "Tell us about your dates, budget and the experiences you have in mind. Our team will prepare a clear, personal proposal.",
     "otherInspirations": "Explore other inspiration",
+    "relatedCategoryCircuitsTitle": "Tours for this inspiration",
     "detailPages": {
       "escapade-a-deux": {
         "eyebrow": "A getaway for two",

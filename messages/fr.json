@@ -2568,6 +2568,12 @@
     "filterValueTranslations": {
       "Autotour": "Autotour",
       "Circuit accompagné": "Circuit accompagné",
+      "Safari": "Safari",
+      "Escapade a deux": "Escapade à deux",
+      "En famille": "En famille",
+      "Voyage de noces": "Voyage de noces",
+      "Safari photo/ornitho": "Safari photo/ornitho",
+      "Voyage de luxe": "Voyage de luxe",
       "classique": "Classique",
       "luxe": "Luxe",
       "nature": "Nature",
@@ -2617,6 +2623,7 @@
     "detailCtaTitle": "Faisons de cette inspiration un voyage concret.",
     "detailCtaText": "Parlez-nous de vos dates, de votre budget et des expériences qui vous font envie. Notre équipe vous préparera une proposition claire et personnalisée.",
     "otherInspirations": "Découvrir d’autres inspirations",
+    "relatedCategoryCircuitsTitle": "Les circuits pour cette inspiration",
     "detailPages": {
       "escapade-a-deux": {
         "eyebrow": "Une escapade à deux",

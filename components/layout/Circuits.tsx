@@ -74,7 +74,7 @@ function normalize(value: string) {
 }
 
 function buildOptions(
-  key: keyof Pick<Circuit, "category" | "type" | "people">,
+  key: keyof Pick<Circuit, "category" | "categorie" | "type" | "people">,
 ) {
   const counts = new Map<string, number>();
 
@@ -337,7 +337,7 @@ function Circuits() {
   const [view, setView] = useState<ViewMode>("grid");
   const [currentPage, setCurrentPage] = useState(1);
 
-  const categories = useMemo(() => buildOptions("category"), []);
+  const categories = useMemo(() => buildOptions("categorie"), []);
   const types = useMemo(() => buildOptions("type"), []);
   const peopleOptions = useMemo(() => buildOptions("people"), []);
   const translatedCategories = categories.map((option) => ({
@@ -364,13 +364,14 @@ function Circuits() {
           circuit.desc,
           circuitTranslations[circuit.slug]?.title,
           circuitTranslations[circuit.slug]?.desc,
+          filterValueTranslations[circuit.categorie] ?? circuit.categorie,
           filterValueTranslations[circuit.category] ?? circuit.category,
           filterValueTranslations[circuit.type] ?? circuit.type,
         ]
           .filter(Boolean)
           .some((value) => normalize(String(value)).includes(search));
       const matchesCategory =
-        category === "all" || circuit.category === category;
+        category === "all" || circuit.categorie === category;
       const matchesType = type === "all" || circuit.type === type;
       const matchesPeople = people === "all" || String(circuit.people) === people;
 
