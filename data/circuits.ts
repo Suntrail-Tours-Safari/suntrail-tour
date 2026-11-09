@@ -1707,4 +1707,4 @@ export const circuitsData = [
     donwnloadLink:
       "/assets/circuits-doc/circuit-namibie-botswana-chutes-victoria.pdf",
   },
-];
+];  
