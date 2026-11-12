@@ -3,7 +3,16 @@ import Image from "next/image";
 import Link from "next/link";
 import Footer1 from "@/components/layout/Footer1";
 import { Card, CardHeader, CardContent } from "@/components/ui/card";
-import { CheckCircle, MapPin } from "lucide-react";
+import {
+  CheckCircle,
+  MapPin,
+  Clock,
+  Flag,
+  Globe2,
+  Landmark,
+  Languages,
+  Ruler,
+} from "lucide-react";
 import {
   chooseReasons,
   sites,
@@ -32,6 +41,30 @@ const info = [
     label: "Territoire protégé",
     value: "Environ 16 %",
   },
+];
+
+const geographyParagraphs = [
+  "Au cœur de l'Afrique de l'Est. Pays enclavé traversé par l'équateur, l'Ouganda partage ses frontières avec cinq pays : le Kenya, le Soudan du Sud, la République démocratique du Congo, le Rwanda et la Tanzanie.",
+  "Le pays repose sur un plateau d'environ 1 100 mètres d'altitude moyenne, bordé par le lac Victoria, l'un des plus grands lacs du monde, et dominé à l'ouest par les monts Rwenzori. Cette variété de reliefs explique la richesse de ses écosystèmes, des forêts de gorilles aux savanes du Nil.",
+];
+
+const geographyStats = [
+  { label: "Capitale", value: "Kampala" },
+  { label: "Superficie", value: "241 038 km²" },
+  { label: "Fuseau horaire", value: "EAT (GMT+3)" },
+  { label: "Langues officielles", value: "Anglais, swahili" },
+  { label: "Statut", value: "Pays enclavé" },
+  { label: "Frontières", value: "5 pays" },
+];
+
+const geographyIcons = [Landmark, Ruler, Clock, Languages, Flag, Globe2];
+
+const borders = [
+  { name: "Kenya", detail: "Est" },
+  { name: "Soudan du Sud", detail: "Nord" },
+  { name: "RD Congo", detail: "Ouest" },
+  { name: "Rwanda", detail: "Sud-Ouest" },
+  { name: "Tanzanie", detail: "Sud" },
 ];
 
 function page() {
@@ -622,7 +655,7 @@ function page() {
       </section>
 
       {/* Where is Uganda */}
-      {/* <section className="bg-[#E3DAC4] py-10 lg:py-12">
+      <section className="bg-[#E3DAC4] py-10 lg:py-12">
         <div className="container-x">
           <div className="max-w-4xl lg:max-w-5xl mx-auto text-center items-center mb-5">
             <span className="inline-flex gap-4 items-center text-md text-[#BA6827]">
@@ -632,22 +665,22 @@ function page() {
                 src="/assets/images/banner/icon/06.svg"
                 alt="icon"
               />
-              {z.geography}
+              Géographie
             </span>
-            <h2>{z.whereTitle}</h2>
+            <h2>Où se trouve l'Ouganda ?</h2>
           </div>
           <div className="grid gap-5 lg:grid-cols-[0.92fr_1.08fr] lg:items-stretch">
             <div className="flex flex-col justify-between rounded-2xl bg-[#1B2420] p-5 text-white shadow-2xl shadow-black/10 md:p-6">
               <div>
                 <div className="mt-3 space-y-3 text-sm leading-6 text-white/78">
-                  {z.geographyParagraphs.map((paragraph: string) => (
+                  {geographyParagraphs.map((paragraph) => (
                     <p key={paragraph}>{paragraph}</p>
                   ))}
                 </div>
               </div>
 
               <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-3">
-                {z.geographyStats.map((stat: any, index: number) => {
+                {geographyStats.map((stat, index) => {
                   const Icon = geographyIcons[index];
                   return (
                     <div
@@ -671,24 +704,24 @@ function page() {
               <div className="grid gap-3 lg:grid-cols-[1fr_0.72fr] lg:items-stretch">
                 <div className="relative min-h-[280px] overflow-hidden rounded-xl border border-[#1B2420]/10 bg-[#D8CBB3] shadow-sm">
                   <iframe
-                    src="https://www.google.com/maps?q=Rwanda&output=embed"
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d4589628.605646746!2d29.66114228493623!3d1.375208549912268!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1771a69f6499f945%3A0x874155ce43014549!2sUganda!5e1!3m2!1sen!2sna!4v1794490306868!5m2!1sen!2sna"
                     width="600"
                     height="450"
                     style={{ border: 0 }}
                     allowFullScreen
                     loading="lazy"
                     referrerPolicy="no-referrer-when-downgrade"
-                    title={z.mapAlt}
+                    title="Carte de l'Ouganda"
                     className="h-full min-h-[280px] w-full"
                   />
                 </div>
                 <div className="flex flex-col justify-between gap-3">
                   <div className="rounded-xl border border-[#1B2420]/10 bg-white p-3">
                     <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#BA6827]">
-                      bordersTitle
+                      Pays frontaliers
                     </p>
                     <div className="mt-2 space-y-1.5">
-                      {z.borders.map((border: any) => (
+                      {borders.map((border) => (
                         <div
                           key={border.name}
                           className="flex items-start justify-between gap-4 border-b border-[#1B2420]/10 pb-1.5 last:border-0 last:pb-0"
@@ -706,13 +739,16 @@ function page() {
 
                   <div className="rounded-xl bg-[#B47B2A] p-3 text-white">
                     <p className="text-xs font-bold uppercase tracking-[0.18em] text-white">
-                      safetyLabel
+                      Sécurité
                     </p>
                     <p className="mt-1.5 text-lg font-display font-bold text-white">
-                      safetyTitle
+                      Respect de la faune et des guides
                     </p>
                     <p className="mt-1.5 text-sm leading-5 text-white">
-                      safetyText
+                      Pendant les treks de primates, les consignes des rangers
+                      (distance, groupe restreint, interdiction de s'approcher
+                      en cas de maladie) doivent être strictement respectées.
+                      Nos voyageurs sont briefés avant chaque étape.
                     </p>
                   </div>
                 </div>
@@ -720,7 +756,7 @@ function page() {
             </div>
           </div>
         </div>
-      </section> */}
+      </section>
 
       {/* Ouganda FAQS */}
       <section className="rts-faq-area carcamping rts-section-gapTop bg-[#EFEAE0] py-20 md:py-28">
