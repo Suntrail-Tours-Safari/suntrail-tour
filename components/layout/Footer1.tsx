@@ -101,7 +101,7 @@ function Footer1() {
                 <svg viewBox="0 0 24 24" fill="white" className="h-3 w-3">
                   <path d="M9 18l6-6-6-6" />
                 </svg>
-                <Link href="/destination/rwanda">Rwanda</Link>
+                <Link href="/destination/ouganda">Ouganda</Link>
               </li>
             </ul>
           </div>

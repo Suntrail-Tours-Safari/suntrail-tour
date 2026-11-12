@@ -1,4 +1,4 @@
-import Footer1 from "@/components/layout/Footer1";
+﻿import Footer1 from "@/components/layout/Footer1";
 import { Compass, MapPin } from "lucide-react";
 import Image from "next/image";
 import { Link } from "@/i18n/navigation";
@@ -112,12 +112,12 @@ const destinationTemplateHtml = `
                     <div class="col-lg-3 col-md-6 col-sm-6">
                         <div class="destination-wrapper-4 radius-10 image-transform wow fadeInLeft" data-wow-delay=".8s">
                             <div class="image-area image-transform">
-                                <a href="/destination/rwanda"><img class="hover-image" src="/assets/images/destination/rwanda/rwanda1.jpg" alt=""></a>
+                                <a href="/destination/ouganda"><img class="hover-image" src="/assets/images/destination/ouganda/gorille-de-montagne.jpg" alt=""></a>
                             </div>
                             <div class="content-area">
                                 <p>5 Tours</p>
-                                <h4 class="title text-uppercase"><a href="/destination/rwanda">Rwanda</a></h4>
-                                <a href="/destination/rwanda" class="rts-btn text-btn with-arrow">Explore Now <i class="fa-regular fa-arrow-up up-right"></i></a>
+                                <h4 class="title text-uppercase"><a href="/destination/ouganda">Ouganda</a></h4>
+                                <a href="/destination/ouganda" class="rts-btn text-btn with-arrow">Explore Now <i class="fa-regular fa-arrow-up up-right"></i></a>
                             </div>
                         </div>
                     </div>
@@ -135,14 +135,29 @@ export default async function DestinationPage() {
   const locale = await getLocale();
   const destinationHtml = destinationTemplateHtml
     .replaceAll('href="/destination/', `href="/${locale}/destination/`)
-    .replaceAll("/en/destination/namibie", locale === "en" ? "/en/destination/namibia" : "/fr/destination/namibie")
-    .replaceAll("/en/destination/zambie", locale === "en" ? "/en/destination/zambia" : "/fr/destination/zambie")
+    .replaceAll(
+      "/en/destination/namibie",
+      locale === "en" ? "/en/destination/namibia" : "/fr/destination/namibie",
+    )
+    .replaceAll(
+      "/en/destination/zambie",
+      locale === "en" ? "/en/destination/zambia" : "/fr/destination/zambie",
+    )
     .replaceAll("Namibie", locale === "en" ? "Namibia" : "Namibie")
     .replaceAll("Zambie", locale === "en" ? "Zambia" : "Zambie")
+    .replaceAll("Ouganda", locale === "en" ? "Uganda" : "Ouganda")
     .replaceAll("Explore Now", locale === "en" ? "Explore now" : "Explorer")
     .replaceAll("Tours", locale === "en" ? "Tours" : "Circuits")
-    .replaceAll("Where Will You Go Next?", locale === "en" ? "Where will you go next?" : "Où irez-vous ensuite ?")
-    .replaceAll("From romantic escapes to adventure-packed holidays find the <br> perfect destination for your dream trip.", locale === "en" ? "From romantic escapes to adventure-packed holidays, find the <br> perfect destination for your dream trip." : "Des escapades romantiques aux aventures, trouvez la <br> destination idéale pour votre voyage rêvé.");
+    .replaceAll(
+      "Where Will You Go Next?",
+      locale === "en" ? "Where will you go next?" : "Où irez-vous ensuite ?",
+    )
+    .replaceAll(
+      "From romantic escapes to adventure-packed holidays find the <br> perfect destination for your dream trip.",
+      locale === "en"
+        ? "From romantic escapes to adventure-packed holidays, find the <br> perfect destination for your dream trip."
+        : "Des escapades romantiques aux aventures, trouvez la <br> destination idéale pour votre voyage rêvé.",
+    );
   return (
     <main>
       <section className="relative overflow-hidden bg-forest px-6 pb-24 pt-40 text-ivory lg:pb-32 lg:pt-52">
@@ -170,7 +185,8 @@ export default async function DestinationPage() {
           </p>
           <div className="mt-10 flex flex-wrap gap-6 text-sm text-ivory/70">
             <span className="text-lg flex items-center gap-2">
-              <Compass className="size-4 text-gold" /> 6 {t("signatureCountries")}
+              <Compass className="size-4 text-gold" /> 6{" "}
+              {t("signatureCountries")}
             </span>
             <span className="text-lg flex items-center gap-2">
               <MapPin className="size-4 text-gold" /> +120 {t("selectedLodges")}
