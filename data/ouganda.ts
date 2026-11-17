@@ -305,9 +305,9 @@ export const accommodations = [
     category: "Hôtel urbain de référence",
     rating: 0, // TODO: renseigner la vraie note
     reviewCount: 0, // TODO: renseigner le vrai nombre d'avis
-    image: "/assets/images/destination/ouganda/kampala-serena.jpg",
+    image: "/assets/images/destination/ouganda/kampala-serena-hotel.jpg",
     gallery: [
-      "/assets/images/destination/ouganda/kampala-serena.jpg",
+      "/assets/images/destination/ouganda/kampala-serena-hotel.jpg",
       "/assets/images/destination/ouganda/kampala.jpg",
     ],
     text: "Adresse confortable à Kampala, idéale pour récupérer après un vol international ou conclure un itinéraire ougandais. Jardins calmes, piscine et table soignée au cœur de la capitale.",
@@ -322,8 +322,7 @@ export const accommodations = [
     category: "Camp de forêt luxe",
     rating: 0, // TODO
     reviewCount: 0, // TODO
-    image:
-      "/assets/images/destination/ouganda/sanctuary-gorilla-forest-camp.jpg",
+    image: "/assets/images/destination/ouganda/gorilla-forest-camp.jpeg",
     gallery: [
       "/assets/images/destination/ouganda/sanctuary-gorilla-forest-camp.jpg",
       "/assets/images/destination/ouganda/bwindi.jpg",
@@ -340,8 +339,7 @@ export const accommodations = [
     category: "Lodge panoramique de montagne",
     rating: 0, // TODO
     reviewCount: 0, // TODO
-    image:
-      "/assets/images/destination/ouganda/clouds-mountain-gorilla-lodge.jpg",
+    image: "/assets/images/destination/ouganda/mountain-gorilla-lodge.jpeg",
     gallery: [
       "/assets/images/destination/ouganda/clouds-mountain-gorilla-lodge.jpg",
       "/assets/images/destination/ouganda/gorilles-chimpanzes.jpg",
@@ -358,7 +356,7 @@ export const accommodations = [
     category: "Lodge de charme sur lac de cratère",
     rating: 0, // TODO
     reviewCount: 0, // TODO
-    image: "/assets/images/destination/ouganda/kyaninga-lodge.jpg",
+    image: "/assets/images/destination/ouganda/kyaninga-lodge.jpeg",
     gallery: [
       "/assets/images/destination/ouganda/kyaninga-lodge.jpg",
       "/assets/images/destination/ouganda/kibale.jpg",
@@ -375,7 +373,7 @@ export const accommodations = [
     category: "Lodge safari historique",
     rating: 0, // TODO
     reviewCount: 0, // TODO
-    image: "/assets/images/destination/ouganda/mweya-safari-lodge.jpg",
+    image: "/assets/images/destination/ouganda/mweya-lodge.avif",
     gallery: [
       "/assets/images/destination/ouganda/mweya-safari-lodge.jpg",
       "/assets/images/destination/ouganda/queen-elizabeth.jpg",
