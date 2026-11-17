@@ -2,6 +2,8 @@
 
 import CountryCampsLodge from "@/components/destination/CountryCampsLodge";
 import { accommodations } from "@/data/ouganda";
+import { useLocale } from "next-intl";
+import { ugandaEnglish } from "@/components/ouganda/english";
 
 const tabs = [
   { value: "all", label: "Tous les camps et lodges", regions: [] },
@@ -21,5 +23,21 @@ const tabs = [
 ];
 
 export default function CampsLodge() {
-  return <CountryCampsLodge accommodations={accommodations} tabs={tabs} />;
+  const locale = useLocale();
+  const english = locale === "en";
+  const localizedAccommodations = accommodations.map((camp, index) => ({
+    ...camp,
+    ...(english ? ugandaEnglish.camps[index] : {}),
+  }));
+  const localizedTabs = tabs.map((tab, index) => ({
+    ...tab,
+    label: english ? ugandaEnglish.lodgeTabs[index] : tab.label,
+  }));
+
+  return (
+    <CountryCampsLodge
+      accommodations={localizedAccommodations}
+      tabs={localizedTabs}
+    />
+  );
 }

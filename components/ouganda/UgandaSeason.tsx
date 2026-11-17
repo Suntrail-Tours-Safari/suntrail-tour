@@ -11,6 +11,8 @@ import {
   Star,
   Sun,
 } from "lucide-react";
+import { useLocale } from "next-intl";
+import { ugandaEnglish } from "@/components/ouganda/english";
 
 const monthSeasonMap = [
   { short: "Jan", season: 0 },
@@ -110,13 +112,24 @@ const profiles = [
 ];
 
 export default function UgandaSeason() {
+  const locale = useLocale();
+  const english = locale === "en";
+  const localizedSeasons = seasons.map((season, index) => ({
+    ...season,
+    ...(english ? ugandaEnglish.seasons[index] : {}),
+  }));
+  const localizedProfiles = profiles.map((profile, index) => ({
+    ...profile,
+    ...(english ? ugandaEnglish.profiles[index] : {}),
+  }));
+
   return (
     <CountrySeason
-      countryName="de l'Ouganda"
+      countryName={english ? "of Uganda" : "de l'Ouganda"}
       timezone="Africa/Kampala"
       weatherLocations={weatherLocations}
-      seasons={seasons}
-      profiles={profiles}
+      seasons={localizedSeasons}
+      profiles={localizedProfiles}
       temperatureScaleMax={32}
       monthSeasonMap={monthSeasonMap}
     />

@@ -1,7 +1,7 @@
-import React from "react";
 import Image from "next/image";
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import Footer1 from "@/components/layout/Footer1";
+import { getLocale } from "next-intl/server";
 import { Card, CardHeader, CardContent } from "@/components/ui/card";
 import {
   CheckCircle,
@@ -23,6 +23,7 @@ import {
 import CampsLodge from "@/components/ouganda/CampsLodge";
 import UgandaSeason from "@/components/ouganda/UgandaSeason";
 import Faqs from "@/components/ouganda/Faqs";
+import { ugandaEnglish } from "@/components/ouganda/english";
 
 const info = [
   {
@@ -67,7 +68,33 @@ const borders = [
   { name: "Tanzanie", detail: "Sud" },
 ];
 
-function page() {
+async function page() {
+  const locale = await getLocale();
+  const isEnglish = locale === "en";
+  const tx = (english: string, french: string) => isEnglish ? english : french;
+  const displayedInfo = info.map((item, index) => ({
+    ...item,
+    label: isEnglish ? ugandaEnglish.page.infoLabels[index] : item.label,
+    value: isEnglish ? ugandaEnglish.page.infoValues[index] : item.value,
+  }));
+  const displayedReasons = chooseReasons.map((item, index) => ({ ...item, ...(isEnglish ? ugandaEnglish.reasons[index] : {}) }));
+  const displayedSites = sites.map((item, index) => ({ ...item, ...(isEnglish ? ugandaEnglish.sites[index] : {}) }));
+  const displayedSignature = uniqueness.map((item, index) => ({ ...item, ...(isEnglish ? ugandaEnglish.signature[index] : {}) }));
+  const displayedTours = circuits.map((item, index) => ({ ...item, ...(isEnglish ? ugandaEnglish.tours[index] : {}) }));
+  const displayedEntryConditions = entryConditions.map((item, index) => ({ ...item, ...(isEnglish ? ugandaEnglish.entryConditions[index] : {}) }));
+  const displayedGeographyStats = geographyStats.map((item, index) => ({
+    ...item,
+    label: isEnglish ? ugandaEnglish.page.geographyStats[index] : item.label,
+    value: isEnglish
+      ? ["Kampala", "241,038 km²", "EAT (GMT+3)", "English, Swahili", "Landlocked country", "5 countries"][index]
+      : item.value,
+  }));
+  const displayedBorders = borders.map((item, index) => ({
+    ...item,
+    name: isEnglish ? ["Kenya", "South Sudan", "DR Congo", "Rwanda", "Tanzania"][index] : item.name,
+    detail: isEnglish ? ugandaEnglish.page.borderDirections[index] : item.detail,
+  }));
+
   return (
     <>
       {/* Hero Section */}
@@ -98,22 +125,20 @@ function page() {
                      </Link>
                 {/* <p className="text-sm font-semibold uppercase tracking-[0.18em] text-white/75">{t("pageCategory")}</p> */}
           <h1 className="mt-3 max-w-5xl text-4xl font-bold uppercase text-white md:text-6xl">
-            L'Ouganda
+            {tx(ugandaEnglish.page.heroTitle, "L'Ouganda")}
           </h1>
           <p className="mt-6 max-w-4xl text-lg leading-8 text-white">
-            Gorilles de montagne, chimpanzés, savanes peuplées de lions et
-            source du Nil — l'Ouganda concentre en un seul pays une diversité
-            sauvage que l'on trouve rarement ailleurs en Afrique.
+            {tx(ugandaEnglish.page.heroText, "Gorilles de montagne, chimpanzés, savanes peuplées de lions et source du Nil — l'Ouganda concentre en un seul pays une diversité sauvage que l'on trouve rarement ailleurs en Afrique.")}
           </p>
           <div className="mt-10 flex flex-wrap gap-4">
             <Link href="#circuits" className="rts-btn btn-primary">
-              Découvrir nos circuits
+              {tx(ugandaEnglish.page.discoverTours, "Découvrir nos circuits")}
             </Link>
             <Link
               href="/demande-devis"
               className="rts-btn botswana-hero-quote border border-white/70 bg-transparent text-white hover:border-[#BA6827] hover:bg-transparent"
             >
-              Demander un devis
+              {tx(ugandaEnglish.page.requestQuote, "Demander un devis")}
             </Link>
           </div>
         </div>
@@ -124,7 +149,7 @@ function page() {
         <div className="container-x">
           <div className="relative z-20 -mt-px py-10">
             <div className="mx-auto grid grid-cols-2 divide-x divide-[oklch(1_0_0/0.12)] md:grid-cols-4">
-              {info.map((item: any) => (
+              {displayedInfo.map((item: any) => (
                 <div key={item.label} className="px-5 py-7 text-center sm:px-8">
                   <span className="text-[11px] md:text-[12px] uppercase text-[#FFF8F1]">
                     {item.label}
@@ -146,24 +171,16 @@ function page() {
           <div className="grid grid-cols-1 gap-12 items-center md:grid-cols-12">
             <div className="space-y-4 md:col-span-7">
               <span className="text-3xl text-[#BA6827] font-display">
-                La perle de l'Afrique
+                {tx(ugandaEnglish.page.aboutEyebrow, "La perle de l'Afrique")}
               </span>
               <h2 className="text-3xl md:text-4xl lg:text-5xl font-display font-bold">
-                Ici, la forêt vous regarde aussi
+                {tx(ugandaEnglish.page.aboutTitle, "Ici, la forêt vous regarde aussi")}
               </h2>
               <p className="text-justify text-muted-foreground leading-relaxed">
-                Surnommé « la perle de l'Afrique » depuis la formule de Winston
-                Churchill, l'Ouganda réunit sur un territoire compact des
-                paysages que tout oppose : forêts brumeuses, volcans, lacs,
-                savanes et sommets glaciaires. L'équateur traverse le pays, et
-                la faune comme la flore y sont d'une densité remarquable.
+                {tx(ugandaEnglish.page.aboutParagraphs[0], "Surnommé « la perle de l'Afrique » depuis la formule de Winston Churchill, l'Ouganda réunit sur un territoire compact des paysages que tout oppose : forêts brumeuses, volcans, lacs, savanes et sommets glaciaires. L'équateur traverse le pays, et la faune comme la flore y sont d'une densité remarquable.")}
               </p>
               <p className="text-justify text-muted-foreground leading-relaxed">
-                C'est surtout la destination mondiale de l'observation des
-                gorilles de montagne et des chimpanzés, dans des rencontres à
-                pied, à quelques mètres seulement des animaux, encadrées par des
-                rangers et des pisteurs. Le tout dans un pays réputé pour la
-                chaleur de son accueil.
+                {tx(ugandaEnglish.page.aboutParagraphs[1], "C'est surtout la destination mondiale de l'observation des gorilles de montagne et des chimpanzés, dans des rencontres à pied, à quelques mètres seulement des animaux, encadrées par des rangers et des pisteurs. Le tout dans un pays réputé pour la chaleur de son accueil.")}
               </p>
 
               <div className="mt-10 flex flex-col sm:flex-row items-start sm:items-center gap-4">
@@ -171,7 +188,7 @@ function page() {
                   href="/demande-devis"
                   className="inline-flex items-center justify-center rts-btn btn-primary"
                 >
-                  Planifier mon voyage
+                  {tx(ugandaEnglish.page.planJourney, "Planifier mon voyage")}
                 </Link>
               </div>
             </div>
@@ -179,9 +196,7 @@ function page() {
             {/* Image div - centered vertically */}
             <div className="flex items-center justify-center h-full md:col-span-5 bg-[#F2F6F0] border-l-4 border-[#2E6F3E]  px-10">
               <span className="text-justify italic text-muted-foreground/80 block pl-4 ">
-                En Ouganda, on ne cherche pas la bête : on marche dans la forêt,
-                et c'est elle qui, un matin, s'avance vers vous. Le regard d'un
-                gorille se raconte mal, mais il ne s'oublie pas.
+                {tx(ugandaEnglish.page.quote, "En Ouganda, on ne cherche pas la bête : on marche dans la forêt, et c'est elle qui, un matin, s'avance vers vous. Le regard d'un gorille se raconte mal, mais il ne s'oublie pas.")}
               </span>
             </div>
           </div>
@@ -199,17 +214,15 @@ function page() {
                 src="/assets/images/banner/icon/06.svg"
                 alt="icon"
               />
-              Pourquoi l'Ouganda
+              {tx(ugandaEnglish.page.reasonsEyebrow, "Pourquoi l'Ouganda")}
             </span>
-            <h2>4 raisons de tomber amoureux</h2>
+            <h2>{tx(ugandaEnglish.page.reasonsTitle, "4 raisons de tomber amoureux")}</h2>
             <p>
-              Entre primates, grands espaces et sources du Nil, l'Ouganda offre
-              une palette d'expériences que peu de pays africains peuvent
-              égaler.
+              {tx(ugandaEnglish.page.reasonsIntro, "Entre primates, grands espaces et sources du Nil, l'Ouganda offre une palette d'expériences que peu de pays africains peuvent égaler.")}
             </p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-4 lg:grid-cols-4 gap-6">
-            {chooseReasons.map((reason: any, idx: number) => (
+            {displayedReasons.map((reason: any, idx: number) => (
               <Card
                 key={idx}
                 className="group relative overflow-hidden rounded-2xl border-0 bg-gradient-to-br from-white to-slate-50 dark:from-card dark:to-muted/20 shadow-md hover:shadow-xl transition-all duration-500 hover:-translate-y-2"
@@ -270,17 +283,15 @@ function page() {
                 src="/assets/images/banner/icon/06.svg"
                 alt="icon"
               />
-              Incontournables
+              {tx(ugandaEnglish.page.placesEyebrow, "Incontournables")}
             </span>
-            <h2>Les sites à ne pas manquer</h2>
+            <h2>{tx(ugandaEnglish.page.placesTitle, "Les sites à ne pas manquer")}</h2>
             <p>
-              Des forêts du sud-ouest aux rives du Nil, voici les quatre régions
-              qui définissent un voyage en Ouganda. Cliquez sur un lieu pour en
-              savoir plus.
+              {tx(ugandaEnglish.page.placesIntro, "Des forêts du sud-ouest aux rives du Nil, voici les quatre régions qui définissent un voyage en Ouganda. Cliquez sur un lieu pour en savoir plus.")}
             </p>
           </div>
           <div className="grid grid-cols-1 gap-5 md:grid-cols-4">
-            {sites.map((site: any, idx: number) => {
+            {displayedSites.map((site: any, idx: number) => {
               const isWide = idx === 0 || idx === 4;
 
               return (
@@ -342,17 +353,15 @@ function page() {
                 src="/assets/images/banner/icon/06.svg"
                 alt="icon"
               />
-              Expériences signature
+              {tx(ugandaEnglish.page.signatureEyebrow, "Expériences signature")}
             </span>
-            <h2>Ce que seul l'Ouganda peut offrir</h2>
+            <h2>{tx(ugandaEnglish.page.signatureTitle, "Ce que seul l'Ouganda peut offrir")}</h2>
             <p>
-              Des rencontres à pied avec les grands singes, des croisières sur
-              le Nil et des safaris variés — pour une immersion rare en Afrique
-              de l'Est.
+              {tx(ugandaEnglish.page.signatureIntro, "Des rencontres à pied avec les grands singes, des croisières sur le Nil et des safaris variés — pour une immersion rare en Afrique de l'Est.")}
             </p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
-            {uniqueness.map((item: any, idx: number) => (
+            {displayedSignature.map((item: any, idx: number) => (
               <Card
                 key={idx}
                 className="group relative overflow-hidden rounded-2xl border-0 bg-gradient-to-br from-white to-slate-50 dark:from-card dark:to-muted/20 shadow-md hover:shadow-xl transition-all duration-300 hover:-translate-y-2"
@@ -410,7 +419,7 @@ function page() {
                   <div className="mt-4 pt-2 border-t border-slate-100 dark:border-border">
                     <div className="flex items-center gap-2 text-xs text-muted-foreground">
                       <item.icon className="w-8 h-8 opacity-50" />
-                      <span className="text-lg">uthenticExperience</span>
+                        <span className="text-lg">{tx(ugandaEnglish.page.authenticExperience, "Expérience authentique")}</span>
                     </div>
                   </div>
                 </CardContent>
@@ -432,24 +441,23 @@ function page() {
                   src="/assets/images/banner/icon/06.svg"
                   alt="icon"
                 />
-                Circuits favoris
+                {tx(ugandaEnglish.page.featuredToursEyebrow, "Circuits favoris")}
               </span>
               <h2 className="mt-4 text-3xl font-bold tracking-tight text-gray-950 md:text-4xl lg:text-5xl">
-                Nos circuits phares en Ouganda
+                {tx(ugandaEnglish.page.featuredToursTitle, "Nos circuits phares en Ouganda")}
               </h2>
               <p className="mt-4 max-w-4xl text-base leading-relaxed text-gray-600 md:text-lg">
-                Des itinéraires construits autour des forces du pays : primates,
-                savanes et Nil.
+                {tx(ugandaEnglish.page.featuredToursIntro, "Des itinéraires construits autour des forces du pays : primates, savanes et Nil.")}
               </p>
             </div>
 
             <Link href="/demande-devis" className="rts-btn btn-primary">
-              createItinerary
+              {tx(ugandaEnglish.page.createItinerary, "Créer mon itinéraire")}
             </Link>
           </div>
 
           <div className="grid gap-4 lg:grid-cols-2">
-            {circuits.map((circuit: any) => (
+            {displayedTours.map((circuit: any) => (
               <Card
                 key={circuit.title}
                 className="group grid overflow-hidden rounded-xl border border-stone-200 bg-white p-0 shadow-lg shadow-black/5 transition duration-300 hover:-translate-y-1 hover:shadow-2xl hover:shadow-black/10 md:min-h-[420px] md:grid-cols-[0.95fr_1.05fr]"
@@ -488,13 +496,13 @@ function page() {
                     <div className="mt-6 grid grid-cols-1 gap-4 border-t border-border pt-5">
                       <div>
                         <span className="text-xl text-muted-foreground">
-                          startingFrom
+                          {tx(ugandaEnglish.page.startingFrom, "À partir de")}
                         </span>{" "}
                         <br />
                         <span className="text-4xl mt-0 pt-0 font-display text-[#BA6827]">
-                          circuit.price
+                          {circuit.price}
                           <span className="ml-1 text-lg font-normal text-muted-foreground">
-                            / perPerson
+                            / {tx(ugandaEnglish.page.perPerson, "par personne")}
                           </span>
                         </span>
                       </div>
@@ -502,7 +510,7 @@ function page() {
                         href="/demande-devis"
                         className="rts-btn btn-primary text-lg"
                       >
-                        requestQuote
+                        {tx(ugandaEnglish.page.requestTourQuote, "Demander un devis")}
                       </Link>
                     </div>
                   </div>
@@ -515,15 +523,6 @@ function page() {
 
       {/*CTA 1 */}
       <section className="relative overflow-hidden bg-[#1B2420] py-20 text-white lg:py-28">
-        <Image
-          src=""
-          alt=""
-          aria-hidden="true"
-          fill
-          sizes="100vw"
-          loading="lazy"
-          className="object-cover"
-        />
         <div className="absolute inset-0 bg-gradient-to-r from-[#1B2420]/95 via-[#1B2420]/82 to-[#1B2420]/45" />
         <div className="absolute inset-0 bg-gradient-to-t from-[#1B2420] via-transparent to-transparent" />
 
@@ -532,17 +531,15 @@ function page() {
             <div className="grid gap-8 lg:grid-cols-2 lg:items-center">
               <div>
                 <span className="mb-10 inline-flex items-center rounded-full border border-[#D49A3A]/40 bg-[#D49A3A]/15 px-4 py-2 text-xs font-bold uppercase tracking-[0.18em] text-[#F0C46C]">
-                  Voyage sur mesure
+                  {tx(ugandaEnglish.page.tailorMade, "Voyage sur mesure")}
                 </span>
 
                 <h2 className="mt-6 max-w-3xl font-display text-4xl font-bold leading-tight text-white md:text-5xl">
-                  Votre aventure ougandaise commence ici
+                  {tx(ugandaEnglish.page.ctaTitle, "Votre aventure ougandaise commence ici")}
                 </h2>
 
                 <p className="mt-5 max-w-3xl text-base leading-8 text-white/78 md:text-lg">
-                  Gorilles de Bwindi, chimpanzés de Kibale, safaris à Queen
-                  Elizabeth et croisières sur le Nil : un voyage sur mesure
-                  entre forêts, savanes et lodges de charme.
+                  {tx(ugandaEnglish.page.ctaText, "Gorilles de Bwindi, chimpanzés de Kibale, safaris à Queen Elizabeth et croisières sur le Nil : un voyage sur mesure entre forêts, savanes et lodges de charme.")}
                 </p>
               </div>
 
@@ -551,7 +548,7 @@ function page() {
                   href="/demande-devis"
                   className="rts-btn btn-primary w-full justify-center text-center sm:w-auto"
                 >
-                  Demander un devis
+                  {tx(ugandaEnglish.page.requestQuote, "Demander un devis")}
                 </Link>
               </div>
             </div>
@@ -570,16 +567,16 @@ function page() {
                 src="/assets/images/banner/icon/06.svg"
                 alt="icon"
               />
-              Avant de partir
+              {tx(ugandaEnglish.page.beforeYouGo, "Avant de partir")}
             </span>
-            <h2>Conditions d’entrée en Ouganda</h2>
+            <h2>{tx(ugandaEnglish.page.entryTitle, "Conditions d’entrée en Ouganda")}</h2>
             <p>
-              Les informations utiles pour préparer votre voyage sereinement.
+              {tx(ugandaEnglish.page.entryIntro, "Les informations utiles pour préparer votre voyage sereinement.")}
             </p>
           </div>
 
           <div className="mt-16 grid gap-6 md:grid-cols-3">
-            {entryConditions.map((item: any, index: number) => (
+            {displayedEntryConditions.map((item: any, index: number) => (
               <div
                 key={item.title}
                 className="group relative overflow-hidden rounded-3xl border border-white/10 bg-white/[0.04] p-7 shadow-2xl backdrop-blur transition duration-300 hover:-translate-y-1 hover:border-[#BA6827]/50 hover:bg-white/[0.07]"
@@ -618,12 +615,11 @@ function page() {
                 src="/assets/images/banner/icon/06.svg"
                 alt="icon"
               />
-              Hébergements
+              {tx(ugandaEnglish.page.accommodationEyebrow, "Hébergements")}
             </span>
-            <h2>Nos camps et lodges coups de cœur</h2>
+            <h2>{tx(ugandaEnglish.page.accommodationTitle, "Nos camps et lodges coups de cœur")}</h2>
             <p>
-              Une sélection de lodges reconnus pour leur emplacement et leur
-              cadre — à confirmer selon disponibilité et accords de partenariat.
+              {tx(ugandaEnglish.page.accommodationIntro, "Une sélection de lodges reconnus pour leur emplacement et leur cadre — à confirmer selon disponibilité et accords de partenariat.")}
             </p>
           </div>
           <CampsLodge />
@@ -641,13 +637,11 @@ function page() {
                 src="/assets/images/banner/icon/06.svg"
                 alt="icon"
               />
-              Saisons
+              {tx(ugandaEnglish.page.seasonsEyebrow, "Saisons")}
             </span>
-            <h2>Quand partir en Ouganda ?</h2>
+            <h2>{tx(ugandaEnglish.page.seasonsTitle, "Quand partir en Ouganda ?")}</h2>
             <p>
-              Le pays est équatorial : les treks de primates se font toute
-              l'année, mais les deux saisons sèches rendent les pistes plus
-              praticables et les marches plus confortables.
+              {tx(ugandaEnglish.page.seasonsIntro, "Le pays est équatorial : les treks de primates se font toute l'année, mais les deux saisons sèches rendent les pistes plus praticables et les marches plus confortables.")}
             </p>
           </div>
           <UgandaSeason />
@@ -665,22 +659,22 @@ function page() {
                 src="/assets/images/banner/icon/06.svg"
                 alt="icon"
               />
-              Géographie
+              {tx(ugandaEnglish.page.geographyEyebrow, "Géographie")}
             </span>
-            <h2>Où se trouve l'Ouganda ?</h2>
+            <h2>{tx(ugandaEnglish.page.geographyTitle, "Où se trouve l'Ouganda ?")}</h2>
           </div>
           <div className="grid gap-5 lg:grid-cols-[0.92fr_1.08fr] lg:items-stretch">
             <div className="flex flex-col justify-between rounded-2xl bg-[#1B2420] p-5 text-white shadow-2xl shadow-black/10 md:p-6">
               <div>
                 <div className="mt-3 space-y-3 text-sm leading-6 text-white/78">
-                  {geographyParagraphs.map((paragraph) => (
+                  {(isEnglish ? ugandaEnglish.page.geographyParagraphs : geographyParagraphs).map((paragraph) => (
                     <p key={paragraph}>{paragraph}</p>
                   ))}
                 </div>
               </div>
 
               <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-3">
-                {geographyStats.map((stat, index) => {
+                {displayedGeographyStats.map((stat, index) => {
                   const Icon = geographyIcons[index];
                   return (
                     <div
@@ -711,17 +705,17 @@ function page() {
                     allowFullScreen
                     loading="lazy"
                     referrerPolicy="no-referrer-when-downgrade"
-                    title="Carte de l'Ouganda"
+                    title={tx("Map of Uganda", "Carte de l'Ouganda")}
                     className="h-full min-h-[280px] w-full"
                   />
                 </div>
                 <div className="flex flex-col justify-between gap-3">
                   <div className="rounded-xl border border-[#1B2420]/10 bg-white p-3">
                     <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#BA6827]">
-                      Pays frontaliers
+                      {tx(ugandaEnglish.page.bordersHeading, "Pays frontaliers")}
                     </p>
                     <div className="mt-2 space-y-1.5">
-                      {borders.map((border) => (
+                      {displayedBorders.map((border) => (
                         <div
                           key={border.name}
                           className="flex items-start justify-between gap-4 border-b border-[#1B2420]/10 pb-1.5 last:border-0 last:pb-0"
@@ -739,16 +733,13 @@ function page() {
 
                   <div className="rounded-xl bg-[#B47B2A] p-3 text-white">
                     <p className="text-xs font-bold uppercase tracking-[0.18em] text-white">
-                      Sécurité
+                      {tx(ugandaEnglish.page.safety, "Sécurité")}
                     </p>
                     <p className="mt-1.5 text-lg font-display font-bold text-white">
-                      Respect de la faune et des guides
+                      {tx(ugandaEnglish.page.safetyTitle, "Respect de la faune et des guides")}
                     </p>
                     <p className="mt-1.5 text-sm leading-5 text-white">
-                      Pendant les treks de primates, les consignes des rangers
-                      (distance, groupe restreint, interdiction de s'approcher
-                      en cas de maladie) doivent être strictement respectées.
-                      Nos voyageurs sont briefés avant chaque étape.
+                      {tx(ugandaEnglish.page.safetyText, "Pendant les treks de primates, les consignes des rangers (distance, groupe restreint, interdiction de s'approcher en cas de maladie) doivent être strictement respectées. Nos voyageurs sont briefés avant chaque étape.")}
                     </p>
                   </div>
                 </div>
@@ -774,25 +765,22 @@ function page() {
                         Voyage sur mesure au Rwanda
                       </span> */}
               <h2 className="text-3xl md:text-4xl lg:text-5xl text-white font-display font-bold mb-6">
-                Prêt à découvrir l'Ouganda autrement ?
+              {tx(ugandaEnglish.page.finalTitle, "Prêt à découvrir l'Ouganda autrement ?")}
               </h2>
               <span className="text-white/80 text-2xl leading-relaxed max-w-6xl mx-auto">
-                Confiez-nous votre projet et créons un voyage sur mesure en
-                Ouganda, entre rencontres avec les primates, safaris en savane,
-                confort et expériences locales authentiques. Notre équipe vous
-                répond sous 24 heures.
+              {tx(ugandaEnglish.page.finalText, "Confiez-nous votre projet et créons un voyage sur mesure en Ouganda, entre rencontres avec les primates, safaris en savane, confort et expériences locales authentiques. Notre équipe vous répond sous 24 heures.")}
               </span>
             </div>
             <div>
               <div className="mt-10 flex flex-wrap justify-center gap-4">
                 <Link href="#circuits" className="rts-btn btn-primary">
-                  Découvrir nos circuits
+                  {tx(ugandaEnglish.page.discoverTours, "Découvrir nos circuits")}
                 </Link>
                 <Link
                   href="/demande-devis"
                   className="rts-btn botswana-hero-quote border border-white/70 bg-transparent text-white hover:border-[#BA6827] hover:bg-transparent"
                 >
-                  Demander un devis
+                  {tx(ugandaEnglish.page.requestQuote, "Demander un devis")}
                 </Link>
               </div>
             </div>
