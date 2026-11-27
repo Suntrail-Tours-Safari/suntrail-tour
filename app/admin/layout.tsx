@@ -1,4 +1,11 @@
 import type { Metadata } from "next";
+import { AppSidebar } from "@/components/dashboard/app-sidebar";
+import { Separator } from "@/components/ui/separator";
+import {
+  SidebarInset,
+  SidebarProvider,
+  SidebarTrigger,
+} from "@/components/ui/sidebar";
 
 export const metadata: Metadata = {
   title: "Administration | Suntrail",
@@ -13,6 +20,16 @@ export default function AdminLayout({
   children: React.ReactNode;
 }) {
   return (
-    <div className="min-h-screen bg-stone-50 text-stone-900">{children}</div>
+    <SidebarProvider>
+      <AppSidebar />
+      <SidebarInset>
+        <header className="flex h-16 shrink-0 items-center gap-2 border-b px-4">
+          <SidebarTrigger className="-ml-1" />
+          <Separator orientation="vertical" className="mr-2 h-4" />
+          <span className="text-sm font-medium">Administration</span>
+        </header>
+        <div className="min-h-0 flex-1">{children}</div>
+      </SidebarInset>
+    </SidebarProvider>
   );
 }

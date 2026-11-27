@@ -26,18 +26,18 @@ export default async function AdminDashboard() {
   const posts = await listAdminPosts();
 
   return (
-    <main className="min-h-screen bg-[#FBF9F4] text-stone-900">
+    <main className="bg-[#FBF9F4] text-stone-900">
       {/* Top navigation */}
       <header className="sticky top-0 z-30 border-b border-stone-200/80 bg-white/90 backdrop-blur-xl">
         <div className="container">
           <div className="mx-auto flex h-[72px] max-w-[1600px] items-center justify-between gap-4 px-5 sm:px-8 lg:px-10">
-            <Image
+            {/* <Image
               src="/assets/images/logo/logo.png"
               alt="Suntrail Tours & Safaris"
               width={200}
-              height={200}
+              height={200}  
               className="h-auto w-36 md:w-48"
-            />
+            /> */}
 
             <div className="flex shrink-0 items-center gap-2 sm:gap-3">
               <Link
@@ -65,7 +65,7 @@ export default async function AdminDashboard() {
       </header>
 
       {/* Dashboard content */}
-      <div className="mx-auto max-w-[1600px] px-5 py-8 sm:px-8 sm:py-10 lg:px-10 lg:py-12">
+      <div className="py-8 sm:py-10 lg:py-12">
         <div className="container">
           {/* Breadcrumb */}
           <div className="mb-8 flex items-center gap-2 text-md text-stone-500">
@@ -235,7 +235,7 @@ export default async function AdminDashboard() {
         </section>
 
         {/* Footer */}
-        <footer className="mt-8">
+        {/* <footer className="mt-8">
           <div className="container">
             <div className="flex! flex-row! flex-wrap!  justify-between! gap-x-4! gap-y-1! border-t border-stone-200/80 pt-5 text-xs leading-5 text-stone-400">
               <p className="m-0! w-auto! p-0!">
@@ -245,7 +245,7 @@ export default async function AdminDashboard() {
               <p className="m-0! w-auto! p-0!">Administration éditoriale</p>
             </div>
           </div>
-        </footer>
+        </footer> */}
       </div>
     </main>
   );
