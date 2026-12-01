@@ -15,8 +15,6 @@ import {
 } from "@/components/ui/sidebar";
 import {
   GalleryVerticalEndIcon,
-  AudioLinesIcon,
-  TerminalIcon,
   TerminalSquareIcon,
   BotIcon,
   BookOpenIcon,
@@ -38,16 +36,6 @@ const data = {
       name: "Suntrail",
       logo: <GalleryVerticalEndIcon />,
       plan: "Tours & Safaris",
-    },
-    {
-      name: "Acme Corp.",
-      logo: <AudioLinesIcon />,
-      plan: "Startup",
-    },
-    {
-      name: "Evil Corp.",
-      logo: <TerminalIcon />,
-      plan: "Free",
     },
   ],
   navMain: [

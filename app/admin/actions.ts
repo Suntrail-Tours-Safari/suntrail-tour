@@ -27,7 +27,7 @@ export async function login(
     return { error: "Mot de passe incorrect." };
   }
   await startSession();
-  redirect("/admin/blog");
+  redirect("/admin/dashboard");
 }
 
 export async function logout() {

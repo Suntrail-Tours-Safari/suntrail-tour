@@ -3,7 +3,7 @@ import LoginForm from "@/components/layout/admin/LoginForm";
 import { isAdmin } from "@/lib/admin/auth";
 
 export default async function page() {
-  if (await isAdmin()) redirect("/admin/blog");
+  if (await isAdmin()) redirect("/admin/dashboard");
   return (
     <main className="relative isolate grid min-h-svh place-items-center overflow-hidden bg-[#f5f3ed] px-5 py-12">
       <div

@@ -20,6 +20,14 @@ import { circuitsData } from "@/data/circuits";
 import type { Circuit } from "@/types/circuits";
 import CircuitForm from "@/components/dashboard/admin/CircuitForm";
 import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
+import {
   circuitToDraft,
   draftToCircuit,
   emptyDraft,
@@ -95,7 +103,7 @@ export default function page() {
       return rest;
     });
   }
-  
+
   /* -------------------------------------------------------------------------- */
 
   async function copyCode(text: string) {
@@ -136,7 +144,7 @@ export default function page() {
   if (editing) {
     const editingId = editing.draft.id;
     return (
-      <main className="min-h-screen bg-[var(--paper)] px-4 py-10">
+      <main className="">
         <CircuitForm
           key={
             editingId + (editing.base ? "-edit" : "-new") + editing.draft.slug
@@ -165,10 +173,10 @@ export default function page() {
 
   /* --------------------------------- dashboard ------------------------------- */
   return (
-    <main className="flex flex-1 flex-col gap-4 p-4bg-[var(--paper)] px-4 py-10">
-      <div className="mx-auto max-w-6xl">
+    <main className="flex flex-1 flex-col gap-4 p-4 py-10">
+      <div className="px-10">
         <header className="flex flex-wrap items-end justify-between gap-4">
-          <div>
+          <div className="mb-6">
             <h1 className="text-3xl font-semibold text-[var(--ink)]">
               Circuits
             </h1>
@@ -217,62 +225,68 @@ export default function page() {
           </div>
         </dl>
 
-        <div className="mt-8 overflow-x-auto">
-          <table className="w-full min-w-[44rem] text-left text-sm">
+        <div className="mt-8">
+          <Table className="min-w-[44rem] text-left text-[var(--ink)]">
             <caption className="sr-only">Liste des circuits</caption>
-            <thead>
-              <tr className="border-b border-[var(--sand)] text-[var(--ink)]/60">
-                <th scope="col" className="py-3 pr-4 font-medium">
+            <TableHeader>
+              <TableRow className="border-[var(--sand)] hover:bg-transparent">
+                <TableHead className="py-3 pr-4 text-[var(--ink)]/60">
                   Circuit
-                </th>
-                <th scope="col" className="py-3 pr-4 font-medium">
+                </TableHead>
+                <TableHead className="py-3 pr-4 text-[var(--ink)]/60">
                   Thème
-                </th>
-                <th scope="col" className="py-3 pr-4 font-medium">
+                </TableHead>
+                <TableHead className="py-3 pr-4 text-[var(--ink)]/60">
                   Formule
-                </th>
-                <th scope="col" className="py-3 pr-4 font-medium">
+                </TableHead>
+                <TableHead className="py-3 pr-4 text-[var(--ink)]/60">
                   Durée
-                </th>
-                <th scope="col" className="py-3 pr-4 font-medium">
+                </TableHead>
+                <TableHead className="py-3 pr-4 text-[var(--ink)]/60">
                   Prix
-                </th>
-                <th scope="col" className="py-3 pr-4 font-medium">
+                </TableHead>
+                <TableHead className="py-3 pr-4 text-[var(--ink)]/60">
                   État
-                </th>
-                <th scope="col" className="py-3 text-right font-medium">
+                </TableHead>
+                <TableHead className="py-3 text-right text-[var(--ink)]/60">
                   Actions
-                </th>
-              </tr>
-            </thead>
-            <tbody>
+                </TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
               {rows.map(({ circuit: c, status }) => (
-                <tr
+                <TableRow
                   key={c.id}
-                  className="border-b border-[var(--sand)]/70 align-middle"
+                  className="border-[var(--sand)]/70 hover:bg-[var(--sand)]/20"
                 >
-                  <td className="py-3 pr-4">
+                  <TableCell className="py-3 pr-4 whitespace-normal">
                     <div className="font-medium text-[var(--ink)]">
                       {c.title}
                     </div>
                     <div className="text-xs text-[var(--ink)]/50">
                       /{c.slug}
                     </div>
-                  </td>
-                  <td className="py-3 pr-4 text-[var(--ink)]">{c.categorie}</td>
-                  <td className="py-3 pr-4 text-[var(--ink)]">{c.category}</td>
-                  <td className="py-3 pr-4 text-[var(--ink)]">
+                  </TableCell>
+                  <TableCell className="py-3 pr-4 text-[var(--ink)]">
+                    {c.categorie}
+                  </TableCell>
+                  <TableCell className="py-3 pr-4 text-[var(--ink)]">
+                    {c.category}
+                  </TableCell>
+                  <TableCell className="py-3 pr-4 text-[var(--ink)]">
                     {c.duration} jours
-                  </td>
-                  <td className="py-3 pr-4 text-[var(--ink)]">{c.price}</td>
-                  <td className="py-3 pr-4">
+                  </TableCell>
+                  <TableCell className="py-3 pr-4 text-[var(--ink)]">
+                    {c.price}
+                  </TableCell>
+                  <TableCell className="py-3 pr-4">
                     <span
                       className={`rounded-full px-2.5 py-0.5 text-xs font-medium ${STATUS_STYLE[status]}`}
                     >
                       {status}
                     </span>
-                  </td>
-                  <td className="py-3">
+                  </TableCell>
+                  <TableCell className="py-3">
                     <div className="flex justify-end gap-1">
                       <RowButton
                         label="Modifier"
@@ -309,11 +323,11 @@ export default function page() {
                         </RowButton>
                       )}
                     </div>
-                  </td>
-                </tr>
+                  </TableCell>
+                </TableRow>
               ))}
-            </tbody>
-          </table>
+            </TableBody>
+          </Table>
         </div>
 
         {exported && (

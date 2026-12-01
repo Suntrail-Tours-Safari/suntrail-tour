@@ -23,10 +23,10 @@ export default function AdminLayout({
     <SidebarProvider>
       <AppSidebar />
       <SidebarInset>
-        <header className="flex h-16 shrink-0 items-center gap-2 border-b px-4">
-          <SidebarTrigger className="-ml-1" />
-          <Separator orientation="vertical" className="mr-2 h-4" />
-          <span className="text-sm font-medium">Administration</span>
+        <header className="flex h-16 shrink-0 items-center gap-3 border-b px-6">
+          <SidebarTrigger className="size-10 shrink-0" />
+          <Separator orientation="vertical" className="h-6" />
+          <span className="text-base font-medium">Administration</span>
         </header>
         <div className="min-h-0 flex-1">{children}</div>
       </SidebarInset>
