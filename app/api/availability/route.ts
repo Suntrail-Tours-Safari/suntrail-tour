@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { Resend } from "resend";
 import { z } from "zod";
+import { escapeHtmlDeep } from "@/lib/escape-html";
 
 const resend = new Resend(process.env.RESEND_API_KEY);
 
@@ -50,7 +51,16 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const data = parsed.data;
+    if (!DEV_RECIPIENT) {
+      console.error("[/api/availability] RESEND_DEV_RECIPIENT is not configured.");
+      return NextResponse.json(
+        { error: "Erreur interne du serveur." },
+        { status: 500 },
+      );
+    }
+
+    const raw = parsed.data;
+    const data = escapeHtmlDeep(raw);
     const flexibilityLabel =
       flexibilityLabels[data.flexibility] ?? data.flexibility;
 
@@ -66,8 +76,8 @@ export async function POST(req: NextRequest) {
     const internalResult = await resend.emails.send({
       from: FROM_ADDRESS,
       to: DEV_RECIPIENT,
-      replyTo: data.email,
-      subject: `[Disponibilité] ${data.circuitName} – ${data.fullName}`,
+      replyTo: raw.email,
+      subject: `[Disponibilité] ${raw.circuitName} – ${raw.fullName}`,
       html: `
 <!DOCTYPE html>
 <html lang="fr">
@@ -152,8 +162,8 @@ export async function POST(req: NextRequest) {
     // delivered for arbitrary test addresses until you verify the domain.
     const confirmationResult = await resend.emails.send({
       from: FROM_ADDRESS,
-      to: data.email,
-      subject: `Votre demande de disponibilité pour ${data.circuitName} a bien été reçue`,
+      to: raw.email,
+      subject: `Votre demande de disponibilité pour ${raw.circuitName} a bien été reçue`,
       html: `
 <!DOCTYPE html>
 <html lang="fr">

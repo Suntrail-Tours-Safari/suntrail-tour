@@ -159,9 +159,9 @@ export const faq = [
   },
   {
     id: 3,
-    question: "Faut-il un visa pour le Rwanda ou le Zimbabwe ?",
+    question: "Faut-il un visa pour l'Ouganda ou le Zimbabwe ?",
     answer:
-      "Le Rwanda propose le visa en ligne (e-visa) accessible à tous les nationalités. Le Zimbabwe délivre un visa à l'arrivée pour la plupart des voyageurs. Notre équipe vous guide sur les formalités propres à chaque destination lors de la préparation de votre voyage.",
+      "L'Ouganda délivre un e-visa à demander en ligne avant le départ. Le Zimbabwe délivre un visa à l'arrivée pour la plupart des voyageurs. Notre équipe vous guide sur les formalités propres à chaque destination lors de la préparation de votre voyage.",
   },
   {
     id: 4,
@@ -405,8 +405,8 @@ export const guides = [
   },
   {
     id: 4,
-    title: "Guides Rwanda",
-    text: "Spécialisés dans le comportement des primates et formés aux protocoles de trek gorille, nos guides rwandais transforment l'heure face aux gorilles en expérience naturaliste complète.",
+    title: "Guides Ouganda",
+    text: "Spécialisés dans le comportement des primates et formés aux protocoles de trek gorille, nos guides ougandais transforment l'heure face aux gorilles en expérience naturaliste complète.",
     locations: ["Namibie", "Botswana", "Zambie", "Zimbabwe"],
   },
 ];

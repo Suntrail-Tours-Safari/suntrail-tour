@@ -47,7 +47,7 @@ export default function proxy(request: NextRequest) {
     pathname === "/circuit/circuits-guidés"
   ) {
     return NextResponse.redirect(
-      new URL("/circuits/circuits-guides", request.url),
+      new URL("/circuits", request.url),
       308,
     );
   }
@@ -59,6 +59,6 @@ export const config = {
   matcher: [
     "/circuits/:path*",
     "/circuit/:path*",
-    "/((?!api|studio|admin|_next|_vercel|.*\\..*).*)",
+    "/((?!api|studio|admin|monitoring|_next|_vercel|.*\\..*).*)",
   ],
 };

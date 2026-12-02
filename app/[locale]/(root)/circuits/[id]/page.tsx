@@ -298,12 +298,8 @@ export default async function CircuitDetailPage({ params }: CircuitPageProps) {
                       {/* Text block pinned to the very bottom of the image */}
                       <div className="absolute inset-x-0 bottom-0 z-10 p-5">
                         <span className="mb-0 line-clamp-1 text-4xl font-display font-bold leading-snug tracking-tight text-white [text-shadow:0_1px_8px_rgba(0,0,0,0.4)]">
-                          <Link
-                            href={`/circuits/${relatedCircuit.slug}`}
-                            className="static after:absolute after:inset-0 after:content-['']"
-                          >
-                            {relatedCircuit.title}
-                          </Link>
+                          {/* The whole card is already a link; nesting another <a> here breaks hydration. */}
+                          {relatedCircuit.title}
                         </span>
                           <p className="flex items-center gap-3  text-sm text-white/95">
                           <CalendarDays className="size-4" aria-hidden="true" />

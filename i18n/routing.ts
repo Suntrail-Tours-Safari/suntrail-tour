@@ -55,6 +55,10 @@ export const routing = defineRouting({
       fr: "/destination/namibie/[site]",
       en: "/destination/namibia/[site]",
     },
+    "/destination/ouganda": {
+      fr: "/destination/ouganda",
+      en: "/destination/uganda",
+    },
     "/destination/zambie": {
       fr: "/destination/zambie",
       en: "/destination/zambia",

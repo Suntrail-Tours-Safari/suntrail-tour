@@ -38,7 +38,7 @@ const selectClassName = `${fieldControlClassName} cursor-pointer appearance-none
 const destinationsList = [
   { value: "Namibie", label: "Namibie", flag: "NA" },
   { value: "Botswana", label: "Botswana", flag: "BW" },
-  { value: "Rwanda", label: "Rwanda", flag: "RW" },
+  { value: "Ouganda", label: "Ouganda", flag: "UG" },
   { value: "Zimbabwe", label: "Zimbabwe", flag: "ZW" },
   { value: "Zambie", label: "Zambie", flag: "ZM" },
   { value: "Mozambique", label: "Mozambique", flag: "MZ" },

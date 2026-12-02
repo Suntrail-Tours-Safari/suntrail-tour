@@ -51,7 +51,7 @@ async function page() {
       {/* Hero Section */}
       <section className="relative min-h-[88vh] overflow-hidden bg-[#13231F] px-6 py-28 text-white md:py-44">
         <Image
-          src="/assets/images/breadcrumb/02.webp"
+          src="/assets/images/destination/namibia/Damaraland.jpg"
           alt={t("agencyHeroAlt")}
           fill
           priority
@@ -294,7 +294,7 @@ async function page() {
       </section>
 
       {/* CTA */}
-      <section className="bg-[#2F6E62] py-20 md:py-28" items-center>
+      <section className="bg-[#2F6E62] py-20 md:py-28">
         <div className="container-x  items-center">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-10 items-center">
             <div>

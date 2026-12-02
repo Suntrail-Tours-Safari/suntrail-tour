@@ -112,6 +112,7 @@
     "mozambique": "Mozambique",
     "rwanda": "Rwanda",
     "zambia": "Zambie",
+    "uganda": "Ouganda",
     "zimbabwe": "Zimbabwe",
     "etosha": "Parc d'Etosha",
     "namibDesert": "Désert du Namib",
@@ -146,7 +147,6 @@
     "wildCoastNatureConservation": "Nature et conservation sur la côte sauvage avec guide privé",
     "namibiaBotswanaVictoriaFalls": "Namibie – Botswana – Chutes Victoria"
   },
-
   "Common": {
     "home": "Accueil",
     "contact": "Contact",
@@ -169,7 +169,6 @@
     "breadcrumbHome": "Accueil",
     "breadcrumbContact": "Contact",
     "title": "Votre voyage sur mesure commence ici",
-    "formIntro": "Remplissez le formulaire ci-dessous pour recevoir une proposition de voyage sur mesure adaptée à vos envies et à votre budget. Nos experts vous répondront sous 24 heures avec une proposition personnalisée.",
     "firstNamePlaceholder": "Votre prénom",
     "lastNamePlaceholder": "Votre nom de famille",
     "intro": "Chaque itinéraire commence par une conversation. Racontez-nous vos envies : nos experts basés à Windhoek vous accompagnent.",
@@ -178,6 +177,7 @@
     "yourRequest": "Votre demande",
     "namibia": "Namibie",
     "zambia": "Zambie",
+    "uganda": "Ouganda",
     "formIntro": "Remplissez le formulaire ci-dessous et nous vous répondrons rapidement. Notre équipe vous répond sous 24 heures.",
     "directTitle": "Contactez-nous directement",
     "available": "Disponible 7 jours sur 7",
@@ -220,9 +220,10 @@
     "trustFree": "Devis 100 % gratuit, sans engagement",
     "trustFreeDetail": "Aucun frais de dossier",
     "trustDestinations": "Experts de 6 destinations africaines",
-    "trustDestinationsDetail": "Namibie, Botswana, Rwanda, Zimbabwe, Zambie et Mozambique",
+    "trustDestinationsDetail": "Namibie, Botswana, Zimbabwe, Zambie, Ouganda et Mozambique",
     "trustRating": "Note de 5/5 attribuée par nos clients",
-    "trustRatingDetail": "Itinéraires sur mesure"
+    "trustRatingDetail": "Itinéraires sur mesure",
+    "trustPayment": "Paiements sécurisés et itinéraires sur mesure"
   },
   "Quote": {
     "metaTitle": "Demande de devis | Suntrail Tours & Safaris",
@@ -234,6 +235,9 @@
     "preferences": "3. Préférences et message",
     "firstName": "Prénom",
     "lastName": "Nom de famille",
+    "formIntro": "Remplissez le formulaire ci-dessous pour recevoir une proposition de voyage sur mesure adaptée à vos envies et à votre budget. Nos experts vous répondront sous 24 heures avec une proposition personnalisée.",
+    "firstNamePlaceholder": "Votre prénom",
+    "lastNamePlaceholder": "Votre nom de famille",
     "email": "Adresse e-mail",
     "phone": "Téléphone / WhatsApp",
     "country": "Pays de résidence",
@@ -288,7 +292,7 @@
     "destinationOptions": [
       "Namibie",
       "Botswana",
-      "Rwanda",
+      "Ouganda",
       "Zimbabwe",
       "Zambie",
       "Mozambique"
@@ -450,10 +454,22 @@
       "ctaTwoTitle": "Prêt à découvrir la Namibie autrement ?",
       "ctaTwoText": "Parlez-nous de votre projet et créons ensemble un voyage sur mesure au cœur des déserts namibiens, entre confort et authenticité. Notre équipe de Windhoek vous répond sous 24 heures.",
       "info": [
-        { "label": "Superficie", "value": "825 615 km²" },
-        { "label": "Population", "value": "Environ 3 millions" },
-        { "label": "Animal emblématique", "value": "Oryx gemsbok" },
-        { "label": "Territoire protégé", "value": "Environ 40 %" }
+        {
+          "label": "Superficie",
+          "value": "825 615 km²"
+        },
+        {
+          "label": "Population",
+          "value": "Environ 3 millions"
+        },
+        {
+          "label": "Animal emblématique",
+          "value": "Oryx gemsbok"
+        },
+        {
+          "label": "Territoire protégé",
+          "value": "Environ 40 %"
+        }
       ],
       "introEyebrow": "À la découverte de la Namibie",
       "introTitle": "Un territoire immense, intime et profondément sauvage",
@@ -521,32 +537,55 @@
         {
           "title": "Lever du soleil sur Dune 45",
           "text": "Gravir Dune 45 avant l’aube offre l’un des plus beaux levers de soleil d’Afrique, entre silence du désert et dunes flamboyantes.",
-          "tags": ["Sossusvlei", "Toute l’année", "Lever du soleil"]
+          "tags": [
+            "Sossusvlei",
+            "Toute l’année",
+            "Lever du soleil"
+          ]
         },
         {
           "title": "Safari de nuit à Etosha",
           "text": "Aux points d’eau éclairés d’Etosha, observez lions, rhinocéros noirs, éléphants et zèbres après la tombée de la nuit.",
-          "tags": ["Etosha", "Toute l’année", "La nuit"]
+          "tags": [
+            "Etosha",
+            "Toute l’année",
+            "La nuit"
+          ]
         },
         {
           "title": "Autotour dans le Namib",
           "text": "Explorez la Namibie en 4x4, de lodge en lodge, entre déserts, plaines rouges, montagnes et canyons, à votre rythme.",
-          "tags": ["Tout le pays", "Mai–octobre conseillé"]
+          "tags": [
+            "Tout le pays",
+            "Mai–octobre conseillé"
+          ]
         },
         {
           "title": "Survol du désert du Namib",
           "text": "Un vol panoramique depuis Swakopmund ou Sossusvlei révèle les dunes, épaves et pans salins du désert vus du ciel.",
-          "tags": ["Namib", "Côte des Squelettes", "Toute l’année"]
+          "tags": [
+            "Namib",
+            "Côte des Squelettes",
+            "Toute l’année"
+          ]
         },
         {
           "title": "Une nuit sous les étoiles",
           "text": "Dans le NamibRand, la Voie lactée s’offre au regard et des soirées d’astronomie guidées vous éloignent de toute pollution lumineuse.",
-          "tags": ["NamibRand", "Damaraland", "Toute l’année"]
+          "tags": [
+            "NamibRand",
+            "Damaraland",
+            "Toute l’année"
+          ]
         },
         {
           "title": "Suivi des rhinocéros noirs à pied",
           "text": "Au Damaraland, des pisteurs locaux vous guident avec précaution à la recherche des rhinocéros noirs dans les conservancies communautaires.",
-          "tags": ["Damaraland", "Palmwag", "Toute l’année"]
+          "tags": [
+            "Damaraland",
+            "Palmwag",
+            "Toute l’année"
+          ]
         }
       ],
       "featuredToursTitle": "Nos circuits phares en Namibie",
@@ -621,20 +660,50 @@
         "Trois régions structurent le pays : le désert du Namib, le plateau central autour de Windhoek et le Kalahari à l’est. Au sud, Fish River Canyon et au nord-est, la bande de Caprivi complètent ce territoire contrasté."
       ],
       "geographyStats": [
-        { "label": "Capitale", "value": "Windhoek" },
-        { "label": "Région", "value": "Afrique australe" },
-        { "label": "Superficie", "value": "824 292 km²" },
-        { "label": "Côte", "value": "Océan Atlantique" },
-        { "label": "Fuseau horaire", "value": "GMT+2" },
-        { "label": "Depuis Paris", "value": "Environ 12 h de vol" }
+        {
+          "label": "Capitale",
+          "value": "Windhoek"
+        },
+        {
+          "label": "Région",
+          "value": "Afrique australe"
+        },
+        {
+          "label": "Superficie",
+          "value": "824 292 km²"
+        },
+        {
+          "label": "Côte",
+          "value": "Océan Atlantique"
+        },
+        {
+          "label": "Fuseau horaire",
+          "value": "GMT+2"
+        },
+        {
+          "label": "Depuis Paris",
+          "value": "Environ 12 h de vol"
+        }
       ],
       "mapAlt": "Carte de la Namibie",
       "bordersTitle": "Frontières",
       "borders": [
-        { "name": "Angola", "detail": "Frontière nord" },
-        { "name": "Botswana", "detail": "Frontière est" },
-        { "name": "Afrique du Sud", "detail": "Frontière sud" },
-        { "name": "Océan Atlantique", "detail": "Côte ouest · 1 572 km" }
+        {
+          "name": "Angola",
+          "detail": "Frontière nord"
+        },
+        {
+          "name": "Botswana",
+          "detail": "Frontière est"
+        },
+        {
+          "name": "Afrique du Sud",
+          "detail": "Frontière sud"
+        },
+        {
+          "name": "Océan Atlantique",
+          "detail": "Côte ouest · 1 572 km"
+        }
       ],
       "keyFactTitle": "Le désert du Namib longe toute la côte Atlantique.",
       "keyFactText": "Âgé d’environ 55 millions d’années, le Namib est l’un des plus anciens déserts du monde. Il façonne l’identité du pays et ses itinéraires emblématiques.",
@@ -661,25 +730,41 @@
           "period": "Novembre–janvier",
           "title": "Début de saison verte",
           "text": "Les premières pluies verdissent le nord. La lumière est superbe pour la photographie, la faune met bas et les visiteurs sont moins nombreux. Le désert peut atteindre 35–40 °C, tandis que la côte reste plus tempérée. Belle saison pour les oiseaux migrateurs.",
-          "tags": ["Oiseaux", "Photographie", "Tarifs réduits"]
+          "tags": [
+            "Oiseaux",
+            "Photographie",
+            "Tarifs réduits"
+          ]
         },
         {
           "period": "Février–avril",
           "title": "Saison des pluies",
           "text": "Les pluies sont souvent brèves et concentrées au nord. Les paysages verdissent et les jeunes animaux abondent. Etosha reste accessible, même si les dunes sont parfois plus sombres sous les nuages.",
-          "tags": ["Jeunes animaux", "Paysages verts", "Basse saison"]
+          "tags": [
+            "Jeunes animaux",
+            "Paysages verts",
+            "Basse saison"
+          ]
         },
         {
           "period": "Mai–juillet",
           "title": "Début de saison sèche",
           "text": "Les températures douces sont idéales pour l’autotour et la randonnée. Les dunes de Sossusvlei rougissent sous le ciel bleu et la faune commence à se rassembler aux points d’eau d’Etosha. Période agréable pour Fish River Canyon.",
-          "tags": ["Autotour", "Canyon", "Dunes rouges"]
+          "tags": [
+            "Autotour",
+            "Canyon",
+            "Dunes rouges"
+          ]
         },
         {
           "period": "Août–octobre",
           "title": "Haute saison safari",
           "text": "La végétation clairsemée et les animaux regroupés aux points d’eau rendent cette période idéale pour Etosha. Les dunes de Sossusvlei sont particulièrement belles. Octobre peut être chaud : réservez bien à l’avance.",
-          "tags": ["Safari", "Etosha", "Dunes"]
+          "tags": [
+            "Safari",
+            "Etosha",
+            "Dunes"
+          ]
         }
       ],
       "camps": [
@@ -688,7 +773,10 @@
           "location": "NamibRand · Désert du Namib",
           "category": "Lodge de luxe exclusif",
           "text": "Dans la réserve du NamibRand, ce lodge d’exception offre dix suites ouvertes sur le désert, des safaris dans les dunes, des excursions à Sossusvlei et l’observation des étoiles.",
-          "awards": ["Lodge de luxe", "Ciel étoilé"],
+          "awards": [
+            "Lodge de luxe",
+            "Ciel étoilé"
+          ],
           "features": [
             "Suites panoramiques",
             "Astronomie",
@@ -700,15 +788,25 @@
           "location": "Etosha Est · Onguma Game Reserve",
           "category": "Camp de brousse exclusif",
           "text": "À la porte est d’Etosha, ce camp sur réserve privée propose des safaris intimistes, une piscine face aux plaines et son propre point d’eau.",
-          "awards": ["Etosha Est", "Point d’eau privé"],
-          "features": ["Piscine", "Safari privé", "Observation nocturne"]
+          "awards": [
+            "Etosha Est",
+            "Point d’eau privé"
+          ],
+          "features": [
+            "Piscine",
+            "Safari privé",
+            "Observation nocturne"
+          ]
         },
         {
           "title": "Hoanib Skeleton Coast Camp",
           "location": "Côte des Squelettes · Palmwag",
           "category": "Camp isolé accessible en avion",
           "text": "Accessible en avion charter, ce camp isolé entre désert et Côte des Squelettes permet d’observer rhinocéros noirs, lions et éléphants du désert.",
-          "awards": ["Accès en avion", "Isolement"],
+          "awards": [
+            "Accès en avion",
+            "Isolement"
+          ],
           "features": [
             "Avion charter",
             "Faune du désert",
@@ -720,23 +818,40 @@
           "location": "Otjozondjupa · Fondation AfriCat",
           "category": "Camp dédié à la conservation",
           "text": "En lien avec la fondation AfriCat, ce camp propose des sorties privées pour observer guépards et léopards et met la conservation au premier plan.",
-          "awards": ["Conservation", "Grands félins"],
-          "features": ["AfriCat", "Guépards", "Léopards"]
+          "awards": [
+            "Conservation",
+            "Grands félins"
+          ],
+          "features": [
+            "AfriCat",
+            "Guépards",
+            "Léopards"
+          ]
         },
         {
           "title": "Desert Homestead & Horse Trails",
           "location": "Namib · Vallée de la Tsauchab",
           "category": "Lodge de charme",
           "text": "Face au désert du Namib, ce lodge accueillant est un bon point de départ pour les marcheurs et cavaliers, avec des balades à cheval au lever du soleil près de Sossusvlei.",
-          "awards": ["Équitation", "Lodge de charme"],
-          "features": ["Balades à cheval", "Randonnée", "Sossusvlei"]
+          "awards": [
+            "Équitation",
+            "Lodge de charme"
+          ],
+          "features": [
+            "Balades à cheval",
+            "Randonnée",
+            "Sossusvlei"
+          ]
         },
         {
           "title": "Damaraland Camp",
           "location": "Damaraland · Conservancy de Torra",
           "category": "Camp éco-communautaire",
           "text": "Pionnier du tourisme responsable, Damaraland Camp permet de découvrir rhinocéros noirs et éléphants du désert dans les paysages ocres de la conservancy de Torra.",
-          "awards": ["Communauté locale", "Conservancy de Torra"],
+          "awards": [
+            "Communauté locale",
+            "Conservancy de Torra"
+          ],
           "features": [
             "Rhinocéros noirs",
             "Éléphants du désert",
@@ -758,9 +873,24 @@
         "Nov",
         "Déc"
       ],
-      "rainValues": ["Brèves au nord", "Localisées", "Rares", "Aucune"],
-      "humidityValues": ["Modérée", "Élevée", "Faible", "Très faible"],
-      "crowdValues": ["Faible", "Très faible", "Modérée", "Élevée"],
+      "rainValues": [
+        "Brèves au nord",
+        "Localisées",
+        "Rares",
+        "Aucune"
+      ],
+      "humidityValues": [
+        "Modérée",
+        "Élevée",
+        "Faible",
+        "Très faible"
+      ],
+      "crowdValues": [
+        "Faible",
+        "Très faible",
+        "Modérée",
+        "Élevée"
+      ],
       "ratingLabels": [
         "Bonne",
         "Pour une expérience particulière",
@@ -782,13 +912,6 @@
       ],
       "showRemainingLodges": "Voir les {count} autres lodges",
       "allLodges": "Tous les camps et lodges",
-      "from": "À partir de",
-      "perPerson": "par personne",
-      "viewTour": "Voir le circuit",
-      "showMore": "Voir plus",
-      "days": "jours",
-      "country": "Namibie",
-      "faqImageAlt": "Éléphants en safari en Namibie",
       "mustSee": "À ne pas manquer",
       "topSafari": "Safari vedette",
       "currentTemperature": "Température actuelle",
@@ -816,10 +939,22 @@
       "heroTitle": "Le Botswana",
       "heroText": "Des plaines du Kalahari aux marais luxuriants de l’Okavango et aux rivières sauvages de Chobe, le Botswana révèle une Afrique préservée, exclusive et profondément immersive.",
       "info": [
-        { "label": "Superficie", "value": "581 730 km²" },
-        { "label": "Population", "value": "Environ 2,7 millions" },
-        { "label": "Animal emblématique", "value": "Éléphant d’Afrique" },
-        { "label": "Territoire protégé", "value": "Environ 38 %" }
+        {
+          "label": "Superficie",
+          "value": "581 730 km²"
+        },
+        {
+          "label": "Population",
+          "value": "Environ 2,7 millions"
+        },
+        {
+          "label": "Animal emblématique",
+          "value": "Éléphant d’Afrique"
+        },
+        {
+          "label": "Territoire protégé",
+          "value": "Environ 38 %"
+        }
       ],
       "introEyebrow": "À la découverte du Botswana",
       "introTitle": "Un sanctuaire africain d’exception",
@@ -888,32 +1023,55 @@
         {
           "title": "Safari en mokoro dans l’Okavango",
           "text": "Glissez en mokoro sur les eaux du delta, guidé par un poler local, au plus près des hippopotames, crocodiles et oiseaux rares.",
-          "tags": ["Okavango", "Toute l’année", "Tous niveaux"]
+          "tags": [
+            "Okavango",
+            "Toute l’année",
+            "Tous niveaux"
+          ]
         },
         {
           "title": "Safari en bateau sur la rivière Chobe",
           "text": "Sur la rivière Chobe, observez éléphants, hippopotames et crocodiles dans la lumière du soir, avec des traversées inoubliables.",
-          "tags": ["Chobe", "Saison sèche recommandée"]
+          "tags": [
+            "Chobe",
+            "Saison sèche recommandée"
+          ]
         },
         {
           "title": "Safari à pied avec un guide expert",
           "text": "À pied, un guide expert révèle les traces, plantes médicinales et détails du bush invisibles depuis un véhicule.",
-          "tags": ["Moremi", "Okavango", "Kalahari"]
+          "tags": [
+            "Moremi",
+            "Okavango",
+            "Kalahari"
+          ]
         },
         {
           "title": "Nuits en camps exclusifs",
           "text": "Dormez dans des lodges raffinés ou camps intimistes, où luxe discret, nature et exclusivité se rencontrent.",
-          "tags": ["Okavango", "Chobe", "Kalahari"]
+          "tags": [
+            "Okavango",
+            "Chobe",
+            "Kalahari"
+          ]
         },
         {
           "title": "Observation des étoiles",
           "text": "Sans pollution lumineuse, Makgadikgadi et le Kalahari offrent des nuits étoilées parmi les plus spectaculaires d’Afrique.",
-          "tags": ["Makgadikgadi", "Kalahari", "Toute l’année"]
+          "tags": [
+            "Makgadikgadi",
+            "Kalahari",
+            "Toute l’année"
+          ]
         },
         {
           "title": "Safari en avion-charter",
           "text": "Les vols charter relient les camps reculés et offrent des vues spectaculaires sur l’Okavango, les marais et les troupeaux d’éléphants.",
-          "tags": ["Okavango", "Chobe", "Savuti"]
+          "tags": [
+            "Okavango",
+            "Chobe",
+            "Savuti"
+          ]
         }
       ],
       "featuredToursTitle": "Nos circuits phares au Botswana",
@@ -994,12 +1152,30 @@
         "Sans accès à la mer, le Botswana se distingue par la diversité de ses paysages : le delta de l’Okavango, les plaines du Kalahari, les pans de Makgadikgadi et les rivières de Chobe et du Limpopo."
       ],
       "geographyStats": [
-        { "label": "Capitale", "value": "Gaborone" },
-        { "label": "Superficie", "value": "581 730 km²" },
-        { "label": "Fuseau horaire", "value": "GMT+2" },
-        { "label": "Vol depuis Paris", "value": "~14 h" },
-        { "label": "Statut", "value": "Pays enclavé" },
-        { "label": "Région", "value": "Afrique australe" }
+        {
+          "label": "Capitale",
+          "value": "Gaborone"
+        },
+        {
+          "label": "Superficie",
+          "value": "581 730 km²"
+        },
+        {
+          "label": "Fuseau horaire",
+          "value": "GMT+2"
+        },
+        {
+          "label": "Vol depuis Paris",
+          "value": "~14 h"
+        },
+        {
+          "label": "Statut",
+          "value": "Pays enclavé"
+        },
+        {
+          "label": "Région",
+          "value": "Afrique australe"
+        }
       ],
       "mapAlt": "Carte du Botswana",
       "position": "Position",
@@ -1133,36 +1309,71 @@
           "category": "Lodge de luxe exclusif",
           "location": "Delta de l’Okavango · Moremi",
           "text": "Un refuge insulaire intimiste dans le delta de l’Okavango, avec une observation exceptionnelle de la faune et des suites élégantes au cœur d’une nature préservée.",
-          "features": ["Île privée", "Safaris guidés", "Activités nautiques"],
-          "awards": ["Cadre exclusif", "Delta de l’Okavango"]
+          "features": [
+            "Île privée",
+            "Safaris guidés",
+            "Activités nautiques"
+          ],
+          "awards": [
+            "Cadre exclusif",
+            "Delta de l’Okavango"
+          ]
         },
         {
           "category": "Camp safari de luxe",
           "location": "Okavango · Concession privée",
           "text": "Un camp raffiné proposant safaris en véhicule, marches guidées et exploration sur l’eau dans une concession isolée.",
-          "features": ["Safari 4x4", "Safaris à pied", "Mokoro"],
-          "awards": ["Concession privée", "Observation de la faune"]
+          "features": [
+            "Safari 4x4",
+            "Safaris à pied",
+            "Mokoro"
+          ],
+          "awards": [
+            "Concession privée",
+            "Observation de la faune"
+          ]
         },
         {
           "category": "Lodge safari",
           "location": "Chobe · Linyanti",
           "text": "Un point de départ accueillant pour découvrir les rivières et la faune abondante des régions de Chobe et Linyanti.",
-          "features": ["Safari fluvial", "Sorties en bateau", "Éléphants"],
-          "awards": ["Région de Chobe", "Au bord de la rivière"]
+          "features": [
+            "Safari fluvial",
+            "Sorties en bateau",
+            "Éléphants"
+          ],
+          "awards": [
+            "Région de Chobe",
+            "Au bord de la rivière"
+          ]
         },
         {
           "category": "Camp intimiste en pleine nature",
           "location": "Makgadikgadi · Kalahari",
           "text": "Découvrez les vastes pans salés et les paysages désertiques du Botswana depuis un camp confortable et plein de caractère.",
-          "features": ["Pans salés", "Observation des étoiles", "Suricates"],
-          "awards": ["Expérience désert", "Cadre isolé"]
+          "features": [
+            "Pans salés",
+            "Observation des étoiles",
+            "Suricates"
+          ],
+          "awards": [
+            "Expérience désert",
+            "Cadre isolé"
+          ]
         },
         {
           "category": "Camp safari de luxe",
           "location": "Okavango · Moremi",
           "text": "Un camp isolé proposant un accompagnement attentif et de belles vues sur les cours d’eau de l’Okavango.",
-          "features": ["Cours d’eau", "Guides experts", "Safari privé"],
-          "awards": ["Okavango", "Camp intimiste"]
+          "features": [
+            "Cours d’eau",
+            "Guides experts",
+            "Safari privé"
+          ],
+          "awards": [
+            "Okavango",
+            "Camp intimiste"
+          ]
         }
       ],
       "lodgeTabs": [
@@ -1180,10 +1391,22 @@
       "heroTitle": "Le Zimbabwe",
       "heroText": "Des éléphants de Hwange aux forêts riveraines de Mana Pools, des collines granitiques sacrées de Matobo au tonnerre des chutes Victoria, le Zimbabwe incarne le grand safari africain dans toute son intensité.",
       "info": [
-        { "label": "Superficie", "value": "390 757 km²" },
-        { "label": "Population", "value": "Environ 16 millions" },
-        { "label": "Animal emblématique", "value": "Antilope sable" },
-        { "label": "Territoire protégé", "value": "Environ 13 %" }
+        {
+          "label": "Superficie",
+          "value": "390 757 km²"
+        },
+        {
+          "label": "Population",
+          "value": "Environ 16 millions"
+        },
+        {
+          "label": "Animal emblématique",
+          "value": "Antilope sable"
+        },
+        {
+          "label": "Territoire protégé",
+          "value": "Environ 13 %"
+        }
       ],
       "introEyebrow": "Le Zimbabwe renaissant",
       "introTitle": "Un safari parmi les plus riches du continent",
@@ -1252,22 +1475,34 @@
         {
           "title": "Safari à pied à Mana Pools",
           "text": "L’un des rares endroits où l’on peut marcher parmi les éléphants pour une expérience intense sur les rives du Zambèze.",
-          "tags": ["Mana Pools", "Saison sèche"]
+          "tags": [
+            "Mana Pools",
+            "Saison sèche"
+          ]
         },
         {
           "title": "Suivi des rhinocéros à Matobo",
           "text": "Suivez les rhinocéros blancs à pied dans les kopjes granitiques, accompagné d’un guide spécialisé. Une rencontre rapprochée est parfois possible.",
-          "tags": ["Collines de Matobo", "Toute l’année"]
+          "tags": [
+            "Collines de Matobo",
+            "Toute l’année"
+          ]
         },
         {
           "title": "Affûts aux points d’eau de Hwange",
           "text": "Les affûts souterrains permettent d’observer des troupeaux d’éléphants à quelques mètres, notamment au crépuscule et la nuit.",
-          "tags": ["Hwange", "Juillet à octobre"]
+          "tags": [
+            "Hwange",
+            "Juillet à octobre"
+          ]
         },
         {
           "title": "Aventures aux chutes Victoria",
           "text": "Saut à l’élastique depuis le pont historique, rafting de classe V dans les gorges du Zambèze ou baignade au Devil’s Pool.",
-          "tags": ["Chutes Victoria", "Toute l’année"]
+          "tags": [
+            "Chutes Victoria",
+            "Toute l’année"
+          ]
         }
       ],
       "toursTitle": "Nos circuits phares au Zimbabwe",
@@ -1344,20 +1579,50 @@
         "Le Zambèze forme une grande partie de la frontière nord et alimente le lac Kariba. Les chutes Victoria se trouvent sur le fleuve, tandis que les Eastern Highlands culminent à près de 2 600 mètres à l’est."
       ],
       "geographyStats": [
-        { "label": "Capitale", "value": "Harare" },
-        { "label": "Superficie", "value": "390 757 km²" },
-        { "label": "Fuseau horaire", "value": "CAT (GMT+2)" },
-        { "label": "Vol depuis Paris", "value": "14 à 16 h" },
-        { "label": "Statut", "value": "Pays enclavé" },
-        { "label": "Frontières", "value": "4 pays voisins" }
+        {
+          "label": "Capitale",
+          "value": "Harare"
+        },
+        {
+          "label": "Superficie",
+          "value": "390 757 km²"
+        },
+        {
+          "label": "Fuseau horaire",
+          "value": "CAT (GMT+2)"
+        },
+        {
+          "label": "Vol depuis Paris",
+          "value": "14 à 16 h"
+        },
+        {
+          "label": "Statut",
+          "value": "Pays enclavé"
+        },
+        {
+          "label": "Frontières",
+          "value": "4 pays voisins"
+        }
       ],
       "mapAlt": "Carte du Zimbabwe",
       "bordersTitle": "Frontières",
       "borders": [
-        { "name": "Zambie", "detail": "Nord" },
-        { "name": "Mozambique", "detail": "Est" },
-        { "name": "Afrique du Sud", "detail": "Sud" },
-        { "name": "Botswana", "detail": "Ouest" }
+        {
+          "name": "Zambie",
+          "detail": "Nord"
+        },
+        {
+          "name": "Mozambique",
+          "detail": "Est"
+        },
+        {
+          "name": "Afrique du Sud",
+          "detail": "Sud"
+        },
+        {
+          "name": "Botswana",
+          "detail": "Ouest"
+        }
       ],
       "safetyLabel": "Sécurité",
       "safetyTitle": "Voyage sûr et serein",
@@ -1382,13 +1647,19 @@
           "period": "Novembre — janvier",
           "title": "Début des pluies",
           "text": "Les premières pluies verdissent le paysage et offrent une lumière superbe pour la photographie. Les oiseaux migrateurs arrivent et la faune se disperse davantage.",
-          "tags": ["Photographie", "Observation des oiseaux"]
+          "tags": [
+            "Photographie",
+            "Observation des oiseaux"
+          ]
         },
         {
           "period": "Février — avril",
           "title": "Cœur de la saison des pluies",
           "text": "C’est une période touristique plus calme et certains camps de Mana Pools ferment temporairement. Les chutes Victoria atteignent leur débit maximal, mais les embruns peuvent réduire la visibilité.",
-          "tags": ["Chutes Victoria à leur maximum", "Tarifs de basse saison"]
+          "tags": [
+            "Chutes Victoria à leur maximum",
+            "Tarifs de basse saison"
+          ]
         },
         {
           "period": "Mai — juillet",
@@ -1418,7 +1689,10 @@
           "crowd": "Basse",
           "ratingLabel": "Basse saison",
           "weatherLabel": "Verte et luxuriante",
-          "highlights": ["Photographie", "Observation des oiseaux"]
+          "highlights": [
+            "Photographie",
+            "Observation des oiseaux"
+          ]
         },
         {
           "rain": "Fréquentes",
@@ -1426,7 +1700,10 @@
           "crowd": "Très basse",
           "ratingLabel": "Tarifs les plus bas",
           "weatherLabel": "Cœur des pluies",
-          "highlights": ["Chutes Victoria à leur maximum", "Tarifs réduits"]
+          "highlights": [
+            "Chutes Victoria à leur maximum",
+            "Tarifs réduits"
+          ]
         },
         {
           "rain": "Quasi nulles",
@@ -1457,7 +1734,10 @@
           "category": "Camp sous les étoiles",
           "location": "Parc national de Hwange",
           "text": "Somalisa est réputé pour ses safaris nocturnes et ses nuits à la belle étoile. Son point d’eau attire régulièrement les éléphants jusque devant le camp.",
-          "awards": ["Safaris de nuit", "Camp sous les étoiles"],
+          "awards": [
+            "Safaris de nuit",
+            "Camp sous les étoiles"
+          ],
           "features": [
             "Safaris de nuit",
             "Piscine",
@@ -1468,14 +1748,24 @@
           "category": "Maison d’hôtes",
           "location": "Chutes Victoria",
           "text": "À quelques minutes des chutes Victoria, cette maison d’hôtes paisible offre un excellent rapport qualité-prix, idéale avant ou après un safari.",
-          "awards": ["Excellent rapport qualité-prix", "Chutes Victoria"],
-          "features": ["Piscine", "Petit-déjeuner", "Proche des chutes"]
+          "awards": [
+            "Excellent rapport qualité-prix",
+            "Chutes Victoria"
+          ],
+          "features": [
+            "Piscine",
+            "Petit-déjeuner",
+            "Proche des chutes"
+          ]
         },
         {
           "category": "Lodge safari",
           "location": "Lac Kariba · Parc national de Matusadona",
           "text": "Sur les rives du lac Kariba, Rhino Safari Lodge associe safaris terrestres et croisières sur le lac, avec de superbes couchers de soleil.",
-          "awards": ["Lac Kariba", "Safari et croisière"],
+          "awards": [
+            "Lac Kariba",
+            "Safari et croisière"
+          ],
           "features": [
             "Safari en bateau",
             "Piscine",
@@ -1486,14 +1776,24 @@
           "category": "Camp safari de luxe",
           "location": "Parc national de Mana Pools",
           "text": "Au cœur de Mana Pools, Kanga Camp est réputé pour ses safaris à pied et son point d’eau naturel qui attire éléphants, buffles et antilopes.",
-          "awards": ["Safari à pied", "Mana Pools"],
-          "features": ["Safari à pied", "Point d’eau", "Camp de luxe"]
+          "awards": [
+            "Safari à pied",
+            "Mana Pools"
+          ],
+          "features": [
+            "Safari à pied",
+            "Point d’eau",
+            "Camp de luxe"
+          ]
         },
         {
           "category": "Camp de luxe",
           "location": "Parc national de Mana Pools",
           "text": "Sur les rives du Zambèze, Nyamatusi propose une expérience haut de gamme mêlant safaris à pied, en véhicule et en canoë.",
-          "awards": ["Lodge de luxe", "Rives du Zambèze"],
+          "awards": [
+            "Lodge de luxe",
+            "Rives du Zambèze"
+          ],
           "features": [
             "Suites avec bassin privé",
             "Safari en canoë",
@@ -1504,8 +1804,15 @@
           "category": "Camp safari",
           "location": "Lac Kariba · Parc national de Matusadona",
           "text": "Installé sur les rives du lac Kariba, Changa associe safaris en bateau, sorties en 4x4 et pêche dans un cadre intimiste.",
-          "awards": ["Lac Kariba", "Safari fluvial"],
-          "features": ["Safari en bateau", "Pêche", "Observation des oiseaux"]
+          "awards": [
+            "Lac Kariba",
+            "Safari fluvial"
+          ],
+          "features": [
+            "Safari en bateau",
+            "Pêche",
+            "Observation des oiseaux"
+          ]
         }
       ],
       "lodgeTabs": [
@@ -1525,10 +1832,22 @@
       "heroTitle": "La Zambie",
       "heroText": "Du Bas-Zambèze à la vallée de la Luangwa, des vastes plaines du Kafue au grondement des chutes Victoria, la Zambie est le berceau du safari à pied et des grands espaces loin des foules.",
       "info": [
-        { "label": "Superficie", "value": "752 618 km²" },
-        { "label": "Population", "value": "Environ 21 millions" },
-        { "label": "Oiseau emblématique", "value": "Aigle pêcheur africain" },
-        { "label": "Territoire protégé", "value": "Environ 30 %" }
+        {
+          "label": "Superficie",
+          "value": "752 618 km²"
+        },
+        {
+          "label": "Population",
+          "value": "Environ 21 millions"
+        },
+        {
+          "label": "Oiseau emblématique",
+          "value": "Aigle pêcheur africain"
+        },
+        {
+          "label": "Territoire protégé",
+          "value": "Environ 30 %"
+        }
       ],
       "introEyebrow": "Le berceau du safari à pied",
       "introTitle": "En Zambie, le safari se vit au pas",
@@ -1597,22 +1916,34 @@
         {
           "title": "Safari à pied à South Luangwa",
           "text": "Suivez un guide armé et un éclaireur à travers la brousse, à la recherche de traces et de détails qu’un véhicule ne révèle pas.",
-          "tags": ["South Luangwa", "Mai à octobre"]
+          "tags": [
+            "South Luangwa",
+            "Mai à octobre"
+          ]
         },
         {
           "title": "Safari en canoë sur le Bas-Zambèze",
           "text": "Glissez silencieusement entre les hippopotames et les éléphants venus boire, au plus près de la vie sauvage du fleuve.",
-          "tags": ["Bas-Zambèze", "Saison sèche"]
+          "tags": [
+            "Bas-Zambèze",
+            "Saison sèche"
+          ]
         },
         {
           "title": "4x4 et bateau dans les plaines de Busanga",
           "text": "Au nord du Kafue, les plaines saisonnières attirent lions, lycaons et antilopes rares dans un décor remarquable.",
-          "tags": ["Kafue", "Juillet à octobre"]
+          "tags": [
+            "Kafue",
+            "Juillet à octobre"
+          ]
         },
         {
           "title": "Aventures aux chutes Victoria",
           "text": "Rafting, gorges, vols en hélicoptère ou promenade au bord du précipice : le côté zambien offre une expérience intime des chutes.",
-          "tags": ["Livingstone", "Toute l’année"]
+          "tags": [
+            "Livingstone",
+            "Toute l’année"
+          ]
         }
       ],
       "toursTitle": "Nos circuits phares en Zambie",
@@ -1689,24 +2020,66 @@
         "Le plateau zambien, situé entre 1 000 et 1 600 mètres d’altitude, est traversé par le Zambèze et son principal affluent, la Luangwa. Cette géographie de plateaux et de vallées abrite des parcs nationaux qui couvrent environ 30 % du territoire."
       ],
       "geographyStats": [
-        { "label": "Capitale", "value": "Lusaka" },
-        { "label": "Superficie", "value": "752 618 km²" },
-        { "label": "Fuseau horaire", "value": "CAT (GMT+2)" },
-        { "label": "Vol depuis Paris", "value": "12 à 14 h" },
-        { "label": "Statut", "value": "Pays enclavé" },
-        { "label": "Frontières", "value": "8 pays voisins" }
+        {
+          "label": "Capitale",
+          "value": "Lusaka"
+        },
+        {
+          "label": "Superficie",
+          "value": "752 618 km²"
+        },
+        {
+          "label": "Fuseau horaire",
+          "value": "CAT (GMT+2)"
+        },
+        {
+          "label": "Vol depuis Paris",
+          "value": "12 à 14 h"
+        },
+        {
+          "label": "Statut",
+          "value": "Pays enclavé"
+        },
+        {
+          "label": "Frontières",
+          "value": "8 pays voisins"
+        }
       ],
       "mapAlt": "Carte de la Zambie",
       "bordersTitle": "Frontières",
       "borders": [
-        { "name": "Rép. dém. du Congo", "detail": "Nord" },
-        { "name": "Tanzanie", "detail": "Nord-est" },
-        { "name": "Malawi", "detail": "Est" },
-        { "name": "Mozambique", "detail": "Sud-est" },
-        { "name": "Zimbabwe", "detail": "Sud" },
-        { "name": "Botswana", "detail": "Sud" },
-        { "name": "Namibie", "detail": "Sud-ouest" },
-        { "name": "Angola", "detail": "Ouest" }
+        {
+          "name": "Rép. dém. du Congo",
+          "detail": "Nord"
+        },
+        {
+          "name": "Tanzanie",
+          "detail": "Nord-est"
+        },
+        {
+          "name": "Malawi",
+          "detail": "Est"
+        },
+        {
+          "name": "Mozambique",
+          "detail": "Sud-est"
+        },
+        {
+          "name": "Zimbabwe",
+          "detail": "Sud"
+        },
+        {
+          "name": "Botswana",
+          "detail": "Sud"
+        },
+        {
+          "name": "Namibie",
+          "detail": "Sud-ouest"
+        },
+        {
+          "name": "Angola",
+          "detail": "Ouest"
+        }
       ],
       "safetyLabel": "Sécurité",
       "safetyTitle": "Briefing avant chaque activité",
@@ -1731,19 +2104,28 @@
           "period": "Novembre — janvier",
           "title": "Premières pluies",
           "text": "Les premières pluies verdissent les paysages et créent de beaux ciels pour la photographie. Les oiseaux migrateurs arrivent tandis que la faune se disperse.",
-          "tags": ["Photographie", "Observation des oiseaux"]
+          "tags": [
+            "Photographie",
+            "Observation des oiseaux"
+          ]
         },
         {
           "period": "Février — avril",
           "title": "Saison des pluies",
           "text": "C’est la période la plus calme et certains camps de brousse ferment. Les chutes Victoria sont puissantes, mais les embruns peuvent gêner la visibilité.",
-          "tags": ["Chutes Victoria en crue", "Période calme"]
+          "tags": [
+            "Chutes Victoria en crue",
+            "Période calme"
+          ]
         },
         {
           "period": "Mai — juillet",
           "title": "Saison sèche et fraîche",
           "text": "Les camps rouvrent et les journées sont agréables, avec des nuits fraîches. La végétation s’éclaircit et la faune se rapproche des points d’eau.",
-          "tags": ["Réouverture des camps", "Début des safaris à pied"]
+          "tags": [
+            "Réouverture des camps",
+            "Début des safaris à pied"
+          ]
         },
         {
           "period": "Août — octobre",
@@ -1765,7 +2147,10 @@
           "crowd": "Basse",
           "ratingLabel": "Avant-saison",
           "weatherLabel": "Chaleur lourde",
-          "highlights": ["Ciels d’orage", "Saison verte"]
+          "highlights": [
+            "Ciels d’orage",
+            "Saison verte"
+          ]
         },
         {
           "rain": "Fréquentes",
@@ -1773,7 +2158,10 @@
           "crowd": "Très basse",
           "ratingLabel": "Saison calme",
           "weatherLabel": "Cœur des pluies",
-          "highlights": ["Certains camps fermés", "Tarifs les plus bas"]
+          "highlights": [
+            "Certains camps fermés",
+            "Tarifs les plus bas"
+          ]
         },
         {
           "rain": "Quasi nulles",
@@ -1781,7 +2169,10 @@
           "crowd": "En hausse",
           "ratingLabel": "Excellente",
           "weatherLabel": "Fraîche et sèche",
-          "highlights": ["Réouverture des camps", "Début des safaris à pied"]
+          "highlights": [
+            "Réouverture des camps",
+            "Début des safaris à pied"
+          ]
         },
         {
           "rain": "Nulles",
@@ -1802,36 +2193,66 @@
           "category": "Camp emblématique",
           "location": "South Luangwa · Bushcamp Company",
           "text": "Réputé pour le passage des éléphants dans le lodge pendant la saison des mangues, Mfuwe est une base confortable pour explorer South Luangwa.",
-          "awards": ["Camp emblématique", "Bushcamp Company"],
-          "features": ["Passage des éléphants", "Idéal pour un premier safari"]
+          "awards": [
+            "Camp emblématique",
+            "Bushcamp Company"
+          ],
+          "features": [
+            "Passage des éléphants",
+            "Idéal pour un premier safari"
+          ]
         },
         {
           "category": "Lodge éco-luxe",
           "location": "South Luangwa · rivière Luangwa",
           "text": "Six villas contemporaines au bord de la Luangwa, pour conjuguer confort et immersion dans la brousse.",
-          "awards": ["Lodge éco-luxe", "Rivière Luangwa"],
-          "features": ["Architecture contemporaine", "Accès rapide au parc"]
+          "awards": [
+            "Lodge éco-luxe",
+            "Rivière Luangwa"
+          ],
+          "features": [
+            "Architecture contemporaine",
+            "Accès rapide au parc"
+          ]
         },
         {
           "category": "Camp pionnier",
           "location": "Bas-Zambèze · face à Mana Pools",
           "text": "Parmi les premiers camps privés du Bas-Zambèze, Chiawa est une référence pour les safaris en canoë et en bateau et la qualité de son guidage.",
-          "awards": ["Camp pionnier", "Bas-Zambèze"],
-          "features": ["Plusieurs fois récompensé", "Safari en canoë"]
+          "awards": [
+            "Camp pionnier",
+            "Bas-Zambèze"
+          ],
+          "features": [
+            "Plusieurs fois récompensé",
+            "Safari en canoë"
+          ]
         },
         {
           "category": "Camp saisonnier",
           "location": "Kafue · plaines de Busanga",
           "text": "En lisière des plaines inondées de Busanga, Shumba ouvre pendant la saison sèche et offre de belles observations de prédateurs.",
-          "awards": ["Camp saisonnier", "Kafue"],
-          "features": ["Plaines de Busanga", "Ouverture saisonnière"]
+          "awards": [
+            "Camp saisonnier",
+            "Kafue"
+          ],
+          "features": [
+            "Plaines de Busanga",
+            "Ouverture saisonnière"
+          ]
         },
         {
           "category": "Lodge de charme",
           "location": "Livingstone · fleuve Zambèze",
           "text": "Un lodge de charme au bord du fleuve près de Livingstone, idéal pour associer les chutes Victoria aux activités fluviales.",
-          "awards": ["Lodge de charme", "Fleuve Zambèze"],
-          "features": ["Cadre au bord du fleuve", "Accès aux chutes Victoria"]
+          "awards": [
+            "Lodge de charme",
+            "Fleuve Zambèze"
+          ],
+          "features": [
+            "Cadre au bord du fleuve",
+            "Accès aux chutes Victoria"
+          ]
         }
       ],
       "lodgeTabs": [
@@ -1850,10 +2271,22 @@
       "heroTitle": "Le Mozambique",
       "heroText": "De la renaissance de Gorongosa aux plages de sable blanc de Bazaruto, des forêts miombo du Niassa aux récifs coralliens des Quirimbas, le Mozambique est l’Afrique qui rencontre l’océan.",
       "info": [
-        { "label": "Superficie", "value": "801 590 km²" },
-        { "label": "Population", "value": "Environ 33 millions" },
-        { "label": "Espèce marine emblématique", "value": "Dugong" },
-        { "label": "Territoire protégé", "value": "Environ 26 %" }
+        {
+          "label": "Superficie",
+          "value": "801 590 km²"
+        },
+        {
+          "label": "Population",
+          "value": "Environ 33 millions"
+        },
+        {
+          "label": "Espèce marine emblématique",
+          "value": "Dugong"
+        },
+        {
+          "label": "Territoire protégé",
+          "value": "Environ 26 %"
+        }
       ],
       "introEyebrow": "Safari & océan réunis",
       "introTitle": "L’Afrique australe face à l’océan Indien",
@@ -1922,22 +2355,34 @@
         {
           "title": "Snorkeling avec les dugongs",
           "text": "Les eaux peu profondes du lagon de Bazaruto abritent l’une des dernières populations de dugongs d’Afrique orientale, pour une rencontre rare et inoubliable.",
-          "tags": ["Bazaruto", "Toute l’année"]
+          "tags": [
+            "Bazaruto",
+            "Toute l’année"
+          ]
         },
         {
           "title": "Safari à Gorongosa, la renaissance",
           "text": "Rencontrez les équipes de conservation sur le terrain et découvrez le suivi de la faune et l’histoire remarquable de la restauration de Gorongosa.",
-          "tags": ["Gorongosa", "Saison sèche"]
+          "tags": [
+            "Gorongosa",
+            "Saison sèche"
+          ]
         },
         {
           "title": "Une nuit sur l’île d’Ibo",
           "text": "Dormez dans une villa coloniale restaurée face à l’océan. Fortifications historiques, culture swahilie et couchers de soleil sur les dhows donnent à Ibo son atmosphère unique.",
-          "tags": ["Quirimbas", "Toute l’année"]
+          "tags": [
+            "Quirimbas",
+            "Toute l’année"
+          ]
         },
         {
           "title": "Camp mobile dans le Niassa",
           "text": "Passez plusieurs nuits sous tente dans l’une des réserves les plus isolées d’Afrique, loin des itinéraires touristiques fréquentés.",
-          "tags": ["Niassa", "Mai à novembre"]
+          "tags": [
+            "Niassa",
+            "Mai à novembre"
+          ]
         }
       ],
       "toursTitle": "Nos circuits phares au Mozambique",
@@ -2014,22 +2459,58 @@
         "À l’intérieur des terres, plateaux, savanes et vallées fluviales accueillent plusieurs grandes zones protégées, dont le parc national de Gorongosa et la réserve du Niassa. Le Zambèze traverse le pays d’ouest en est avant de rejoindre l’océan Indien."
       ],
       "geographyStats": [
-        { "label": "Capitale", "value": "Maputo" },
-        { "label": "Superficie", "value": "801 590 km²" },
-        { "label": "Fuseau horaire", "value": "CAT (GMT+2)" },
-        { "label": "Vol depuis Paris", "value": "13 à 15 h" },
-        { "label": "Situation", "value": "Pays côtier" },
-        { "label": "Frontières", "value": "6 pays voisins" }
+        {
+          "label": "Capitale",
+          "value": "Maputo"
+        },
+        {
+          "label": "Superficie",
+          "value": "801 590 km²"
+        },
+        {
+          "label": "Fuseau horaire",
+          "value": "CAT (GMT+2)"
+        },
+        {
+          "label": "Vol depuis Paris",
+          "value": "13 à 15 h"
+        },
+        {
+          "label": "Situation",
+          "value": "Pays côtier"
+        },
+        {
+          "label": "Frontières",
+          "value": "6 pays voisins"
+        }
       ],
       "mapAlt": "Carte du Mozambique",
       "bordersTitle": "Frontières",
       "borders": [
-        { "name": "Tanzanie", "detail": "Nord" },
-        { "name": "Malawi", "detail": "Nord-ouest" },
-        { "name": "Zambie", "detail": "Ouest" },
-        { "name": "Zimbabwe", "detail": "Ouest" },
-        { "name": "Afrique du Sud", "detail": "Sud" },
-        { "name": "Eswatini", "detail": "Sud-ouest" }
+        {
+          "name": "Tanzanie",
+          "detail": "Nord"
+        },
+        {
+          "name": "Malawi",
+          "detail": "Nord-ouest"
+        },
+        {
+          "name": "Zambie",
+          "detail": "Ouest"
+        },
+        {
+          "name": "Zimbabwe",
+          "detail": "Ouest"
+        },
+        {
+          "name": "Afrique du Sud",
+          "detail": "Sud"
+        },
+        {
+          "name": "Eswatini",
+          "detail": "Sud-ouest"
+        }
       ],
       "safetyLabel": "Sécurité",
       "safetyTitle": "Safaris et plages, avec une logistique maîtrisée",
@@ -2058,25 +2539,38 @@
           "period": "Novembre — janvier",
           "title": "Début de la saison des pluies",
           "text": "Les premières pluies apportent une végétation luxuriante et des paysages éclatants. Les températures sont élevées et l’océan Indien est agréable pour la baignade.",
-          "tags": ["Paysages verdoyants", "Plages tropicales"]
+          "tags": [
+            "Paysages verdoyants",
+            "Plages tropicales"
+          ]
         },
         {
           "period": "Février — avril",
           "title": "Saison des pluies",
           "text": "C’est la période la plus calme. Certaines routes peuvent être plus difficiles d’accès, tandis que des séjours côtiers peuvent bénéficier de tarifs de basse saison.",
-          "tags": ["Séjours à prix réduits", "Nature luxuriante"]
+          "tags": [
+            "Séjours à prix réduits",
+            "Nature luxuriante"
+          ]
         },
         {
           "period": "Mai — juillet",
           "title": "Saison fraîche et sèche",
           "text": "Les températures deviennent plus douces et les conditions sont agréables pour les safaris comme pour les activités nautiques.",
-          "tags": ["Safaris confortables", "Plongée et snorkeling"]
+          "tags": [
+            "Safaris confortables",
+            "Plongée et snorkeling"
+          ]
         },
         {
           "period": "Août — octobre",
           "title": "Haute saison",
           "text": "Une période très appréciée pour découvrir le Mozambique : safaris à Gorongosa ou au Niassa et activités nautiques dans les archipels.",
-          "tags": ["Plongée exceptionnelle", "Safaris", "Croisières en dhow"],
+          "tags": [
+            "Plongée exceptionnelle",
+            "Safaris",
+            "Croisières en dhow"
+          ],
           "featured": true
         }
       ],
@@ -2087,7 +2581,10 @@
           "crowd": "Modérée",
           "ratingLabel": "Océan très chaud",
           "weatherLabel": "Début de la saison des pluies",
-          "highlights": ["Paysages verdoyants", "Plages tropicales"]
+          "highlights": [
+            "Paysages verdoyants",
+            "Plages tropicales"
+          ]
         },
         {
           "rain": "Fréquentes",
@@ -2095,7 +2592,10 @@
           "crowd": "Faible",
           "ratingLabel": "Tarifs très avantageux",
           "weatherLabel": "Saison des pluies",
-          "highlights": ["Séjours à prix réduits", "Nature luxuriante"]
+          "highlights": [
+            "Séjours à prix réduits",
+            "Nature luxuriante"
+          ]
         },
         {
           "rain": "Très faibles",
@@ -2103,7 +2603,10 @@
           "crowd": "En hausse",
           "ratingLabel": "Excellente",
           "weatherLabel": "Océan agréable",
-          "highlights": ["Safaris confortables", "Plongée et snorkeling"]
+          "highlights": [
+            "Safaris confortables",
+            "Plongée et snorkeling"
+          ]
         },
         {
           "rain": "Nulles",
@@ -2123,43 +2626,85 @@
           "category": "Hôtel urbain premium",
           "location": "Maputo · baie de Maputo",
           "text": "Une adresse confortable face à l’océan pour commencer ou terminer un voyage au Mozambique, avec piscine et accès pratique à l’aéroport.",
-          "awards": ["Front de mer", "Étape à Maputo"],
-          "features": ["Piscine", "Vue sur l’océan", "Accès à l’aéroport"]
+          "awards": [
+            "Front de mer",
+            "Étape à Maputo"
+          ],
+          "features": [
+            "Piscine",
+            "Vue sur l’océan",
+            "Accès à l’aéroport"
+          ]
         },
         {
           "category": "Maison d’hôtes de charme",
           "location": "Tofo · province d’Inhambane",
           "text": "Une adresse intimiste à Tofo, idéale pour profiter de la plage, des sorties en mer et de l’ambiance décontractée du village.",
-          "awards": ["Charme local", "Plage de Tofo"],
-          "features": ["Plage", "Snorkeling", "Atmosphère intimiste"]
+          "awards": [
+            "Charme local",
+            "Plage de Tofo"
+          ],
+          "features": [
+            "Plage",
+            "Snorkeling",
+            "Atmosphère intimiste"
+          ]
         },
         {
           "category": "Lodge boutique décontracté",
           "location": "Tofo · province d’Inhambane",
           "text": "Un lodge vivant et accessible près de Tofo, avec piscine, espaces conviviaux et atmosphère tropicale, pour une étape balnéaire informelle.",
-          "awards": ["Esprit Tofo", "Budget souple"],
-          "features": ["Piscine", "Plage à proximité", "Restaurant"]
+          "awards": [
+            "Esprit Tofo",
+            "Budget souple"
+          ],
+          "features": [
+            "Piscine",
+            "Plage à proximité",
+            "Restaurant"
+          ]
         },
         {
           "category": "Resort insulaire de luxe",
           "location": "Bazaruto · archipel de Bazaruto",
           "text": "Une adresse emblématique entre plages claires, plongée, snorkeling et sorties en bateau dans le parc marin.",
-          "awards": ["Archipel de Bazaruto", "Parc marin"],
-          "features": ["Villas", "Plongée", "Spa"]
+          "awards": [
+            "Archipel de Bazaruto",
+            "Parc marin"
+          ],
+          "features": [
+            "Villas",
+            "Plongée",
+            "Spa"
+          ]
         },
         {
           "category": "Lodge balnéaire",
           "location": "Vilanculos · porte de Bazaruto",
           "text": "Un lodge en bord de plage à Vilanculos, point de départ pratique pour les excursions vers Bazaruto, les sorties en dhow et le snorkeling.",
-          "awards": ["Base à Vilanculos", "Excursions à Bazaruto"],
-          "features": ["Plage", "Dhow", "Snorkeling"]
+          "awards": [
+            "Base à Vilanculos",
+            "Excursions à Bazaruto"
+          ],
+          "features": [
+            "Plage",
+            "Dhow",
+            "Snorkeling"
+          ]
         },
         {
           "category": "Hôtel boutique avec vue sur l’océan",
           "location": "Vilanculos · baie de Vilanculos",
           "text": "Un hôtel élégant sur les hauteurs de Vilanculos, avec vue sur la baie, espace bien-être et accès aux activités nautiques.",
-          "awards": ["Vue sur la baie", "Bien-être"],
-          "features": ["Vue mer", "Spa", "Activités nautiques"]
+          "awards": [
+            "Vue sur la baie",
+            "Bien-être"
+          ],
+          "features": [
+            "Vue mer",
+            "Spa",
+            "Activités nautiques"
+          ]
         }
       ],
       "lodgeTabs": [
@@ -2172,323 +2717,200 @@
       "finalTitle": "Prêt à découvrir le Mozambique autrement ?",
       "finalText": "Confiez-nous votre projet et créons un voyage sur mesure au Mozambique, entre faune sauvage, plages tropicales, confort et expériences locales authentiques. Notre équipe vous répond sous 24 heures."
     },
-    "rwanda": {
-      "metaTitle": "Safaris au Rwanda et voyages sur mesure | Suntrail",
-      "metaDescription": "Découvrez les gorilles de montagne, le parc des Volcans, l’Akagera, la forêt de Nyungwe et le lac Kivu lors d’un voyage sur mesure au Rwanda.",
-      "heroTitle": "Le Rwanda",
-      "heroText": "Des forêts brumeuses du parc des Volcans aux savanes de l’Akagera, de la forêt ancienne de Nyungwe aux rives du lac Kivu, le Rwanda a réinventé la conservation africaine.",
-      "info": [
-        { "label": "Superficie", "value": "26 338 km²" },
-        { "label": "Population", "value": "Environ 14 millions" },
-        { "label": "Animal emblématique", "value": "Gorille de montagne" },
-        { "label": "Territoire protégé", "value": "Environ 10 %" }
+    "uganda": {
+      "metaTitle": "Safari en Ouganda, gorilles et ornithologie | Suntrail",
+      "metaDescription": "Voyages sur mesure en Ouganda : gorilles de montagne à Bwindi, chimpanzés à Kibale, le Nil aux chutes de Murchison et le bec-en-sabot à Mabamba.",
+      "heroPlace": "Afrique de l’Est",
+      "heroTitle": "Ouganda",
+      "heroText": "Les gorilles de montagne de Bwindi, les chimpanzés de Kibale, le Nil qui se fraie un passage aux chutes de Murchison et plus de mille espèces d’oiseaux. L’Ouganda ajoute la forêt et les primates à un safari en Afrique australe.",
+      "heroAlt": "Gorille de montagne dans une forêt dense",
+      "primary": "Préparer mon voyage en Ouganda",
+      "secondary": "Voir nos circuits",
+      "facts": [
+        {
+          "label": "Superficie",
+          "value": "241 038 km²"
+        },
+        {
+          "label": "Capitale",
+          "value": "Kampala"
+        },
+        {
+          "label": "Aéroport d’arrivée",
+          "value": "Entebbe (EBB)"
+        },
+        {
+          "label": "Fuseau horaire",
+          "value": "EAT, GMT+3"
+        }
       ],
-      "introEyebrow": "Le pays des mille collines",
-      "introTitle": "La renaissance d’une nation au service de la nature",
-      "introParagraphs": [
-        "Le Rwanda a su transformer la tragédie en renaissance. En trente ans, il est devenu l’une des destinations les plus sûres et les mieux gérées du continent, avec une ambition forte en matière de conservation. Ses forêts volcaniques abritent environ la moitié des gorilles de montagne encore présents à l’état sauvage, pour une rencontre animalière parmi les plus intenses d’Afrique.",
-        "Au-delà des gorilles, le Rwanda a restauré l’Akagera, autrefois décimé, en un parc national où lions et rhinocéros sont de retour. Sa capitale, Kigali, est aussi l’une des villes les plus propres, les plus sûres et les plus accueillantes d’Afrique."
-      ],
-      "introQuote": "Rencontrer un gorille de montagne à quelques mètres, dans la forêt brumeuse du parc des Volcans, est une expérience qui peut changer notre regard sur notre relation aux autres primates.",
-      "whyEyebrow": "Pourquoi choisir le Rwanda",
-      "whyTitle": "4 raisons de tomber amoureux",
-      "whyIntro": "Petit pays mais immense ambition, le Rwanda redéfinit ce que le tourisme de conservation peut accomplir. Voici ce qui le distingue.",
+      "whyTitle": "Pourquoi partir en Ouganda",
+      "whyLead": "Un pays compact où un trek en forêt, un safari en savane et une sortie en bateau sur le Nil tiennent dans le même voyage.",
       "reasons": [
         {
-          "title": "Face à face avec les gorilles de montagne",
-          "text": "Environ la moitié des gorilles de montagne restants vit dans le massif des Virunga, partagé entre Rwanda, Ouganda et République démocratique du Congo. Le parc des Volcans propose des rencontres encadrées et inoubliables."
+          "title": "Près de la moitié des gorilles de montagne",
+          "text": "Le parc national impénétrable de Bwindi, classé au patrimoine mondial de l’UNESCO, abrite environ la moitié des gorilles de montagne restants. Vous passez une heure avec une famille habituée, en groupe de huit visiteurs au maximum."
         },
         {
-          "title": "L’Akagera : le retour des grands prédateurs",
-          "text": "Grâce à un partenariat entre le Rwanda et African Parks, les lions sont revenus à l’Akagera en 2015 et les rhinocéros noirs en 2017, faisant du parc un exemple remarquable de restauration."
+          "title": "Les chimpanzés de Kibale",
+          "text": "Le parc national de Kibale compte treize espèces de primates et l’une des plus grandes populations de chimpanzés d’Afrique de l’Est. Les sorties partent de Kanyanchu, le matin et l’après-midi."
         },
         {
-          "title": "Kigali, une porte d’entrée africaine unique",
-          "text": "Propre, sûre, bien connectée et dotée d’une scène gastronomique et culturelle en plein essor, Kigali mérite une véritable étape, pas seulement un transit avant les gorilles."
+          "title": "Savane et eau",
+          "text": "Dans le parc national Queen Elizabeth, les bateaux du canal de Kazinga longent hippopotames, buffles et éléphants, et le secteur d’Ishasha est connu pour ses lions qui se reposent dans les figuiers."
         },
         {
-          "title": "Le lac Kivu, l’autre Rwanda",
-          "text": "À l’ouest, le lac Kivu offre un contrepoint lacustre et montagneux au safari : villages de pêcheurs, collines en terrasses, routes panoramiques et vues sur les volcans des Virunga."
+          "title": "Un pays d’oiseaux",
+          "text": "Plus de 1 000 espèces sont recensées en Ouganda, du bec-en-sabot des marais de papyrus aux endémiques du rift Albertin dans la forêt de montagne de Bwindi."
         }
       ],
-      "sitesIntro": "Des forêts brumeuses des Virunga aux savanes de l’est rwandais, découvrez les lieux qui façonnent un voyage au Rwanda.",
-      "sites": [
+      "placesTitle": "Les lieux autour desquels nous construisons un voyage",
+      "placesLead": "La plupart des itinéraires forment une boucle depuis Entebbe par l’ouest du pays.",
+      "places": [
         {
-          "title": "Parc national des Volcans",
-          "badge": "Gorilles de montagne",
-          "location": "Nord · Monts Virunga"
+          "title": "Parc national impénétrable de Bwindi",
+          "tag": "Trek gorilles",
+          "text": "Une forêt humide, escarpée et brumeuse dans le sud-ouest. Les treks partent de quatre secteurs : Buhoma, Ruhija, Rushaga et Nkuringo. Comptez d’une à six heures de marche avant d’atteindre les gorilles."
         },
         {
-          "title": "Parc national de l’Akagera",
-          "badge": "Safari Big Five",
-          "location": "Est · frontière tanzanienne"
+          "title": "Parc national de Kibale",
+          "tag": "Chimpanzés",
+          "text": "Une forêt tropicale près de Fort Portal. En plus du pistage des chimpanzés, la balade dans la zone humide voisine de Bigodi est excellente pour les singes et les oiseaux."
         },
         {
-          "title": "Forêt de Nyungwe",
-          "badge": "Primates",
-          "location": "Sud-ouest du Rwanda"
+          "title": "Parc national Queen Elizabeth",
+          "tag": "Safari classique",
+          "text": "Une savane ouverte entre les lacs Édouard et George, avec ses lacs de cratère, la sortie en bateau sur le canal de Kazinga et les lions arboricoles d’Ishasha."
         },
         {
-          "title": "Lac Kivu",
-          "badge": "Détente",
-          "location": "Ouest · frontière de la RDC"
+          "title": "Parc national des chutes de Murchison",
+          "tag": "Le Nil",
+          "text": "Le plus grand parc d’Ouganda. Le Nil s’engouffre dans une faille d’environ sept mètres de large et chute de 43 mètres. Safaris sur la rive nord, bateau jusqu’au pied des chutes."
         },
         {
-          "title": "Kigali",
-          "badge": "Capitale moderne",
-          "location": "Centre du Rwanda"
+          "title": "Lac Bunyonyi",
+          "tag": "Repos",
+          "text": "Un lac d’altitude paisible parsemé de 29 îles, tout près de Bwindi. L’endroit idéal pour récupérer après le trek, en pirogue ou à pied."
         },
         {
-          "title": "Lacs Burera & Ruhondo",
-          "badge": "Paysages volcaniques",
-          "location": "Nord · région des Virunga"
+          "title": "Marais de Mabamba",
+          "tag": "Bec-en-sabot",
+          "text": "Une zone humide Ramsar sur le lac Victoria, à moins d’une heure d’Entebbe. Des guides locaux mènent des pirogues en bois à travers les papyrus à la recherche du bec-en-sabot."
         }
       ],
-      "signatureTitle": "Ce que seul le Rwanda peut offrir",
-      "signatureIntro": "Un regard dans les yeux d’un gorille, une marche au-dessus de la canopée ou un safari Big Five dans un parc restauré : des expériences inoubliables.",
-      "uniqueness": [
+      "birdsTitle": "Les oiseaux d’Ouganda",
+      "birdsLead": "L’Ouganda se trouve là où la savane d’Afrique de l’Est rencontre la forêt d’Afrique centrale : c’est ce qui explique une liste d’oiseaux aussi longue pour un pays de cette taille.",
+      "birds": [
         {
-          "title": "Trek gorille au parc des Volcans",
-          "text": "Passez une heure auprès d’une famille de gorilles dans son habitat naturel. Cette rencontre exceptionnelle contribue directement à la protection de l’espèce.",
-          "tags": ["Parc des Volcans", "Toute l’année"]
+          "where": "Marais de Mabamba",
+          "what": "Bec-en-sabot, gonolek des papyrus, jacana à poitrine dorée et martin-pêcheur huppé, depuis une pirogue."
         },
         {
-          "title": "Canopy walk suspendu à Nyungwe",
-          "text": "Traversez une passerelle suspendue à près de 70 mètres au-dessus de la forêt tropicale pour admirer la canopée, les colobes et les oiseaux de montagne.",
-          "tags": ["Nyungwe", "Toute l’année"]
+          "where": "Bwindi",
+          "what": "Des endémiques du rift Albertin comme l’eurylaime de Grauer, à chercher surtout autour de Ruhija."
         },
         {
-          "title": "Safari Big Five à l’Akagera",
-          "text": "Découvrez les cinq grands mammifères d’Afrique dans un parc devenu une référence en matière de conservation et de réintroduction de la faune.",
-          "tags": ["Akagera", "Toute l’année"]
+          "where": "Queen Elizabeth",
+          "what": "Plus de 600 espèces recensées dans le parc, avec becs-en-ciseaux et pélicans le long du canal de Kazinga."
         },
         {
-          "title": "Coucher de soleil sur le lac Kivu",
-          "text": "Depuis les rives du lac Kivu, admirez le soleil disparaître derrière les collines, avec le volcan Nyiragongo à l’horizon.",
-          "tags": ["Lac Kivu", "Toute l’année"]
+          "where": "Chutes de Murchison",
+          "what": "Des glaréoles auréolées aux chutes, et une seconde chance de voir le bec-en-sabot dans le delta du Nil."
+        },
+        {
+          "where": "Meilleure saison",
+          "what": "L’observation est bonne toute l’année. Les migrateurs paléarctiques sont présents de novembre à avril."
         }
       ],
-      "toursTitle": "Nos circuits phares au Rwanda",
-      "toursIntro": "Des itinéraires autour de la diversité du pays : gorilles, chimpanzés, safari Big Five et paysages lacustres.",
-      "circuits": [
-        {
-          "title": "Gorilles & Volcans",
-          "badge": "Best-seller",
-          "duration": "5 jours",
-          "region": "Kigali · parc des Volcans · lac Kivu",
-          "text": "Le circuit incontournable : découverte de Kigali, deux treks gorille au parc des Volcans, puis détente sur les rives du lac Kivu."
-        },
-        {
-          "title": "Primates du Rwanda",
-          "badge": "Primates",
-          "duration": "8 jours",
-          "region": "Volcans · Nyungwe · lac Kivu",
-          "text": "Un itinéraire consacré aux primates : gorilles de montagne, chimpanzés, canopy walk et observation des gorilles dorés."
-        },
-        {
-          "title": "Grand tour du Rwanda",
-          "badge": "Complet",
-          "duration": "10 jours",
-          "region": "Kigali · Volcans · Nyungwe · Akagera · lac Kivu",
-          "text": "Le voyage le plus complet pour découvrir le Rwanda : gorilles, chimpanzés, safari Big Five, forêts tropicales et paysages lacustres."
-        },
-        {
-          "title": "Rwanda & Ouganda",
-          "badge": "Combiné",
-          "duration": "12 jours",
-          "region": "Volcans · Bwindi · Queen Elizabeth",
-          "text": "Reliez les gorilles des Virunga à ceux de Bwindi, puis complétez le voyage par un safari au parc national Queen Elizabeth."
-        }
-      ],
-      "perPerson": "par personne",
-      "ctaOneTitle": "Votre voyage au Rwanda commence ici",
-      "ctaOneText": "Du trek gorille au parc des Volcans aux chimpanzés de Nyungwe, en passant par un safari à l’Akagera et une pause au lac Kivu, nous créons un itinéraire adapté à votre rythme.",
-      "beforeGoTitle": "Conditions d’entrée au Rwanda",
-      "beforeGoIntro": "Les informations pratiques pour préparer votre voyage.",
-      "entryConditions": [
-        {
-          "title": "Passeport & visa",
-          "text": "Les exigences de visa dépendent de votre nationalité. De nombreux voyageurs peuvent obtenir un visa à l’arrivée ou faire une demande en ligne sur le portail officiel Irembo. Vérifiez les règles en vigueur et la validité requise du passeport avant le départ."
-        },
-        {
-          "title": "Santé & vaccinations",
-          "text": "Un certificat contre la fièvre jaune peut être exigé après un séjour dans un pays endémique. Demandez conseil à un professionnel de santé pour les vaccins recommandés et la prévention du paludisme. Le trek gorille est interdit en cas de symptômes grippaux."
-        },
-        {
-          "title": "Assurance voyage",
-          "text": "Une assurance voyage complète est recommandée. Vérifiez les garanties pour les treks en altitude, le canopy walk de Nyungwe et les safaris."
-        },
-        {
-          "title": "Monnaie & budget",
-          "text": "La monnaie locale est le franc rwandais (RWF). Les dollars américains et les euros peuvent être acceptés dans certains lodges. Le permis gorille représente un coût important et doit être réservé bien à l’avance."
-        },
-        {
-          "title": "Déplacements & transferts",
-          "text": "La conduite se fait à droite. Des routes relient Kigali aux Volcans, à Nyungwe et à l’Akagera. Un 4x4 est utile mais pas toujours indispensable ; des transferts en hélicoptère sont proposés pour certains lodges haut de gamme."
-        },
-        {
-          "title": "Meilleure période",
-          "text": "Le trek gorille se pratique toute l’année. Les périodes plus sèches, de juin à septembre et de décembre à février, offrent généralement des sentiers plus praticables. Réservez les permis bien à l’avance, surtout en haute saison."
-        }
-      ],
-      "lodgesTitle": "Nos lodges et camps coups de cœur",
-      "lodgesIntro": "De Kigali aux Volcans, à Nyungwe et à l’Akagera, découvrez une sélection d’hébergements pour chaque étape de votre voyage.",
-      "seasonTitle": "Quand partir au Rwanda ?",
-      "seasonIntro": "Le Rwanda se visite toute l’année. Les périodes sèches facilitent généralement les treks et les safaris.",
-      "geography": "Géographie",
-      "whereTitle": "Où se trouve le Rwanda ?",
-      "geographyParagraphs": [
-        "Surnommé le « pays des mille collines », le Rwanda est un pays enclavé d’Afrique de l’Est. Il partage ses frontières avec l’Ouganda au nord, la Tanzanie à l’est, le Burundi au sud et la République démocratique du Congo à l’ouest. Ses hauts plateaux abritent volcans, forêts tropicales et rives du lac Kivu.",
-        "La petite superficie du Rwanda permet de découvrir des paysages très différents en quelques heures de route. Le parc des Volcans se trouve au nord-ouest, la forêt de Nyungwe au sud-ouest et l’Akagera longe la frontière orientale."
-      ],
-      "geographyStats": [
-        { "label": "Capitale", "value": "Kigali" },
-        { "label": "Superficie", "value": "26 338 km²" },
-        { "label": "Fuseau horaire", "value": "CAT (GMT+2)" },
-        { "label": "Vol depuis Paris", "value": "Environ 10 à 12 h" },
-        { "label": "Statut", "value": "Pays enclavé" },
-        { "label": "Frontières", "value": "4 pays voisins" }
-      ],
-      "mapAlt": "Carte du Rwanda",
-      "bordersTitle": "Frontières",
-      "borders": [
-        { "name": "Ouganda", "detail": "Nord" },
-        { "name": "Tanzanie", "detail": "Est" },
-        { "name": "Burundi", "detail": "Sud" },
-        { "name": "Rép. dém. du Congo", "detail": "Ouest" }
-      ],
-      "safetyLabel": "Sécurité",
-      "safetyTitle": "Une destination bien organisée",
-      "safetyText": "Le Rwanda est réputé pour la propreté de ses villes et la qualité de son organisation touristique. Les conditions et exigences varient selon les activités : suivez les consignes des guides et les recommandations locales à jour.",
-      "faqImageAlt": "Gorilles de montagne au Rwanda",
-      "faqs": [
-        {
-          "question": "Le Rwanda est-il un pays sûr ?",
-          "answer": "Le Rwanda est généralement considéré comme une destination bien organisée pour les visiteurs, avec de bonnes infrastructures touristiques. Comme pour tout voyage, suivez les conseils locaux et consultez les recommandations officielles à jour avant le départ."
-        },
-        {
-          "question": "Peut-on combiner le Rwanda avec d’autres pays ?",
-          "answer": "Oui. Les combinaisons les plus appréciées incluent l’Ouganda pour les gorilles de Bwindi, la Tanzanie pour un safari dans le Serengeti ou le Kenya pour le Masai Mara. Il faut organiser les trajets et formalités pour chaque pays."
-        },
-        {
-          "question": "Le trek gorille est-il difficile ?",
-          "answer": "La difficulté dépend de l’emplacement de la famille de gorilles. Le trek peut durer de une à plusieurs heures sur des sentiers forestiers parfois escarpés. Une condition physique correcte est utile ; les guides donnent le rythme et les consignes."
-        }
-      ],
+      "birdsCta": "Voir les circuits ornithologiques",
+      "seasonsTitle": "Quand partir",
+      "seasonsLead": "L’Ouganda est sur l’équateur : les températures varient peu. Ce sont les pluies qui rythment les saisons.",
       "seasons": [
         {
-          "period": "Décembre — février",
-          "title": "Petite saison sèche",
-          "text": "Les sentiers sont souvent plus secs, ce qui facilite les treks gorille et chimpanzé. Les paysages restent verts et les conditions sont agréables pour explorer le pays.",
-          "tags": ["Trek gorille", "Safari", "Randonnée"]
-        },
-        {
-          "period": "Mars — mai",
-          "title": "Grande saison des pluies",
-          "text": "Les forêts deviennent luxuriantes et les paysages sont magnifiques. Les sentiers peuvent être boueux et rendre les treks plus exigeants.",
-          "tags": ["Nature luxuriante", "Tarifs réduits"]
-        },
-        {
-          "period": "Juin — septembre",
+          "period": "Juin à septembre",
           "title": "Grande saison sèche",
-          "text": "Une période très appréciée pour visiter le Rwanda. Les sentiers sont généralement plus praticables et les safaris à l’Akagera offrent de belles observations.",
-          "tags": ["Trek gorille", "Safari Big Five", "Canopy walk"],
-          "featured": true
+          "text": "Les mois les plus confortables pour les treks gorilles et chimpanzés. Les sentiers sont plus fermes et la faune se rapproche des points d’eau. Les permis partent tôt."
         },
         {
-          "period": "Octobre — novembre",
+          "period": "Décembre à février",
+          "title": "Petite saison sèche",
+          "text": "Une seconde bonne période pour les treks et les safaris, et un moment fort pour l’ornithologie avec la présence des migrateurs."
+        },
+        {
+          "period": "Mars à mai",
+          "title": "Grande saison des pluies",
+          "text": "Les sentiers sont boueux et les treks plus exigeants, mais la forêt est au plus vert et certains lodges baissent leurs tarifs."
+        },
+        {
+          "period": "Octobre à novembre",
           "title": "Petite saison des pluies",
-          "text": "Les averses sont souvent brèves et alternent avec de belles éclaircies. Une période intéressante pour la photographie et l’observation des oiseaux.",
-          "tags": ["Photographie", "Observation des oiseaux"]
+          "text": "Les averses alternent avec des éclaircies. Moins de visiteurs, et une belle lumière pour la photographie."
         }
       ],
-      "profiles": [
+      "beforeTitle": "Avant de partir",
+      "beforeLead": "Les règles et les tarifs évoluent. Votre conseiller Suntrail confirme ceux en vigueur pour votre nationalité au moment de la réservation.",
+      "before": [
         {
-          "rain": "Faibles",
-          "humidity": "Modérée",
-          "crowd": "Élevée",
-          "ratingLabel": "Excellente",
-          "weatherLabel": "Petite saison sèche",
-          "highlights": ["Trek gorille", "Safari", "Randonnée"]
+          "title": "Visa",
+          "text": "L’Ouganda délivre un e-visa à demander en ligne avant le départ. Le visa touristique d’Afrique de l’Est couvre l’Ouganda, le Kenya et le Rwanda avec un seul visa. Votre passeport doit être valable six mois après l’arrivée."
         },
         {
-          "rain": "Importantes",
-          "humidity": "Élevée",
-          "crowd": "Faible",
-          "ratingLabel": "Tarifs avantageux",
-          "weatherLabel": "Grande saison des pluies",
-          "highlights": ["Nature luxuriante", "Tarifs réduits"]
+          "title": "Santé",
+          "text": "Un certificat de vaccination contre la fièvre jaune est exigé à l’entrée. Le paludisme est présent : parlez d’un traitement préventif à votre médecin. Le trek gorilles ou chimpanzés est interdit en cas de rhume ou de symptômes grippaux."
         },
         {
-          "rain": "Très faibles",
-          "humidity": "Faible",
-          "crowd": "Haute",
-          "ratingLabel": "Conditions optimales",
-          "weatherLabel": "Grande saison sèche",
-          "highlights": ["Trek gorille", "Safari Big Five", "Canopy walk"]
+          "title": "Permis gorilles et chimpanzés",
+          "text": "Les permis sont délivrés par l’Uganda Wildlife Authority, en nombre limité par jour, et se réservent plusieurs mois à l’avance en saison sèche. L’âge minimum pour le trek gorilles est de 15 ans. Nous réservons les permis avec votre itinéraire."
         },
         {
-          "rain": "Modérées",
-          "humidity": "En hausse",
-          "crowd": "Modérée",
-          "ratingLabel": "Paysages verdoyants",
-          "weatherLabel": "Petite saison des pluies",
-          "highlights": ["Photographie", "Observation des oiseaux"]
+          "title": "Argent",
+          "text": "La monnaie est le shilling ougandais (UGX). Le dollar américain est largement accepté dans les lodges ; prévoyez des billets récents et en bon état. Les cartes fonctionnent dans les grandes villes et les principaux lodges."
+        },
+        {
+          "title": "Déplacements",
+          "text": "On roule à gauche en Ouganda. Les trajets entre les parcs sont longs, de quatre à huit heures en général : nous les organisons avec un chauffeur-guide en 4x4. De petits avions relient Entebbe à Bwindi, Queen Elizabeth et Murchison."
         }
       ],
-      "camps": [
+      "toursTitle": "Exemples d’itinéraires en Ouganda",
+      "toursLead": "Des points de départ que nous adaptons à vos dates et à votre budget. Les prix dépendent de la saison, des lodges et des permis : chaque voyage fait l’objet d’un devis.",
+      "tours": [
         {
-          "category": "Hôtel boutique urbain",
-          "location": "Kigali · Nyarutarama",
-          "text": "Une adresse élégante et responsable à Kigali, idéale après un vol international ou pour conclure un itinéraire. Suites calmes, table soignée, piscine et atmosphère intimiste.",
-          "awards": ["Hôtel boutique", "Étape à Kigali"],
-          "features": ["Piscine", "Restaurant", "Bien-être"]
+          "title": "Gorilles et chimpanzés",
+          "duration": "8 jours",
+          "route": "Entebbe · Kibale · Queen Elizabeth · Bwindi",
+          "text": "La boucle essentielle des primates : chimpanzés à Kibale, bateau sur le canal de Kazinga, puis trek gorilles à Bwindi."
         },
         {
-          "category": "Lodge gorilles iconique",
-          "location": "Parc des Volcans · lacs Burera & Ruhondo",
-          "text": "Perché face aux volcans et aux lacs, Virunga Lodge est une base spectaculaire pour les treks gorilles, avec vues panoramiques et ambiance rwandaise.",
-          "awards": ["Vue sur les volcans", "Trek gorille"],
-          "features": ["Gorilles", "Vue sur les lacs", "Spa"]
+          "title": "L’Ouganda en entier",
+          "duration": "12 jours",
+          "route": "Entebbe · Murchison · Kibale · Queen Elizabeth · Bwindi · Lac Bunyonyi",
+          "text": "Ajoute le Nil aux chutes de Murchison et des jours de repos au lac Bunyonyi à la boucle des primates."
         },
         {
-          "category": "Lodge de montagne",
-          "location": "Parc des Volcans · Kinigi",
-          "text": "Une option confortable et pratique près du quartier général des treks, avec cottages et jardins pour explorer facilement le parc des Volcans.",
-          "awards": ["Proche du parc", "Bon confort"],
-          "features": ["Cottages", "Trek gorille", "Jardins"]
-        },
-        {
-          "category": "Lodge forestier de luxe",
-          "location": "Nyungwe · domaine de thé de Gisakura",
-          "text": "Au bord de la forêt de Nyungwe et au milieu des plantations de thé, ce lodge haut de gamme donne accès aux treks chimpanzés, au canopy walk et aux sentiers forestiers.",
-          "awards": ["Forêt de Nyungwe", "Primates"],
-          "features": ["Chimpanzés", "Canopy walk", "Spa"]
-        },
-        {
-          "category": "Camp safari exclusif",
-          "location": "Akagera · nord du parc national",
-          "text": "Un camp intimiste dans le nord sauvage de l’Akagera, avec safaris en 4x4 et en bateau pour observer lions, rhinocéros et oiseaux des zones humides.",
-          "awards": ["Safari Big Five", "Conservation"],
-          "features": ["Big Five", "Bateau", "Observation des oiseaux"]
-        },
-        {
-          "category": "Lodge éco-safari sous tente",
-          "location": "Akagera · lac Ihema",
-          "text": "En bordure du lac Ihema, ce lodge sous tente propose une expérience safari douce et immersive, entre hippopotames, oiseaux et sorties en bateau.",
-          "awards": ["Lac Ihema", "Écolodge"],
-          "features": ["Tentes", "Safari en bateau", "Faune lacustre"]
+          "title": "Ouganda ornithologique",
+          "duration": "10 jours",
+          "route": "Mabamba · Kibale · Queen Elizabeth · Bwindi (Ruhija)",
+          "text": "Construit autour du bec-en-sabot, des espèces forestières et des endémiques du rift Albertin, avec un trek gorilles pour ceux qui le souhaitent."
         }
       ],
-      "lodgeTabs": [
-        "Tous les lodges",
-        "Volcans & Nyungwe",
-        "Akagera",
-        "Kigali"
+      "onRequest": "Prix sur devis",
+      "faqTitle": "Questions sur l’Ouganda",
+      "faqs": [
+        {
+          "q": "Le trek gorilles est-il difficile ?",
+          "a": "Tout dépend de l’endroit où se trouve la famille de gorilles ce jour-là. Les treks durent d’une à six heures sur des sentiers raides, parfois boueux, en altitude. Une forme physique correcte suffit : les guides adaptent le rythme, et des porteurs peuvent être engagés au départ pour porter votre sac et vous aider."
+        },
+        {
+          "q": "Peut-on combiner l’Ouganda avec la Namibie ou le Botswana ?",
+          "a": "Oui. L’Ouganda fonctionne bien en premier ou en dernier chapitre d’un long voyage. Il n’existe pas de vol direct entre Windhoek et Entebbe : nous vous faisons passer par un hub régional comme Johannesburg, Addis-Abeba ou Nairobi et organisons les correspondances."
+        },
+        {
+          "q": "Combien de temps à l’avance faut-il réserver ?",
+          "a": "Pour juin à septembre et décembre à février, réservez six mois à l’avance ou plus, car les permis gorilles sont limités pour chaque jour. En dehors de ces mois, il y a davantage de souplesse."
+        }
       ],
-      "bannerImageAlt": "Paysages volcaniques et forêts du Rwanda",
-      "finalTitle": "Prêt à découvrir le Rwanda autrement ?",
-      "finalText": "Confiez-nous votre projet et créons un voyage sur mesure au Rwanda, entre faune sauvage, trek gorille, confort et expériences locales authentiques. Notre équipe vous répond sous 24 heures."
+      "closeTitle": "Préparer votre voyage en Ouganda",
+      "closeText": "Dites-nous quand vous souhaitez partir et si ce sont les gorilles, les chimpanzés ou les oiseaux qui comptent le plus pour vous. Nous vous envoyons un premier itinéraire sous 24 heures."
     }
   },
   "Tours": {
@@ -2548,7 +2970,6 @@
     "detailedMapUnavailable": "La carte détaillée de ce circuit sera transmise avec votre devis personnalisé.",
     "travellerUnit": "pers.",
     "bookThisTour": "Réserver ce circuit",
-    "availability": "Vérifier les disponibilités",
     "contactUs": "Nous contacter",
     "downloadTour": "Télécharger le circuit",
     "discoverMore": "Découvrez plus",
@@ -2780,7 +3201,11 @@
     "aboutMetaTitle": "À propos | Suntrail Tours & Safaris",
     "aboutMetaDescription": "Découvrez comment Suntrail imagine des voyages responsables en Afrique australe depuis son agence locale à Windhoek.",
     "aboutHeroAlt": "Paysage d'Afrique australe au lever du soleil",
-    "aboutHeroBadges": ["Durabilité", "Communautés locales", "Faune sauvage"],
+    "aboutHeroBadges": [
+      "Durabilité",
+      "Communautés locales",
+      "Faune sauvage"
+    ],
     "aboutApproachParagraphs": [
       "Fondée à Windhoek et immatriculée auprès du Namibia Tourism Board, Suntrail Tours & Safaris est un tour-opérateur francophone de premier plan en Afrique australe. Notre engagement en faveur de la durabilité est formalisé par notre statut de Partenaire Travelife.",
       "Ce statut ne se limite pas à une case à cocher. Il guide le choix de nos partenaires, la formation de notre équipe et la conception de chaque itinéraire afin qu'il contribue positivement aux territoires traversés."
@@ -2823,10 +3248,22 @@
     "agencyMetaDescription": "Découvrez Suntrail, une agence locale basée en Afrique australe qui conçoit des safaris et voyages sur mesure depuis Windhoek.",
     "agencyHeroAlt": "Paysage d'Afrique australe",
     "agencyAccreditations": [
-      { "name": "Namibia Tourism Board", "label": "NTB TSO00410" },
-      { "name": "Travelife", "label": "Partenaire 2026" },
-      { "name": "Le Petit Futé", "label": "Recommandé" },
-      { "name": "TripAdvisor", "label": "Très bien noté" }
+      {
+        "name": "Namibia Tourism Board",
+        "label": "NTB TSO00410"
+      },
+      {
+        "name": "Travelife",
+        "label": "Partenaire 2026"
+      },
+      {
+        "name": "Le Petit Futé",
+        "label": "Recommandé"
+      },
+      {
+        "name": "TripAdvisor",
+        "label": "Très bien noté"
+      }
     ],
     "agencyHeroBadges": [
       "Basée à Windhoek",
@@ -2845,10 +3282,22 @@
     "agencyHighlightText": "Safaris, autotours et séjours conçus par une équipe de terrain qui connaît les distances, les saisons et les lodges.",
     "agencyRecognizedBy": "Reconnu par",
     "agencyStats": [
-      { "label": "Francophone", "detail": "Équipe et documentation" },
-      { "label": "Assistance terrain", "detail": "Pendant votre voyage" },
-      { "label": "Destinations", "detail": "Afrique australe" },
-      { "label": "Base locale", "detail": "Siège opérationnel" }
+      {
+        "label": "Francophone",
+        "detail": "Équipe et documentation"
+      },
+      {
+        "label": "Assistance terrain",
+        "detail": "Pendant votre voyage"
+      },
+      {
+        "label": "Destinations",
+        "detail": "Afrique australe"
+      },
+      {
+        "label": "Base locale",
+        "detail": "Siège opérationnel"
+      }
     ],
     "agencyServicesEyebrow": "Nos services",
     "agencyServicesTitle": "Ce que nous faisons le mieux",
@@ -3034,22 +3483,42 @@
       {
         "title": "Guides de Namibie",
         "text": "Formés en Namibie et titulaires de licences FGASA ou équivalentes, nos guides maîtrisent la faune d'Etosha, la botanique du désert et les pistes du Damaraland.",
-        "locations": ["Namibie", "Botswana", "Zambie", "Zimbabwe"]
+        "locations": [
+          "Namibie",
+          "Botswana",
+          "Zambie",
+          "Zimbabwe"
+        ]
       },
       {
         "title": "Guides du Botswana & du Zimbabwe",
         "text": "Experts du delta de l'Okavango et des safaris à pied, nos guides de la région cumulent souvent 10 à 20 ans d'expérience avec les meilleures agences du pays.",
-        "locations": ["Namibie", "Botswana", "Zambie", "Zimbabwe"]
+        "locations": [
+          "Namibie",
+          "Botswana",
+          "Zambie",
+          "Zimbabwe"
+        ]
       },
       {
         "title": "Guides de Zambie",
         "text": "Formés à la tradition du safari à pied de South Luangwa, nos guides vous conduisent dans la brousse avec confiance et vigilance.",
-        "locations": ["Namibie", "Botswana", "Zambie", "Zimbabwe"]
+        "locations": [
+          "Namibie",
+          "Botswana",
+          "Zambie",
+          "Zimbabwe"
+        ]
       },
       {
-        "title": "Guides du Rwanda",
-        "text": "Spécialisés dans le comportement des primates et les protocoles de trek gorille, nos guides rwandais font de chaque rencontre une expérience naturaliste complète.",
-        "locations": ["Namibie", "Botswana", "Zambie", "Zimbabwe"]
+        "title": "Guides d’Ouganda",
+        "text": "Spécialisés dans le comportement des primates et les protocoles de trek gorille, nos guides ougandais font de chaque rencontre une expérience naturaliste complète.",
+        "locations": [
+          "Namibie",
+          "Botswana",
+          "Zambie",
+          "Zimbabwe"
+        ]
       }
     ],
     "teamValues": [
@@ -3150,5 +3619,172 @@
     "eyebrow": "Suntrail journal",
     "heroTitle": "Blog",
     "featured": "À la une"
+  },
+  "Site": {
+    "nav": {
+      "skip": "Aller au contenu",
+      "destinations": "Destinations",
+      "allDestinations": "Toutes les destinations",
+      "tours": "Circuits",
+      "allTours": "Tous les circuits",
+      "birdingTours": "Circuits ornithologiques",
+      "inspiration": "Inspirations",
+      "about": "À propos",
+      "aboutUs": "À propos",
+      "ourAgency": "Notre agence",
+      "ourTeam": "Notre équipe",
+      "blog": "Blog",
+      "contact": "Contact",
+      "quote": "Demander un devis",
+      "openMenu": "Ouvrir le menu",
+      "closeMenu": "Fermer le menu",
+      "main": "Navigation principale",
+      "mainDestination": "Notre pays"
+    },
+    "countries": {
+      "namibia": {
+        "name": "Namibie",
+        "note": "Notre pays, et le point de départ de la plupart de nos voyages : les dunes de Sossusvlei, les points d’eau d’Etosha et la côte des Squelettes.",
+        "short": "Dunes, faune du désert et grands espaces",
+        "places": [
+          "Sossusvlei",
+          "Etosha",
+          "Damaraland",
+          "Côte des Squelettes",
+          "Fish River Canyon"
+        ]
+      },
+      "botswana": {
+        "name": "Botswana",
+        "short": "Le delta de l’Okavango en mokoro, Chobe en bateau"
+      },
+      "zimbabwe": {
+        "name": "Zimbabwe",
+        "short": "Chutes Victoria, Hwange et collines de Matobo"
+      },
+      "zambia": {
+        "name": "Zambie",
+        "short": "Safaris à pied dans le South Luangwa"
+      },
+      "uganda": {
+        "name": "Ouganda",
+        "short": "Gorilles de montagne, chimpanzés et bec-en-sabot"
+      },
+      "mozambique": {
+        "name": "Mozambique",
+        "short": "Les îles de Bazaruto après le safari"
+      }
+    },
+    "hero": {
+      "place": "Windhoek, Namibie",
+      "title": "La Namibie, avec ceux qui y vivent",
+      "lead": "Suntrail est une agence locale basée à Windhoek. Nous concevons des voyages privés et sur mesure en Namibie, puis vers le Botswana, le Zimbabwe, la Zambie, l’Ouganda et le Mozambique.",
+      "primary": "Préparer mon voyage",
+      "secondary": "Voir nos circuits",
+      "alt": "Dunes rouges du désert du Namib à Sossusvlei, en Namibie"
+    },
+    "proof": [
+      {
+        "strong": "Agence locale",
+        "text": "Notre équipe est sur place, à Windhoek"
+      },
+      {
+        "strong": "Opérateur enregistré",
+        "text": "Namibia Tourism Board, n° TSO00410"
+      },
+      {
+        "strong": "Travelife Partner",
+        "text": "Engagés pour un tourisme responsable"
+      },
+      {
+        "strong": "Réponse sous 24 heures",
+        "text": "Devis gratuit, sans engagement"
+      }
+    ],
+    "destinations": {
+      "title": "La Namibie d’abord, puis ses voisins",
+      "lead": "Nous connaissons la Namibie piste par piste. De là, la même équipe vous emmène dans cinq autres pays qui se combinent bien avec elle."
+    },
+    "tours": {
+      "title": "Des circuits à réserver ou à adapter",
+      "lead": "Chaque itinéraire est un point de départ. Changez les dates, le rythme ou les lodges : nous refaisons le devis pour vous.",
+      "all": "Voir tous les circuits",
+      "birding": "Voir les circuits ornithologiques",
+      "from": "À partir de",
+      "days": "jours",
+      "perPerson": "par personne",
+      "onRequest": "Prix sur devis",
+      "birdingFlag": "Ornithologie",
+      "selfDrive": "Autotour",
+      "guided": "Circuit accompagné",
+      "birdingOnly": "Circuits ornithologiques uniquement",
+      "birdingHint": "Circuits dont l’itinéraire est riche en oiseaux"
+    },
+    "birds": {
+      "title": "Circuits ornithologiques",
+      "lead": "L’Afrique australe et de l’Est abrite certains des oiseaux les plus recherchés du continent. Nous construisons des circuits autour d’eux : la bonne saison, les bons sites et des guides qui reconnaissent les chants.",
+      "cta": "Voir les circuits ornithologiques",
+      "cta2": "Parler d’un voyage ornithologique",
+      "items": [
+        {
+          "where": "Namibie",
+          "what": "L’alouette à dos roux, présente uniquement dans le Namib, et des quasi-endémiques comme l’outarde de Rüppell et le traquet du Herero. Les flamants se rassemblent par milliers dans la lagune de Walvis Bay."
+        },
+        {
+          "where": "Botswana",
+          "what": "La chouette-pêcheuse de Pel et le bec-en-ciseaux d’Afrique dans le delta de l’Okavango, et de grands rassemblements d’oiseaux d’eau le long de la rivière Chobe."
+        },
+        {
+          "where": "Zambie",
+          "what": "Les guêpiers carmin nichent dans les berges de la Luangwa de fin août à novembre."
+        },
+        {
+          "where": "Ouganda",
+          "what": "Plus de 1 000 espèces recensées, dont le bec-en-sabot dans le marais de Mabamba, près d’Entebbe."
+        },
+        {
+          "where": "Mozambique",
+          "what": "Les forêts et plaines inondables de Gorongosa, et les zones humides côtières sur la route de Bazaruto."
+        }
+      ]
+    },
+    "why": {
+      "title": "Pourquoi voyager avec Suntrail",
+      "lead": "Nous sommes une petite équipe d’experts locaux, de guides et de conseillers. Vous échangez avec ceux qui organisent réellement votre voyage.",
+      "alt": "Guide Suntrail avec des voyageurs en Namibie"
+    },
+    "reviews": {
+      "title": "Ce que disent nos voyageurs"
+    },
+    "faq": {
+      "title": "Vos questions avant de réserver",
+      "lead": "Vous ne trouvez pas votre réponse ? Écrivez-nous, un conseiller vous répond sous 24 heures.",
+      "contact": "Nous contacter",
+      "otherVisasQuestion": "Faut-il un visa pour l’Ouganda, le Zimbabwe ou la Zambie ?",
+      "otherVisasAnswer": "L’Ouganda délivre un e-visa à demander en ligne avant le départ et exige un certificat de vaccination contre la fièvre jaune. Le Zimbabwe et la Zambie délivrent un visa à l’arrivée à la plupart des voyageurs européens, et le KAZA Univisa couvre les deux pays avec un seul visa. Les règles évoluent : votre conseiller confirme les formalités en vigueur pour votre nationalité au moment de la réservation."
+    },
+    "close": {
+      "title": "Dites-nous où vous voulez aller",
+      "text": "Indiquez vos dates, votre budget et ce que vous rêvez de voir. Un conseiller Suntrail revient vers vous sous 24 heures avec un premier itinéraire.",
+      "primary": "Demander un devis",
+      "secondary": "Nous contacter"
+    },
+    "footer": {
+      "tagline": "Agence locale à Windhoek. Voyages sur mesure en Namibie et à travers l’Afrique australe et de l’Est.",
+      "explore": "Explorer",
+      "company": "Suntrail",
+      "contact": "Contact",
+      "address": "Windhoek, Namibie",
+      "registration": "NTB n° TSO00410 · Travelife Partner",
+      "rights": "Tous droits réservés.",
+      "logoAlt": "Suntrail Tours & Safaris",
+      "home": "Accueil Suntrail"
+    },
+    "destinationIndex": {
+      "title": "Là où nous vous emmenons",
+      "lead": "La Namibie est notre pays et notre destination principale. Les cinq pays qui l’entourent sont ceux que nous connaissons assez bien pour les organiser avec le même soin.",
+      "metaTitle": "Destinations | Suntrail Tours & Safaris",
+      "metaDescription": "Namibie, Botswana, Zimbabwe, Zambie, Ouganda et Mozambique : les six pays où Suntrail conçoit des voyages sur mesure."
+    }
   }
 }

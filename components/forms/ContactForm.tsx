@@ -207,7 +207,7 @@ export default function ContactForm() {
                 <option value="namibie">{t("namibia")}</option>
                 <option value="botswana">Botswana</option>
                 <option value="mozambique">Mozambique</option>
-                <option value="rwanda">Rwanda</option>
+                <option value="ouganda">{t("uganda")}</option>
                 <option value="zambie">{t("zambia")}</option>
                 <option value="zimbabwe">Zimbabwe</option>
                 <option value="multi">{t("multiCountry")}</option>

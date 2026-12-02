@@ -112,6 +112,7 @@
     "mozambique": "Mozambique",
     "rwanda": "Rwanda",
     "zambia": "Zambia",
+    "uganda": "Uganda",
     "zimbabwe": "Zimbabwe",
     "etosha": "Etosha National Park",
     "namibDesert": "Namib Desert",
@@ -146,7 +147,6 @@
     "wildCoastNatureConservation": "Nature and Conservation on the Wild Coast with a Private Guide",
     "namibiaBotswanaVictoriaFalls": "Namibia – Botswana – Victoria Falls"
   },
-
   "Common": {
     "home": "Home",
     "contact": "Contact",
@@ -169,7 +169,6 @@
     "breadcrumbHome": "Home",
     "breadcrumbContact": "Contact",
     "title": "Your tailor-made journey starts here",
-    "formIntro": "Fill in the form below to receive a tailor-made travel proposal shaped around your interests and budget. Our experts will reply within 24 hours with a personalised proposal.",
     "firstNamePlaceholder": "Your first name",
     "lastNamePlaceholder": "Your last name",
     "intro": "Every journey begins with a conversation. Tell us what you have in mind and our Windhoek-based experts will guide you.",
@@ -178,6 +177,7 @@
     "yourRequest": "Your request",
     "namibia": "Namibia",
     "zambia": "Zambia",
+    "uganda": "Uganda",
     "formIntro": "Fill in the form below and we will get back to you shortly. Our team replies within 24 hours.",
     "directTitle": "Contact us directly",
     "available": "Available 7 days a week",
@@ -220,9 +220,10 @@
     "trustFree": "100% free quote, with no obligation",
     "trustFreeDetail": "No administration fees",
     "trustDestinations": "Experts in 6 African destinations",
-    "trustDestinationsDetail": "Namibia, Botswana, Rwanda, Zimbabwe, Zambia and Mozambique",
+    "trustDestinationsDetail": "Namibia, Botswana, Zimbabwe, Zambia, Uganda and Mozambique",
     "trustRating": "Rated 5/5 by our clients",
-    "trustRatingDetail": "Tailor-made itineraries"
+    "trustRatingDetail": "Tailor-made itineraries",
+    "trustPayment": "Secure payments and tailor-made itineraries"
   },
   "Quote": {
     "metaTitle": "Request a quote | Suntrail Tours & Safaris",
@@ -234,6 +235,9 @@
     "preferences": "3. Preferences & message",
     "firstName": "First name",
     "lastName": "Last name",
+    "formIntro": "Fill in the form below to receive a tailor-made travel proposal shaped around your interests and budget. Our experts will reply within 24 hours with a personalised proposal.",
+    "firstNamePlaceholder": "Your first name",
+    "lastNamePlaceholder": "Your last name",
     "email": "Email address",
     "phone": "Telephone / WhatsApp",
     "country": "Country of residence",
@@ -288,7 +292,7 @@
     "destinationOptions": [
       "Namibia",
       "Botswana",
-      "Rwanda",
+      "Uganda",
       "Zimbabwe",
       "Zambia",
       "Mozambique"
@@ -450,10 +454,22 @@
       "ctaTwoTitle": "Ready to discover another side of Namibia?",
       "ctaTwoText": "Share your plans and let’s create a tailor-made journey through Namibia’s deserts, with the comfort and authenticity you’re looking for. Our Windhoek team will be in touch within 24 hours.",
       "info": [
-        { "label": "Area", "value": "825,615 km²" },
-        { "label": "Population", "value": "About 3 million" },
-        { "label": "Iconic wildlife", "value": "Gemsbok oryx" },
-        { "label": "Protected land", "value": "About 40%" }
+        {
+          "label": "Area",
+          "value": "825,615 km²"
+        },
+        {
+          "label": "Population",
+          "value": "About 3 million"
+        },
+        {
+          "label": "Iconic wildlife",
+          "value": "Gemsbok oryx"
+        },
+        {
+          "label": "Protected land",
+          "value": "About 40%"
+        }
       ],
       "introEyebrow": "Discover Namibia",
       "introTitle": "A vast, intimate and wonderfully wild country",
@@ -521,32 +537,55 @@
         {
           "title": "Sunrise at Dune 45",
           "text": "Climb Dune 45 before dawn for one of Africa’s most beautiful sunrises, as shadows shift across the glowing desert sands.",
-          "tags": ["Sossusvlei", "Year-round", "Sunrise"]
+          "tags": [
+            "Sossusvlei",
+            "Year-round",
+            "Sunrise"
+          ]
         },
         {
           "title": "Night safari in Etosha",
           "text": "At Etosha’s floodlit waterholes, watch lions, black rhinos, elephants and zebras gather after dark.",
-          "tags": ["Etosha", "Year-round", "After dark"]
+          "tags": [
+            "Etosha",
+            "Year-round",
+            "After dark"
+          ]
         },
         {
           "title": "Self-drive through the Namib",
           "text": "Explore Namibia by 4x4, moving between lodges, deserts, red plains, mountains and canyons at your own pace.",
-          "tags": ["Nationwide", "May–October recommended"]
+          "tags": [
+            "Nationwide",
+            "May–October recommended"
+          ]
         },
         {
           "title": "See the Namib from the air",
           "text": "A scenic flight from Swakopmund or Sossusvlei reveals the desert dunes, shipwrecks and salt pans from above.",
-          "tags": ["Namib", "Skeleton Coast", "Year-round"]
+          "tags": [
+            "Namib",
+            "Skeleton Coast",
+            "Year-round"
+          ]
         },
         {
           "title": "A night beneath the stars",
           "text": "In NamibRand, the Milky Way shines overhead and guided astronomy takes place far from artificial light.",
-          "tags": ["NamibRand", "Damaraland", "Year-round"]
+          "tags": [
+            "NamibRand",
+            "Damaraland",
+            "Year-round"
+          ]
         },
         {
           "title": "Track black rhinos on foot",
           "text": "In Damaraland, local trackers lead careful walks in search of black rhinos across community conservancies.",
-          "tags": ["Damaraland", "Palmwag", "Year-round"]
+          "tags": [
+            "Damaraland",
+            "Palmwag",
+            "Year-round"
+          ]
         }
       ],
       "featuredToursTitle": "Our featured Namibia tours",
@@ -621,20 +660,50 @@
         "Three regions shape much of the country: the Namib Desert, the central plateau around Windhoek and the Kalahari in the east. Fish River Canyon in the south and the Caprivi Strip in the northeast add to this landscape of contrasts."
       ],
       "geographyStats": [
-        { "label": "Capital", "value": "Windhoek" },
-        { "label": "Region", "value": "Southern Africa" },
-        { "label": "Area", "value": "824,292 km²" },
-        { "label": "Coast", "value": "Atlantic Ocean" },
-        { "label": "Time zone", "value": "GMT+2" },
-        { "label": "From Paris", "value": "About 12 hours by air" }
+        {
+          "label": "Capital",
+          "value": "Windhoek"
+        },
+        {
+          "label": "Region",
+          "value": "Southern Africa"
+        },
+        {
+          "label": "Area",
+          "value": "824,292 km²"
+        },
+        {
+          "label": "Coast",
+          "value": "Atlantic Ocean"
+        },
+        {
+          "label": "Time zone",
+          "value": "GMT+2"
+        },
+        {
+          "label": "From Paris",
+          "value": "About 12 hours by air"
+        }
       ],
       "mapAlt": "Map of Namibia",
       "bordersTitle": "Borders",
       "borders": [
-        { "name": "Angola", "detail": "Northern border" },
-        { "name": "Botswana", "detail": "Eastern border" },
-        { "name": "South Africa", "detail": "Southern border" },
-        { "name": "Atlantic Ocean", "detail": "Western coast · 1,572 km" }
+        {
+          "name": "Angola",
+          "detail": "Northern border"
+        },
+        {
+          "name": "Botswana",
+          "detail": "Eastern border"
+        },
+        {
+          "name": "South Africa",
+          "detail": "Southern border"
+        },
+        {
+          "name": "Atlantic Ocean",
+          "detail": "Western coast · 1,572 km"
+        }
       ],
       "keyFactTitle": "The Namib stretches along Namibia’s Atlantic coast.",
       "keyFactText": "At around 55 million years old, the Namib is one of the world’s oldest deserts and shapes the country’s identity and iconic routes.",
@@ -661,25 +730,41 @@
           "period": "November–January",
           "title": "Early green season",
           "text": "The first rains turn the north green. Expect beautiful photographic light, newborn wildlife and fewer visitors. Desert temperatures can reach 35–40°C, while the coast stays milder. A rewarding time for migratory birds.",
-          "tags": ["Birding", "Photography", "Lower rates"]
+          "tags": [
+            "Birding",
+            "Photography",
+            "Lower rates"
+          ]
         },
         {
           "period": "February–April",
           "title": "Rainy season",
           "text": "Rain showers are usually brief and concentrated in the north. Landscapes turn green and young animals are plentiful. Etosha remains accessible, though overcast skies can deepen the colour of the dunes.",
-          "tags": ["Young wildlife", "Green landscapes", "Lower rates"]
+          "tags": [
+            "Young wildlife",
+            "Green landscapes",
+            "Lower rates"
+          ]
         },
         {
           "period": "May–July",
           "title": "Early dry season",
           "text": "Mild temperatures are ideal for self-driving and hiking. Sossusvlei’s dunes glow red beneath clear skies, and wildlife begins gathering at Etosha’s waterholes. This is also a good season for Fish River Canyon.",
-          "tags": ["Self-drive", "Canyon", "Red dunes"]
+          "tags": [
+            "Self-drive",
+            "Canyon",
+            "Red dunes"
+          ]
         },
         {
           "period": "August–October",
           "title": "Peak safari season",
           "text": "Sparse vegetation and animals gathering at waterholes make this a rewarding time for Etosha. Sossusvlei’s dunes are at their most striking. October can be hot, so book well ahead for this popular season.",
-          "tags": ["Safari", "Etosha", "Dunes"]
+          "tags": [
+            "Safari",
+            "Etosha",
+            "Dunes"
+          ]
         }
       ],
       "camps": [
@@ -688,48 +773,90 @@
           "location": "NamibRand · Namib Desert",
           "category": "Exclusive luxury lodge",
           "text": "Set in the NamibRand Nature Reserve, this exceptional lodge has ten suites opening onto the desert, with dune drives, Sossusvlei excursions and stargazing.",
-          "awards": ["Exclusive luxury lodge", "Stargazing"],
-          "features": ["Panoramic suites", "Astronomy", "Sossusvlei trips"]
+          "awards": [
+            "Exclusive luxury lodge",
+            "Stargazing"
+          ],
+          "features": [
+            "Panoramic suites",
+            "Astronomy",
+            "Sossusvlei trips"
+          ]
         },
         {
           "title": "Onguma Bush Camp",
           "location": "Eastern Etosha · Onguma Game Reserve",
           "category": "Exclusive bush camp",
           "text": "At Etosha’s eastern gate, this private reserve camp offers intimate game drives, a pool overlooking the plains and its own waterhole.",
-          "awards": ["Eastern Etosha", "Private waterhole"],
-          "features": ["Pool", "Private safari", "Night viewing"]
+          "awards": [
+            "Eastern Etosha",
+            "Private waterhole"
+          ],
+          "features": [
+            "Pool",
+            "Private safari",
+            "Night viewing"
+          ]
         },
         {
           "title": "Hoanib Skeleton Coast Camp",
           "location": "Skeleton Coast · Palmwag",
           "category": "Remote fly-in camp",
           "text": "Reached by charter flight, this remote camp between the desert and Skeleton Coast offers chances to see black rhinos, desert-adapted lions and elephants.",
-          "awards": ["Fly-in", "Remote setting"],
-          "features": ["Charter flights", "Desert wildlife", "Skeleton Coast"]
+          "awards": [
+            "Fly-in",
+            "Remote setting"
+          ],
+          "features": [
+            "Charter flights",
+            "Desert wildlife",
+            "Skeleton Coast"
+          ]
         },
         {
           "title": "Okonjima Plains Camp",
           "location": "Otjozondjupa · AfriCat Foundation",
           "category": "Conservation camp",
           "text": "This camp works with the AfriCat Foundation and offers private outings to look for cheetahs and leopards, alongside a strong conservation focus.",
-          "awards": ["Conservation", "Big cats"],
-          "features": ["AfriCat", "Cheetahs", "Leopards"]
+          "awards": [
+            "Conservation",
+            "Big cats"
+          ],
+          "features": [
+            "AfriCat",
+            "Cheetahs",
+            "Leopards"
+          ]
         },
         {
           "title": "Desert Homestead & Horse Trails",
           "location": "Namib · Tsauchab Valley",
           "category": "Boutique lodge",
           "text": "Facing the Namib Desert, this welcoming lodge is a lovely base for hikers and riders, with sunrise horse trails near Sossusvlei.",
-          "awards": ["Horse riding", "Boutique lodge"],
-          "features": ["Horse trails", "Hiking", "Sossusvlei"]
+          "awards": [
+            "Horse riding",
+            "Boutique lodge"
+          ],
+          "features": [
+            "Horse trails",
+            "Hiking",
+            "Sossusvlei"
+          ]
         },
         {
           "title": "Damaraland Camp",
           "location": "Damaraland · Torra Conservancy",
           "category": "Community eco-camp",
           "text": "A pioneer of responsible tourism, Damaraland Camp offers access to black rhinos and desert-adapted elephants in the ochre landscapes of Torra Conservancy.",
-          "awards": ["Community-led", "Torra Conservancy"],
-          "features": ["Black rhinos", "Desert elephants", "Local community"]
+          "awards": [
+            "Community-led",
+            "Torra Conservancy"
+          ],
+          "features": [
+            "Black rhinos",
+            "Desert elephants",
+            "Local community"
+          ]
         }
       ],
       "monthLabels": [
@@ -746,10 +873,30 @@
         "Nov",
         "Dec"
       ],
-      "rainValues": ["Brief showers in the north", "Localized", "Rare", "None"],
-      "humidityValues": ["Moderate", "High", "Low", "Very low"],
-      "crowdValues": ["Low", "Very low", "Moderate", "High"],
-      "ratingLabels": ["Good", "Specific", "Excellent", "Exceptional"],
+      "rainValues": [
+        "Brief showers in the north",
+        "Localized",
+        "Rare",
+        "None"
+      ],
+      "humidityValues": [
+        "Moderate",
+        "High",
+        "Low",
+        "Very low"
+      ],
+      "crowdValues": [
+        "Low",
+        "Very low",
+        "Moderate",
+        "High"
+      ],
+      "ratingLabels": [
+        "Good",
+        "Specific",
+        "Excellent",
+        "Exceptional"
+      ],
       "weatherLabels": [
         "Hot & photogenic",
         "Hot & humid in the north",
@@ -765,13 +912,6 @@
       ],
       "showRemainingLodges": "Show {count} more lodges",
       "allLodges": "All camps & lodges",
-      "from": "From",
-      "perPerson": "per person",
-      "viewTour": "View tour",
-      "showMore": "Show more",
-      "days": "days",
-      "country": "Namibia",
-      "faqImageAlt": "Elephants on safari in Namibia",
       "mustSee": "Highlights",
       "topSafari": "Top safari",
       "currentTemperature": "Current temperature",
@@ -799,10 +939,22 @@
       "heroTitle": "Botswana",
       "heroText": "From the Kalahari plains to the lush Okavango Delta and the wild Chobe River, Botswana reveals a pristine, exclusive and deeply immersive side of Africa.",
       "info": [
-        { "label": "Area", "value": "581,730 km²" },
-        { "label": "Population", "value": "About 2.7 million" },
-        { "label": "Iconic wildlife", "value": "African elephant" },
-        { "label": "Protected land", "value": "About 38%" }
+        {
+          "label": "Area",
+          "value": "581,730 km²"
+        },
+        {
+          "label": "Population",
+          "value": "About 2.7 million"
+        },
+        {
+          "label": "Iconic wildlife",
+          "value": "African elephant"
+        },
+        {
+          "label": "Protected land",
+          "value": "About 38%"
+        }
       ],
       "introEyebrow": "Discover Botswana",
       "introTitle": "An exceptional African sanctuary",
@@ -871,32 +1023,55 @@
         {
           "title": "Mokoro safari in the Okavango",
           "text": "Glide through the delta in a mokoro with a local poler, close to hippos, crocodiles and rare birds.",
-          "tags": ["Okavango", "Year-round", "All levels"]
+          "tags": [
+            "Okavango",
+            "Year-round",
+            "All levels"
+          ]
         },
         {
           "title": "Boat safari on the Chobe River",
           "text": "Watch elephants, hippos and crocodiles in the evening light, with unforgettable river crossings.",
-          "tags": ["Chobe", "Dry season recommended"]
+          "tags": [
+            "Chobe",
+            "Dry season recommended"
+          ]
         },
         {
           "title": "Guided walking safari",
           "text": "On foot, an expert guide reveals tracks, medicinal plants and details of the bush you would miss from a vehicle.",
-          "tags": ["Moremi", "Okavango", "Kalahari"]
+          "tags": [
+            "Moremi",
+            "Okavango",
+            "Kalahari"
+          ]
         },
         {
           "title": "Nights in exclusive camps",
           "text": "Stay in refined lodges and intimate camps where understated luxury meets nature and privacy.",
-          "tags": ["Okavango", "Chobe", "Kalahari"]
+          "tags": [
+            "Okavango",
+            "Chobe",
+            "Kalahari"
+          ]
         },
         {
           "title": "Stargazing",
           "text": "With no light pollution, Makgadikgadi and the Kalahari offer some of Africa’s most spectacular night skies.",
-          "tags": ["Makgadikgadi", "Kalahari", "Year-round"]
+          "tags": [
+            "Makgadikgadi",
+            "Kalahari",
+            "Year-round"
+          ]
         },
         {
           "title": "Fly-in safari",
           "text": "Charter flights connect remote camps and reveal spectacular views of the Okavango wetlands and elephant herds.",
-          "tags": ["Okavango", "Chobe", "Savuti"]
+          "tags": [
+            "Okavango",
+            "Chobe",
+            "Savuti"
+          ]
         }
       ],
       "featuredToursTitle": "Our featured Botswana tours",
@@ -977,12 +1152,30 @@
         "Without a coastline, Botswana is known for its varied inland landscapes: the Okavango Delta, the Kalahari plains, the Makgadikgadi Pans and the Chobe and Limpopo rivers."
       ],
       "geographyStats": [
-        { "label": "Capital", "value": "Gaborone" },
-        { "label": "Area", "value": "581,730 km²" },
-        { "label": "Time zone", "value": "GMT+2" },
-        { "label": "Flight from Paris", "value": "~14 hours" },
-        { "label": "Status", "value": "Landlocked" },
-        { "label": "Region", "value": "Southern Africa" }
+        {
+          "label": "Capital",
+          "value": "Gaborone"
+        },
+        {
+          "label": "Area",
+          "value": "581,730 km²"
+        },
+        {
+          "label": "Time zone",
+          "value": "GMT+2"
+        },
+        {
+          "label": "Flight from Paris",
+          "value": "~14 hours"
+        },
+        {
+          "label": "Status",
+          "value": "Landlocked"
+        },
+        {
+          "label": "Region",
+          "value": "Southern Africa"
+        }
       ],
       "mapAlt": "Map of Botswana",
       "position": "Position",
@@ -1116,36 +1309,71 @@
           "category": "Exclusive luxury lodge",
           "location": "Okavango Delta · Moremi",
           "text": "An intimate island retreat in the Okavango Delta, with exceptional wildlife viewing and elegant suites surrounded by pristine wilderness.",
-          "features": ["Private island", "Guided safaris", "Water activities"],
-          "awards": ["Exclusive setting", "Okavango Delta"]
+          "features": [
+            "Private island",
+            "Guided safaris",
+            "Water activities"
+          ],
+          "awards": [
+            "Exclusive setting",
+            "Okavango Delta"
+          ]
         },
         {
           "category": "Luxury safari camp",
           "location": "Okavango · Private concession",
           "text": "A refined camp offering exceptional game drives, walking safaris and water-based exploration in a remote concession.",
-          "features": ["Game drives", "Walking safaris", "Mokoro"],
-          "awards": ["Private concession", "Wildlife viewing"]
+          "features": [
+            "Game drives",
+            "Walking safaris",
+            "Mokoro"
+          ],
+          "awards": [
+            "Private concession",
+            "Wildlife viewing"
+          ]
         },
         {
           "category": "Safari lodge",
           "location": "Chobe · Linyanti",
           "text": "A welcoming base for discovering the waterways and abundant wildlife of the Chobe and Linyanti regions.",
-          "features": ["River safaris", "Boat trips", "Elephants"],
-          "awards": ["Chobe region", "River setting"]
+          "features": [
+            "River safaris",
+            "Boat trips",
+            "Elephants"
+          ],
+          "awards": [
+            "Chobe region",
+            "River setting"
+          ]
         },
         {
           "category": "Intimate wilderness camp",
           "location": "Makgadikgadi · Kalahari",
           "text": "Experience Botswana’s vast salt pans and desert landscapes from a comfortable, characterful camp.",
-          "features": ["Salt pans", "Star gazing", "Meerkats"],
-          "awards": ["Desert experience", "Remote setting"]
+          "features": [
+            "Salt pans",
+            "Star gazing",
+            "Meerkats"
+          ],
+          "awards": [
+            "Desert experience",
+            "Remote setting"
+          ]
         },
         {
           "category": "Luxury safari camp",
           "location": "Okavango · Moremi",
           "text": "A secluded camp with attentive guiding and beautiful views over the waterways of the Okavango wilderness.",
-          "features": ["Waterways", "Expert guides", "Private safari"],
-          "awards": ["Okavango", "Intimate camp"]
+          "features": [
+            "Waterways",
+            "Expert guides",
+            "Private safari"
+          ],
+          "awards": [
+            "Okavango",
+            "Intimate camp"
+          ]
         }
       ],
       "lodgeTabs": [
@@ -1163,10 +1391,22 @@
       "heroTitle": "Zimbabwe",
       "heroText": "From Hwange’s elephants and Mana Pools’ riverine forests to Matobo’s sacred granite hills and the thunder of Victoria Falls, Zimbabwe captures the African safari in all its intensity.",
       "info": [
-        { "label": "Area", "value": "390,757 km²" },
-        { "label": "Population", "value": "About 16 million" },
-        { "label": "Iconic wildlife", "value": "Sable antelope" },
-        { "label": "Protected land", "value": "About 13%" }
+        {
+          "label": "Area",
+          "value": "390,757 km²"
+        },
+        {
+          "label": "Population",
+          "value": "About 16 million"
+        },
+        {
+          "label": "Iconic wildlife",
+          "value": "Sable antelope"
+        },
+        {
+          "label": "Protected land",
+          "value": "About 13%"
+        }
       ],
       "introEyebrow": "Zimbabwe, making a comeback",
       "introTitle": "One of the continent’s richest safari experiences",
@@ -1235,22 +1475,34 @@
         {
           "title": "Walking safari in Mana Pools",
           "text": "One of the rare places where you can walk among elephants, for an intense experience along the Zambezi.",
-          "tags": ["Mana Pools", "Dry season"]
+          "tags": [
+            "Mana Pools",
+            "Dry season"
+          ]
         },
         {
           "title": "Track rhinos in Matobo",
           "text": "Track white rhinos on foot among granite kopjes with a specialist guide. Close encounters are sometimes possible.",
-          "tags": ["Matobo Hills", "Year-round"]
+          "tags": [
+            "Matobo Hills",
+            "Year-round"
+          ]
         },
         {
           "title": "Hwange waterhole hides",
           "text": "Underground hides bring you close to elephant herds, especially at dusk and after dark.",
-          "tags": ["Hwange", "July to October"]
+          "tags": [
+            "Hwange",
+            "July to October"
+          ]
         },
         {
           "title": "Adventure at Victoria Falls",
           "text": "Bungee jump from the historic bridge, raft the Zambezi’s Class V rapids or swim at Devil’s Pool.",
-          "tags": ["Victoria Falls", "Year-round"]
+          "tags": [
+            "Victoria Falls",
+            "Year-round"
+          ]
         }
       ],
       "toursTitle": "Our featured Zimbabwe tours",
@@ -1327,20 +1579,50 @@
         "The Zambezi forms much of the northern border and feeds Lake Kariba. Victoria Falls lies on the river, while the Eastern Highlands rise to nearly 2,600 metres in the east."
       ],
       "geographyStats": [
-        { "label": "Capital", "value": "Harare" },
-        { "label": "Area", "value": "390,757 km²" },
-        { "label": "Time zone", "value": "CAT (GMT+2)" },
-        { "label": "Flight from Paris", "value": "14–16 hours" },
-        { "label": "Status", "value": "Landlocked" },
-        { "label": "Borders", "value": "4 neighbouring countries" }
+        {
+          "label": "Capital",
+          "value": "Harare"
+        },
+        {
+          "label": "Area",
+          "value": "390,757 km²"
+        },
+        {
+          "label": "Time zone",
+          "value": "CAT (GMT+2)"
+        },
+        {
+          "label": "Flight from Paris",
+          "value": "14–16 hours"
+        },
+        {
+          "label": "Status",
+          "value": "Landlocked"
+        },
+        {
+          "label": "Borders",
+          "value": "4 neighbouring countries"
+        }
       ],
       "mapAlt": "Map of Zimbabwe",
       "bordersTitle": "Borders",
       "borders": [
-        { "name": "Zambia", "detail": "North" },
-        { "name": "Mozambique", "detail": "East" },
-        { "name": "South Africa", "detail": "South" },
-        { "name": "Botswana", "detail": "West" }
+        {
+          "name": "Zambia",
+          "detail": "North"
+        },
+        {
+          "name": "Mozambique",
+          "detail": "East"
+        },
+        {
+          "name": "South Africa",
+          "detail": "South"
+        },
+        {
+          "name": "Botswana",
+          "detail": "West"
+        }
       ],
       "safetyLabel": "Safety",
       "safetyTitle": "Travel with confidence",
@@ -1365,19 +1647,28 @@
           "period": "November — January",
           "title": "Early rains",
           "text": "The first rains turn the landscape green and bring beautiful light for photography. Migratory birds arrive, while wildlife spreads out across the landscape.",
-          "tags": ["Photography", "Birdwatching"]
+          "tags": [
+            "Photography",
+            "Birdwatching"
+          ]
         },
         {
           "period": "February — April",
           "title": "Peak rainy season",
           "text": "This is the quieter travel season and some Mana Pools camps close temporarily. Victoria Falls reaches its greatest flow, although spray can affect visibility.",
-          "tags": ["Victoria Falls at full flow", "Lower-season rates"]
+          "tags": [
+            "Victoria Falls at full flow",
+            "Lower-season rates"
+          ]
         },
         {
           "period": "May — July",
           "title": "Cool dry season",
           "text": "Mana Pools camps reopen and days are pleasant, with cool nights. As vegetation thins, wildlife starts to gather at water sources.",
-          "tags": ["Camps reopening", "Excellent safari conditions"]
+          "tags": [
+            "Camps reopening",
+            "Excellent safari conditions"
+          ]
         },
         {
           "period": "August — October",
@@ -1398,7 +1689,10 @@
           "crowd": "Low",
           "ratingLabel": "Low season",
           "weatherLabel": "Green and lush",
-          "highlights": ["Photography", "Birdwatching"]
+          "highlights": [
+            "Photography",
+            "Birdwatching"
+          ]
         },
         {
           "rain": "Frequent",
@@ -1406,7 +1700,10 @@
           "crowd": "Very low",
           "ratingLabel": "Lowest rates",
           "weatherLabel": "Peak rains",
-          "highlights": ["Victoria Falls at full flow", "Lower rates"]
+          "highlights": [
+            "Victoria Falls at full flow",
+            "Lower rates"
+          ]
         },
         {
           "rain": "Very rare",
@@ -1414,7 +1711,10 @@
           "crowd": "Moderate",
           "ratingLabel": "Excellent",
           "weatherLabel": "Cool nights",
-          "highlights": ["Camps reopen", "Ideal safari conditions"]
+          "highlights": [
+            "Camps reopen",
+            "Ideal safari conditions"
+          ]
         },
         {
           "rain": "None",
@@ -1434,46 +1734,93 @@
           "category": "Starry-sky safari camp",
           "location": "Hwange National Park",
           "text": "Somalisa is known for night drives and starry nights. Its waterhole regularly draws elephants close to camp.",
-          "awards": ["Night drives", "Starry-sky camp"],
-          "features": ["Night drives", "Pool", "Elephant viewing"]
+          "awards": [
+            "Night drives",
+            "Starry-sky camp"
+          ],
+          "features": [
+            "Night drives",
+            "Pool",
+            "Elephant viewing"
+          ]
         },
         {
           "category": "Guesthouse",
           "location": "Victoria Falls",
           "text": "A peaceful, good-value guesthouse a short distance from Victoria Falls, ideal before or after a safari.",
-          "awards": ["Great value", "Victoria Falls"],
-          "features": ["Pool", "Breakfast", "Near the falls"]
+          "awards": [
+            "Great value",
+            "Victoria Falls"
+          ],
+          "features": [
+            "Pool",
+            "Breakfast",
+            "Near the falls"
+          ]
         },
         {
           "category": "Safari lodge",
           "location": "Lake Kariba · Matusadona National Park",
           "text": "On the shores of Lake Kariba, Rhino Safari Lodge pairs land safaris with lake cruises and memorable sunsets.",
-          "awards": ["Lake Kariba", "Safari & cruise"],
-          "features": ["Boat safari", "Pool", "Hippo viewing"]
+          "awards": [
+            "Lake Kariba",
+            "Safari & cruise"
+          ],
+          "features": [
+            "Boat safari",
+            "Pool",
+            "Hippo viewing"
+          ]
         },
         {
           "category": "Luxury safari camp",
           "location": "Mana Pools National Park",
           "text": "Kanga Camp is known for walking safaris and a natural waterhole that attracts elephants, buffalo and antelope.",
-          "awards": ["Walking safari", "Mana Pools"],
-          "features": ["Walking safari", "Waterhole", "Luxury camp"]
+          "awards": [
+            "Walking safari",
+            "Mana Pools"
+          ],
+          "features": [
+            "Walking safari",
+            "Waterhole",
+            "Luxury camp"
+          ]
         },
         {
           "category": "Luxury camp",
           "location": "Mana Pools National Park",
           "text": "On the Zambezi, Nyamatusi offers a high-end safari with walking, vehicle and canoe activities in a spectacular setting.",
-          "awards": ["Luxury lodge", "Zambezi River"],
-          "features": ["Private plunge pools", "Canoe safari", "River views"]
+          "awards": [
+            "Luxury lodge",
+            "Zambezi River"
+          ],
+          "features": [
+            "Private plunge pools",
+            "Canoe safari",
+            "River views"
+          ]
         },
         {
           "category": "Safari camp",
           "location": "Lake Kariba · Matusadona National Park",
           "text": "On Lake Kariba, Changa combines boat and 4x4 safaris with fishing in an intimate lakeside setting.",
-          "awards": ["Lake Kariba", "River safari"],
-          "features": ["Boat safari", "Fishing", "Birdwatching"]
+          "awards": [
+            "Lake Kariba",
+            "River safari"
+          ],
+          "features": [
+            "Boat safari",
+            "Fishing",
+            "Birdwatching"
+          ]
         }
       ],
-      "lodgeTabs": ["All lodges", "Victoria Falls", "Hwange", "Mana Pools"],
+      "lodgeTabs": [
+        "All lodges",
+        "Victoria Falls",
+        "Hwange",
+        "Mana Pools"
+      ],
       "phone": "(+263) 77 123 4567",
       "bannerImageAlt": "Safari and Victoria Falls in Zimbabwe",
       "finalTitle": "Ready to discover Zimbabwe differently?",
@@ -1485,10 +1832,22 @@
       "heroTitle": "Zambia",
       "heroText": "From the Lower Zambezi to the Luangwa Valley, across Kafue’s vast plains and the thunder of Victoria Falls, Zambia is the home of walking safaris and wild places far from the crowds.",
       "info": [
-        { "label": "Area", "value": "752,618 km²" },
-        { "label": "Population", "value": "About 21 million" },
-        { "label": "Iconic bird", "value": "African fish eagle" },
-        { "label": "Protected land", "value": "About 30%" }
+        {
+          "label": "Area",
+          "value": "752,618 km²"
+        },
+        {
+          "label": "Population",
+          "value": "About 21 million"
+        },
+        {
+          "label": "Iconic bird",
+          "value": "African fish eagle"
+        },
+        {
+          "label": "Protected land",
+          "value": "About 30%"
+        }
       ],
       "introEyebrow": "The home of the walking safari",
       "introTitle": "In Zambia, safari moves at walking pace",
@@ -1557,22 +1916,34 @@
         {
           "title": "Walking safari in South Luangwa",
           "text": "Follow an armed guide and scout through the bush, tracking wildlife and noticing details that vehicles can miss.",
-          "tags": ["South Luangwa", "May to October"]
+          "tags": [
+            "South Luangwa",
+            "May to October"
+          ]
         },
         {
           "title": "Canoe safari on the Lower Zambezi",
           "text": "Drift quietly past hippos and elephants coming to drink, close to the rhythms of river life.",
-          "tags": ["Lower Zambezi", "Dry season"]
+          "tags": [
+            "Lower Zambezi",
+            "Dry season"
+          ]
         },
         {
           "title": "4x4 and boat safaris on Busanga Plains",
           "text": "In northern Kafue, seasonal floodplains attract lions, wild dogs and rare antelope in a remarkable setting.",
-          "tags": ["Kafue", "July to October"]
+          "tags": [
+            "Kafue",
+            "July to October"
+          ]
         },
         {
           "title": "Victoria Falls adventures",
           "text": "Rafting, gorge walks, helicopter flights or a walk along the precipice: the Zambian side offers an intimate way to experience the falls.",
-          "tags": ["Livingstone", "Year-round"]
+          "tags": [
+            "Livingstone",
+            "Year-round"
+          ]
         }
       ],
       "toursTitle": "Our featured Zambia tours",
@@ -1649,24 +2020,66 @@
         "The Zambian plateau lies between 1,000 and 1,600 metres above sea level and is crossed by the Zambezi River and its major tributary, the Luangwa. This landscape of plateaus and valleys supports national parks covering about 30% of the country."
       ],
       "geographyStats": [
-        { "label": "Capital", "value": "Lusaka" },
-        { "label": "Area", "value": "752,618 km²" },
-        { "label": "Time zone", "value": "CAT (GMT+2)" },
-        { "label": "Flight from Paris", "value": "12–14 hours" },
-        { "label": "Status", "value": "Landlocked" },
-        { "label": "Borders", "value": "8 neighbouring countries" }
+        {
+          "label": "Capital",
+          "value": "Lusaka"
+        },
+        {
+          "label": "Area",
+          "value": "752,618 km²"
+        },
+        {
+          "label": "Time zone",
+          "value": "CAT (GMT+2)"
+        },
+        {
+          "label": "Flight from Paris",
+          "value": "12–14 hours"
+        },
+        {
+          "label": "Status",
+          "value": "Landlocked"
+        },
+        {
+          "label": "Borders",
+          "value": "8 neighbouring countries"
+        }
       ],
       "mapAlt": "Map of Zambia",
       "bordersTitle": "Borders",
       "borders": [
-        { "name": "DR Congo", "detail": "North" },
-        { "name": "Tanzania", "detail": "Northeast" },
-        { "name": "Malawi", "detail": "East" },
-        { "name": "Mozambique", "detail": "Southeast" },
-        { "name": "Zimbabwe", "detail": "South" },
-        { "name": "Botswana", "detail": "South" },
-        { "name": "Namibia", "detail": "Southwest" },
-        { "name": "Angola", "detail": "West" }
+        {
+          "name": "DR Congo",
+          "detail": "North"
+        },
+        {
+          "name": "Tanzania",
+          "detail": "Northeast"
+        },
+        {
+          "name": "Malawi",
+          "detail": "East"
+        },
+        {
+          "name": "Mozambique",
+          "detail": "Southeast"
+        },
+        {
+          "name": "Zimbabwe",
+          "detail": "South"
+        },
+        {
+          "name": "Botswana",
+          "detail": "South"
+        },
+        {
+          "name": "Namibia",
+          "detail": "Southwest"
+        },
+        {
+          "name": "Angola",
+          "detail": "West"
+        }
       ],
       "safetyLabel": "Safety",
       "safetyTitle": "Briefings before every activity",
@@ -1691,19 +2104,28 @@
           "period": "November — January",
           "title": "First rains",
           "text": "The first rains bring green landscapes, dramatic skies and excellent photography. Migratory birds arrive as wildlife spreads out.",
-          "tags": ["Photography", "Birdwatching"]
+          "tags": [
+            "Photography",
+            "Birdwatching"
+          ]
         },
         {
           "period": "February — April",
           "title": "Rainy season",
           "text": "This is the quietest travel period and some bush camps close. Victoria Falls is powerful, although spray can affect visibility.",
-          "tags": ["Victoria Falls at full flow", "Quieter travel"]
+          "tags": [
+            "Victoria Falls at full flow",
+            "Quieter travel"
+          ]
         },
         {
           "period": "May — July",
           "title": "Cool dry season",
           "text": "Camps reopen and days are pleasant, with cool nights. As vegetation thins, wildlife begins to gather around water.",
-          "tags": ["Camps reopen", "Walking safaris begin"]
+          "tags": [
+            "Camps reopen",
+            "Walking safaris begin"
+          ]
         },
         {
           "period": "August — October",
@@ -1725,7 +2147,10 @@
           "crowd": "Low",
           "ratingLabel": "Shoulder season",
           "weatherLabel": "Hot and humid",
-          "highlights": ["Stormy skies", "Green season"]
+          "highlights": [
+            "Stormy skies",
+            "Green season"
+          ]
         },
         {
           "rain": "Frequent",
@@ -1733,7 +2158,10 @@
           "crowd": "Very low",
           "ratingLabel": "Quiet season",
           "weatherLabel": "Peak rains",
-          "highlights": ["Some camps closed", "Lowest rates"]
+          "highlights": [
+            "Some camps closed",
+            "Lowest rates"
+          ]
         },
         {
           "rain": "Very rare",
@@ -1741,7 +2169,10 @@
           "crowd": "Rising",
           "ratingLabel": "Excellent",
           "weatherLabel": "Cool and dry",
-          "highlights": ["Camps reopen", "Walking safaris begin"]
+          "highlights": [
+            "Camps reopen",
+            "Walking safaris begin"
+          ]
         },
         {
           "rain": "None",
@@ -1762,36 +2193,66 @@
           "category": "Iconic camp",
           "location": "South Luangwa · Bushcamp Company",
           "text": "Known for elephants that pass through the lodge during mango season, Mfuwe is a comfortable base for exploring South Luangwa.",
-          "awards": ["Iconic camp", "Bushcamp Company"],
-          "features": ["Elephant visits", "Great first safari"]
+          "awards": [
+            "Iconic camp",
+            "Bushcamp Company"
+          ],
+          "features": [
+            "Elephant visits",
+            "Great first safari"
+          ]
         },
         {
           "category": "Eco-luxury lodge",
           "location": "South Luangwa · Luangwa River",
           "text": "Six contemporary villas beside the Luangwa River, combining comfort with a close connection to the surrounding bush.",
-          "awards": ["Eco-luxury lodge", "Luangwa River"],
-          "features": ["Contemporary design", "Quick park access"]
+          "awards": [
+            "Eco-luxury lodge",
+            "Luangwa River"
+          ],
+          "features": [
+            "Contemporary design",
+            "Quick park access"
+          ]
         },
         {
           "category": "Pioneering camp",
           "location": "Lower Zambezi · opposite Mana Pools",
           "text": "One of the first private camps in the Lower Zambezi, Chiawa is renowned for canoe and boat safaris and award-winning guiding.",
-          "awards": ["Pioneering camp", "Lower Zambezi"],
-          "features": ["Award-winning", "Canoe safaris"]
+          "awards": [
+            "Pioneering camp",
+            "Lower Zambezi"
+          ],
+          "features": [
+            "Award-winning",
+            "Canoe safaris"
+          ]
         },
         {
           "category": "Seasonal camp",
           "location": "Kafue · Busanga Plains",
           "text": "On the edge of Busanga’s floodplains, Shumba opens during the dry season for outstanding predator viewing.",
-          "awards": ["Seasonal camp", "Kafue"],
-          "features": ["Busanga Plains", "Seasonal opening"]
+          "awards": [
+            "Seasonal camp",
+            "Kafue"
+          ],
+          "features": [
+            "Busanga Plains",
+            "Seasonal opening"
+          ]
         },
         {
           "category": "Boutique lodge",
           "location": "Livingstone · Zambezi River",
           "text": "A characterful riverside lodge near Livingstone, ideal for combining a stay at Victoria Falls with river activities.",
-          "awards": ["Boutique lodge", "Zambezi River"],
-          "features": ["River setting", "Victoria Falls access"]
+          "awards": [
+            "Boutique lodge",
+            "Zambezi River"
+          ],
+          "features": [
+            "River setting",
+            "Victoria Falls access"
+          ]
         }
       ],
       "lodgeTabs": [
@@ -1810,10 +2271,22 @@
       "heroTitle": "Mozambique",
       "heroText": "From Gorongosa’s recovery to Bazaruto’s white-sand beaches, from Niassa’s miombo woodlands to the coral reefs of the Quirimbas, Mozambique is where Africa meets the ocean.",
       "info": [
-        { "label": "Area", "value": "801,590 km²" },
-        { "label": "Population", "value": "About 33 million" },
-        { "label": "Iconic marine life", "value": "Dugong" },
-        { "label": "Protected land", "value": "About 26%" }
+        {
+          "label": "Area",
+          "value": "801,590 km²"
+        },
+        {
+          "label": "Population",
+          "value": "About 33 million"
+        },
+        {
+          "label": "Iconic marine life",
+          "value": "Dugong"
+        },
+        {
+          "label": "Protected land",
+          "value": "About 26%"
+        }
       ],
       "introEyebrow": "Safari and ocean, together",
       "introTitle": "Southern Africa meets the Indian Ocean",
@@ -1882,22 +2355,34 @@
         {
           "title": "Snorkel with dugongs",
           "text": "The shallow Bazaruto lagoon shelters one of East Africa’s last dugong populations, making an encounter a rare and memorable experience.",
-          "tags": ["Bazaruto", "Year-round"]
+          "tags": [
+            "Bazaruto",
+            "Year-round"
+          ]
         },
         {
           "title": "Safari in a park reborn",
           "text": "Meet conservation teams in the field, learn about wildlife monitoring and discover Gorongosa’s remarkable restoration story.",
-          "tags": ["Gorongosa", "Dry season"]
+          "tags": [
+            "Gorongosa",
+            "Dry season"
+          ]
         },
         {
           "title": "Stay on Ibo Island",
           "text": "Sleep in a restored colonial villa by the ocean. Historic forts, Swahili culture and dhow sunsets give Ibo a distinctive atmosphere.",
-          "tags": ["Quirimbas", "Year-round"]
+          "tags": [
+            "Quirimbas",
+            "Year-round"
+          ]
         },
         {
           "title": "Mobile camp in Niassa",
           "text": "Spend nights under canvas in one of Africa’s most remote reserves, far from busy tourist routes.",
-          "tags": ["Niassa", "May to November"]
+          "tags": [
+            "Niassa",
+            "May to November"
+          ]
         }
       ],
       "toursTitle": "Our featured Mozambique tours",
@@ -1974,22 +2459,58 @@
         "Inland, plateaus, savannahs and river valleys include major protected areas such as Gorongosa National Park and Niassa Reserve. The Zambezi crosses the country from west to east before reaching the Indian Ocean."
       ],
       "geographyStats": [
-        { "label": "Capital", "value": "Maputo" },
-        { "label": "Area", "value": "801,590 km²" },
-        { "label": "Time zone", "value": "CAT (GMT+2)" },
-        { "label": "Flight from Paris", "value": "13–15 hours" },
-        { "label": "Setting", "value": "Coastal country" },
-        { "label": "Borders", "value": "6 neighbouring countries" }
+        {
+          "label": "Capital",
+          "value": "Maputo"
+        },
+        {
+          "label": "Area",
+          "value": "801,590 km²"
+        },
+        {
+          "label": "Time zone",
+          "value": "CAT (GMT+2)"
+        },
+        {
+          "label": "Flight from Paris",
+          "value": "13–15 hours"
+        },
+        {
+          "label": "Setting",
+          "value": "Coastal country"
+        },
+        {
+          "label": "Borders",
+          "value": "6 neighbouring countries"
+        }
       ],
       "mapAlt": "Map of Mozambique",
       "bordersTitle": "Borders",
       "borders": [
-        { "name": "Tanzania", "detail": "North" },
-        { "name": "Malawi", "detail": "Northwest" },
-        { "name": "Zambia", "detail": "West" },
-        { "name": "Zimbabwe", "detail": "West" },
-        { "name": "South Africa", "detail": "South" },
-        { "name": "Eswatini", "detail": "Southwest" }
+        {
+          "name": "Tanzania",
+          "detail": "North"
+        },
+        {
+          "name": "Malawi",
+          "detail": "Northwest"
+        },
+        {
+          "name": "Zambia",
+          "detail": "West"
+        },
+        {
+          "name": "Zimbabwe",
+          "detail": "West"
+        },
+        {
+          "name": "South Africa",
+          "detail": "South"
+        },
+        {
+          "name": "Eswatini",
+          "detail": "Southwest"
+        }
       ],
       "safetyLabel": "Safety",
       "safetyTitle": "Safari and beaches, thoughtfully planned",
@@ -2018,25 +2539,38 @@
           "period": "November — January",
           "title": "Early rainy season",
           "text": "The first rains bring lush vegetation and vivid landscapes. Temperatures are high and Indian Ocean waters are warm for swimming.",
-          "tags": ["Green landscapes", "Tropical beaches"]
+          "tags": [
+            "Green landscapes",
+            "Tropical beaches"
+          ]
         },
         {
           "period": "February — April",
           "title": "Rainy season",
           "text": "This is the quieter travel period. Some roads can be harder to access, while coastal stays may offer attractive seasonal rates.",
-          "tags": ["Lower-season stays", "Lush nature"]
+          "tags": [
+            "Lower-season stays",
+            "Lush nature"
+          ]
         },
         {
           "period": "May — July",
           "title": "Cool, dry season",
           "text": "Temperatures become milder, creating comfortable conditions for safaris and water activities.",
-          "tags": ["Comfortable safaris", "Diving and snorkelling"]
+          "tags": [
+            "Comfortable safaris",
+            "Diving and snorkelling"
+          ]
         },
         {
           "period": "August — October",
           "title": "Peak season",
           "text": "A popular time to explore Mozambique, with excellent conditions for safaris in Gorongosa or Niassa and water activities in the archipelagos.",
-          "tags": ["Excellent diving", "Safaris", "Dhow cruises"],
+          "tags": [
+            "Excellent diving",
+            "Safaris",
+            "Dhow cruises"
+          ],
           "featured": true
         }
       ],
@@ -2047,7 +2581,10 @@
           "crowd": "Moderate",
           "ratingLabel": "Warm ocean",
           "weatherLabel": "Early rainy season",
-          "highlights": ["Green landscapes", "Tropical beaches"]
+          "highlights": [
+            "Green landscapes",
+            "Tropical beaches"
+          ]
         },
         {
           "rain": "Frequent",
@@ -2055,7 +2592,10 @@
           "crowd": "Low",
           "ratingLabel": "Best seasonal rates",
           "weatherLabel": "Rainy season",
-          "highlights": ["Lower-season stays", "Lush nature"]
+          "highlights": [
+            "Lower-season stays",
+            "Lush nature"
+          ]
         },
         {
           "rain": "Very low",
@@ -2063,7 +2603,10 @@
           "crowd": "Rising",
           "ratingLabel": "Excellent",
           "weatherLabel": "Pleasant ocean",
-          "highlights": ["Comfortable safaris", "Diving and snorkelling"]
+          "highlights": [
+            "Comfortable safaris",
+            "Diving and snorkelling"
+          ]
         },
         {
           "rain": "None",
@@ -2071,7 +2614,11 @@
           "crowd": "High",
           "ratingLabel": "Peak season",
           "weatherLabel": "Excellent underwater visibility",
-          "highlights": ["Excellent diving", "Safaris", "Dhow cruises"]
+          "highlights": [
+            "Excellent diving",
+            "Safaris",
+            "Dhow cruises"
+          ]
         }
       ],
       "camps": [
@@ -2079,43 +2626,85 @@
           "category": "Premium city hotel",
           "location": "Maputo · Maputo Bay",
           "text": "A comfortable waterfront address and an easy place to begin or end a Mozambique trip, with a pool and convenient airport access.",
-          "awards": ["Waterfront setting", "Maputo stopover"],
-          "features": ["Pool", "Ocean views", "Airport access"]
+          "awards": [
+            "Waterfront setting",
+            "Maputo stopover"
+          ],
+          "features": [
+            "Pool",
+            "Ocean views",
+            "Airport access"
+          ]
         },
         {
           "category": "Boutique guesthouse",
           "location": "Tofo · Inhambane Province",
           "text": "An intimate guesthouse in Tofo, close to the beach, ocean excursions and the relaxed village atmosphere.",
-          "awards": ["Local character", "Tofo Beach"],
-          "features": ["Beach", "Snorkelling", "Intimate setting"]
+          "awards": [
+            "Local character",
+            "Tofo Beach"
+          ],
+          "features": [
+            "Beach",
+            "Snorkelling",
+            "Intimate setting"
+          ]
         },
         {
           "category": "Relaxed boutique lodge",
           "location": "Tofo · Inhambane Province",
           "text": "A lively, accessible lodge near Tofo with a pool, social spaces and a tropical atmosphere, ideal for a relaxed beach stay.",
-          "awards": ["Tofo atmosphere", "Flexible budget"],
-          "features": ["Pool", "Near the beach", "Restaurant"]
+          "awards": [
+            "Tofo atmosphere",
+            "Flexible budget"
+          ],
+          "features": [
+            "Pool",
+            "Near the beach",
+            "Restaurant"
+          ]
         },
         {
           "category": "Luxury island resort",
           "location": "Bazaruto · Bazaruto Archipelago",
           "text": "An iconic island stay with bright beaches, diving, snorkelling and boat trips in the marine park.",
-          "awards": ["Bazaruto Archipelago", "Marine park"],
-          "features": ["Villas", "Diving", "Spa"]
+          "awards": [
+            "Bazaruto Archipelago",
+            "Marine park"
+          ],
+          "features": [
+            "Villas",
+            "Diving",
+            "Spa"
+          ]
         },
         {
           "category": "Beach lodge",
           "location": "Vilanculos · Gateway to Bazaruto",
           "text": "A beachfront base in Vilanculos with easy access to excursions to Bazaruto, dhow trips, snorkelling and lagoon activities.",
-          "awards": ["Vilanculos base", "Bazaruto excursions"],
-          "features": ["Beach", "Dhow trips", "Snorkelling"]
+          "awards": [
+            "Vilanculos base",
+            "Bazaruto excursions"
+          ],
+          "features": [
+            "Beach",
+            "Dhow trips",
+            "Snorkelling"
+          ]
         },
         {
           "category": "Boutique ocean hotel",
           "location": "Vilanculos · Vilanculos Bay",
           "text": "An elegant hotel above the bay with wellness facilities and access to water activities, ideal for a gentle end to a circuit.",
-          "awards": ["Bay views", "Wellness"],
-          "features": ["Sea views", "Spa", "Water activities"]
+          "awards": [
+            "Bay views",
+            "Wellness"
+          ],
+          "features": [
+            "Sea views",
+            "Spa",
+            "Water activities"
+          ]
         }
       ],
       "lodgeTabs": [
@@ -2128,323 +2717,205 @@
       "finalTitle": "Ready to discover Mozambique differently?",
       "finalText": "Share your plans and let us create a tailor-made journey through Mozambique, balancing wildlife, tropical beaches, comfort and authentic local experiences. Our team will be in touch within 24 hours."
     },
-    "rwanda": {
-      "metaTitle": "Rwanda safaris & tailor-made journeys | Suntrail",
-      "metaDescription": "Discover Rwanda’s mountain gorillas, Volcanoes National Park, Akagera, Nyungwe Forest and Lake Kivu on a tailor-made journey.",
-      "heroTitle": "Rwanda",
-      "heroText": "From the misty forests of Volcanoes National Park to Akagera’s savannahs, Nyungwe’s ancient rainforest and the shores of Lake Kivu, Rwanda has reimagined conservation in Africa.",
-      "info": [
-        { "label": "Area", "value": "26,338 km²" },
-        { "label": "Population", "value": "About 14 million" },
-        { "label": "Iconic wildlife", "value": "Mountain gorilla" },
-        { "label": "Protected land", "value": "About 10%" }
+    "uganda": {
+      "metaTitle": "Uganda safaris, gorilla trekking & birding | Suntrail",
+      "metaDescription": "Tailor-made journeys in Uganda: mountain gorillas in Bwindi, chimpanzees in Kibale, the Nile at Murchison Falls and the shoebill at Mabamba.",
+      "heroPlace": "East Africa",
+      "heroTitle": "Uganda",
+      "heroText": "Mountain gorillas in Bwindi, chimpanzees in Kibale, the Nile forcing its way through Murchison Falls, and more than a thousand bird species. Uganda adds forest and primates to a Southern Africa safari.",
+      "heroAlt": "Mountain gorilla in dense forest",
+      "primary": "Plan my Uganda trip",
+      "secondary": "See our tours",
+      "facts": [
+        {
+          "label": "Area",
+          "value": "241,038 km²"
+        },
+        {
+          "label": "Capital",
+          "value": "Kampala"
+        },
+        {
+          "label": "Arrival airport",
+          "value": "Entebbe (EBB)"
+        },
+        {
+          "label": "Time zone",
+          "value": "EAT, GMT+3"
+        }
       ],
-      "introEyebrow": "The land of a thousand hills",
-      "introTitle": "A nation reborn in the service of nature",
-      "introParagraphs": [
-        "Rwanda has transformed tragedy into renewal. In three decades it has become one of Africa’s safest and best-managed destinations, with an ambitious approach to conservation. Its volcanic forests shelter around half of the world’s remaining mountain gorillas, offering one of the continent’s most powerful wildlife encounters.",
-        "Beyond gorilla trekking, Rwanda has restored Akagera, once devastated, into a national park where lions and rhinos now roam again. Its capital, Kigali, is also one of Africa’s cleanest, safest and most welcoming cities."
-      ],
-      "introQuote": "Meeting a mountain gorilla just metres away in the misty forest of Volcanoes National Park is an experience that can change how we understand our relationship with other primates.",
-      "whyEyebrow": "Why choose Rwanda",
-      "whyTitle": "4 reasons to fall in love",
-      "whyIntro": "A small country with great ambition, Rwanda is redefining what conservation travel can achieve. Here is what makes it special.",
+      "whyTitle": "Why go to Uganda",
+      "whyLead": "A compact country where a forest trek, a savannah game drive and a boat on the Nile fit in the same journey.",
       "reasons": [
         {
-          "title": "Face to face with mountain gorillas",
-          "text": "Around half of the world’s remaining mountain gorillas live in the Virunga Massif, shared by Rwanda, Uganda and the Democratic Republic of the Congo. Volcanoes National Park offers carefully guided, unforgettable encounters."
+          "title": "About half of the world's mountain gorillas",
+          "text": "Bwindi Impenetrable National Park, a UNESCO World Heritage site, shelters roughly half of the remaining mountain gorillas. You spend one hour with a habituated family, in a group of no more than eight visitors."
         },
         {
-          "title": "Akagera: the return of great predators",
-          "text": "Through a partnership between Rwanda and African Parks, lions returned to Akagera in 2015 and black rhinos in 2017, making it one of Africa’s notable restoration stories."
+          "title": "Chimpanzees in Kibale",
+          "text": "Kibale National Park holds thirteen primate species and one of East Africa's largest chimpanzee populations. Tracking leaves from Kanyanchu morning and afternoon."
         },
         {
-          "title": "Kigali, a remarkable African gateway",
-          "text": "Clean, safe, well connected and home to a growing food and culture scene, Kigali deserves a stay of its own, not just a stop before gorilla trekking."
+          "title": "Savannah and water",
+          "text": "In Queen Elizabeth National Park, boats on the Kazinga Channel pass hippos, buffalo and elephants, and the Ishasha sector is known for lions that rest in fig trees."
         },
         {
-          "title": "Lake Kivu, another side of Rwanda",
-          "text": "In the west, Lake Kivu offers a mountain-and-lakeside counterpoint to safari, with fishing villages, terraced hills, scenic roads and views towards the Virunga volcanoes."
+          "title": "A birding country",
+          "text": "More than 1,000 species are recorded in Uganda, from the shoebill in papyrus swamps to the Albertine Rift endemics of Bwindi's montane forest."
         }
       ],
-      "sitesIntro": "From the misty Virunga forests to eastern Rwanda’s savannahs, discover the places that shape a journey through Rwanda.",
-      "sites": [
+      "placesTitle": "Places we build Uganda trips around",
+      "placesLead": "Most journeys follow a loop from Entebbe through the west of the country.",
+      "places": [
         {
-          "title": "Volcanoes National Park",
-          "badge": "Mountain gorillas",
-          "location": "North · Virunga Mountains"
+          "title": "Bwindi Impenetrable National Park",
+          "tag": "Gorilla trekking",
+          "text": "Steep, misty rainforest in the south-west. Treks start from four sectors: Buhoma, Ruhija, Rushaga and Nkuringo. Expect between one and six hours on foot before you reach the gorillas."
         },
         {
-          "title": "Akagera National Park",
-          "badge": "Big Five safari",
-          "location": "East · Tanzania border"
+          "title": "Kibale National Park",
+          "tag": "Chimpanzees",
+          "text": "Tropical forest near Fort Portal. Besides chimpanzee tracking, the Bigodi wetland walk next door is excellent for monkeys and birds."
         },
         {
-          "title": "Nyungwe Forest",
-          "badge": "Primates",
-          "location": "Southwest Rwanda"
+          "title": "Queen Elizabeth National Park",
+          "tag": "Classic safari",
+          "text": "Open savannah between Lake Edward and Lake George, with crater lakes, the Kazinga Channel boat trip and the tree-climbing lions of Ishasha."
         },
         {
-          "title": "Lake Kivu",
-          "badge": "Relaxation",
-          "location": "West · DR Congo border"
+          "title": "Murchison Falls National Park",
+          "tag": "The Nile",
+          "text": "Uganda's largest park. The Nile squeezes through a gap about seven metres wide and drops 43 metres. Game drives on the north bank, boat trips to the foot of the falls."
         },
         {
-          "title": "Kigali",
-          "badge": "Modern capital",
-          "location": "Central Rwanda"
+          "title": "Lake Bunyonyi",
+          "tag": "Rest days",
+          "text": "A quiet highland lake dotted with 29 islands, close to Bwindi. A good place to recover after the trek, by canoe or on foot."
         },
         {
-          "title": "Lakes Burera & Ruhondo",
-          "badge": "Volcanic scenery",
-          "location": "North · Virunga region"
+          "title": "Mabamba Swamp",
+          "tag": "Shoebill",
+          "text": "A Ramsar wetland on Lake Victoria, less than an hour from Entebbe. Local guides pole wooden canoes through the papyrus in search of the shoebill."
         }
       ],
-      "signatureTitle": "What only Rwanda can offer",
-      "signatureIntro": "Look a gorilla in the eye, walk above the rainforest canopy or enjoy a Big Five safari in a restored park: experiences that stay with you.",
-      "uniqueness": [
+      "birdsTitle": "Birds of Uganda",
+      "birdsLead": "Uganda sits where East African savannah meets Central African rainforest, which is why its bird list is so long for a country this size.",
+      "birds": [
         {
-          "title": "Gorilla trekking in Volcanoes National Park",
-          "text": "Spend an hour with a gorilla family in its natural habitat. This exceptional encounter directly supports the protection of this iconic species.",
-          "tags": ["Volcanoes National Park", "Year-round"]
+          "where": "Mabamba Swamp",
+          "what": "Shoebill, papyrus gonolek, African jacana and malachite kingfisher from a canoe."
         },
         {
-          "title": "Nyungwe’s canopy walk",
-          "text": "Cross a suspended walkway almost 70 metres above the rainforest for a unique view of the canopy, colobus monkeys and mountain birds.",
-          "tags": ["Nyungwe", "Year-round"]
+          "where": "Bwindi",
+          "what": "Albertine Rift endemics such as the African green broadbill, best looked for around Ruhija."
         },
         {
-          "title": "Big Five safari in Akagera",
-          "text": "Discover Africa’s Big Five in a park that has become a global reference for conservation and wildlife reintroduction.",
-          "tags": ["Akagera", "Year-round"]
+          "where": "Queen Elizabeth",
+          "what": "Over 600 species recorded in the park, with African skimmers and pelicans along the Kazinga Channel."
         },
         {
-          "title": "Sunset over Lake Kivu",
-          "text": "Watch the sun sink behind the hills from the shores of Lake Kivu, with the Nyiragongo volcano on the horizon.",
-          "tags": ["Lake Kivu", "Year-round"]
+          "where": "Murchison Falls",
+          "what": "Rock pratincoles at the falls, and a second chance at the shoebill in the Nile delta."
+        },
+        {
+          "where": "Best season",
+          "what": "Birding is good all year. Palearctic migrants are present from November to April."
         }
       ],
-      "toursTitle": "Our featured Rwanda tours",
-      "toursIntro": "Journeys built around Rwanda’s diversity: gorillas, chimpanzees, Big Five safaris and lakeside landscapes.",
-      "circuits": [
+      "birdsCta": "See birding tours",
+      "seasonsTitle": "When to go",
+      "seasonsLead": "Uganda lies on the equator, so temperatures change little. Rain is what shapes the seasons.",
+      "seasons": [
         {
-          "title": "Gorillas & Volcanoes",
-          "badge": "Bestseller",
-          "duration": "5 days",
-          "region": "Kigali · Volcanoes National Park · Lake Kivu",
-          "text": "The essential Rwanda journey: discover Kigali, take two gorilla treks in Volcanoes National Park and unwind on the shores of Lake Kivu."
+          "period": "June to September",
+          "title": "Long dry season",
+          "text": "The most comfortable months for gorilla and chimpanzee trekking. Trails are firmer and wildlife gathers near water. Permits sell out early."
         },
         {
-          "title": "Rwanda’s primates",
-          "badge": "Primates",
-          "duration": "8 days",
-          "region": "Volcanoes · Nyungwe · Lake Kivu",
-          "text": "A journey focused on primates, from mountain gorillas and chimpanzees to the canopy walk and golden monkey tracking."
+          "period": "December to February",
+          "title": "Short dry season",
+          "text": "A second good window for trekking and safaris, and a strong period for birding with migrants present."
         },
         {
-          "title": "Grand Rwanda journey",
-          "badge": "Complete",
-          "duration": "10 days",
-          "region": "Kigali · Volcanoes · Nyungwe · Akagera · Lake Kivu",
-          "text": "Explore every side of Rwanda: gorillas, chimpanzees, Big Five safari, rainforest and lakeside landscapes."
+          "period": "March to May",
+          "title": "Long rains",
+          "text": "Trails are muddy and treks are harder, but the forest is at its greenest and some lodges lower their rates."
         },
         {
-          "title": "Rwanda & Uganda",
-          "badge": "Combination",
-          "duration": "12 days",
-          "region": "Volcanoes · Bwindi · Queen Elizabeth",
-          "text": "Connect gorilla trekking in the Virungas with Bwindi, then continue to Queen Elizabeth National Park for safari."
+          "period": "October to November",
+          "title": "Short rains",
+          "text": "Showers alternate with clear spells. Fewer visitors, and good light for photography."
         }
       ],
-      "perPerson": "per person",
-      "ctaOneTitle": "Your Rwanda journey starts here",
-      "ctaOneText": "From gorilla trekking in Volcanoes National Park and chimpanzees in Nyungwe to safari in Akagera and time on Lake Kivu, we shape a thoughtful itinerary around your pace.",
-      "beforeGoTitle": "Rwanda entry requirements",
-      "beforeGoIntro": "Practical information to help you prepare for your trip.",
-      "entryConditions": [
+      "beforeTitle": "Before you go",
+      "beforeLead": "Rules and fees change. Your Suntrail adviser confirms the current ones for your nationality when you book.",
+      "before": [
         {
-          "title": "Passport & visa",
-          "text": "Visa requirements depend on nationality. Many travellers can obtain a visa on arrival or apply online through Rwanda’s official Irembo portal. Check current rules before travel and ensure your passport meets validity requirements."
+          "title": "Visa",
+          "text": "Uganda issues an e-visa that you apply for online before travelling. The East Africa Tourist Visa covers Uganda, Kenya and Rwanda on one visa. Your passport should be valid for six months after arrival."
         },
         {
-          "title": "Health & vaccinations",
-          "text": "Yellow fever proof may be required after travel through an endemic country. Ask a travel-health professional about recommended vaccines and malaria prevention for your itinerary. Gorilla trekking is not allowed when you have flu-like symptoms."
+          "title": "Health",
+          "text": "A yellow fever vaccination certificate is required on entry. Malaria is present, so ask your doctor about prophylaxis. You cannot trek to gorillas or chimpanzees if you have a cold or flu symptoms."
         },
         {
-          "title": "Travel insurance",
-          "text": "Comprehensive travel insurance is recommended. Check cover for high-altitude gorilla trekking, Nyungwe’s canopy walk and safari activities."
+          "title": "Gorilla and chimpanzee permits",
+          "text": "Permits are issued by the Uganda Wildlife Authority, are limited per day and must be booked months ahead in the dry seasons. The minimum age for gorilla trekking is 15. We book permits as part of your itinerary."
         },
         {
-          "title": "Currency & budget",
-          "text": "The local currency is the Rwandan franc (RWF). US dollars and euros may be accepted at some lodges. Gorilla permits are a separate major cost and should be arranged well in advance."
+          "title": "Money",
+          "text": "The currency is the Ugandan shilling (UGX). US dollars are widely accepted in lodges; bring recent notes in good condition. Cards work in the main towns and larger lodges."
         },
         {
           "title": "Getting around",
-          "text": "Traffic drives on the right. Road journeys connect Kigali with Volcanoes, Nyungwe and Akagera; a 4x4 is useful but not always essential. Helicopter transfers are available for some high-end stays."
-        },
-        {
-          "title": "Best time to visit",
-          "text": "Gorilla trekking is possible year-round. The drier periods from June to September and December to February generally offer firmer trails. Book permits well ahead, especially in peak season."
+          "text": "Uganda drives on the left. Road journeys between parks are long, typically four to eight hours, so we plan them with a driver-guide in a 4x4. Light aircraft link Entebbe with Bwindi, Queen Elizabeth and Murchison Falls."
         }
       ],
-      "lodgesTitle": "Our favourite lodges and camps",
-      "lodgesIntro": "From Kigali to the Volcanoes, Nyungwe and Akagera, discover a selection of stays for each stage of your Rwanda journey.",
-      "seasonTitle": "When to visit Rwanda",
-      "seasonIntro": "Rwanda can be visited throughout the year. Drier periods generally make trekking and safari activities easier.",
-      "geography": "Geography",
-      "whereTitle": "Where is Rwanda?",
-      "geographyParagraphs": [
-        "Known as the “land of a thousand hills”, Rwanda is a landlocked country in East Africa. It borders Uganda to the north, Tanzania to the east, Burundi to the south and the Democratic Republic of the Congo to the west. Its highland terrain includes volcanic mountains, rainforest and the shores of Lake Kivu.",
-        "Rwanda’s compact size makes it possible to travel between very different landscapes in a few hours. Volcanoes National Park lies in the northwest, Nyungwe Forest in the southwest and Akagera along the eastern border."
+      "toursTitle": "Sample Uganda itineraries",
+      "toursLead": "Starting points that we adapt to your dates and budget. Prices depend on season, lodges and permits, so each is quoted individually.",
+      "tours": [
+        {
+          "title": "Gorillas and chimpanzees",
+          "duration": "8 days",
+          "route": "Entebbe · Kibale · Queen Elizabeth · Bwindi",
+          "text": "The essential primate loop: chimpanzee tracking in Kibale, a boat on the Kazinga Channel, then gorilla trekking in Bwindi."
+        },
+        {
+          "title": "Uganda in full",
+          "duration": "12 days",
+          "route": "Entebbe · Murchison Falls · Kibale · Queen Elizabeth · Bwindi · Lake Bunyonyi",
+          "text": "Adds the Nile at Murchison Falls and rest days on Lake Bunyonyi to the primate loop."
+        },
+        {
+          "title": "Birding Uganda",
+          "duration": "10 days",
+          "route": "Mabamba · Kibale · Queen Elizabeth · Bwindi (Ruhija)",
+          "text": "Built around the shoebill, forest specials and Albertine Rift endemics, with a gorilla trek for those who want it."
+        }
       ],
-      "geographyStats": [
-        { "label": "Capital", "value": "Kigali" },
-        { "label": "Area", "value": "26,338 km²" },
-        { "label": "Time zone", "value": "CAT (GMT+2)" },
-        { "label": "Flight from Paris", "value": "About 10–12 hours" },
-        { "label": "Status", "value": "Landlocked" },
-        { "label": "Borders", "value": "4 neighbouring countries" }
-      ],
-      "mapAlt": "Map of Rwanda",
-      "bordersTitle": "Borders",
-      "borders": [
-        { "name": "Uganda", "detail": "North" },
-        { "name": "Tanzania", "detail": "East" },
-        { "name": "Burundi", "detail": "South" },
-        { "name": "DR Congo", "detail": "West" }
-      ],
-      "safetyLabel": "Safety",
-      "safetyTitle": "A well-organised destination",
-      "safetyText": "Rwanda is known for its cleanliness and well-managed tourism. Conditions and activity requirements vary, so follow guide instructions and current local advice throughout your journey.",
-      "faqImageAlt": "Mountain gorillas in Rwanda",
+      "onRequest": "Price on request",
+      "faqTitle": "Uganda questions",
       "faqs": [
         {
-          "question": "Is Rwanda a safe country to visit?",
-          "answer": "Rwanda is widely regarded as a well-organised destination for visitors, with good tourism infrastructure. As with any trip, follow local guidance and check current official travel advice before departure."
+          "q": "How hard is gorilla trekking?",
+          "a": "It depends on where the gorilla family is that day. Treks last from one to six hours on steep, sometimes muddy trails at altitude. Reasonable fitness is enough: guides set the pace, and porters can be hired at the trailhead to carry your bag and lend a hand."
         },
         {
-          "question": "Can Rwanda be combined with other countries?",
-          "answer": "Yes. Popular combinations include Uganda for gorilla trekking in Bwindi, Tanzania for a safari in the Serengeti, or Kenya for the Masai Mara. Routing and entry requirements should be planned for each country."
+          "q": "Can I combine Uganda with Namibia or Botswana?",
+          "a": "Yes. Uganda works well as the first or last chapter of a longer journey. There is no direct flight from Windhoek to Entebbe, so we route you through a regional hub such as Johannesburg, Addis Ababa or Nairobi and plan the timings for you."
         },
         {
-          "question": "How difficult is gorilla trekking?",
-          "answer": "Difficulty depends on where the gorilla family is located. Treks can last from one to several hours on steep, uneven forest trails. A reasonable level of fitness is helpful; guides set the pace and provide instructions."
+          "q": "How far ahead should I book?",
+          "a": "For June to September and December to February, book six months or more ahead, because gorilla permits for a given day are limited. Outside those months there is more flexibility."
         }
       ],
-      "seasons": [
-        {
-          "period": "December — February",
-          "title": "Short dry season",
-          "text": "Trails are often drier, making gorilla and chimpanzee treks more comfortable. Landscapes remain green and conditions are good for exploring the country.",
-          "tags": ["Gorilla trekking", "Safari", "Hiking"]
-        },
-        {
-          "period": "March — May",
-          "title": "Long rainy season",
-          "text": "Forests are especially lush and scenery is beautiful. Trails can be muddy, making treks more physically demanding.",
-          "tags": ["Lush nature", "Lower-season rates"]
-        },
-        {
-          "period": "June — September",
-          "title": "Long dry season",
-          "text": "A popular time to visit Rwanda. Trails are generally firmer, and Akagera safaris can offer excellent wildlife viewing.",
-          "tags": ["Gorilla trekking", "Big Five safari", "Canopy walk"],
-          "featured": true
-        },
-        {
-          "period": "October — November",
-          "title": "Short rainy season",
-          "text": "Rain showers are often brief, with sunny spells in between. This can be a rewarding time for photography and birdwatching.",
-          "tags": ["Photography", "Birdwatching"]
-        }
-      ],
-      "profiles": [
-        {
-          "rain": "Low",
-          "humidity": "Moderate",
-          "crowd": "High",
-          "ratingLabel": "Excellent",
-          "weatherLabel": "Short dry season",
-          "highlights": ["Gorilla trekking", "Safari", "Hiking"]
-        },
-        {
-          "rain": "Heavy",
-          "humidity": "High",
-          "crowd": "Low",
-          "ratingLabel": "Best seasonal rates",
-          "weatherLabel": "Long rainy season",
-          "highlights": ["Lush nature", "Lower-season rates"]
-        },
-        {
-          "rain": "Very low",
-          "humidity": "Low",
-          "crowd": "High",
-          "ratingLabel": "Ideal conditions",
-          "weatherLabel": "Long dry season",
-          "highlights": ["Gorilla trekking", "Big Five safari", "Canopy walk"]
-        },
-        {
-          "rain": "Moderate",
-          "humidity": "Rising",
-          "crowd": "Moderate",
-          "ratingLabel": "Lush landscapes",
-          "weatherLabel": "Short rainy season",
-          "highlights": ["Photography", "Birdwatching"]
-        }
-      ],
-      "camps": [
-        {
-          "category": "Urban boutique hotel",
-          "location": "Kigali · Nyarutarama",
-          "text": "An elegant, responsible Kigali retreat, ideal for recovering after an international flight or ending a Rwanda journey. Calm suites, thoughtful dining and a pool create an intimate atmosphere.",
-          "awards": ["Boutique hotel", "Kigali stay"],
-          "features": ["Pool", "Restaurant", "Wellness"]
-        },
-        {
-          "category": "Iconic gorilla lodge",
-          "location": "Volcanoes National Park · Lakes Burera & Ruhondo",
-          "text": "Set above the lakes with views of the volcanoes, Virunga Lodge is a spectacular base for gorilla trekking, with panoramic scenery and a distinctly Rwandan feel.",
-          "awards": ["Volcano views", "Gorilla trekking"],
-          "features": ["Gorillas", "Lake views", "Spa"]
-        },
-        {
-          "category": "Mountain lodge",
-          "location": "Volcanoes National Park · Kinigi",
-          "text": "A comfortable, practical option near the gorilla trekking headquarters, with cottages and gardens for a welcoming base close to the park.",
-          "awards": ["Near the park", "Comfortable stay"],
-          "features": ["Cottages", "Gorilla trekking", "Gardens"]
-        },
-        {
-          "category": "Luxury forest lodge",
-          "location": "Nyungwe · Gisakura Tea Estate",
-          "text": "Set beside Nyungwe Forest among tea plantations, this high-end lodge provides access to chimpanzee treks, the canopy walk and forest trails.",
-          "awards": ["Nyungwe Forest", "Primates"],
-          "features": ["Chimpanzees", "Canopy walk", "Spa"]
-        },
-        {
-          "category": "Exclusive safari camp",
-          "location": "Akagera · Northern park",
-          "text": "An intimate camp in wild northern Akagera, with 4x4 and boat safaris and chances to see lions, rhinos and wetland birds.",
-          "awards": ["Big Five safari", "Conservation"],
-          "features": ["Big Five", "Boat", "Birdwatching"]
-        },
-        {
-          "category": "Eco-safari tented lodge",
-          "location": "Akagera · Lake Ihema",
-          "text": "On the edge of Lake Ihema, this tented lodge offers a gentle, immersive safari with hippos, birdlife and boat trips in the heart of Akagera.",
-          "awards": ["Lake Ihema", "Eco-lodge"],
-          "features": ["Tented rooms", "Boat safari", "Lake wildlife"]
-        }
-      ],
-      "lodgeTabs": ["All lodges", "Volcanoes & Nyungwe", "Akagera", "Kigali"],
-      "bannerImageAlt": "Volcanic landscapes and forests in Rwanda",
-      "finalTitle": "Ready to discover Rwanda differently?",
-      "finalText": "Share your plans and let us create a tailor-made journey in Rwanda, combining wildlife, gorilla trekking, comfort and authentic local experiences. Our team will be in touch within 24 hours."
+      "closeTitle": "Start planning Uganda",
+      "closeText": "Tell us when you want to travel and whether gorillas, chimpanzees or birds matter most to you. We will send a first itinerary within 24 hours."
     }
   },
   "Tours": {
     "metaTitle": "Southern Africa Tours | Suntrail Tours & Safaris",
-    "metaDescription": "Explore tailor-made safari tours in Namibia, Botswana, Zimbabwe, Zambia, Mozambique and Rwanda.",
+    "metaDescription": "Explore tailor-made safari tours in Namibia, Botswana, Zimbabwe, Zambia, Uganda and Mozambique.",
     "allTours": "All tours",
     "tour": "Tour",
     "itinerary": "Itinerary",
@@ -2499,7 +2970,6 @@
     "detailedMapUnavailable": "A detailed map of this tour will be provided with your personalised quote.",
     "travellerUnit": "travellers",
     "bookThisTour": "Book this tour",
-    "availability": "Check availability",
     "contactUs": "Contact us",
     "downloadTour": "Download the tour",
     "discoverMore": "Discover more",
@@ -2837,7 +3307,11 @@
     "aboutMetaTitle": "About us | Suntrail Tours & Safaris",
     "aboutMetaDescription": "Learn how Suntrail creates thoughtful, responsible journeys across Southern Africa from our local base in Windhoek.",
     "aboutHeroAlt": "Southern African landscape at sunrise",
-    "aboutHeroBadges": ["Sustainability", "Local communities", "Wildlife"],
+    "aboutHeroBadges": [
+      "Sustainability",
+      "Local communities",
+      "Wildlife"
+    ],
     "aboutApproachParagraphs": [
       "Founded in Windhoek and registered with the Namibia Tourism Board, Suntrail Tours & Safaris is a leading French-speaking tour operator in Southern Africa. Our commitment to sustainability is formalised through our Travelife Partner status.",
       "This status is more than a box to tick. It shapes how we choose partners, train our team and design each itinerary so it can contribute positively to the places it visits."
@@ -2880,10 +3354,22 @@
     "agencyMetaDescription": "Meet Suntrail, a locally based Southern African travel agency designing tailor-made safaris and journeys from Windhoek.",
     "agencyHeroAlt": "Landscape in Southern Africa",
     "agencyAccreditations": [
-      { "name": "Namibia Tourism Board", "label": "NTB TSO00410" },
-      { "name": "Travelife", "label": "Partner 2026" },
-      { "name": "Le Petit Futé", "label": "Recommended" },
-      { "name": "TripAdvisor", "label": "Top rated" }
+      {
+        "name": "Namibia Tourism Board",
+        "label": "NTB TSO00410"
+      },
+      {
+        "name": "Travelife",
+        "label": "Partner 2026"
+      },
+      {
+        "name": "Le Petit Futé",
+        "label": "Recommended"
+      },
+      {
+        "name": "TripAdvisor",
+        "label": "Top rated"
+      }
     ],
     "agencyHeroBadges": [
       "Based in Windhoek",
@@ -2902,10 +3388,22 @@
     "agencyHighlightText": "Safaris, self-drive trips and stays designed by people on the ground, with a practical understanding of distances, seasons and lodges.",
     "agencyRecognizedBy": "Recognised by",
     "agencyStats": [
-      { "label": "French-speaking", "detail": "Team and travel documents" },
-      { "label": "Field assistance", "detail": "Throughout your trip" },
-      { "label": "Destinations", "detail": "Southern Africa" },
-      { "label": "Local base", "detail": "Operational headquarters" }
+      {
+        "label": "French-speaking",
+        "detail": "Team and travel documents"
+      },
+      {
+        "label": "Field assistance",
+        "detail": "Throughout your trip"
+      },
+      {
+        "label": "Destinations",
+        "detail": "Southern Africa"
+      },
+      {
+        "label": "Local base",
+        "detail": "Operational headquarters"
+      }
     ],
     "agencyServicesEyebrow": "Our services",
     "agencyServicesTitle": "What we do best",
@@ -3091,22 +3589,42 @@
       {
         "title": "Namibian guides",
         "text": "Trained in Namibia and holding FGASA or equivalent qualifications, our guides know Etosha's wildlife, desert plants and the tracks of Damaraland.",
-        "locations": ["Namibia", "Botswana", "Zambia", "Zimbabwe"]
+        "locations": [
+          "Namibia",
+          "Botswana",
+          "Zambia",
+          "Zimbabwe"
+        ]
       },
       {
         "title": "Botswana & Zimbabwe guides",
         "text": "Experts in the Okavango Delta and walking safaris, our guides in this region often bring 10 to 20 years of field experience with leading operators.",
-        "locations": ["Namibia", "Botswana", "Zambia", "Zimbabwe"]
+        "locations": [
+          "Namibia",
+          "Botswana",
+          "Zambia",
+          "Zimbabwe"
+        ]
       },
       {
         "title": "Zambian guides",
         "text": "Trained in the South Luangwa walking-safari tradition, our guides can lead you through the bush with confidence and care.",
-        "locations": ["Namibia", "Botswana", "Zambia", "Zimbabwe"]
+        "locations": [
+          "Namibia",
+          "Botswana",
+          "Zambia",
+          "Zimbabwe"
+        ]
       },
       {
-        "title": "Rwandan guides",
-        "text": "Specialists in primate behaviour and gorilla-trekking protocols, our Rwandan guides turn time with gorillas into a rich naturalist experience.",
-        "locations": ["Namibia", "Botswana", "Zambia", "Zimbabwe"]
+        "title": "Ugandan guides",
+        "text": "Specialists in primate behaviour and gorilla-trekking protocols, our Ugandan guides turn time with gorillas into a rich naturalist experience.",
+        "locations": [
+          "Namibia",
+          "Botswana",
+          "Zambia",
+          "Zimbabwe"
+        ]
       }
     ],
     "teamValues": [
@@ -3207,5 +3725,172 @@
     "eyebrow": "Suntrail journal",
     "heroTitle": "Blog",
     "featured": "Featured"
+  },
+  "Site": {
+    "nav": {
+      "skip": "Skip to content",
+      "destinations": "Destinations",
+      "allDestinations": "All destinations",
+      "tours": "Tours",
+      "allTours": "All tours",
+      "birdingTours": "Birding tours",
+      "inspiration": "Inspiration",
+      "about": "About",
+      "aboutUs": "About us",
+      "ourAgency": "Our agency",
+      "ourTeam": "Our team",
+      "blog": "Blog",
+      "contact": "Contact",
+      "quote": "Request a quote",
+      "openMenu": "Open menu",
+      "closeMenu": "Close menu",
+      "main": "Main navigation",
+      "mainDestination": "Our home"
+    },
+    "countries": {
+      "namibia": {
+        "name": "Namibia",
+        "note": "Our home, and where most journeys begin: the dunes of Sossusvlei, the waterholes of Etosha and the empty Skeleton Coast.",
+        "short": "Dunes, desert wildlife and wide open roads",
+        "places": [
+          "Sossusvlei",
+          "Etosha",
+          "Damaraland",
+          "Skeleton Coast",
+          "Fish River Canyon"
+        ]
+      },
+      "botswana": {
+        "name": "Botswana",
+        "short": "The Okavango Delta by mokoro, Chobe by boat"
+      },
+      "zimbabwe": {
+        "name": "Zimbabwe",
+        "short": "Victoria Falls, Hwange and the Matobo Hills"
+      },
+      "zambia": {
+        "name": "Zambia",
+        "short": "Walking safaris in South Luangwa"
+      },
+      "uganda": {
+        "name": "Uganda",
+        "short": "Mountain gorillas, chimpanzees and the shoebill"
+      },
+      "mozambique": {
+        "name": "Mozambique",
+        "short": "The Bazaruto islands after the safari"
+      }
+    },
+    "hero": {
+      "place": "Windhoek, Namibia",
+      "title": "Namibia, guided by people who live here",
+      "lead": "Suntrail is a local tour operator based in Windhoek. We plan private, tailor-made journeys across Namibia and on to Botswana, Zimbabwe, Zambia, Uganda and Mozambique.",
+      "primary": "Plan my trip",
+      "secondary": "See our tours",
+      "alt": "Red dunes of the Namib desert at Sossusvlei, Namibia"
+    },
+    "proof": [
+      {
+        "strong": "Local agency",
+        "text": "Our team is on the ground in Windhoek"
+      },
+      {
+        "strong": "Registered operator",
+        "text": "Namibia Tourism Board, reg. TSO00410"
+      },
+      {
+        "strong": "Travelife Partner",
+        "text": "Committed to responsible tourism"
+      },
+      {
+        "strong": "Reply within 24 hours",
+        "text": "Free quote, no obligation"
+      }
+    ],
+    "destinations": {
+      "title": "Namibia first, then its neighbours",
+      "lead": "We know Namibia road by road. From there, the same team takes you to five more countries that combine well with it."
+    },
+    "tours": {
+      "title": "Tours you can book or reshape",
+      "lead": "Each itinerary is a starting point. Change the dates, the pace or the lodges and we will re-quote it for you.",
+      "all": "See all tours",
+      "birding": "See birding tours",
+      "from": "From",
+      "days": "days",
+      "perPerson": "per person",
+      "onRequest": "Price on request",
+      "birdingFlag": "Birding",
+      "selfDrive": "Self-drive",
+      "guided": "Guided tour",
+      "birdingOnly": "Birding tours only",
+      "birdingHint": "Tours with strong birdlife on the route"
+    },
+    "birds": {
+      "title": "Birding tours",
+      "lead": "Southern and East Africa hold some of the continent's most sought-after birds. We build tours around them, with the right season, the right sites and guides who know the calls.",
+      "cta": "See birding tours",
+      "cta2": "Ask about a birding trip",
+      "items": [
+        {
+          "where": "Namibia",
+          "what": "The dune lark, found only in the Namib, plus near-endemics such as Rüppell's korhaan and Herero chat. Flamingos gather in their thousands at Walvis Bay lagoon."
+        },
+        {
+          "where": "Botswana",
+          "what": "Pel's fishing owl and African skimmer in the Okavango Delta, and big waterbird numbers along the Chobe River."
+        },
+        {
+          "where": "Zambia",
+          "what": "Southern carmine bee-eaters nest in the banks of the Luangwa River from late August to November."
+        },
+        {
+          "where": "Uganda",
+          "what": "More than 1,000 recorded species, including the shoebill in the Mabamba swamp near Entebbe."
+        },
+        {
+          "where": "Mozambique",
+          "what": "Gorongosa's forests and floodplains, and the coastal wetlands on the way to Bazaruto."
+        }
+      ]
+    },
+    "why": {
+      "title": "Why travellers choose Suntrail",
+      "lead": "We are a small team of local experts, guides and travel advisers. You deal with the people who actually run your trip.",
+      "alt": "Suntrail guide with travellers in Namibia"
+    },
+    "reviews": {
+      "title": "What our travellers say"
+    },
+    "faq": {
+      "title": "Questions before you book",
+      "lead": "Can't find your answer? Write to us and an adviser will reply within 24 hours.",
+      "contact": "Contact us",
+      "otherVisasQuestion": "Do I need a visa for Uganda, Zimbabwe or Zambia?",
+      "otherVisasAnswer": "Uganda issues an e-visa that you apply for online before you travel, and asks for a yellow fever vaccination certificate. Zimbabwe and Zambia issue visas on arrival to most European travellers, and the KAZA Univisa covers both countries on one visa. Rules change, so your adviser confirms the current formalities for your nationality when you book."
+    },
+    "close": {
+      "title": "Tell us where you want to go",
+      "text": "Share your dates, your budget and what you hope to see. A Suntrail adviser will come back within 24 hours with a first itinerary.",
+      "primary": "Request a quote",
+      "secondary": "Contact us"
+    },
+    "footer": {
+      "tagline": "Local tour operator in Windhoek. Tailor-made journeys in Namibia and across Southern and East Africa.",
+      "explore": "Explore",
+      "company": "Suntrail",
+      "contact": "Contact",
+      "address": "Windhoek, Namibia",
+      "registration": "NTB reg. TSO00410 · Travelife Partner",
+      "rights": "All rights reserved.",
+      "logoAlt": "Suntrail Tours & Safaris",
+      "home": "Suntrail home"
+    },
+    "destinationIndex": {
+      "title": "Where we take you",
+      "lead": "Namibia is our home and our main destination. The five countries around it are the ones we know well enough to plan with the same care.",
+      "metaTitle": "Destinations | Suntrail Tours & Safaris",
+      "metaDescription": "Namibia, Botswana, Zimbabwe, Zambia, Uganda and Mozambique: the six countries where Suntrail plans tailor-made journeys."
+    }
   }
 }

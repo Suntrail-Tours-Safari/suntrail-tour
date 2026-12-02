@@ -1152,6 +1152,10 @@
         const options = select.querySelector(".custom-options");
         const hiddenInput = select.querySelector('input[type="hidden"]');
 
+        // Selects rendered by React use the same class without this markup;
+        // skip them so the rest of the page setup still runs.
+        if (!trigger || !options) return;
+
         // Toggle dropdown
         trigger.addEventListener("click", (e) => {
           e.stopPropagation(); // prevent triggering document click
@@ -1160,7 +1164,8 @@
           // Close all other selects
           document.querySelectorAll(".custom-select").forEach((s) => {
             s.classList.remove("active");
-            s.querySelector(".custom-options").style.height = "0";
+            const otherOptions = s.querySelector(".custom-options");
+            if (otherOptions) otherOptions.style.height = "0";
           });
 
           if (!isActive) {
@@ -1176,7 +1181,7 @@
         options.querySelectorAll(".option").forEach((option) => {
           option.addEventListener("click", () => {
             trigger.textContent = option.textContent;
-            hiddenInput.value = option.dataset.value;
+            if (hiddenInput) hiddenInput.value = option.dataset.value;
 
             options
               .querySelectorAll(".option")
@@ -1434,6 +1439,8 @@
         "use strict";
 
         var progressPath = document.querySelector(".progress-wrap path");
+        // The redesigned layout has no scroll-progress button.
+        if (!progressPath) return;
         var pathLength = progressPath.getTotalLength();
         progressPath.style.transition = progressPath.style.WebkitTransition =
           "none";

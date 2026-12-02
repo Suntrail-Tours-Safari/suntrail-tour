@@ -4,6 +4,8 @@ export const circuitsData = [
   {
     id: 1,
     slug: "honeymoon-luxury",
+    // Birding tours: itineraries whose route is strong for birdlife.
+    birding: false,
     title: "Honeymoon Luxury",
     desc: "Un voyage en auto-tour en lodges en Namibie, entre désert du Namib, côte atlantique, art rupestre millénaire et faune sauvage d'Etosha — un circuit intimiste pensé pour les jeunes mariés.",
     excerpt:
@@ -236,6 +238,8 @@ export const circuitsData = [
   {
     id: 2,
     slug: "classique-14-jours",
+    // Birding tours: itineraries whose route is strong for birdlife.
+    birding: false,
     title: "Classique en 14 jours",
     desc: "Un voyage en auto-tour en lodges en Namibie. Circuit individuel de 13 jours au cœur des grands espaces namibiens : Kalahari, Namib, côte atlantique, Spitzkoppe, Twyfelfontein, Etosha et Waterberg.",
     excerpt:
@@ -579,6 +583,8 @@ export const circuitsData = [
   {
     id: 3,
     slug: "nature-12-jours",
+    // Birding tours: itineraries whose route is strong for birdlife.
+    birding: true,
     title: "Nature",
     desc: "Un voyage en auto-tour en lodges en Namibie. Circuit individuel de 12 jours au cœur des grands espaces namibiens : Kalahari, Sossusvlei, Skeleton Coast, Damaraland et Waterberg Plateau.",
     excerpt:
@@ -880,6 +886,8 @@ export const circuitsData = [
   {
     id: 4,
     slug: "classique-nord-sud-13-jours",
+    // Birding tours: itineraries whose route is strong for birdlife.
+    birding: false,
     title: "Classique du nord vers le sud",
     desc: "Un voyage en auto-tour en lodges en Namibie. Circuit individuel de 13 jours au cœur des grands espaces namibiens, du Waterberg à Etosha, en passant par le Damaraland, la côte atlantique, Sossusvlei et le Kalahari, jusqu'à Windhoek.",
     excerpt:
@@ -1204,6 +1212,8 @@ export const circuitsData = [
   {
     id: 5,
     slug: "nature-conservation-cote-sauvage-guide-prive",
+    // Birding tours: itineraries whose route is strong for birdlife.
+    birding: true,
     title: "Nature et conservation sur la côte sauvage avec guide privé",
     desc: "Un circuit accompagné de 13 jours en Namibie, avec guide francophone et chauffeur privé, dédié à la conservation de la faune : réserve de Na'ankuse, désert du Namib, Sossusvlei, Swakopmund, Damaraland, Etosha et fondation AfriCat.",
     excerpt:
@@ -1463,6 +1473,8 @@ export const circuitsData = [
   {
     id: 6,
     slug: "namibie-botswana-chutes-victoria-15-jours",
+    // Birding tours: itineraries whose route is strong for birdlife.
+    birding: true,
     title: "Namibie – Botswana – Chutes Victoria",
     desc: "Un circuit en 4x4 de 15 jours à travers trois pays d'Afrique australe : des plaines arides d'Etosha aux rives verdoyantes de l'Okavango, des chalets sur pilotis de la région du Zambèze aux rugissantes chutes Victoria. Conduite libre, lodges et camps sélectionnés pour leur cadre et leur qualité de service.",
     excerpt:
