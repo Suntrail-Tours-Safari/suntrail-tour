@@ -320,13 +320,13 @@ export const inspirations: Inspiration[] = [
       items: [
         {
           image: "/assets/images/destination/28.webp",
-          alt: "Rwanda luxe Singita",
-          meta: ["7 jours", "Luxe", "Rwanda"],
-          title: "Rwanda — Gorilles & Grand Luxe",
-          location: "Singita Kwitonda · Parc des Volcans",
+          alt: "Ouganda, trek gorilles à Bwindi",
+          meta: ["8 jours", "Luxe", "Ouganda"],
+          title: "Ouganda — Gorilles & lodges de forêt",
+          location: "Bwindi · Kibale · Queen Elizabeth",
           description:
-            "Trek gorille suivi de nuits à Singita Kwitonda, l'un des lodges les plus primés d'Afrique, avec architecture en pierre volcanique et service d'exception.",
-          price: "9 890 € / pers.",
+            "Trek gorilles à Bwindi et pistage des chimpanzés à Kibale, avec des nuits dans les meilleurs lodges de forêt du sud-ouest de l'Ouganda.",
+          price: "Sur devis",
           href: "/demande-devis",
         },
         {
@@ -537,9 +537,9 @@ export const inspirations: Inspiration[] = [
           text: "Plus de 400 espèces le long du fleuve — guêpiers carmins nichant en colonies sur les berges, un spectacle saisonnier unique au monde.",
         },
         {
-          tag: "Rwanda",
-          title: "Forêt de Nyungwe",
-          text: "Plus de 300 espèces en forêt de montagne, dont plusieurs endémiques du rift Albertin — un terrain de jeu rare pour les ornithologues de forêt.",
+          tag: "Ouganda",
+          title: "Mabamba & Bwindi",
+          text: "Le bec-en-sabot dans les papyrus de Mabamba, puis les endémiques du rift Albertin dans la forêt de montagne de Bwindi.",
         },
       ],
     },

@@ -23,28 +23,45 @@ const nextConfig = {
       },
       {
         source: "/circuit/circuits-guid\u00e9s",
-        destination: "/circuits/circuits-guides",
+        destination: "/circuits",
         permanent: true,
       },
       {
         source: "/circuit/circuits-guides",
-        destination: "/circuits/circuits-guides",
+        destination: "/circuits",
         permanent: true,
       },
       {
         source: "/circuits/circuits-guid\u00e9s",
-        destination: "/circuits/circuits-guides",
+        destination: "/circuits",
         permanent: true,
       },
       {
         source: "/circuits/ciruits-guid\u00e9s",
-        destination: "/circuits/circuits-guides",
+        destination: "/circuits",
         permanent: true,
       },
       {
         source: "/circuits/ciruits-guides",
-        destination: "/circuits/circuits-guides",
+        destination: "/circuits",
         permanent: true,
+      },
+      // These category pages never existed; send old links to the tours list.
+      {
+        source: "/circuits/:legacy(circuits-guides|circuits-en-autotour)",
+        destination: "/circuits",
+        permanent: false,
+      },
+      // Rwanda was replaced by Uganda; keep old links alive.
+      {
+        source: "/:locale(fr|en)/destination/rwanda",
+        destination: "/:locale/destination",
+        permanent: false,
+      },
+      {
+        source: "/destination/rwanda",
+        destination: "/destination",
+        permanent: false,
       },
       {
         source: "/:locale(fr|en)/admin/:path*",

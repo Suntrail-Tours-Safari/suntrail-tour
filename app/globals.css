@@ -428,3 +428,14 @@ body {
   font-size: 14px;
   padding-inline: 12px;
 }
+
+/* The contact and quote pages use amber-* utilities that were never defined,
+   so their icons, labels and panels rendered without colour. */
+@theme {
+  --color-amber: #9a5320;
+  --color-amber-deep: #7a4118;
+  --color-amber-mid: #ba6827;
+  --color-amber-light: #fbf3e7;
+  --color-amber-pale: #fbf9f4;
+  --color-amber-border: #ead9c4;
+}

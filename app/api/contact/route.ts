@@ -8,6 +8,7 @@ class NextResponse {
 
 import { Resend } from "resend";
 import { contactFormSchema } from "@/lib/validation/contact";
+import { escapeHtmlDeep } from "@/lib/escape-html";
 
 const resend = new Resend(process.env.RESEND_API_KEY);
 
@@ -29,7 +30,7 @@ const destinationLabels: Record<string, string> = {
   namibie: "Namibie",
   botswana: "Botswana",
   mozambique: "Mozambique",
-  rwanda: "Rwanda",
+  ouganda: "Ouganda",
   zambie: "Zambie",
   zimbabwe: "Zimbabwe",
   multi: "Circuit multi-pays",
@@ -50,7 +51,16 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const data = parsed.data;
+    if (!DEV_RECIPIENT) {
+      console.error("[/api/contact] RESEND_DEV_RECIPIENT is not configured.");
+      return NextResponse.json(
+        { error: "Erreur interne du serveur." },
+        { status: 500 },
+      );
+    }
+
+    const raw = parsed.data;
+    const data = escapeHtmlDeep(raw);
     const subjectLabel = subjectLabels[data.subject] ?? data.subject;
     const destinationLabel = data.destination
       ? (destinationLabels[data.destination] ?? data.destination)
@@ -68,8 +78,8 @@ export async function POST(req: NextRequest) {
     const internalResult = await resend.emails.send({
       from: FROM_ADDRESS,
       to: DEV_RECIPIENT,
-      replyTo: data.email,
-      subject: `[Contact] ${subjectLabel} – ${data.nom}`,
+      replyTo: raw.email,
+      subject: `[Contact] ${subjectLabels[raw.subject] ?? raw.subject} – ${raw.nom}`,
       html: `
 <!DOCTYPE html>
 <html lang="fr">
@@ -151,7 +161,7 @@ export async function POST(req: NextRequest) {
     // delivered for arbitrary test addresses until you verify the domain.
     const confirmationResult = await resend.emails.send({
       from: FROM_ADDRESS,
-      to: data.email,
+      to: raw.email,
       subject: "Votre message a bien été reçu – Suntrail Tours & Safaris",
       html: `
 <!DOCTYPE html>

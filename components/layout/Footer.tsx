@@ -1,13 +1,3 @@
-import { footerHtml } from "@/lib/homepage-html";
-import { translateHomepageMarkup } from "@/lib/homepage-translations";
-import { getLocale } from "next-intl/server";
-
-export default async function Footer() {
-  const locale = await getLocale();
-  const html = translateHomepageMarkup(footerHtml, locale).replace(
-    "__SUNTRAIL_CURRENT_YEAR__",
-    String(new Date().getFullYear()),
-  );
-
-  return <div dangerouslySetInnerHTML={{ __html: html }} />;
-}
+// The redesigned footer replaces both legacy footers; every page that imported
+// this file now renders the same one.
+export { default } from "@/components/site/SiteFooter";

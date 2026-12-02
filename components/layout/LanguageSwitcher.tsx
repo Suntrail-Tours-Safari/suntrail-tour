@@ -113,7 +113,7 @@ export default function LanguageSwitcher() {
           align-items: center;
           gap: 5px;
           padding: 0;
-          color: #fff !important;
+          color: var(--st-switcher-color, #fff) !important;
           text-transform: uppercase;
         }
 

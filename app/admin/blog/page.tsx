@@ -53,7 +53,7 @@ export default async function AdminDashboard() {
               <form action={logout}>
                 <button
                   type="submit"
-                  className="inline-flex h-12 items-center gap-2 rounded-xl border border-stone-200 bg-white px-3 text-sm font-medium text-stone-600 transition !hover:border-red-200 !hover:bg-red-50 !hover:text-red-700 sm:px-4"
+                  className="inline-flex h-12 items-center gap-2 rounded-xl border border-stone-200 bg-white px-3 text-sm font-medium text-stone-600 transition hover:border-red-200! hover:bg-red-50! hover:text-red-700! sm:px-4"
                 >
                   <LogOut className="h-6 w-6" />
                   <span className="hidden sm:inline">Déconnexion</span>

@@ -641,7 +641,7 @@ export default async function NamibiePage() {
       </section>
 
       {/* CTA 2 */}
-      <section className="bg-[#B47B2A] py-20 md:py-28" items-center>
+      <section className="bg-[#B47B2A] py-20 md:py-28">
         <div className="container-x pt-28 items-center">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-center">
             <div>

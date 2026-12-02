@@ -27,7 +27,7 @@ export default async function page() {
         <div
           className="absolute inset-0 bg-cover bg-center opacity-45"
           style={{
-            backgroundImage: "url('/assets/images/breadcrumb/08.webp')",
+            backgroundImage: "url('/assets/images/destination/namibia/grand-tour.jpg')",
           }}
         />
         <div className="absolute inset-0 bg-gradient-to-r from-[#1B2420]/95 via-[#1B2420]/78 to-[#1B2420]/45" />
@@ -38,11 +38,6 @@ export default async function page() {
           <p className="mt-5 max-w-3xl text-2xl leading-8 text-white/95 md:text-lg">
             {t("subtitle")}
           </p>
-          {/* Curve separator */}
-          <div
-            className="absolute bottom-0 left-0 right-0 h-12 bg-amber-pale"
-            style={{ clipPath: "ellipse(58% 100% at 50% 100%)" }}
-          />
         </div>
       </section>
 

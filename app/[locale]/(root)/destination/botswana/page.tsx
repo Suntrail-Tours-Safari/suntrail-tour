@@ -737,7 +737,7 @@ export default async function BotswanaPage() {
       </section>
 
       {/* CTA 2 */}
-      <section className="bg-[#2F6E62] py-20 md:py-28" items-center>
+      <section className="bg-[#2F6E62] py-20 md:py-28">
         <div className="container-x pt-28 items-center">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-center">
             <div>
